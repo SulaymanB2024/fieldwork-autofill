@@ -1,0 +1,145 @@
+[
+ {
+  "page_id": "SA087",
+  "site": "Ashby",
+  "employer": "42dot",
+  "url": "https://jobs.ashbyhq.com/42dot/da2487a2-afa1-464e-9f08-bf448e2b2f3b/application",
+  "title": "Foundation Models Intern",
+  "listing_id": "8e8c10af-4384-4d41-b1c2-6163b49e50f2",
+  "board": "42dot",
+  "employer_id": "E73563ba1e683",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 2,
+  "startedUTC": "2026-12-29T19:31:04.189322+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Name",
+    "id": "_systemfield_name",
+    "label": "Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "textarea|Motivation",
+    "id": "50779237-1ce4-4de4-ba6b-bf201b58a25a",
+    "label": "Motivation",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "toggle|1. Are you legally authorized to work in the US?",
+    "id": "",
+    "label": "1. Are you legally authorized to work in the US?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "toggle|2. Do you now, or will you in the future, require immigration sponsorship for work authorization (for example, H-1B status)?",
+    "id": "",
+    "label": "2. Do you now, or will you in the future, require immigration sponsorship for work authorization (for example, H-1B status)?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "textarea|2-1. If Yes: - What type of visa sponsorship will you require? - Do you currently hold a valid U.S. visa?",
+    "id": "bf4fdf6f-aa7a-4510-a985-448f6fa4dedf",
+    "label": "2-1. If Yes: - What type of visa sponsorship will you require? - Do you currently hold a valid U.S. visa?",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 2612,
+  "loadMs": 12813,
+  "resolved": "https://jobs.ashbyhq.com/42dot/da2487a2-afa1-464e-9f08-bf448e2b2f3b/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ }
+]
