@@ -53,6 +53,13 @@ def check_oracles():
     assert not actions.score(upload, slot, check, check, {'fields': []}, False)
     check['pdf']['exact'] = False
     assert actions.score(upload, slot, check, check, {'fields': []}, False)
+    focus = next(c for c in actions.cases() if c['case'] == 'target-focus')
+    live = dict(check, focus='given', events=[], pdf=None)
+    receipt = dict(fields=[dict(status='focused', label=None, reason=None)])
+    assert not actions.score(focus, slot, live, live, receipt, False)
+    wrong = dict(live, focus='ref')
+    assert 'wrong focus target' in actions.score(focus, slot, wrong, wrong, receipt, False)
+    assert actions.score(focus, slot, live, wrong, receipt, False)
 
 
 def controlled(case, row, slot):

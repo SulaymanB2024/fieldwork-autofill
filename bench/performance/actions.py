@@ -249,7 +249,10 @@ async def one(ctx, worker, case, slot):
                    worker_ms=result.get('elapsedMs'), stages=result.get('timing'),
                    blockedSubmission=result.get('blockedSubmission'), cancelled=result.get('cancelled'),
                    stopAcknowledged=result.get('stopAcknowledged'),
-                   fields=[{name: f[name] for name in ('label', 'status', 'reason')} for f in result['fields']])
+                   # Focus receipts contain only an id and a status. Preserve missing
+                   # diagnostics without fabricating a label or weakening the DOM check.
+                   fields=[dict(label=f.get('label'), status=f['status'], reason=f.get('reason'))
+                           for f in result['fields']])
         row['complete'] = not errors and not attempts and not result['errors']
     except Exception as exc:
         row['failure'] = f'{type(exc).__name__} {str(exc)[:350]}'
