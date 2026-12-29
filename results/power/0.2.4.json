@@ -1,0 +1,52 @@
+{
+  "version": "0.2.4",
+  "sources": {
+    "education.js": "a53f6985b9eb3568bfd7a2e00515391c4c183c4f2e452a9c674f40bad40b7a11",
+    "engine.js": "ff88885002621a3883f5d4cf4046ee76ae9b8c719855140aea8af67c62a32ba2",
+    "geo.js": "0a1b2c83faf2d292c4b50d5eab2d034f419b8ffe00e0c60a42cf8bef2c10f67d",
+    "icon128.png": "b5f9a89b92ee9ebc33fe30b5100dc93f07dc9d1e68e3b43968160898c02a67ce",
+    "icon16.png": "2b8fca62a8d1735873d7be9aec947e414996c1fe14a9d4417c55ff1b5e054f97",
+    "icon32.png": "ba5b730cf12423bb963a4ea77b5af378afb9005cd59fbe8dbc4dbe10985d5958",
+    "icon48.png": "755bd30b690a4b386ce93fa7e53c0f436bbb8d1e3bb673a5f66b324fe5474779",
+    "learning.js": "9de36368a4e9b1e4c494a250ab8e04325c5152a58e6877ff2b2681fb50c289e2",
+    "manifest.json": "2106e0f8d56ee1663e9fb071a4be3445d2365f0dc38b3faf9cf1ede2c6f665b0",
+    "panel.css": "d56090f881e5bcc40bdb6d154f222adca6275f1aa27327ac49c1e2de9905f365",
+    "panel.html": "088b8062580894e75c8f3b66dfebb5211ce9d12771c8d2abd1ca207982cad0ef",
+    "panel.js": "8f5efb9023da990bf3e941337dc39ffe79b143a357be5ea074aae014ab880802",
+    "policy.js": "c1b4c7519214d45c5fc95d8b48ff3f1d8e3cf43c9e5b6ebcfe22b5d1f66b4ca4",
+    "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+    "vendor/PDFJS-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "vendor/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+    "vendor/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+    "workday.js": "daac82d6371de9732930ed90dfe68bd9570299153fcae85a2e2c6e3d2b8c9b76",
+    "worker.js": "a51e45ce2e7d10c37395c623c4491a6bcf6b7af0463cd98f1a64bedc490b25fb"
+  },
+  "pdfContactExtractionWithoutOverwrite": true,
+  "visits": [
+    {
+      "visit": 1,
+      "confirmedManually": true,
+      "votes": 1
+    },
+    {
+      "visit": 2,
+      "confirmedManually": true,
+      "votes": 2
+    },
+    {
+      "visit": 3,
+      "confirmedManually": false,
+      "learnedFill": true
+    },
+    {
+      "visit": 4,
+      "confirmedManually": false,
+      "learnedFill": false,
+      "undoDemoted": true
+    }
+  ],
+  "submitEventBlockedDuringFillAndGuardRemovedAfterwards": true,
+  "storedPdfOnlyAttachedOnExplicitClick": true,
+  "offline": true,
+  "browser": "151.0.7922.34"
+}

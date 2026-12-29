@@ -1,4 +1,4 @@
-# Fieldwork 0.2.3
+# Fieldwork 0.2.4
 
 A review-first Chrome extension for job application forms. It runs from the toolbar on the selected page, reads a profile stored in the current browser and never intentionally submits a form. No Fieldwork account, model API or telemetry is required. The host page can use its own online search menus. This is an unpacked engineering preview.
 
@@ -6,7 +6,7 @@ A review-first Chrome extension for job application forms. It runs from the tool
 
 [Engineering map](docs/engineering.md) · [Full public-form study](results/fresh/README.md) · [Sampling protocol](bench/fresh/SAMPLING.md) · [Workday](results/workday/README.md) · [Developer setup](CONTRIBUTING.md) · [Next experiments](docs/next-tests.md)
 
-The current product is 0.2.3. The broad benchmark measured 0.2.1. Two subsequent patches were checked on selected failure cases and are reported separately. The current data cover 168 employers from the pinned SimplifyJobs summer 2027 internship index. The release comparison uses 127 public forms, one supplementary French form and a separate 40-employer Workday access study. See the public-form report for results by employer and question, including every failed observation. No application was submitted.
+The current product is 0.2.4. The broad benchmark measured 0.2.1. Three subsequent patches were checked on selected failure cases and are reported separately. The current data cover 168 employers from the pinned SimplifyJobs summer 2027 internship index. The release comparison uses 127 public forms, one supplementary French form and a separate 40-employer Workday access study. See the public-form report for results by employer and question, including every failed observation. No application was submitted.
 
 ## Installation
 

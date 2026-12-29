@@ -8,7 +8,7 @@ from analysis import sources
 import evaluate as ev
 def get(path):return json.loads((ROOT/path).read_text())
 def main():
-    v='0.2.3'
+    v='0.2.4'
     current={str(p.relative_to(ROOT/'extension')):ev.digest(p) for p in (ROOT/'extension').rglob('*') if p.is_file()}
     archive=sources(v)
     assert current==archive
@@ -19,7 +19,7 @@ def main():
     power=get('results/power/'+v+'.json')
     assert power['sources']==current and power['offline'] and power['pdfContactExtractionWithoutOverwrite']
     assert power['submitEventBlockedDuringFillAndGuardRemovedAfterwards']
-    for prior in ['0.2.1','0.2.2']:
+    for prior in ['0.2.1','0.2.2','0.2.3']:
         assert get('results/power/'+prior+'.json')['sources']==sources(prior)
     assert power['storedPdfOnlyAttachedOnExplicitClick'] and power['visits'][2]['learnedFill'] and power['visits'][3]['undoDemoted']
     geo=get('results/geo/online.json')
@@ -33,7 +33,10 @@ def main():
         directory='tests' if path=='edu_online.py' else 'bench/edu' if path=='edu_gate.py' else 'extension'
         expected=sources('0.2.0')['policy.js'] if path=='policy.js' else ev.digest(ROOT/directory/path)
         assert expected==h
-    s=get('results/speed/paired.json')
+    past=get('results/speed/paired.json')
+    assert past['versions']['0.2.3']==sources('0.2.3') and past['fixtures']['locked']==ev.fingerprint()
+    assert len(past['pairs'])==56 and past['summary']['0.2.3']==ev.summary([p['0.2.3'] for p in past['pairs']])
+    s=get('results/speed/release.json')
     assert s['fixtures']['locked']==ev.fingerprint()
     assert s['versions'][v]==archive and s['versions']['0.1.1']==sources('0.1.1')
     cases=ev.suite('dev')+ev.suite('holdout')

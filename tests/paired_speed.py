@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'bench/controlled'))
 import evaluate as ev
 OLD='0.1.1'
-NEW='0.2.3'
+NEW='0.2.4'
 def stats(values):
     return {'n':len(values),'p50':statistics.median(values),'p95':sorted(values)[math.ceil(len(values)*.95)-1]}
 async def run(dest):
@@ -61,4 +61,4 @@ async def run(dest):
     dest.parent.mkdir(parents=True,exist_ok=True)
     with open(dest,'x') as out:json.dump(record,out,indent=1)
     print(record['matched'],flush=True)
-if __name__=='__main__':asyncio.run(run(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'results/speed/paired.json'))
+if __name__=='__main__':asyncio.run(run(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'results/speed/release.json'))

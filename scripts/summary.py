@@ -5,7 +5,8 @@ ROOT=Path(__file__).resolve().parents[1]
 def get(k):return json.loads((ROOT/'results'/k).read_text())
 s=get('fresh/study.json')
 w=get('workday/integrated-summary.json')
-t=get('speed/paired.json')
+t=get('speed/release.json')
+links=s['linksFollowup']['paired']
 a=s['original']['totals'];b=s['release']['totals']
 r=s['sameProtocolReference']['paired']
 def pct(d,n,k):
@@ -35,7 +36,7 @@ text=f"""# Public employer results for Fieldwork
 
 29 December 2026 · [Fixed sample](../../bench/fresh/sample.json) · [Protocol](../../bench/fresh/README.md) · [Question-level failures](study.json) · [Workday](../workday/README.md)
 
-The engineering build is **0.2.3**. The **127-form comparison** measured **0.2.0 and 0.2.1**. A separately keyed French form and a separate 40-employer Workday exercise bring the total to 168 employers. The two later patches were tested against known failure cases. There is no broad 0.2.3 rate.
+The engineering build is **0.2.4**. The **127-form comparison** measured **0.2.0 and 0.2.1**. A separately keyed French form and a separate 40-employer Workday exercise bring the total to 168 employers. The three later patches were tested against known failure cases. There is no broad 0.2.4 rate.
 
 ## Fixed public cohort
 
@@ -52,6 +53,12 @@ The engineering build is **0.2.3**. The **127-form comparison** measured **0.2.0
 * {pct(b,'locationCorrect','locations')} city and location controls retained the correct value, including ordinary text fields. Only an observed matching native option and a valid stable regional value can earn picker credit. The release allowed region-filter variants on Ashby and public US academic searches. Protocol and product changed together.
 * Most frequent known misses by key, with missed / total counts, were {detail(s['release']['byKey'])}. The 0.2.1 engine also changed {b['failure_unexpected']} controls outside the expected set on these pages — {unexpected([x for x in s['rows'] if x['page_id']!='FG020'])}. {b['failure_incorrect_or_unverified']} observed known values were incorrect or unverified. This includes the grading discrepancy below.
 * Original incomplete or invalid trials — {names(s['originalRows'])}. Follow-up incomplete or invalid trials — {names(s['rows'])}. They contribute zero facts and stay in the denominator. The guard blocked events on {errors(s['originalRows'])} for 0.2.0 and {errors(s['rows'])} for 0.2.1. A blocked event alone does not identify its origin. Before synthetic data entry, the original and follow-up public pages also triggered {a['initialGuardEvents']} and {b['initialGuardEvents']} guard events respectively. These pre-fill events are separate from the in-fill counts. No application was submitted. No missing trial receives a timing observation.
+
+## Five missed city pickers
+
+* FG004 (Found Energy), FA011 (Nubank) and FL024 (Cirrus Logic) had no city request admitted by the benchmark gate. The evidence cannot distinguish a widget that never initiated a request from a rejected variant. The observed Boston University selection on FG004 is a school choice and earns no geography credit.
+* FL004 (Acceldata) and FL021 (Emerson Collective) received a successful HTTP response but had no confirmed matching city selection. Both are blanks. An API response is insufficient to prove that a selection persisted.
+* The other three location misses were combined city and state text fields. They all received both components in the selected 0.2.2 regression. That outcome does not alter the original {b['locationCorrect']}/{b['locations']} figure.
 
 ## Comparison under identical network rules
 
@@ -72,12 +79,14 @@ There were {r['transition'].get('missToCorrect',0)} recoveries and {r['transitio
 | Same six, 0.2.2 | {comp(late['after'])} |
 | Eight interpretation and safety forms, 0.2.1 | {comp(final['before'])} |
 | Same eight, 0.2.3 | {comp(final['after'])} |
+| Three multi-intent and portfolio forms, 0.2.1 | {comp(links['before'])} |
+| Same three, 0.2.4 | {comp(links['after'])} |
 
-The latter set includes the translated listing and a previous guard intervention. Both test sets target previously observed failures. No improvement on these sets was substituted into the headline. Check the separate [power user evidence](../power/0.2.3.json) for PDF extraction, explicit attachment on a local fixture, two independent confirmations, automatic reuse, revocation and a deliberately triggered submit event.
+The eight-case set includes the translated listing and a previous guard intervention. All follow-ups target previously observed failures. No improvement on these sets was substituted into the headline. Check the separate [power user evidence](../power/0.2.4.json) for PDF extraction, explicit attachment on a local fixture, two independent confirmations, automatic reuse, revocation and a deliberately triggered submit event.
 
 ## Speed and Workday
 
-Across the 56 identical offline forms, 0.1.1 passed {t['summary']['0.1.1']['strict_passes']} and 0.2.3 passed {t['summary']['0.2.3']['strict_passes']}. On {p['n']} common passes, median worker time changed from {p['milliseconds']['0.1.1']['p50']} ms to {p['milliseconds']['0.2.3']['p50']} ms. The median of paired reductions was {p['medianRelativeReduction']:.1%}. The newer build was faster in {p['faster']} cases. These were alternating-order local trials under shared compute. Page load, independent rechecks and human review time were excluded. See [raw timings](../speed/paired.json).
+Two of the original [0.2.3 runs](../speed/paired.json) failed the portfolio-link case. The release narrowed the rule and reran the entire offline comparison. Across the 56 identical offline forms, 0.1.1 passed {t['summary']['0.1.1']['strict_passes']} and 0.2.4 passed {t['summary']['0.2.4']['strict_passes']}. On {p['n']} common passes, median worker time changed from {p['milliseconds']['0.1.1']['p50']} ms to {p['milliseconds']['0.2.4']['p50']} ms. The median of paired reductions was {p['medianRelativeReduction']:.1%}. The newer build was faster in {p['faster']} cases. These were alternating-order local trials under shared compute. Page load, independent rechecks and human review time were excluded. See [raw timings](../speed/release.json).
 
 Workday required sign-in on {gated} of 40 employers. The integrated 0.2.1 build retained {w['correct']}/{w['eligible']} known personal facts on the three public first steps in a median of {w['medianWorkerMs']} ms. {w['verifiedVisibleSteps']} met all visible requirements. Later steps, employer-specific questions, file handling and account access remain outside this measurement.
 

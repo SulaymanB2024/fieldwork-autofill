@@ -143,14 +143,26 @@ def report():
  follow_orig=[r for r in new if r['page_id'] in follow_ids]
  safety_lock=get(OUT/'safety'/'lock.json')
  assert safety_lock['source']==sources('0.2.3')
- assert safety_lock['followup_sha256']==digest(HERE/'safety.py')
+ # The two thin wrappers recorded the common template hash and the exact selection.
+ assert safety_lock['followup_sha256']==digest(HERE/'followup.py')
  assert safety_lock['protocol']==get(OUT/'release'/'lock.json')['protocol']
  safety_ids=safety_lock['selection']
  assert sorted(safety_ids)==['FA011','FA013','FG014','FG018','FG020','FG022','FL016','FL033']
  safety=collect('safety',safety_ids,oracle|localized,'0.2.3')
  for r in safety:r.update(listing=meta[r['page_id']]['url'],reserve=meta[r['page_id']]['reserve'])
  safety_orig=[r for r in full if r['page_id'] in safety_ids]
+ links_lock=get(OUT/'links'/'lock.json')
+ assert links_lock['source']==sources('0.2.4')
+ assert links_lock['followup_sha256']==digest(HERE/'followup.py')
+ assert links_lock['protocol']==get(OUT/'release'/'lock.json')['protocol']
+ link_ids=links_lock['selection']
+ assert link_ids==['FA036','FA043','FA044']
+ links=collect('links',link_ids,oracle,'0.2.4')
+ for r in links:r.update(listing=meta[r['page_id']]['url'],reserve=meta[r['page_id']]['reserve'])
+ links_orig=[r for r in full if r['page_id'] in link_ids]
  study=dict(plan=get(HERE/'sources.json'),draw=Counter(t['site'] for t in sample),protocols={k:get(OUT/k/'lock.json') for k in ['candidate','release','reference']},
+    linksFollowup=dict(scope='Three known prompts reviewed after controlled regression. These outcomes are separate from the broad study.',
+      paired=paired(links_orig,links),rows=links,lock=links_lock),
     safetyFollowup=dict(scope='Eight previously seen forms. Includes the separately assessed French page. No substitution into main results.',
       paired=paired(safety_orig,safety),rows=safety,lock=safety_lock),
     postStudyFix=dict(scope='Six previously seen forms selected for specific regressions. No substitution in broad scores.',rows=follow,

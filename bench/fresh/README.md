@@ -43,9 +43,13 @@ To repeat this release in a disposable copy with the original fixed benchmark in
 
 ## Follow-up releases
 
-Two fixes were tested separately after the 0.2.1 product was frozen. All broad results stay attached to 0.2.1 and the original 0.2.0 and 0.1.1 observations. These targeted test pages were intentionally selected from observed weaknesses. Do not combine the best runs into a synthetic overall score.
+Three follow-ups were tested separately after the 0.2.1 product was frozen. All broad results stay attached to 0.2.1 and the original 0.2.0 and 0.1.1 observations. These targeted test pages were intentionally selected from observed weaknesses. Do not combine the best runs into a synthetic overall score.
 
 * Version 0.2.2 changed combined city and state fields, the Lever binary student prompt, and mixed social URLs. The six-case selector is in followup.py. It exercises the same production runner on a fixed subset. The 0.2.2 archive and checks are part of the evidence.
 * Version 0.2.3 added explicit lifecycle protection for a submit event during a write and more conservative question matching. The eight-case selector in safety.py includes a French form and a previously blocked submit event. Its pre-fill answers remain unchanged. The independent browser guard remains installed ahead of the extension on public sites. An offline test in tests/power.py verifies the extension's own listener, cancellation and removal during handoff.
 
-For either targeted repetition, load the matching version into extension/ in a disposable checkout, run the respective Python file with a new output folder name, and keep the prior results intact. Both programs use one browser at a time. The synthetic PDF used to test the panel never enters a public page. The data do not establish a fresh all-employer score for 0.2.3.
+For a targeted repetition, load the matching version into extension/ in a disposable checkout, run the respective Python file with a new output folder name, and keep the prior results intact. These programs use one browser at a time. The synthetic PDF used to test the panel never enters a public page. The data do not establish a fresh all-employer score for 0.2.4.
+
+* Version 0.2.4 resolves the two controlled portfolio-link failures. The test in links.py uses the three public prompts affected by the portfolio and mixed-intent changes. The latest full local speed test compares archived 0.1.1 and the installed 0.2.4 in results/speed/release.json. The earlier results/speed/paired.json preserves 0.2.3 including its two failed cases.
+
+Each follow-up lock stores the original followup.py template digest and the actual subset. The small safety.py and links.py wrappers retain the same field name and template digest. The verifier also checks the three exact selections, product hashes, protocol hashes and per-page answer hashes. The release runner's general experiment string refers to the available 128-page frame. The reference directory contains the 24 baseline IDs only.

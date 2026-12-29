@@ -21,15 +21,16 @@ def value(v):return json.dumps(v,ensure_ascii=False,indent=1)
 study=read('results/fresh/study.json')
 workday={name:read('results/workday/'+name+'.json') for name in ['summary','patch-summary','integrated-summary']}
 wd=workday['integrated-summary']
-speed=read('results/speed/paired.json')
-power=read('results/power/0.2.3.json')
+speed=read('results/speed/release.json')
+priorSpeed=read('results/speed/paired.json')
+power=read('results/power/0.2.4.json')
 design=read('docs/design-evidence.json')
 observations=study['rows']
 site=study['release']['bySite']
 current=study['release']['totals']
 previous=study['original']['totals']
 all128=study['expanded']['totals']
-summary={'version':'0.2.1','commit':'48c4a76','followupVersion':'0.2.2','followupCommit':'5b7d4b5','shippedVersion':'0.2.3','shippedCommit':'d2f522b','date':'2026-12-29','unit':'one fixed public application per employer',
+summary={'version':'0.2.1','commit':'48c4a76','followupVersion':'0.2.2','followupCommit':'5b7d4b5','safetyVersion':'0.2.3','safetyCommit':'d2f522b','shippedVersion':'0.2.4','shippedCommit':'3297099','date':'2026-12-29','unit':'one fixed public application per employer',
     'publicPages':current,'allPublicIncludingTranslated':all128,'workdayFirstStep':wd,
     'submissions':0,'actualSubmissionRate':None,'completedServerValidationRate':None,
     'definitions':{'correct':'Correct valid blank retained twice by an independent page observer. Unmeasured trials get zero.',
@@ -45,7 +46,7 @@ summary={'version':'0.2.1','commit':'48c4a76','followupVersion':'0.2.2','followu
         'Observed client-side completion only. No file uploads, sign-in, saving, advancement or submission tested.',
         'French FG020 reported separately. Workday evaluated only at the first public guest step.',
         'Cold runs share CPU. Use paired_speed for the controlled comparison.']}
-out={'headline':summary,'fresh':study,'workday':workday,'paired_speed':speed,'power_user':power,'design':design}
+out={'headline':summary,'fresh':study,'workday':workday,'paired_speed':speed,'previous_speed':priorSpeed,'power_user':power,'design':design}
 (OUT/'Fieldwork-results-2027.json').write_text(value(out)+'\n')
 def row(label,d):
     return [label,f(d,'correct','known'),f(d,'requiredCorrect','requiredKnown'),f(d,'allKnown','forms'),f(d,'wholeForm','forms'),med(d),med(d,'p95')]
@@ -71,7 +72,9 @@ def detail(r):
 lookup=''.join(detail(r) for r in sorted(observations,key=lambda x:x['employer'].casefold()))
 cp=speed['bothStrict']
 t=cp['milliseconds']
-timeTable=table(['Build','Passed all checks','Median','p95'],[[v,frac(speed['summary'][v]['strict_passes'],speed['summary'][v]['forms']),sec(t[v]['p50']),sec(t[v]['p95'])] for v in ['0.1.1','0.2.3']])
+timeTable=table(['Build','Passed all checks','Median','p95'],[[v,frac(speed['summary'][v]['strict_passes'],speed['summary'][v]['forms']),sec(t[v]['p50']),sec(t[v]['p95'])] for v in ['0.1.1','0.2.4']])
+links=study['linksFollowup']['paired']
+linkTable=table(columns,[row('0.2.1',links['before']),row('0.2.4',links['after'])])
 safety=study['safetyFollowup']['paired']
 safetyTable=table(columns,[row('0.2.1',safety['before']),row('0.2.3',safety['after'])])
 revision=study['postStudyFix']['paired']
@@ -99,7 +102,7 @@ nav{{display:flex;flex-wrap:wrap;gap:.65em;align-items:center;margin:1rem 0}}inp
 summary{{display:grid;cursor:pointer;gap:.5em;align-items:center;grid-template-columns:2fr 1.6fr 1fr .7fr 1.4fr;padding:.8em .25em;font-size:.91rem}}summary:hover,details[open]{{background:#eef4ee}}summary b::before{{content:'＋ ';color:var(--green)}}details[open] summary b::before{{content:'− '}}em{{font-style:normal;color:var(--green);font-weight:600}}
 section{{padding:.5em 1em 1.5em;overflow-wrap:anywhere}}section p{{font-size:14px}}section .scroll td:first-child{{max-width:60ch}}footer{{margin:2.8rem 0 1rem;color:#45615d}}
 @media(max-width:720px){{.metrics,summary{{grid-template-columns:1fr 1fr}}.metrics div{{padding:.7rem}}summary b{{grid-column:1/-1}}header{{font-size:13px}}}}
-</style><main><header><span>Fieldwork &nbsp; / &nbsp; Engineering study &nbsp; · &nbsp; 0.2.1–0.2.3</span><small>29 Dec 2026</small></header>
+</style><main><header><span>Fieldwork &nbsp; / &nbsp; Engineering study &nbsp; · &nbsp; 0.2.1–0.2.4</span><small>29 Dec 2026</small></header>
 <h1>How far did autofill get<br>across 168 employers?</h1>
 <p>We tested 127 public forms twice, checked a French form separately and visited 40 Workday employers. The profile represented a Boston student with an approved résumé. We never attached a file on a live site, signed in, advanced the form or submitted an application.</p>
 <div class="metrics">{tiles}</div>
@@ -111,13 +114,16 @@ section{{padding:.5em 1em 1.5em;overflow-wrap:anywhere}}section p{{font-size:14p
 <h2>Same network rules on 24 employers</h2>{samegate}
 <p>Eight per platform, preselected by an independent hash order. Both builds used identical protocol files and answer keys. Product order and network timing were not randomized. The new release recovered {reference['transition'].get('missToCorrect',0)} previously missed facts and lost {reference['transition'].get('correctToMiss',0)} previously correct facts.</p>
 <h2>Where the known answers failed</h2>{top}
+<p>Five city pickers remained blank. FG004, FA011 and FL024 recorded no approved city lookup. FL004 and FL021 received a successful response without a confirmed matching selection. The location total includes three more misses in text fields asking for both city and state.</p>
 <p>The frozen key has limitations. FL021 asked for a graduation year. The recorded 2028 was marked unverified against a year and month. FG011 included a degree and specialization constraint that student status alone cannot answer. We preserved the original results in both cases.</p>
 <h2>Six targeted checks after the study</h2>{fix}
 <p>Version 0.2.2 addresses combined city and state fields, ambiguous social links, and student-status questions in Lever radio groups. The six selected pages are regression cases. All broad scores in this report remain tied to the 0.2.1 code. No follow-up value replaces an earlier miss.</p>
 <h2>Eight safety and interpretation checks</h2>{safetyTable}
 <p>Version 0.2.3 added a temporary submit-event guard and reviewed language that triggered misleading matches, including a ranking question mentioning mobile engineering, an essay mentioning GitHub and a doctoral section. This set includes one translated page and one guard intervention from the main study. In a local browser test a submit event during filling was cancelled and normal manual control returned after the fill. A website can still transmit or autosave answers directly.</p>
+<h2>Final build and the portfolio regression</h2>{linkTable}
+<p>Version 0.2.3 interpreted “Portfolio website” as two different links. Version 0.2.4 treats this as one portfolio and asks for review on mixed availability or alternative-link requests. The table covers three previously inspected pages with these prompts. The broad rate still describes 0.2.1.</p>
 <h2>Speed, holding successful work constant</h2>
-<p>Version 0.2.3 was faster on {cp['faster']} of {cp['n']} local forms that passed both versions. The median paired time reduction was {cp['medianRelativeReduction']:.1%}. We alternated build order on Chromium with all network traffic blocked. Times cover the worker call, excluding page load, human interaction and independent observation.</p>
+<p>Version 0.2.4 was faster on {cp['faster']} of {cp['n']} local forms that passed both versions. The median paired time reduction was {cp['medianRelativeReduction']:.1%}. We alternated build order on Chromium with all network traffic blocked. Times cover the worker call, excluding page load, human interaction and independent observation.</p>
 {timeTable}
 <p>On {matched['n']} live pairs with identical correct fields and clean observations, 0.2.1 was faster on {matched['faster']}. Shared CPU, site latency and menu changes limit attribution. Replacing a lookup with a blank can make a run faster without saving the applicant time.</p>
 <h2>Workday access and guest screens</h2>
