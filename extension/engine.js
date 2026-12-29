@@ -58,7 +58,7 @@ function section(e){
   let fallback='';
   for(let p=e.parentElement,i=0;p&&i<7&&p!==document.body;p=p.parentElement,i++){
     const t=text(p.querySelector(':scope > :is(legend,h2,h3,h4,h5,[role=heading],.section-title)'));
-    if(t&&t.length<95&&/experience|employment|work history|work record|education|reference|emergency|academic|demographic|(?:current|previous|prior|former|past) (?:job|role|employer)|supervisor|employment history|contact details|personal information|work entry|job \d|employer \d|school \d|professor|landlord|parent|guardian|mother|father|next of kin/.test(norm(t)))return t;
+    if(t&&t.length<95&&/experience|employment|work history|work record|education|reference|emergency|academic|demographic|(?:current|previous|prior|former|past|second|third|fourth|earlier|last)\b.*\b(?:job|role|employer|position|company)|job before|supervisor|employment history|contact details|personal information|work entry|job \d|employer \d|school \d|professor|landlord|parent|guardian|mother|father|next of kin/.test(norm(t)))return t;
     const mark=norm([p.className,p.id,attr(p,'data-automation-id')].join(' '));
     if(/\b(reference|emergency|supervisor|professor|landlord|guardian)\b/.test(mark)&&p!==e.form)return mark;
     if(!fallback&&/\b(education|experience|employment|work history)\b/.test(mark)&&p!==e.form)fallback=mark;
@@ -269,12 +269,12 @@ function rowType(f){
   if(f.key==='schoolEmail')return null;
   const t=norm(f.section+' '+f.e.name+' '+f.e.id);
   if((f.key==='endDate'&&/graduat/.test(f.semantic))||/\b(education|school|academic|university)\b/.test(t)||['school','degree','major','gpa'].includes(f.key))return 'education';
-  if(/\b(experience|employment(?! application)|work history|work record|job \d|employer \d|work entry|(?:current|past|previous|former|prior) (?:job|role|employer))\b/.test(t)&&!['yearsExperience','email','phone','firstName','lastName','fullName'].includes(f.key))return 'experience';
+  if(/\b(experience|employment(?! application)|work history|work record|job \d|employer \d|work entry|(?:current|past|previous|former|prior|second|third|fourth|earlier|last)\b.*\b(?:job|role|employer|position|company)|job before)\b/.test(t)&&!['yearsExperience','email','phone','firstName','lastName','fullName'].includes(f.key))return 'experience';
   return null;
 }
 function rolePeriod(row){
   const wording=norm(row.map(f=>f.section+' '+f.group).join(' '));
-  const past=/\b(previous|prior|former|past)\b/.test(wording);
+  const past=/\b(previous|prior|former|past|before|earlier|second|third|fourth|last)\b/.test(wording);
   const present=/\bcurrent (?:job|employer|role|position|employment)\b/.test(wording);
   return past&&!present?'past':present&&!past?'current':'';
 }
@@ -392,6 +392,8 @@ function fact(f,p){
     return academic.value;
   }
   const r=f.record||p,k=f.key, label=norm(f.label);
+  if(!f.record&&rowType(f)==='experience'&&
+     ['company','jobTitle','location','city','state','country','postalCode','address','address2'].includes(k))return '';
   if((k==='student'||k==='enrollmentAndField')&&(p.student===true||p.student==='Yes')&&FWAcademic.conflictsWithCurrent(p)){
     f.reason='Confirm current enrollment and study dates';return '';
   }

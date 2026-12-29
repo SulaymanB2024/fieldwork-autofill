@@ -81,9 +81,11 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
      /\b(locations?|city|state|country|based|reside|region|address)\b/.test(q))
     return skip('Confirm where you will work');
   const history=[s,g].some(title=>/^(?:employment|experience|employer|company)$/.test(title)||
+    /\b(?:previous|earlier|former|prior|past|second|third|fourth|last|current)\b.*\b(?:job|position|company|employer|role)\b|\bjob before\b/.test(title)||
     /\b(work (?:experience|history|entry|record)|employment (?:history|record|details|experience)|experience \d+|job \d+|employer \d+|(?:current|prior|previous|former|past) (?:employer|job|role|employment))\b/.test(title));
   const contact=/\b(e ?mail|phones?|telephone|mobile|contact number|cell|fax|(?:first|last|family|middle|given|preferred|full) name|surname)\b/.test(q)||
     ['tel','email'].includes(kind)||['tel','email','given-name','family-name'].includes(autocomplete);
+  if(history&&/^(?:name|full name|contact name|your name)$/.test(q))return differentOwner('Check the name requested on this work record');
   if(contact&&(history||/\b(company|employer|organization|organisation|business|office|department|workplace)\b/.test(q)))
     return differentOwner('Check the employer contact on this record');
   if(/\bif (?:you )?(?:answered|selected|responded|chose|said|indicated|marked)\b|\b(?:in the previous question|answer above|response above)\b/.test(q))
@@ -205,5 +207,24 @@ function reviewChoice({label='',kind,group='',section='',options=[],policy,requi
   return !!a&&!!b&&a.value!==b.value&&[a,b].every(o=>o.value!==''&&!o.disabled&&/^(?:yes|no)$/i.test(clean(o.label)))&&
     norm(a.label)!==norm(b.label);
 }
-globalThis.FWPolicy={norm,clean,matches,choose,classify,aliases,reviewChoice};
+// Limit contact and residence answers to language describing the applicant.
+// A recognized noun alone cannot establish who owns a number, email or city.
+const commonWords='a an and applicant applicants are as at best by can candidate candidates complete confirm confirmation contact current currently do enter field for full home i in indicate including is list main me my of on optional or personal please preferred primary provide re required specify the to type us valid verify we what where which with you your';
+const contactWords=new Set((commonWords+' address area available calling cell cellphone cellular code country daytime dial digits e email emailaddress emailconfirm confirmemail extension format international mail mobile national no number per phone phonenumber prefix reach tel telephone text university college school student academic edu use using correo electronico telefono courriel ville telefon numero adresse adresselectronique electronique mailadresse telefonnummer').split(' '));
+const residenceWords=new Set((commonWords+' address am based canadian city country countries district live living located location physical province region reside residing residence residency state that today town zip postal code canada united states usa u s ciudad pais provincia pays ville stadt land de en ou actual localidad').split(' '));
+const personalContact=new Set(['email','schoolEmail','phone','phoneCode']);
+const personalResidence=new Set(['city','state','location','country','cityAndState','cityAndCountry','residence']);
+function ownedFact(input){
+  const answer=classify(input);
+  if(answer.policy!=='fact')return answer;
+  const words=personalContact.has(answer.key)?contactWords:personalResidence.has(answer.key)?residenceWords:null;
+  if(!words)return answer;
+  const label=norm(input.label).normalize('NFD').replace(/\p{M}/gu,'');
+  const tokens=label.split(' ');
+  if(tokens.some(w=>w&&!/^[\d+#]+$/.test(w)&&!words.has(w))||
+     /\b(?:do not|never|no contact|someone|if|except|only if)\b/.test(label))
+    return {key:'',policy:'manual',reason:'Check who or what this question refers to',differentOwner:true};
+  return answer;
+}
+globalThis.FWPolicy={norm,clean,matches,choose,classify:ownedFact,aliases,reviewChoice};
 })();
