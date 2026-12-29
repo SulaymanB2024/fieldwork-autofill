@@ -320,7 +320,7 @@ function snapshot(p,memory=[],localSuggestions=false){
     f.source='profile'; f.value=fact(f,p);
     if((f.kind==='combo'||FWGeo.handles(f))&&['location','city'].includes(f.key))f.geo={city:p.city,state:p.state,country:p.country};
     const memoryId=['unknown','suggest'].includes(f.policy)?JSON.stringify([here,f.semantic,f.group,f.kind,f.options.map(x=>[x.label,x.value])]):'';
-    f.memoryId=memoryId;
+    f.memoryId=memoryId;f.scope=here;
     if(f.policy==='suggest'){
       f.value=choose(f.options,'No','family')?.label||'No'; f.source='suggestion'; f.reason='Unconfirmed default. Check this employer before choosing.';
       if(!['radio','select','radiogroup','toggle'].includes(f.kind)||!choose(f.options,'No','family')||!choose(f.options,'Yes','family')){f.policy='manual';f.value='';f.reason='No unambiguous Yes and No options'}
@@ -344,6 +344,17 @@ function snapshot(p,memory=[],localSuggestions=false){
       f.match=FWAcademic.choose(f.options,f.value,f.matchKey||f.key,f);
       if(!f.match&&f.value)f.reason='No unique matching choice';
     }
+  }
+  // Repeated identical prompts in one document cannot establish ownership
+  // of a remembered answer. Keep these controls for page-level review.
+  const seen=new Set(),duplicates=new Set();
+  for(const f of fields)if(f.memoryId){
+    if(seen.has(f.memoryId))duplicates.add(f.memoryId);
+    seen.add(f.memoryId);
+  }
+  for(const f of fields)if(duplicates.has(f.memoryId)){
+    Object.assign(f,{policy:'manual',value:'',learned:false,learnable:[],features:null,
+      reason:'Repeated question. Check which record each answer belongs to.'});
   }
   return fields;
 }
@@ -620,6 +631,7 @@ async function write(f,token){
   }else{
     e.focus({preventScroll:true});
     if(!connected(f)||read(f)!==f.before||token.cancelled)return false;
+    if((f.learned||f.explicitLink)&&!FWLearn.contextOK(f))return false;
     if(f.reviewFeatures&&JSON.stringify(FWIntelligence.features(f))!==JSON.stringify(f.reviewFeatures))return false;
     if(kind==='select'){
       if(!sameQuestion(f)||signature(f)!==f.signature||e.options[match.e.index]!==match.e)return false;
@@ -790,7 +802,7 @@ async function drive(p,o={}){
         if(fresh.key!==f.key||fresh.semantic!==f.semantic||fresh.section!==f.section)continue;
         if(f.learned){
           if(fresh.policy!=='unknown'||fresh.group!==f.group||fresh.kind!==f.kind||fresh.label!==f.label)continue;
-          const current=FWLearn.plan({...fresh,memoryId:f.memoryId},p,o.memory||[]);
+          const current=FWLearn.plan({...fresh,scope:scope(),memoryId:f.memoryId},p,o.memory||[]);
           if(!current.verified||current.link!==f.link||current.suggestion!==f.value)continue;
         }else if(fresh.policy!==f.policy)continue;
         if(f.e===document.activeElement&&changed.has(f.e))continue;

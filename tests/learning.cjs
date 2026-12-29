@@ -24,3 +24,21 @@ for(const semantic of ['is this your parent','what visa','your supervisor email'
  assert.equal(plan({...field,semantic},p,[b],101).opts.length,0);
 }
 console.log('PASS consent, multiple documents, context, expiry, corrections and abstention');
+const days=86400000;
+const newer=vote({...field,documentId:'2'},p.website,'website',true,a,28*days);
+assert.equal(plan(field,p,[newer],29*days).verified,true);
+assert.equal(plan(field,p,[newer],31*days).verified,false);
+assert.equal(FWLearn.prune([newer],31*days)[0].votes,1);
+assert.deepEqual(FWLearn.prune([newer],59*days),[]);
+assert.equal(plan(field,p,[{...b,confirmedOn:['one','one']}],101).verified,false);
+assert.equal(plan(field,p,[{...b,scope:'different'}],101).verified,undefined);
+const different=vote({...field,section:'Second form',documentId:'3'},p.website,'website',true,b,104);
+assert.equal(different.votes,1);
+assert.equal(plan({...field,section:'Second form'},p,[different],105).verified,false);
+const manual=vote(field,'example','',false,null,100);
+assert.equal(plan({...field,section:'Second form'},p,[manual],105).suggestion,undefined);
+const hints=['emergencyContact','reference_email','referrer-email','passport','guardian','verificationCode','spouse'];
+for(const name of hints)assert.equal(plan({...field,e:{name}},p,[b],101).opts.length,0,name);
+assert.equal(plan(field,p,[{...b,votes:99,confirmedOn:['only-document']}],105).verified,false);
+assert.equal(plan(field,p,[{...b,confirmedUntil:[]}],105).verified,false);
+console.log('PASS separate expiry, context checks, duplicate votes and saved-answer scope');

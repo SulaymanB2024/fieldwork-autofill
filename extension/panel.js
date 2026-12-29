@@ -377,7 +377,7 @@ chrome.tabs.onActivated.addListener(handle(tabChange));
 chrome.tabs.onUpdated.addListener((id,change)=>{if(tab?.id===id&&(change.status==='loading'||change.url))handle(tabChange)()});
 handle(async()=>{
   ({profile={},memory=[],resumeName=null,resumeRevision=null,localSuggestions=false}=await chrome.storage.local.get(['profile','memory','resumeName','resumeRevision','localSuggestions']));
-  const live=memory.filter(x=>x.expires>Date.now());if(live.length!==memory.length){memory=live;await chrome.storage.local.set({memory})}
+  const live=FWLearn.prune(memory);if(live.length!==memory.length||live.some((row,i)=>memory[i]!==row)){memory=live;await chrome.storage.local.set({memory})}
   tab=await current();navigate('app');await inspect();
 })();
 
