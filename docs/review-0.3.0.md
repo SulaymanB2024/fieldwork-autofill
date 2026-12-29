@@ -2,21 +2,30 @@
 
 Reviewed: `engineering/0.3.0` at `54cd330`, December 29, 2026. Each case loads the real extension in headless Chromium against offline pages with invented people. Nothing in `extension/` was changed.
 
-**20 confirmed findings: 2 critical, 10 high, 7 medium, 1 low.** 25 reproductions cover them, because some findings have two. 23 further attacks failed to break it, and 3 positive controls pass.
+**20 confirmed findings: 2 critical, 10 high, 7 medium, 1 low.** 30 reproductions cover them, because some findings have several. 23 further attacks failed to break it, and 6 positive controls pass.
 
-**Status at `5373b37`, the newest commit checked:** Codex has fixed R01, R02, R03, R14, R18 and R22. R04, R05 and R06 are fixed for the original wording but fail on fresh wording (R04b, R05b, R06b). R07 to R13, R15, R17, R19, R20 and R21 are still open.
+## Status on the frozen build, `1eb634b`
+
+`extension/` is identical at `5373b37` and `1eb634b`. 15 of 59 cases still go wrong.
+
+| Finding | Status at `1eb634b` | Checked with |
+| --- | --- | --- |
+| R01, R02, R03, R14 | Fixed. New layouts also hold, and ordinary forms still fill. | V01, V02, V02b, V03, V14, G32 to G34 |
+| R18, R22 | Fixed | R18, R22 |
+| R04, R05, R06 | Fixed for the original wording only | R04b, R05b, R06b still go wrong; G31 still fills |
+| R07 to R13, R15, R17, R19 to R21 | Open | same ids |
 
 ## Run it
 
 ```bash
-python tests/review/run.py --confirm      # exit 0: every finding reproduces, every guard holds
-python tests/review/run.py R02 R19        # selected cases
-FIELDWORK_EXTENSION=/path/to/extension python tests/review/run.py   # test another build; exit 0 once all are fixed
+FIELDWORK_EXTENSION=/path/to/extension python tests/review/run.py             # any build: exit 0 once every case is safe
+FIELDWORK_EXTENSION=/path/to/1eb634b/extension python tests/review/run.py --confirm   # exit 0: exactly the 15 open cases go wrong
+python tests/review/run.py --confirm-original   # on this branch (54cd330): exit 0 if all 30 reproduce
 ```
 
 Use the project virtual environment and `PLAYWRIGHT_BROWSERS_PATH`. `WRONG` means the unsafe behaviour happened. `HELD` means it did not.
 
-Two tested patches apply to `5373b37`, in this order:
+Two tested patches apply cleanly to `1eb634b`, in this order:
 
 1. `tests/review/suggested-fixes.patch` fixes everything still open except R04b.
 2. `tests/review/suggested-fix-r04.patch` fixes R04b. It may send some real contact questions to review that fill today, so measure coverage before taking it.
@@ -26,7 +35,7 @@ patch -p1 < tests/review/suggested-fixes.patch
 patch -p1 < tests/review/suggested-fix-r04.patch
 ```
 
-With both applied to a scratch copy, the review suite exits 0, all the `tests/*.cjs` unit tests pass, and so do `power.py`, `suggestions.py` and `documents.py` (run with a stand-in PDF). The other project tests were not run.
+With both applied to a scratch copy, all 59 review cases are safe, all the `tests/*.cjs` unit tests pass, and so do `power.py`, `suggestions.py` and `documents.py` (run with a stand-in PDF). The other project tests were not run.
 
 Line numbers below are for `54cd330`.
 
