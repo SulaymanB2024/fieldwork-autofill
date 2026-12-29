@@ -96,11 +96,18 @@ function saveProfile(){
 }
 const statuses={ready:'Ready',filled:'Filled',suggested:'Confirm first',essay:'Writing',preserved:'Kept',review:'Review',file:'Attachment',undone:'Undone'};
 const pending=f=>['suggested','review','file'].includes(f.status);
+const manualRequired=f=>f.required&&(pending(f)||f.status==='essay');
+let guideAfter='',guiding=false;
+const rowKey=f=>f.documentId+'/'+f.id;
 function fieldCard(f,i,proposal=null){
   const saved=f.source==='saved',family=f.policy==='suggest';
   let html=`<div class="qhead"><div><span class="status ${esc(f.status)}">${statuses[f.status]||'Review'}${f.required?' · Required':''}</span><h3>${esc(f.label)}</h3></div>${btn('focus:'+i,svg('aim'),'icon','aria-label="Show field on page" title="Show on page"')}</div>`;
   if(f.value&&f.status!=='suggested')html+=`<div class="value">${esc(f.value)}</div>`;
   html+=`<div class="sub">${esc(f.reason)}${f.record!=null&&f.record>=0?' · Record '+(f.record+1):''}</div>`;
+  if(f.quickChoice&&f.status==='review'){
+    html+='<div class="answer stack" data-choice><div class="sub">Your choice goes on the page now. Fieldwork won’t remember it.</div><div class="pair">'+
+      ['Yes','No'].map(x=>btn('decide:'+i+':'+x,'Answer '+x,'secondary')).join('')+'</div></div>';
+  }
   if(f.status==='file')html+=`<div class="answer stack"><div class="sub">The website can receive your file immediately. PDF only, up to 5 MB.</div>${resumeName?'<div class="sub">Saved · '+esc(resumeName)+'</div>':''}<label>${resumeName?'Or choose another PDF':'Résumé'}<input type="file" accept=".pdf,application/pdf" data-file></label>${btn('attach:'+i,'Attach to this page','secondary')}</div>`;
   if((family||f.policy==='unknown')&&pending(f)&&!['checkbox','file','combo','rich','radiogroup'].includes(f.kind)){
     const answer=f.options?.length?`<select data-value><option value="">Choose…</option>${f.options.map(x=>`<option ${x===f.value?'selected':''} value="${esc(x)}">${esc(x)}</option>`).join('')}</select>`:`<input maxlength="500" data-value value="${esc(f.value)}">`;
@@ -172,7 +179,10 @@ function render(){
   if(kept&&lastAction==='undo')warnings.push('Later edits and uploads may remain. Review the page.');
   $('#warning').innerHTML=warnings.map(x=>`<div class="note">${esc(x)}</div>`).join('');
   const undo=data?.undos?btn('undo',svg('undo')+' Undo','secondary','title="Undo last native field changes"'):'';
+  const left=count(manualRequired);
   if(busy)foot(btn('cancel','Stop','secondary'),'Checking the page…');
+  else if(left&&!ready&&lastAction==='fill')
+    foot(undo+btn('nextRequired','Next required '+svg('go')),'Skip answered fields · Scan again after the form changes.');
   else foot(undo+(ready?btn('fill',svg('fill')+' Fill '+ready+' blank'+(ready===1?'':'s')):btn('scan',svg('reload')+' Scan again')),ready?'Sites may autosave. Fieldwork never submits.':'Review the page before you submit.');
 }
 async function current(){return (await chrome.tabs.query({active:true,currentWindow:true}))[0]}
@@ -187,12 +197,33 @@ async function send(options,withProfile=true){
 }
 async function inspect(){
   if(busy||!Object.keys(profile).length)return;
+  guideAfter='';
   const run=++epoch;busy=true;data=null;problem='';lastAction='scan';filter='all';
   try{tab=await current();render();const r=await send({mode:'scan'});if(epoch===run)data=r}
   catch(e){if(epoch===run)problem=e.message}
   finally{if(epoch===run){busy=false;render()}}
 }
-async function operate(mode,f=null,card=null){
+async function guide(){
+  if(guiding||busy||!data)return;
+  const list=data.fields.filter(manualRequired),base=data,session=epoch;
+  const start=list.findIndex(f=>rowKey(f)===guideAfter)+1;
+  guiding=true;
+  try{
+    for(let n=0;n<list.length;n++){
+      if(session!==epoch||data!==base||route!=='app')return;
+      const f=list[(start+n)%list.length];
+      const result=await send({mode:'focus',skipAnswered:true,documentId:f.documentId,id:f.id},false);
+      if(session!==epoch||data!==base||route!=='app')return;
+      if(result.blockedSubmission)return notify('A submit event was blocked. Check the page.');
+      if(result.fields[0]?.status==='focused'){
+        guideAfter=rowKey(f);
+        return notify(f.label,2700);
+      }
+    }
+    notify('No more empty required fields found in this scan. Check the page for new questions.');
+  }finally{guiding=false}
+}
+async function operate(mode,f=null,card=null,decision=''){
   if(busy)return;
   const run=++epoch;
   const includePdf=mode==='fillPdf';
@@ -202,7 +233,15 @@ async function operate(mode,f=null,card=null){
   const opts={mode};
   if(mode==='fill')opts.preview=data.fields.map(({documentId,id})=>({documentId,id}));
   if(f){opts.documentId=f.documentId;opts.id=f.id}
-  if(mode==='focus')return send(opts,false);
+  if(mode==='focus'){
+    const result=await send(opts,false);
+    if(result.blockedSubmission)notify('A submit event was blocked. Check the page.');
+    return;
+  }
+  if(mode==='decide'){
+    if(!f?.quickChoice||!['Yes','No'].includes(decision))return;
+    opts.value=decision;
+  }
   if(mode==='apply'){
     opts.link=card.querySelector('[data-link]')?.value;
     if(localSuggestions && f.features)opts.reviewFeatures=f.features;
@@ -281,7 +320,8 @@ async function operate(mode,f=null,card=null){
       const previous=[...data.fields.filter(x=>x.status==='filled'),...result.fields];
       for(const x of scanned.fields){
         const old=previous.find(v=>v.documentId===x.documentId&&v.id===x.id&&v.label===x.label);
-        if(old&&x.status==='preserved'&&old.status==='filled')Object.assign(x,{status:'filled',value:old.value,reason:old.reason,source:old.source});
+        if(old&&x.status==='preserved'&&old.status==='filled'&&old.proof&&old.proof===x.proof)
+          Object.assign(x,{status:'filled',value:old.value,reason:old.reason,source:old.source});
       }
       data=scanned;
     }
@@ -291,10 +331,12 @@ async function operate(mode,f=null,card=null){
   finally{if(run===epoch){busy=false;render()}}
 }
 async function act(k,el){
-  const [op,arg]=k.split(':');
+  const [op,arg,answer]=k.split(':');
   if(op==='cancel'){stopEpoch=epoch;await send({mode:'cancel'},false);return}
-  if(busy)return;
+  if(busy||guiding)return;
   switch(op){
+    case 'nextRequired':return guide();
+    case 'decide':return operate(op,data?.fields[arg],el.closest('.card'),answer);
     case 'scan':return inspect();
     case 'setup':navigate('profile');break;
     case 'back':navigate('app');break;

@@ -1,0 +1,2352 @@
+{
+  "assumed_resume": 103,
+  "by_panel": [
+    {
+      "additional_ids": [
+        "FA006",
+        "FA016",
+        "FA018",
+        "FG017",
+        "FL007"
+      ],
+      "additional_if_known_misses_remain": 5,
+      "additional_zero_gap": 5,
+      "controls": 111,
+      "forms": 71,
+      "panel": "logistics",
+      "singleton_forms": 3
+    },
+    {
+      "additional_ids": [
+        "FA024",
+        "FA025",
+        "FL023",
+        "FL040"
+      ],
+      "additional_if_known_misses_remain": 4,
+      "additional_zero_gap": 4,
+      "controls": 136,
+      "forms": 78,
+      "panel": "work_permission",
+      "singleton_forms": 2
+    },
+    {
+      "additional_ids": [
+        "FA031",
+        "FA034"
+      ],
+      "additional_if_known_misses_remain": 2,
+      "additional_zero_gap": 2,
+      "controls": 55,
+      "forms": 29,
+      "panel": "identity_law",
+      "singleton_forms": 2
+    },
+    {
+      "additional_ids": [
+        "FA013",
+        "FA020"
+      ],
+      "additional_if_known_misses_remain": 2,
+      "additional_zero_gap": 2,
+      "controls": 51,
+      "forms": 29,
+      "panel": "writing",
+      "singleton_forms": 1
+    },
+    {
+      "additional_ids": [
+        "FA037",
+        "FG025"
+      ],
+      "additional_if_known_misses_remain": 1,
+      "additional_zero_gap": 2,
+      "controls": 27,
+      "forms": 15,
+      "panel": "other",
+      "singleton_forms": 0
+    },
+    {
+      "additional_ids": [
+        "FA041"
+      ],
+      "additional_if_known_misses_remain": 1,
+      "additional_zero_gap": 1,
+      "controls": 32,
+      "forms": 28,
+      "panel": "source",
+      "singleton_forms": 1
+    },
+    {
+      "additional_ids": [
+        "FL039"
+      ],
+      "additional_if_known_misses_remain": 1,
+      "additional_zero_gap": 1,
+      "controls": 33,
+      "forms": 24,
+      "panel": "consent",
+      "singleton_forms": 1
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 59,
+      "forms": 34,
+      "panel": "qualifications",
+      "singleton_forms": 0
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 43,
+      "forms": 30,
+      "panel": "choices",
+      "singleton_forms": 0
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 18,
+      "forms": 17,
+      "panel": "materials",
+      "singleton_forms": 0
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 29,
+      "forms": 12,
+      "panel": "relationships",
+      "singleton_forms": 0
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 11,
+      "forms": 10,
+      "panel": "objective",
+      "singleton_forms": 0
+    }
+  ],
+  "by_topic": [
+    {
+      "additional_ids": [
+        "FA025",
+        "FL023"
+      ],
+      "additional_if_known_misses_remain": 2,
+      "additional_zero_gap": 2,
+      "controls": 68,
+      "forms": 63,
+      "singleton_forms": 2,
+      "topic": "sponsorship"
+    },
+    {
+      "additional_ids": [
+        "FA013",
+        "FA020"
+      ],
+      "additional_if_known_misses_remain": 2,
+      "additional_zero_gap": 2,
+      "controls": 51,
+      "forms": 29,
+      "singleton_forms": 1,
+      "topic": "essay"
+    },
+    {
+      "additional_ids": [
+        "FA006",
+        "FL007"
+      ],
+      "additional_if_known_misses_remain": 2,
+      "additional_zero_gap": 2,
+      "controls": 32,
+      "forms": 28,
+      "singleton_forms": 2,
+      "topic": "work_location"
+    },
+    {
+      "additional_ids": [
+        "FA031",
+        "FA034"
+      ],
+      "additional_if_known_misses_remain": 2,
+      "additional_zero_gap": 2,
+      "controls": 23,
+      "forms": 14,
+      "singleton_forms": 2,
+      "topic": "citizenship_export"
+    },
+    {
+      "additional_ids": [
+        "FA041"
+      ],
+      "additional_if_known_misses_remain": 1,
+      "additional_zero_gap": 1,
+      "controls": 31,
+      "forms": 28,
+      "singleton_forms": 1,
+      "topic": "discovery_source"
+    },
+    {
+      "additional_ids": [
+        "FA018"
+      ],
+      "additional_if_known_misses_remain": 1,
+      "additional_zero_gap": 1,
+      "controls": 25,
+      "forms": 22,
+      "singleton_forms": 1,
+      "topic": "availability"
+    },
+    {
+      "additional_ids": [
+        "FL039"
+      ],
+      "additional_if_known_misses_remain": 1,
+      "additional_zero_gap": 1,
+      "controls": 15,
+      "forms": 14,
+      "singleton_forms": 1,
+      "topic": "consent"
+    },
+    {
+      "additional_ids": [
+        "FG025"
+      ],
+      "additional_if_known_misses_remain": 1,
+      "additional_zero_gap": 1,
+      "controls": 9,
+      "forms": 7,
+      "singleton_forms": 0,
+      "topic": "other"
+    },
+    {
+      "additional_ids": [
+        "FA037"
+      ],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 1,
+      "controls": 11,
+      "forms": 3,
+      "singleton_forms": 0,
+      "topic": "ambiguous_record"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 57,
+      "forms": 55,
+      "singleton_forms": 0,
+      "topic": "authorization"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 30,
+      "forms": 28,
+      "singleton_forms": 0,
+      "topic": "location_and_time"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 22,
+      "forms": 22,
+      "singleton_forms": 0,
+      "topic": "start_date"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 24,
+      "forms": 20,
+      "singleton_forms": 0,
+      "topic": "education_eligibility"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 14,
+      "forms": 12,
+      "singleton_forms": 0,
+      "topic": "employer_history"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 13,
+      "forms": 12,
+      "singleton_forms": 0,
+      "topic": "compensation"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 22,
+      "forms": 10,
+      "singleton_forms": 0,
+      "topic": "skills"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 14,
+      "forms": 10,
+      "singleton_forms": 0,
+      "topic": "attestation"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 9,
+      "forms": 9,
+      "singleton_forms": 0,
+      "topic": "age"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 9,
+      "forms": 7,
+      "singleton_forms": 0,
+      "topic": "role_preference"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 7,
+      "forms": 7,
+      "singleton_forms": 0,
+      "topic": "combined_work_status"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 7,
+      "forms": 7,
+      "singleton_forms": 0,
+      "topic": "nonresume_document"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 9,
+      "forms": 6,
+      "singleton_forms": 0,
+      "topic": "employer_ties"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 7,
+      "forms": 6,
+      "singleton_forms": 0,
+      "topic": "academic_specific"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 7,
+      "forms": 6,
+      "singleton_forms": 0,
+      "topic": "conditional_followup"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 7,
+      "forms": 6,
+      "singleton_forms": 0,
+      "topic": "other_choice"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 15,
+      "forms": 5,
+      "singleton_forms": 0,
+      "topic": "demographics"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 6,
+      "forms": 5,
+      "singleton_forms": 0,
+      "topic": "experience"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 5,
+      "forms": 5,
+      "singleton_forms": 0,
+      "topic": "legal_constraints"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 4,
+      "forms": 4,
+      "singleton_forms": 0,
+      "topic": "background_check"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 4,
+      "forms": 4,
+      "singleton_forms": 0,
+      "topic": "immigration_status"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 4,
+      "forms": 4,
+      "singleton_forms": 0,
+      "topic": "link_choice"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 4,
+      "forms": 4,
+      "singleton_forms": 0,
+      "topic": "referral"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 4,
+      "forms": 4,
+      "singleton_forms": 0,
+      "topic": "work_sample"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 3,
+      "forms": 3,
+      "singleton_forms": 0,
+      "topic": "health"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 3,
+      "forms": 3,
+      "singleton_forms": 0,
+      "topic": "study_year"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 13,
+      "forms": 2,
+      "singleton_forms": 0,
+      "topic": "third_party_contact"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 3,
+      "forms": 2,
+      "singleton_forms": 0,
+      "topic": "family_employment"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 2,
+      "forms": 2,
+      "singleton_forms": 0,
+      "topic": "grade_scale"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 2,
+      "forms": 2,
+      "singleton_forms": 0,
+      "topic": "video"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 2,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "test_score"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 2,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "travel_support"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 1,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "completed_education"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 1,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "mixed_document"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 1,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "permanent_address"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 1,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "preferred_surname"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 1,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "source_detail"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 1,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "time_zone"
+    }
+  ],
+  "extra_facts_by_topic": [
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 3,
+      "forms": 3,
+      "singleton_forms": 0,
+      "topic": "study_year"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 2,
+      "forms": 2,
+      "singleton_forms": 0,
+      "topic": "grade_scale"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 2,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "test_score"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 1,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "completed_education"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 1,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "permanent_address"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 1,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "preferred_surname"
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 1,
+      "forms": 1,
+      "singleton_forms": 0,
+      "topic": "time_zone"
+    }
+  ],
+  "flags": {
+    "conditional": 26,
+    "document_role_review": 2,
+    "possible_truncation": 31,
+    "reference_context": 12,
+    "repeated_label": 33,
+    "required_optional_conflict": 1,
+    "unclear_prompt": 20,
+    "untrusted_prompt": 2
+  },
+  "known_misses": {
+    "all": {
+      "controls": 60,
+      "forms": 32,
+      "status": {
+        "blank": 47,
+        "incorrect_or_unverified": 4,
+        "unobserved": 9
+      }
+    },
+    "by_key": {
+      "company": {
+        "controls": 1,
+        "forms": 1,
+        "status": {
+          "blank": 1
+        }
+      },
+      "country": {
+        "controls": 1,
+        "forms": 1,
+        "status": {
+          "blank": 1
+        }
+      },
+      "countryPhone": {
+        "controls": 1,
+        "forms": 1,
+        "status": {
+          "unobserved": 1
+        }
+      },
+      "degreeLevel": {
+        "controls": 6,
+        "forms": 6,
+        "status": {
+          "blank": 5,
+          "unobserved": 1
+        }
+      },
+      "email": {
+        "controls": 2,
+        "forms": 2,
+        "status": {
+          "blank": 1,
+          "unobserved": 1
+        }
+      },
+      "expectedGraduation": {
+        "controls": 7,
+        "forms": 7,
+        "status": {
+          "blank": 6,
+          "incorrect_or_unverified": 1
+        }
+      },
+      "firstName": {
+        "controls": 1,
+        "forms": 1,
+        "status": {
+          "unobserved": 1
+        }
+      },
+      "fullName": {
+        "controls": 1,
+        "forms": 1,
+        "status": {
+          "blank": 1
+        }
+      },
+      "gpa": {
+        "controls": 7,
+        "forms": 7,
+        "status": {
+          "blank": 7
+        }
+      },
+      "graduationYear": {
+        "controls": 3,
+        "forms": 3,
+        "status": {
+          "blank": 2,
+          "unobserved": 1
+        }
+      },
+      "lastName": {
+        "controls": 1,
+        "forms": 1,
+        "status": {
+          "unobserved": 1
+        }
+      },
+      "location": {
+        "controls": 4,
+        "forms": 4,
+        "status": {
+          "blank": 2,
+          "incorrect_or_unverified": 2
+        }
+      },
+      "major": {
+        "controls": 4,
+        "forms": 4,
+        "status": {
+          "blank": 2,
+          "incorrect_or_unverified": 1,
+          "unobserved": 1
+        }
+      },
+      "phone": {
+        "controls": 1,
+        "forms": 1,
+        "status": {
+          "unobserved": 1
+        }
+      },
+      "school": {
+        "controls": 6,
+        "forms": 6,
+        "status": {
+          "blank": 5,
+          "unobserved": 1
+        }
+      },
+      "state": {
+        "controls": 2,
+        "forms": 2,
+        "status": {
+          "blank": 2
+        }
+      },
+      "student": {
+        "controls": 8,
+        "forms": 8,
+        "status": {
+          "blank": 8
+        }
+      },
+      "studyStartMonth": {
+        "controls": 1,
+        "forms": 1,
+        "status": {
+          "blank": 1
+        }
+      },
+      "studyStartYear": {
+        "controls": 1,
+        "forms": 1,
+        "status": {
+          "blank": 1
+        }
+      },
+      "website": {
+        "controls": 1,
+        "forms": 1,
+        "status": {
+          "blank": 1
+        }
+      },
+      "yearsExperience": {
+        "controls": 1,
+        "forms": 1,
+        "status": {
+          "blank": 1
+        }
+      }
+    },
+    "student_keys": {
+      "controls": 43,
+      "forms": 27,
+      "status": {
+        "blank": 37,
+        "incorrect_or_unverified": 2,
+        "unobserved": 4
+      }
+    }
+  },
+  "known_status": {
+    "blank": 47,
+    "correct": 637,
+    "incorrect_or_unverified": 4,
+    "unobserved": 9
+  },
+  "logistics_and_work_permission": {
+    "additional_ids": [
+      "FA003",
+      "FA006",
+      "FA016",
+      "FA018",
+      "FA021",
+      "FA024",
+      "FA025",
+      "FA030",
+      "FA035",
+      "FA042",
+      "FG002",
+      "FG017",
+      "FG029",
+      "FG042",
+      "FL007",
+      "FL022",
+      "FL023",
+      "FL030",
+      "FL038",
+      "FL040"
+    ],
+    "additional_if_known_misses_remain": 20,
+    "additional_zero_gap": 20,
+    "controls": 247,
+    "forms": 95,
+    "singleton_forms": 5
+  },
+  "narrow": [
+    {
+      "additional_ids": [
+        "FA006",
+        "FA018"
+      ],
+      "additional_if_known_misses_remain": 2,
+      "additional_zero_gap": 2,
+      "controls": 3,
+      "experiment": "direct_binary",
+      "forms": 3,
+      "singleton_forms": 2
+    },
+    {
+      "additional_ids": [
+        "FA041"
+      ],
+      "additional_if_known_misses_remain": 1,
+      "additional_zero_gap": 1,
+      "controls": 5,
+      "experiment": "plain_source",
+      "forms": 5,
+      "singleton_forms": 1
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 11,
+      "experiment": "plain_start",
+      "forms": 11,
+      "singleton_forms": 0
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 6,
+      "experiment": "study_record",
+      "forms": 6,
+      "singleton_forms": 0
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 4,
+      "experiment": "study_comparison",
+      "forms": 4,
+      "singleton_forms": 0
+    },
+    {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 2,
+      "experiment": "study_pair",
+      "forms": 2,
+      "singleton_forms": 0
+    }
+  ],
+  "narrow_unions": {
+    "all_narrow": {
+      "additional_ids": [
+        "FA006",
+        "FA018",
+        "FA041"
+      ],
+      "additional_if_known_misses_remain": 3,
+      "additional_zero_gap": 3,
+      "controls": 31,
+      "forms": 27,
+      "singleton_forms": 3
+    },
+    "direct_and_source": {
+      "additional_ids": [
+        "FA006",
+        "FA018",
+        "FA041"
+      ],
+      "additional_if_known_misses_remain": 3,
+      "additional_zero_gap": 3,
+      "controls": 8,
+      "forms": 7,
+      "singleton_forms": 3
+    },
+    "direct_source_start": {
+      "additional_ids": [
+        "FA006",
+        "FA018",
+        "FA041"
+      ],
+      "additional_if_known_misses_remain": 3,
+      "additional_zero_gap": 3,
+      "controls": 19,
+      "forms": 18,
+      "singleton_forms": 3
+    },
+    "study": {
+      "additional_ids": [],
+      "additional_if_known_misses_remain": 0,
+      "additional_zero_gap": 0,
+      "controls": 12,
+      "forms": 11,
+      "singleton_forms": 0
+    }
+  },
+  "overlap": [
+    {
+      "forms_with_both": 54,
+      "only_these_two": 11,
+      "only_these_two_ids": [
+        "FA003",
+        "FA021",
+        "FA030",
+        "FA035",
+        "FA042",
+        "FG002",
+        "FG029",
+        "FG042",
+        "FL022",
+        "FL030",
+        "FL038"
+      ],
+      "panels": [
+        "logistics",
+        "work_permission"
+      ]
+    },
+    {
+      "forms_with_both": 23,
+      "only_these_two": 2,
+      "only_these_two_ids": [
+        "FG001",
+        "FL016"
+      ],
+      "panels": [
+        "logistics",
+        "qualifications"
+      ]
+    },
+    {
+      "forms_with_both": 12,
+      "only_these_two": 2,
+      "only_these_two_ids": [
+        "FA007",
+        "FA044"
+      ],
+      "panels": [
+        "logistics",
+        "materials"
+      ]
+    },
+    {
+      "forms_with_both": 30,
+      "only_these_two": 1,
+      "only_these_two_ids": [
+        "FA033"
+      ],
+      "panels": [
+        "qualifications",
+        "work_permission"
+      ]
+    },
+    {
+      "forms_with_both": 26,
+      "only_these_two": 1,
+      "only_these_two_ids": [
+        "FG014"
+      ],
+      "panels": [
+        "choices",
+        "work_permission"
+      ]
+    },
+    {
+      "forms_with_both": 22,
+      "only_these_two": 1,
+      "only_these_two_ids": [
+        "FL031"
+      ],
+      "panels": [
+        "choices",
+        "logistics"
+      ]
+    },
+    {
+      "forms_with_both": 22,
+      "only_these_two": 1,
+      "only_these_two_ids": [
+        "FA040"
+      ],
+      "panels": [
+        "consent",
+        "work_permission"
+      ]
+    },
+    {
+      "forms_with_both": 18,
+      "only_these_two": 1,
+      "only_these_two_ids": [
+        "FG006"
+      ],
+      "panels": [
+        "work_permission",
+        "writing"
+      ]
+    },
+    {
+      "forms_with_both": 15,
+      "only_these_two": 1,
+      "only_these_two_ids": [
+        "FA005"
+      ],
+      "panels": [
+        "logistics",
+        "writing"
+      ]
+    },
+    {
+      "forms_with_both": 7,
+      "only_these_two": 1,
+      "only_these_two_ids": [
+        "FG027"
+      ],
+      "panels": [
+        "identity_law",
+        "writing"
+      ]
+    },
+    {
+      "forms_with_both": 7,
+      "only_these_two": 1,
+      "only_these_two_ids": [
+        "FA026"
+      ],
+      "panels": [
+        "logistics",
+        "objective"
+      ]
+    },
+    {
+      "forms_with_both": 7,
+      "only_these_two": 1,
+      "only_these_two_ids": [
+        "FA002"
+      ],
+      "panels": [
+        "other",
+        "work_permission"
+      ]
+    },
+    {
+      "forms_with_both": 2,
+      "only_these_two": 1,
+      "only_these_two_ids": [
+        "FA022"
+      ],
+      "panels": [
+        "relationships",
+        "writing"
+      ]
+    },
+    {
+      "forms_with_both": 25,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "source",
+        "work_permission"
+      ]
+    },
+    {
+      "forms_with_both": 22,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "identity_law",
+        "work_permission"
+      ]
+    },
+    {
+      "forms_with_both": 20,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "logistics",
+        "source"
+      ]
+    },
+    {
+      "forms_with_both": 16,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "identity_law",
+        "logistics"
+      ]
+    },
+    {
+      "forms_with_both": 14,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "consent",
+        "qualifications"
+      ]
+    },
+    {
+      "forms_with_both": 13,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "choices",
+        "source"
+      ]
+    },
+    {
+      "forms_with_both": 13,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "consent",
+        "source"
+      ]
+    },
+    {
+      "forms_with_both": 12,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "choices",
+        "consent"
+      ]
+    },
+    {
+      "forms_with_both": 12,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "choices",
+        "qualifications"
+      ]
+    },
+    {
+      "forms_with_both": 12,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "identity_law",
+        "source"
+      ]
+    },
+    {
+      "forms_with_both": 11,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "consent",
+        "logistics"
+      ]
+    },
+    {
+      "forms_with_both": 11,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "materials",
+        "work_permission"
+      ]
+    },
+    {
+      "forms_with_both": 11,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "qualifications",
+        "source"
+      ]
+    },
+    {
+      "forms_with_both": 11,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "qualifications",
+        "writing"
+      ]
+    },
+    {
+      "forms_with_both": 11,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "relationships",
+        "work_permission"
+      ]
+    },
+    {
+      "forms_with_both": 10,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "choices",
+        "identity_law"
+      ]
+    },
+    {
+      "forms_with_both": 10,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "consent",
+        "identity_law"
+      ]
+    },
+    {
+      "forms_with_both": 10,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "identity_law",
+        "qualifications"
+      ]
+    },
+    {
+      "forms_with_both": 9,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "materials",
+        "writing"
+      ]
+    },
+    {
+      "forms_with_both": 9,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "objective",
+        "work_permission"
+      ]
+    },
+    {
+      "forms_with_both": 8,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "choices",
+        "relationships"
+      ]
+    },
+    {
+      "forms_with_both": 8,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "consent",
+        "relationships"
+      ]
+    },
+    {
+      "forms_with_both": 8,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "relationships",
+        "source"
+      ]
+    },
+    {
+      "forms_with_both": 7,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "choices",
+        "other"
+      ]
+    },
+    {
+      "forms_with_both": 7,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "logistics",
+        "relationships"
+      ]
+    },
+    {
+      "forms_with_both": 7,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "other",
+        "writing"
+      ]
+    },
+    {
+      "forms_with_both": 6,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "choices",
+        "objective"
+      ]
+    },
+    {
+      "forms_with_both": 6,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "choices",
+        "writing"
+      ]
+    },
+    {
+      "forms_with_both": 6,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "other",
+        "qualifications"
+      ]
+    },
+    {
+      "forms_with_both": 5,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "consent",
+        "writing"
+      ]
+    },
+    {
+      "forms_with_both": 5,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "identity_law",
+        "relationships"
+      ]
+    },
+    {
+      "forms_with_both": 5,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "logistics",
+        "other"
+      ]
+    },
+    {
+      "forms_with_both": 5,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "objective",
+        "source"
+      ]
+    },
+    {
+      "forms_with_both": 5,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "qualifications",
+        "relationships"
+      ]
+    },
+    {
+      "forms_with_both": 5,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "source",
+        "writing"
+      ]
+    },
+    {
+      "forms_with_both": 4,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "consent",
+        "objective"
+      ]
+    },
+    {
+      "forms_with_both": 4,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "consent",
+        "other"
+      ]
+    },
+    {
+      "forms_with_both": 4,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "identity_law",
+        "objective"
+      ]
+    },
+    {
+      "forms_with_both": 4,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "materials",
+        "other"
+      ]
+    },
+    {
+      "forms_with_both": 4,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "materials",
+        "source"
+      ]
+    },
+    {
+      "forms_with_both": 4,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "objective",
+        "qualifications"
+      ]
+    },
+    {
+      "forms_with_both": 4,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "objective",
+        "relationships"
+      ]
+    },
+    {
+      "forms_with_both": 4,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "other",
+        "relationships"
+      ]
+    },
+    {
+      "forms_with_both": 3,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "choices",
+        "materials"
+      ]
+    },
+    {
+      "forms_with_both": 3,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "identity_law",
+        "materials"
+      ]
+    },
+    {
+      "forms_with_both": 3,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "identity_law",
+        "other"
+      ]
+    },
+    {
+      "forms_with_both": 3,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "materials",
+        "qualifications"
+      ]
+    },
+    {
+      "forms_with_both": 3,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "objective",
+        "writing"
+      ]
+    },
+    {
+      "forms_with_both": 3,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "other",
+        "source"
+      ]
+    },
+    {
+      "forms_with_both": 1,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "consent",
+        "materials"
+      ]
+    },
+    {
+      "forms_with_both": 1,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "materials",
+        "objective"
+      ]
+    },
+    {
+      "forms_with_both": 1,
+      "only_these_two": 0,
+      "only_these_two_ids": [],
+      "panels": [
+        "objective",
+        "other"
+      ]
+    }
+  ],
+  "panels_per_form": {
+    "at_most_two": 60,
+    "forms": 127,
+    "histogram": {
+      "0": 18,
+      "1": 17,
+      "2": 25,
+      "3": 14,
+      "4": 22,
+      "5": 19,
+      "6": 4,
+      "7": 4,
+      "8": 3,
+      "9": 1
+    },
+    "max": 9,
+    "mean": 2.969,
+    "median": 3,
+    "p75": 4,
+    "p90": 5,
+    "p95": 7,
+    "panel_occurrences": 377,
+    "zero_gap": 18
+  },
+  "recorded_gap_status": {
+    "blank": 47,
+    "incorrect_or_unverified": 4,
+    "unexpected": 6,
+    "unobserved": 20,
+    "untouched": 691
+  },
+  "required": 1405,
+  "residual_sources": {
+    "essay": 51,
+    "file": 8,
+    "review": 546
+  },
+  "runs": {
+    "invalid_run": 1,
+    "ran": 126
+  },
+  "scenarios": {
+    "observed": {
+      "at_most_two": 31,
+      "controls": 768,
+      "forms": 127,
+      "histogram": {
+        "0": 6,
+        "1": 15,
+        "10": 7,
+        "11": 2,
+        "12": 2,
+        "13": 3,
+        "14": 1,
+        "15": 1,
+        "19": 1,
+        "2": 10,
+        "20": 2,
+        "21": 1,
+        "3": 15,
+        "32": 1,
+        "4": 8,
+        "5": 11,
+        "6": 12,
+        "7": 9,
+        "8": 10,
+        "9": 10
+      },
+      "max": 32,
+      "mean": 6.047,
+      "median": 5,
+      "p75": 8,
+      "p90": 11,
+      "p95": 14,
+      "zero_gap": 6
+    },
+    "observed_pdf": {
+      "at_most_two": 42,
+      "controls": 665,
+      "forms": 127,
+      "histogram": {
+        "0": 18,
+        "1": 10,
+        "10": 4,
+        "11": 1,
+        "12": 3,
+        "13": 2,
+        "14": 1,
+        "18": 1,
+        "19": 2,
+        "2": 14,
+        "20": 1,
+        "3": 12,
+        "31": 1,
+        "4": 11,
+        "5": 9,
+        "6": 12,
+        "7": 9,
+        "8": 11,
+        "9": 5
+      },
+      "max": 31,
+      "mean": 5.236,
+      "median": 4,
+      "p75": 8,
+      "p90": 10,
+      "p95": 13,
+      "zero_gap": 18
+    },
+    "perfect": {
+      "at_most_two": 31,
+      "controls": 708,
+      "forms": 127,
+      "histogram": {
+        "0": 6,
+        "1": 15,
+        "10": 4,
+        "11": 3,
+        "13": 2,
+        "14": 2,
+        "17": 1,
+        "18": 1,
+        "19": 1,
+        "2": 10,
+        "29": 1,
+        "3": 19,
+        "4": 9,
+        "5": 10,
+        "6": 10,
+        "7": 13,
+        "8": 11,
+        "9": 9
+      },
+      "max": 29,
+      "mean": 5.575,
+      "median": 5,
+      "p75": 8,
+      "p90": 10,
+      "p95": 13,
+      "zero_gap": 6
+    },
+    "perfect_pdf": {
+      "at_most_two": 46,
+      "controls": 605,
+      "forms": 127,
+      "histogram": {
+        "0": 18,
+        "1": 10,
+        "10": 5,
+        "12": 1,
+        "13": 3,
+        "16": 1,
+        "17": 1,
+        "18": 1,
+        "2": 18,
+        "28": 1,
+        "3": 13,
+        "4": 9,
+        "5": 9,
+        "6": 15,
+        "7": 10,
+        "8": 9,
+        "9": 3
+      },
+      "max": 28,
+      "mean": 4.764,
+      "median": 4,
+      "p75": 7,
+      "p90": 10,
+      "p95": 13,
+      "zero_gap": 18
+    }
+  },
+  "sensitivity": {
+    "measured_only": {
+      "observed": {
+        "at_most_two": 31,
+        "controls": 748,
+        "forms": 126,
+        "histogram": {
+          "0": 6,
+          "1": 15,
+          "10": 7,
+          "11": 2,
+          "12": 2,
+          "13": 3,
+          "14": 1,
+          "15": 1,
+          "19": 1,
+          "2": 10,
+          "20": 1,
+          "21": 1,
+          "3": 15,
+          "32": 1,
+          "4": 8,
+          "5": 11,
+          "6": 12,
+          "7": 9,
+          "8": 10,
+          "9": 10
+        },
+        "max": 32,
+        "mean": 5.937,
+        "median": 5.0,
+        "p75": 8,
+        "p90": 11,
+        "p95": 13,
+        "zero_gap": 6
+      },
+      "observed_pdf": {
+        "at_most_two": 42,
+        "controls": 646,
+        "forms": 126,
+        "histogram": {
+          "0": 18,
+          "1": 10,
+          "10": 4,
+          "11": 1,
+          "12": 3,
+          "13": 2,
+          "14": 1,
+          "18": 1,
+          "19": 1,
+          "2": 14,
+          "20": 1,
+          "3": 12,
+          "31": 1,
+          "4": 11,
+          "5": 9,
+          "6": 12,
+          "7": 9,
+          "8": 11,
+          "9": 5
+        },
+        "max": 31,
+        "mean": 5.127,
+        "median": 4.0,
+        "p75": 7,
+        "p90": 10,
+        "p95": 13,
+        "zero_gap": 18
+      },
+      "perfect": {
+        "at_most_two": 31,
+        "controls": 697,
+        "forms": 126,
+        "histogram": {
+          "0": 6,
+          "1": 15,
+          "10": 4,
+          "11": 2,
+          "13": 2,
+          "14": 2,
+          "17": 1,
+          "18": 1,
+          "19": 1,
+          "2": 10,
+          "29": 1,
+          "3": 19,
+          "4": 9,
+          "5": 10,
+          "6": 10,
+          "7": 13,
+          "8": 11,
+          "9": 9
+        },
+        "max": 29,
+        "mean": 5.532,
+        "median": 5.0,
+        "p75": 8,
+        "p90": 10,
+        "p95": 13,
+        "zero_gap": 6
+      },
+      "perfect_pdf": {
+        "at_most_two": 46,
+        "controls": 595,
+        "forms": 126,
+        "histogram": {
+          "0": 18,
+          "1": 10,
+          "10": 4,
+          "12": 1,
+          "13": 3,
+          "16": 1,
+          "17": 1,
+          "18": 1,
+          "2": 18,
+          "28": 1,
+          "3": 13,
+          "4": 9,
+          "5": 9,
+          "6": 15,
+          "7": 10,
+          "8": 9,
+          "9": 3
+        },
+        "max": 28,
+        "mean": 4.722,
+        "median": 4.0,
+        "p75": 7,
+        "p90": 9,
+        "p95": 13,
+        "zero_gap": 18
+      }
+    },
+    "perfect_pdf_exclude_optional_conflicts": {
+      "at_most_two": 46,
+      "controls": 604,
+      "forms": 127,
+      "histogram": {
+        "0": 18,
+        "1": 10,
+        "10": 5,
+        "12": 1,
+        "13": 3,
+        "16": 1,
+        "17": 1,
+        "18": 1,
+        "2": 18,
+        "28": 1,
+        "3": 13,
+        "4": 10,
+        "5": 8,
+        "6": 15,
+        "7": 10,
+        "8": 9,
+        "9": 3
+      },
+      "max": 28,
+      "mean": 4.756,
+      "median": 4,
+      "p75": 7,
+      "p90": 10,
+      "p95": 13,
+      "zero_gap": 18
+    }
+  },
+  "sha256": {
+    "bench/coverage/calculate.py": "a15cb7b83e863b8c04c36b0a3201fa9bb287e453868051c55ede717a16f5c2ba",
+    "bench/coverage/topics.py": "ae6ce52cb5897c0a845318d1ea3ff1a084d712a4dd8679d82576fa64d54d9d70",
+    "bench/fresh/oracle.json": "0c87d3775d64d376aa2c8853b2252aa22f990363860551747f0d99d399a28a44",
+    "results/fresh/study.json": "396af91c268af29518fa0ff017f9f82e0060ab1f3eea92e91d9b5a86a0829524"
+  },
+  "singletons": [
+    {
+      "experiment": "direct_binary",
+      "known_misses": 0,
+      "page_id": "FA006",
+      "topic": "work_location"
+    },
+    {
+      "experiment": null,
+      "known_misses": 0,
+      "page_id": "FA013",
+      "topic": "essay"
+    },
+    {
+      "experiment": "direct_binary",
+      "known_misses": 0,
+      "page_id": "FA018",
+      "topic": "availability"
+    },
+    {
+      "experiment": null,
+      "known_misses": 0,
+      "page_id": "FA025",
+      "topic": "sponsorship"
+    },
+    {
+      "experiment": null,
+      "known_misses": 0,
+      "page_id": "FA031",
+      "topic": "citizenship_export"
+    },
+    {
+      "experiment": null,
+      "known_misses": 0,
+      "page_id": "FA034",
+      "topic": "citizenship_export"
+    },
+    {
+      "experiment": "plain_source",
+      "known_misses": 0,
+      "page_id": "FA041",
+      "topic": "discovery_source"
+    },
+    {
+      "experiment": null,
+      "known_misses": 0,
+      "page_id": "FL007",
+      "topic": "work_location"
+    },
+    {
+      "experiment": null,
+      "known_misses": 0,
+      "page_id": "FL023",
+      "topic": "sponsorship"
+    },
+    {
+      "experiment": null,
+      "known_misses": 0,
+      "page_id": "FL039",
+      "topic": "consent"
+    }
+  ],
+  "sites": {
+    "Ashby": {
+      "observed": {
+        "at_most_two": 13,
+        "controls": 198,
+        "forms": 44,
+        "histogram": {
+          "1": 6,
+          "19": 1,
+          "2": 7,
+          "3": 7,
+          "4": 3,
+          "5": 7,
+          "6": 6,
+          "7": 3,
+          "8": 2,
+          "9": 2
+        },
+        "max": 19,
+        "mean": 4.5,
+        "median": 4.0,
+        "p75": 6,
+        "p90": 8,
+        "p95": 9,
+        "zero_gap": 0
+      },
+      "observed_pdf": {
+        "at_most_two": 19,
+        "controls": 159,
+        "forms": 44,
+        "histogram": {
+          "0": 5,
+          "1": 7,
+          "18": 1,
+          "2": 7,
+          "3": 4,
+          "4": 7,
+          "5": 4,
+          "6": 5,
+          "7": 2,
+          "8": 2
+        },
+        "max": 18,
+        "mean": 3.614,
+        "median": 3.0,
+        "p75": 5,
+        "p90": 7,
+        "p95": 8,
+        "zero_gap": 5
+      },
+      "perfect": {
+        "at_most_two": 13,
+        "controls": 189,
+        "forms": 44,
+        "histogram": {
+          "1": 6,
+          "18": 1,
+          "2": 7,
+          "3": 9,
+          "4": 4,
+          "5": 6,
+          "6": 5,
+          "7": 2,
+          "8": 2,
+          "9": 2
+        },
+        "max": 18,
+        "mean": 4.295,
+        "median": 3.5,
+        "p75": 6,
+        "p90": 8,
+        "p95": 9,
+        "zero_gap": 0
+      },
+      "perfect_pdf": {
+        "at_most_two": 21,
+        "controls": 150,
+        "forms": 44,
+        "histogram": {
+          "0": 5,
+          "1": 7,
+          "17": 1,
+          "2": 9,
+          "3": 5,
+          "4": 6,
+          "5": 3,
+          "6": 4,
+          "7": 2,
+          "8": 2
+        },
+        "max": 17,
+        "mean": 3.409,
+        "median": 3.0,
+        "p75": 5,
+        "p90": 7,
+        "p95": 8,
+        "zero_gap": 5
+      }
+    },
+    "Greenhouse": {
+      "observed": {
+        "at_most_two": 3,
+        "controls": 344,
+        "forms": 43,
+        "histogram": {
+          "0": 2,
+          "10": 5,
+          "11": 1,
+          "12": 1,
+          "13": 2,
+          "15": 1,
+          "2": 1,
+          "20": 2,
+          "21": 1,
+          "3": 5,
+          "4": 2,
+          "5": 3,
+          "6": 4,
+          "7": 3,
+          "8": 6,
+          "9": 4
+        },
+        "max": 21,
+        "mean": 8.0,
+        "median": 8,
+        "p75": 10,
+        "p90": 13,
+        "p95": 20,
+        "zero_gap": 2
+      },
+      "observed_pdf": {
+        "at_most_two": 6,
+        "controls": 311,
+        "forms": 43,
+        "histogram": {
+          "0": 2,
+          "10": 3,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "19": 2,
+          "2": 4,
+          "20": 1,
+          "3": 4,
+          "4": 3,
+          "5": 3,
+          "6": 4,
+          "7": 5,
+          "8": 5,
+          "9": 3
+        },
+        "max": 20,
+        "mean": 7.233,
+        "median": 7,
+        "p75": 9,
+        "p90": 13,
+        "p95": 19,
+        "zero_gap": 2
+      },
+      "perfect": {
+        "at_most_two": 3,
+        "controls": 308,
+        "forms": 43,
+        "histogram": {
+          "0": 2,
+          "10": 1,
+          "11": 2,
+          "13": 2,
+          "14": 1,
+          "17": 1,
+          "19": 1,
+          "2": 1,
+          "3": 6,
+          "4": 3,
+          "5": 3,
+          "6": 3,
+          "7": 6,
+          "8": 6,
+          "9": 5
+        },
+        "max": 19,
+        "mean": 7.163,
+        "median": 7,
+        "p75": 9,
+        "p90": 13,
+        "p95": 14,
+        "zero_gap": 2
+      },
+      "perfect_pdf": {
+        "at_most_two": 7,
+        "controls": 275,
+        "forms": 43,
+        "histogram": {
+          "0": 2,
+          "10": 3,
+          "12": 1,
+          "13": 2,
+          "16": 1,
+          "18": 1,
+          "2": 5,
+          "3": 5,
+          "4": 2,
+          "5": 4,
+          "6": 6,
+          "7": 5,
+          "8": 5,
+          "9": 1
+        },
+        "max": 18,
+        "mean": 6.395,
+        "median": 6,
+        "p75": 8,
+        "p90": 12,
+        "p95": 13,
+        "zero_gap": 2
+      }
+    },
+    "Lever": {
+      "observed": {
+        "at_most_two": 15,
+        "controls": 226,
+        "forms": 40,
+        "histogram": {
+          "0": 4,
+          "1": 9,
+          "10": 2,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "2": 2,
+          "3": 3,
+          "32": 1,
+          "4": 3,
+          "5": 1,
+          "6": 2,
+          "7": 3,
+          "8": 2,
+          "9": 4
+        },
+        "max": 32,
+        "mean": 5.65,
+        "median": 4.0,
+        "p75": 9,
+        "p90": 11,
+        "p95": 13,
+        "zero_gap": 4
+      },
+      "observed_pdf": {
+        "at_most_two": 17,
+        "controls": 195,
+        "forms": 40,
+        "histogram": {
+          "0": 11,
+          "1": 3,
+          "10": 1,
+          "12": 2,
+          "13": 1,
+          "2": 3,
+          "3": 4,
+          "31": 1,
+          "4": 1,
+          "5": 2,
+          "6": 3,
+          "7": 2,
+          "8": 4,
+          "9": 2
+        },
+        "max": 31,
+        "mean": 4.875,
+        "median": 3.0,
+        "p75": 8,
+        "p90": 10,
+        "p95": 12,
+        "zero_gap": 11
+      },
+      "perfect": {
+        "at_most_two": 15,
+        "controls": 211,
+        "forms": 40,
+        "histogram": {
+          "0": 4,
+          "1": 9,
+          "10": 3,
+          "11": 1,
+          "14": 1,
+          "2": 2,
+          "29": 1,
+          "3": 4,
+          "4": 2,
+          "5": 1,
+          "6": 2,
+          "7": 5,
+          "8": 3,
+          "9": 2
+        },
+        "max": 29,
+        "mean": 5.275,
+        "median": 4.0,
+        "p75": 8,
+        "p90": 10,
+        "p95": 11,
+        "zero_gap": 4
+      },
+      "perfect_pdf": {
+        "at_most_two": 18,
+        "controls": 180,
+        "forms": 40,
+        "histogram": {
+          "0": 11,
+          "1": 3,
+          "10": 2,
+          "13": 1,
+          "2": 4,
+          "28": 1,
+          "3": 3,
+          "4": 1,
+          "5": 2,
+          "6": 5,
+          "7": 3,
+          "8": 2,
+          "9": 2
+        },
+        "max": 28,
+        "mean": 4.5,
+        "median": 3.0,
+        "p75": 7,
+        "p90": 9,
+        "p95": 10,
+        "zero_gap": 11
+      }
+    }
+  },
+  "source_combinations": {
+    "essay": 2,
+    "essay+file+review": 2,
+    "essay+review": 25,
+    "file+review": 6,
+    "none": 18,
+    "review": 74
+  },
+  "units": "Mandatory physical controls in the earlier inventory. Zero gaps is a counterfactual count."
+}

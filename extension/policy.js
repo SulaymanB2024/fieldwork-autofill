@@ -48,6 +48,7 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   const t=norm(label), h=norm(hint), g=norm(group), s=norm(section);
   const result=(key,policy='fact')=>({key,policy});
   const skip=(msg='Review manually')=>({key:'',policy:'manual',reason:msg});
+  const differentOwner=reason=>({...skip(reason),differentOwner:true});
   const q=t||norm(hint.split(" ")[0])||h;
   const safety=q+' '+g;
   if(/^(password|new-password|one-time-code|cc-.*|current-password|username)$/.test(autocomplete))return skip('Protected field');
@@ -64,8 +65,31 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/\b(offer|certify|attest|i agree|privacy|acknowledge|authorization|consent|declaration|legal statement)\b/.test(safety))return skip('Personal decision or declaration');
   if(/\b(family|relative|relatives|related to|relacionado|familiares|spouse|immediate family)\b/.test(safety) && /\b(employ\w*|work\w*|employé|current|former|company|trabaja\w*)\b/.test(safety) && !/\b(not|never|none|confirm|certify|disclose|explain|list|name of|friends|do you have no|no relatives|no family)\b/.test(safety))return result('family','suggest');
   if(/\b(consent|acknowledge\w*|agree|accept|certif\w*|permission|terms|declaration|attest|privacy|demographic|disability|disabled|protected veteran|veteran|ethnic\w*|race|racial|sex|gender|orientation|religion|pronouns|nationality|citizen\w*|criminal|convict\w*|background check|sponsor\w*|visa|eligib\w*|authori[zs]\w*|legally allowed|work permit|right to work|salary|compensation|military|political|indigenous|opt in|opt out|i understand|conflict of interest)\b/.test(safety+' '+s))return skip('Personal decision or declaration');
-  if(q!=='school email'&&/^(your |current )?(school|university|college|student|academic|edu) (e ?mail|email address)( address)?$/.test(q)&&!/\b(reference|manager|emergency|supervisor)\b/.test(g+' '+s))return result('schoolEmail');
-  if(/\b(refer\w*|referr\w*|recommend\w*|recruiter|supervisor|emergency|parent|guardian|manager|colleague|friend|family(?! name)|relative|partner|other person|contact person|employee who|hiring team|mentor|counselor|recommender|previous employer|employers|company email|work email|business email|school email|alternate|alternative|secondary|backup|additional email|email 2|other email|preferred contact method|email domain|email opt|notification|receive|sms|whatsapp)\b/.test(safety+' '+s+' '+h)) return skip('Different person or purpose');
+  // Resolve who and what a field describes before recognizing a familiar
+  // noun. Browser hints like autocomplete="tel" do not establish ownership.
+  const context=safety+' '+s+' '+h;
+  if(/\b(professors?|landlords?|mothers?|fathers?|siblings?|sisters?|brothers?|daughters?|sons?|co ?workers?|teachers?|instructors?|tutors?|lecturers?|classmates?|deans?|principal|next of kin|doctors?|attorneys?|advis[oe]rs?|interviewers?|roommates?|other applicants?)\b/.test(context))
+    return differentOwner('This may describe another person');
+  if(/\b(pronounce\w*|pronunciation|phonetic\w*|maiden|birth\w*|place of origin|hometown|licen[cs]\w*|identification number|issuing authority)\b/.test(context))
+    return differentOwner('A different personal detail is requested');
+  if(/\b(cit(?:y|ies)|towns?|locations?|countr(?:y|ies)|states?|provinces?|regions?|address|zip|post ?code)\b/.test(q)&&
+     /\b(want\w*|hope\w*|excited|wish\w*|would|future|permanent\w*|residency status|plan\w*|most interested|mentioned|listed|choices?|select all|can you|could you|where will|travel\w*|work in|work at|live after|able to|campus)\b/.test(q))
+    return skip('Check the address or work site being requested');
+  if(/\b(google scholar|other professional sites|research website|professional profiles)\b/.test(q))
+    return skip('Choose the profile or link to share');
+  const history=[s,g].some(title=>/^(?:employment|experience|employer|company)$/.test(title)||
+    /\b(work (?:experience|history|entry|record)|employment (?:history|record|details|experience)|experience \d+|job \d+|employer \d+|(?:current|prior|previous|former|past) (?:employer|job|role|employment))\b/.test(title));
+  const contact=/\b(e ?mail|phones?|telephone|mobile|contact number|cell|fax|(?:first|last|family|middle|given|preferred|full) name|surname)\b/.test(q)||
+    ['tel','email'].includes(kind)||['tel','email','given-name','family-name'].includes(autocomplete);
+  if(contact&&(history||/\b(company|employer|organization|organisation|business|office|department|workplace)\b/.test(q)))
+    return differentOwner('Check the employer contact on this record');
+  if(/\bif (?:you )?(?:answered|selected|responded|chose|said|indicated|marked)\b|\b(?:in the previous question|answer above|response above)\b/.test(q))
+    return skip('Check the earlier answer before filling');
+  if(q!=='school email'&&/^(?:(?:(?:please )?(?:provide|enter|list)|what is) )?(?:your )?(?:current )?(?:school|university|college|student|academic|edu) e ?mail(?: address)?$/.test(q)&&
+     !/\b(reference|manager|emergency|supervisor|recruiter|department|employer|parent|guardian|staff|admissions|family|spouse|friend|alternate|secondary|counselor)\b/.test(g+' '+s+' '+h))
+    return result('schoolEmail');
+  if(/\b(previous employer|employers)\b/.test(q))return skip('Check the requested employer');
+  if(/\b(refer\w*|referr\w*|recommend\w*|recruiter|supervisor|emergency|parent|guardian|manager|colleague|friend|family(?! name)|relative|partner|other person|contact person|employee who|hiring team|mentor|counselor|recommender|company email|work email|business email|school email|alternate|alternative|secondary|backup|additional email|email 2|other email|preferred contact method|email domain|email opt|notification|receive|sms|whatsapp)\b/.test(safety+' '+s+' '+h)) return skip('Different person or purpose');
   if(kind!=="select"&&!/how you heard|how did you hear/.test(q)&&/\b(why|what interests|tell us|describe|explain|motivation|cover letter|writing sample|essay|in your own words|personal statement|introduce yourself|what excites|additional information|anything else|elaborate|give an example|share an example)\b/.test(q)&&!/(what is your|tell us your) (full name|email|phone)/.test(q))return result('essay','essay');
   // A field label can mention an input concept without asking for that fact.
   if(/\b(rank|ranking|order of preference|prioriti[sz]e|how long|length of time|duration of|time at|since when|previous address|permanent address|full address|complete address)\b/.test(q))return skip('Confirm context or multiple values');
@@ -132,10 +156,10 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/\b(degree|qualification|diploma)\b/.test(q))return result('degree');
   if(/\b(gpa|grade point average)\b/.test(q))return result('gpa');
   if(/\b(years of (professional |full time |work |total )?experience|total experience|experience in years)\b/.test(q)&&!/(experience (in|with|using|as)\s+\w+|how many.*(using|working with))/.test(q))return result('yearsExperience');
-  if(/\b(start|from|begin|end|to|through|graduation|graduat\w*)\b/.test(q+' '+g)&&(/\b(date|year|month|graduation|from|to|through)\b/.test(q)||/^(start|end)$/.test(q))&&/education|experience|employment|school|work history|graduat/.test(s+' '+q))return result(/end|\bto\b|through|graduat/.test(q+' '+g)?'endDate':'startDate');
+  if(/\b(start|from|begin|end|to|through|graduation|graduat\w*)\b/.test(q+' '+g)&&(/\b(date|year|month|graduation|from|to|through)\b/.test(q)||/^(start|end)$/.test(q))&&(history||/education|experience|employment|school|work history|graduat/.test(s+' '+q)))return result(/end|\bto\b|through|graduat/.test(q+' '+g)?'endDate':'startDate');
   if(/\b(currently work here|current position checkbox|i still work|currently employed here|i currently work here|current job)\b/.test(q)&&kind==='checkbox')return result('current');
-  if(/^(description|role description|duties|responsibilities|job description)$/.test(q)&&/employment|experience|work history/.test(s))return result('description');
-  if(/\b(job title|current role|role title|position title|current title|current position|current job title|occupation)\b/.test(q)||(/^(position|title|role)$/.test(q)&&/work|experience|employment/.test(s)))return result('jobTitle');
+  if(/^(description|role description|duties|responsibilities|job description)$/.test(q)&&(history||/employment|experience|work history/.test(s)))return result('description');
+  if(/\b(job title|current role|role title|position title|current title|current position|current job title|occupation)\b/.test(q)||(/^(position|title|role)$/.test(q)&&(history||/work|experience|employment/.test(s))))return result('jobTitle');
   if(/\b(company|employer|organization|organisation|business name)\b/.test(q)&&
      !/^(?:what is |please (?:list|provide|enter) |name of )?(?:the |your )?(?:current |most recent |current or most recent |last |current or last )?(?:company|employer|organization|organisation|business name)(?: (?:name|optional|required|if employed|you work for))?(?: \d+)?$/.test(q))return skip('Please check the organization question');
   if(/\b(company|employer|organization|organisation|business name)\b/.test(q)&&!/size|url|address|location|type|website|number|industry|worked|when|working|date|phone|email|join|left|\bany\b|interest/.test(q))return result('company');
@@ -154,5 +178,19 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(!t && kind==='tel')return result('phone');
   return result('','unknown');
 }
-globalThis.FWPolicy={norm,clean,matches,choose,classify,aliases};
+// Only where the whole question and both choices can be shown verbatim.
+// This is permission to display two unselected buttons, never a prediction.
+function reviewChoice({label='',kind,group='',section='',options=[],policy,required}){
+  if(policy!=='manual'||!['radio','select','toggle'].includes(kind)||!required||
+     !label||label.length>190||options.length!==2)return false;
+  const q=norm(label),g=norm(group);
+  if(g&&g!==q&&!/^(application questions|additional questions|eligibility|work authorization|work location|availability)$/.test(g))return false;
+  if(!/^(?:are you|will you|do you|can you|would you) /.test(q))return false;
+  if(/\b(acknowledge\w*|confirm|certif\w*|attest\w*|accept|agree|understand|consent|declar\w*|signature|permission|privacy|terms|transfer|share|background|disabilit\w*|medical|gender|sex|religio\w*|ethnic\w*|demographic\w*|disclos\w*|veteran|race|military|referr\w*|contact|citizen\w*|nationality|passport|age|salary|compensation|dependent|relatives?|family|spouse|not|never|unless|except|above|below|explai\w*|click|polic\w*|documents?|criminal)\b/.test(q+' '+g+' '+norm(section)))return false;
+  if(!/\b(sponsorship|sponsor|authori[sz]ed to work|work authori[sz]ation|work permit|relocate|relocation|work on ?site|work in (?:our|the) office|commute)\b/.test(q))return false;
+  const [a,b]=options;
+  return !!a&&!!b&&a.value!==b.value&&[a,b].every(o=>o.value!==''&&!o.disabled&&/^(?:yes|no)$/i.test(clean(o.label)))&&
+    norm(a.label)!==norm(b.label);
+}
+globalThis.FWPolicy={norm,clean,matches,choose,classify,aliases,reviewChoice};
 })();

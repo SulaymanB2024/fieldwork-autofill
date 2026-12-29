@@ -11,6 +11,7 @@ import sample
 HERE, OUT = key.HERE, key.OUT
 SAMPLE = '9eb1ddd2d5191b8759a1eb6d8d6f3110d5df954a1c277819200b99a6f3d82a46'
 SOURCES = '4ea257347691fab6732ead802b6a387336f1b52bf6b9629fbf7656f1fad0738d'
+FREEZE = '667036fed12402f251f5eddb12435496034dee64718ee6bd1cfb653c77174c3c'
 read = key.read
 
 
@@ -157,6 +158,7 @@ def main():
     if not args.rolling:
         assert answers == read(HERE / 'key.json')
         assert edits == read(HERE / 'reviewed.json')
+        assert key.digest(HERE / 'freeze.json') == FREEZE
         assert evidence() == read(HERE / 'freeze.json')
         from access_summary import build
         assert build(panel, first, second, resolved, answers) == read(OUT / 'access-summary.json')

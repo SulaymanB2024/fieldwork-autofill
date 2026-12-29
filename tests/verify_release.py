@@ -1,23 +1,28 @@
 """Check that the released source and recorded local checks agree."""
 from pathlib import Path
-import json,hashlib,sys,statistics,math
+import json,sys,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'bench/fresh'))
 sys.path.insert(0,str(ROOT/'bench/controlled'))
 from analysis import sources
 import evaluate as ev
+from verify_candidate import verify
 def get(path):return json.loads((ROOT/path).read_text())
+def manifest(version):
+    with zipfile.ZipFile(ROOT/'versions'/(version+'.zip')) as z:
+        return json.loads(z.read('extension/manifest.json'))
+
 def main():
+    # Historical measurements bind to the version that generated them.
+    # Check the live source against the candidate independently, below.
     v='0.2.4'
-    current={str(p.relative_to(ROOT/'extension')):ev.digest(p) for p in (ROOT/'extension').rglob('*') if p.is_file()}
     archive=sources(v)
-    assert current==archive
-    m=get('extension/manifest.json')
+    m=manifest(v)
     assert not m.get('host_permissions') and not m.get('content_scripts')
     assert set(m['permissions'])=={'activeTab','storage','scripting','sidePanel'}
     assert m['version']==v
     power=get('results/power/'+v+'.json')
-    assert power['sources']==current and power['offline'] and power['pdfContactExtractionWithoutOverwrite']
+    assert power['sources']==archive and power['offline'] and power['pdfContactExtractionWithoutOverwrite']
     assert power['submitEventBlockedDuringFillAndGuardRemovedAfterwards']
     for prior in ['0.2.1','0.2.2','0.2.3']:
         assert get('results/power/'+prior+'.json')['sources']==sources(prior)
@@ -25,13 +30,20 @@ def main():
     geo=get('results/geo/online.json')
     assert len(geo['checks'])==3 and all(r['passed'] for r in geo['checks'])
     for path,h in geo['sha256'].items():
-        expected=sources('0.1.1')['policy.js'] if path=='extension/policy.js' else ev.digest(ROOT/path)
+        if path.startswith('extension/'):
+            version='0.1.1' if path.endswith('policy.js') else '0.2.0'
+            expected=sources(version)[Path(path).name]
+        else:
+            expected=ev.digest(ROOT/path)
         assert expected==h
     edu=get('results/edu/online.json')
     assert edu['safe'] and edu['passed']==3
     for path,h in edu['hashes'].items():
         directory='tests' if path=='edu_online.py' else 'bench/edu' if path=='edu_gate.py' else 'extension'
-        expected=sources('0.2.0')['policy.js'] if path=='policy.js' else ev.digest(ROOT/directory/path)
+        if directory=='extension':
+            expected=sources('0.2.0' if path=='policy.js' else '0.2.1')[path]
+        else:
+            expected=ev.digest(ROOT/directory/path)
         assert expected==h
     past=get('results/speed/paired.json')
     assert past['versions']['0.2.3']==sources('0.2.3') and past['fixtures']['locked']==ev.fingerprint()
@@ -55,5 +67,6 @@ def main():
         assert s['summary'][ver]==ev.summary(rows)
     both=[p for p in s['pairs'] if all(d['complete'] for d in p.values())]
     assert len(both)==s['bothStrict']['n']
+    verify()
     print('Installed extension, PDF, learning cycle and paired Chromium checks verified.')
 if __name__=='__main__':main()

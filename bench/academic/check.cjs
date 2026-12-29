@@ -40,6 +40,15 @@ function check(label,kind,expected,args = {}) {
 // Direct answers test format, scope, protected contexts and current enrollment.
 for (const [label,kind,expected,args] of [
   ['When is your anticipated degree completion date?','text','2028-05'],
+  ['When are you expected to complete your studies?', 'text','2028-05'],
+  ['When will you complete your studies?', 'text','2028-05'],
+  ['Graduation month/year (or expected)', 'text','2028-05'],
+  ['Please provide your university email address.', 'email','delegated schoolEmail'],
+  ['What is your current university email address?', 'text','delegated schoolEmail'],
+  ['Please provide your university email address.', 'text',null,{group:'Reference'}],
+  ['When are you expected to complete your studies abroad?', 'text',null],
+  ['Expected graduation timeline', 'text',null],
+  ['Graduation date range', 'text',null],
   ['Expected degree completion year','number','2028'],
   ['When do you expect to graduate?','month','2028-05'],
   ['When are you graduating? Please list the full month and year (e.g. December 2027).','text','May 2028'],
@@ -85,6 +94,9 @@ for (const [label,kind,expected,args] of [
   ['What university are you currently attending?','text',null,{profile:past}],
   ['University/School','text','Example University'],
   ['Major / Field of Study','text','Computer Science'],
+  ['Major or field of study','text','Computer Science'],
+  ['Field of study or major','text','Computer Science'],
+  ['Major or minor','text',null],
   ['What course did you/are you currently studying at university?','text','Computer Science'],
   ['What is your current level of study?','text',"Bachelor's"],
   ['What degree are you pursuing?','text',"Bachelor's"],
@@ -149,6 +161,12 @@ const choices = [
   ['Graduation year',['2026 – 2027','2028-2029'],'2028-2029'],
   ['Graduation year',['Before 2028','2028 or later'],'2028 or later'],
   ['Graduation year',['2028 or earlier','2028 or later'],null],
+  ['Expected graduation timeline',['2027','2028','2029'],'2028'],
+  ['What is your expected graduation timeline?',['May 2028','2028'],null],
+  ['When is your anticipated graduation date - please select a Graduation Date range:',
+   ['March to June 2028','July to August 2028'],'March to June 2028'],
+  ['When will you complete your studies?',['2027','2028','2029'],'2028'],
+  ['Graduation month/year (or expected)',['2027','2028'],null],
   ['Graduation year',['2029-2028','2028'],null],
   ['Graduation year',['May 2028','July 2028'],null],
   ['Graduation year',[{label:'2028',value:'duplicate'},{label:'2027',value:'duplicate'}],null],
@@ -210,7 +228,7 @@ const paper = {
 };
 console.log(paper.counts);
 assert.equal(passed,results.length);
-const dest = path.join(root,'results/academic/checks.json');
+const dest = process.env.FIELDWORK_ACADEMIC_OUTPUT || path.join(root,'results/academic/checks.json');
 const serialized = JSON.stringify(paper,null,2)+'\n';
 if (process.argv.includes('--write')) fs.writeFileSync(dest,serialized);
 else if (process.argv.includes('--verify')) assert.equal(fs.readFileSync(dest,'utf8'),serialized);

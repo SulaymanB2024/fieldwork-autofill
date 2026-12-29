@@ -1,3 +1,5 @@
+[data-choice] .pair>button{flex:1;min-height:40px}
+#notification{pointer-events:none}
 :root{font:15px/1.48 system-ui,sans-serif;color:#1e2a28;background:#f6f7f4;--ink:#1e2a28;--green:#086353;--muted:#5d6c67;--line:#dce2de;--paper:white}
 *{box-sizing:border-box}body{margin:0;min-width:278px;overflow-wrap:anywhere}
 [hidden]{display:none!important}svg{display:block;flex:none}
