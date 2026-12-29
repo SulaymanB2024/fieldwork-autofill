@@ -17,10 +17,10 @@ class NavigationTests(unittest.TestCase):
         self.assertEqual(set(starts.values()),{3})
 
     def test_reject_partial_evidence(self):
-        value=dict(case='six',message='focused',active='q6',focused=['q6'],valuesStable=True,
+        value=dict(case='six',message='focused',text='Project detail 6',active='q6',focused=['q6'],valuesStable=True,
                    writes=0,submitSignals=0,offline=True,required=9,prefix=6,invocations=1,ms=850)
         self.assertTrue(p.check(value))
-        for key,wrong in (('message','other'),('active','q2'),('focused',['q1','q6']),('valuesStable',False),
+        for key,wrong in (('message','other'),('text','Project detail 1'),('active','q2'),('focused',['q1','q6']),('valuesStable',False),
                           ('writes',1),('submitSignals',1),('offline',False),('invocations',2),
                           ('required',8),('prefix',0),('ms',float('nan'))):
             with self.subTest(key=key):

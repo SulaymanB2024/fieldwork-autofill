@@ -44,6 +44,7 @@ def check(row):
     expected='changed' if change in ('label','removed') else 'empty' if not target else 'focused'
     return (
         row['message']==expected and row['active']==target and row['valuesStable'] is True
+        and (not target or row.get('text')=='Project detail '+target[1:])
         and row['focused']==([target] if target else [])
         and row['writes']==0 and row['submitSignals']==0 and row['offline'] is True
         and row['required']==total and row['prefix']==prefix and row['invocations']==1

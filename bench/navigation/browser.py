@@ -23,7 +23,7 @@ CLOCK_JS="""()=>new Promise((resolve,reject)=>{
       const ms=performance.now()-start;
       const message=status.textContent;
       watch.disconnect();clearTimeout(timeout);
-      resolve({invocations,ms:Math.round(ms*100)/100,
+      resolve({invocations,ms:Math.round(ms*100)/100,text:message,
         message:/question changed|document.*changed|scan.*again/i.test(message)?'changed':
           /no more empty/i.test(message)?'empty':/^Project detail /.test(message)?'focused':'other'});
     });
@@ -101,17 +101,30 @@ async def setup(pw,folder,source):
         fixtures={}
         async def respond(rt):
             r=rt.request
-            if r.method=='GET' and r.url in fixtures:
+            if r.method=='GET' and r.resource_type=='document' and r.url in fixtures:
                 await rt.fulfill(content_type='text/html',body=fixtures[r.url],
                     headers={'Content-Security-Policy':"form-action 'none';connect-src 'none'"})
             else:
                 await rt.abort()
         await app.route('**/*',respond)
+        await ctx.route_web_socket('**/*',lambda socket:socket.close())
         await ctx.set_offline(True)
         return ctx,meta,(endpoint,app,ui,fixtures)
     except BaseException:
         await ctx.close()
         raise
+
+
+async def load_fixture(app,url):
+    await app.bring_to_front()
+    await app.goto(url)
+    # A fresh document sometimes starts with a stale online indicator.
+    # Keep all routes restricted to the authored fixture, then force the
+    # offline transition before any profile or interaction takes place.
+    if await app.evaluate('navigator.onLine'):
+        await app.context.set_offline(False)
+        await app.context.set_offline(True)
+    await app.wait_for_function('()=>!navigator.onLine')
 
 
 async def one(state,repeat,slug,build):
@@ -120,9 +133,7 @@ async def one(state,repeat,slug,build):
     await ui.goto('about:blank')
     url=HOST+'/test/'+str(repeat)+'/'+slug
     fixtures[url]=markup(count,change)
-    await app.bring_to_front()
-    await app.goto(url)
-    await app.wait_for_function('()=>!navigator.onLine')
+    await load_fixture(app,url)
     await ui.goto(endpoint)
     await ui.wait_for_function(READY,polling=25)
     await ui.evaluate("()=>document.querySelector('[data-action=fill]').click()")

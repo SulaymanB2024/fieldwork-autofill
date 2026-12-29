@@ -15,3 +15,14 @@ python -B bench/navigation/protocol.py .tmp/navigation.json
 ```
 
 These observations measure software delay on synthetic pages. They do not estimate how often students encounter an answered prefix or how much reading time a shortcut could save. The safety requirement applies even when the new code is faster.
+
+## Additional acceptance checks
+
+Before collecting any paired times, the protocol was tightened to require the exact focused label in the panel notification. The scenario definitions, repetitions, ordering and clock boundaries remain unchanged. A separate Chrome fixture supplies identically named controls in two documents. A separate Node harness exercises 192 combinations of answered fields and cursor position, plus interruptions, reordered document requests, a rapid double action, missing receipts and focus redirection.
+
+- Run `node bench/navigation/guide_contract.cjs extension --observe` on 0.3.1 to reproduce the observed gaps. This mode reports known gaps separately. It is diagnostic. Run with `--batched` for strict acceptance of the experimental change.
+- Use `python -B scripts/reap.py python -B bench/navigation/frames.py --out .tmp/navigation-frames.json` on a build with the new behavior. Use `--verify` on the same output to check content and source identity.
+- The frame checks use local synthetic HTTP origins served entirely from fixtures in Playwright. They use real browser input events for manual answers. They instrument the extension panel to count focus calls and to deliver several deliberately malformed messages after the worker finishes. No such instrumentation appears in the timing experiment.
+- The first frame trial recorded only focusin. In the redirect case the page redirected synchronously during focus, so only the destination received focusin. The extension detected that redirection. A separate focus stream now witnesses both targets and the test checks both streams. Window focus is separate from element focus. The expected settled field and refusal to credit the redirect stayed the same.
+
+This navigation test targets student review after filling. It cannot earn credit for an additional filled question or change the sealed public benchmark.
