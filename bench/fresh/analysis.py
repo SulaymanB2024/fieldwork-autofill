@@ -116,6 +116,13 @@ def report():
   t=meta[r['page_id']]
   assert t['employer']==r['employer'] and t['site']==r['site']
   r['listing']=t['url'];r['reserve']=t['reserve']
+ ids=get(OUT/'release'/'lock.json')['baseline_ids']
+ assert len(ids)==24 and set(ids)==set(get(OUT/'reference'/'lock.json')['baseline_ids'])
+ assert get(OUT/'release'/'lock.json')['protocol']==get(OUT/'reference'/'lock.json')['protocol']
+ assert Counter(meta[k]['site'] for k in ids)==Counter(Ashby=8,Lever=8,Greenhouse=8)
+ ref=collect('reference',ids,oracle|localized,'0.1.1')
+ for r in ref:
+  r.update(listing=meta[r['page_id']]['url'],reserve=meta[r['page_id']]['reserve'])
  new=[r for r in full if r['page_id'] in oracle]
  extra=[r for r in full if r['page_id'] in localized]
  assert len(extra)==1
@@ -125,7 +132,32 @@ def report():
      outcomes=Counter(r['status'] for r in rows),byKey=breakdown(rows),
      stagesMs={k:dist(sum(d.get(k,0) for d in r['timing']) for r in success) for k in ['geoMs','discoveryMs','writeMs','readbackMs']},
      strictPasses=[r['page_id'] for r in rows if r['totals']['wholeForm']])
- study=dict(plan=get(HERE/'sources.json'),draw=Counter(t['site'] for t in sample),protocols={k:get(OUT/k/'lock.json') for k in ['candidate','release']},
+ follow_lock=get(OUT/'followup'/'lock.json')
+ assert follow_lock['source']==sources('0.2.2')
+ assert follow_lock['followup_sha256']==digest(HERE/'followup.py')
+ assert follow_lock['protocol']==get(OUT/'release'/'lock.json')['protocol']
+ follow_ids=follow_lock['selection']
+ assert sorted(follow_ids)==['FA018','FA026','FG012','FG026','FL009','FL011']
+ follow=collect('followup',follow_ids,oracle,'0.2.2')
+ for r in follow:r.update(listing=meta[r['page_id']]['url'],reserve=meta[r['page_id']]['reserve'])
+ follow_orig=[r for r in new if r['page_id'] in follow_ids]
+ safety_lock=get(OUT/'safety'/'lock.json')
+ assert safety_lock['source']==sources('0.2.3')
+ assert safety_lock['followup_sha256']==digest(HERE/'safety.py')
+ assert safety_lock['protocol']==get(OUT/'release'/'lock.json')['protocol']
+ safety_ids=safety_lock['selection']
+ assert sorted(safety_ids)==['FA011','FA013','FG014','FG018','FG020','FG022','FL016','FL033']
+ safety=collect('safety',safety_ids,oracle|localized,'0.2.3')
+ for r in safety:r.update(listing=meta[r['page_id']]['url'],reserve=meta[r['page_id']]['reserve'])
+ safety_orig=[r for r in full if r['page_id'] in safety_ids]
+ study=dict(plan=get(HERE/'sources.json'),draw=Counter(t['site'] for t in sample),protocols={k:get(OUT/k/'lock.json') for k in ['candidate','release','reference']},
+    safetyFollowup=dict(scope='Eight previously seen forms. Includes the separately assessed French page. No substitution into main results.',
+      paired=paired(safety_orig,safety),rows=safety,lock=safety_lock),
+    postStudyFix=dict(scope='Six previously seen forms selected for specific regressions. No substitution in broad scores.',rows=follow,
+      paired=paired(follow_orig,follow),lock=follow_lock),
+    sameProtocolReference=dict(paired=paired(ref,full),reference=describe(ref),
+      current=describe([r for r in full if r['page_id'] in ids]),referenceRows=ref,
+      idRule='First eight per platform by SHA-256 of baseline-2027- followed by sample ID. Membership was frozen before the first candidate run.'),
     original=describe(old),release=describe(new),paired=paired(old,new),
     localized=extra,expanded=describe(full),
     primaryDraw=describe([r for r in new if not r['reserve']]),

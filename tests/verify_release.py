@@ -8,7 +8,7 @@ from analysis import sources
 import evaluate as ev
 def get(path):return json.loads((ROOT/path).read_text())
 def main():
-    v='0.2.1'
+    v='0.2.3'
     current={str(p.relative_to(ROOT/'extension')):ev.digest(p) for p in (ROOT/'extension').rglob('*') if p.is_file()}
     archive=sources(v)
     assert current==archive
@@ -18,12 +18,21 @@ def main():
     assert m['version']==v
     power=get('results/power/'+v+'.json')
     assert power['sources']==current and power['offline'] and power['pdfContactExtractionWithoutOverwrite']
+    assert power['submitEventBlockedDuringFillAndGuardRemovedAfterwards']
+    for prior in ['0.2.1','0.2.2']:
+        assert get('results/power/'+prior+'.json')['sources']==sources(prior)
     assert power['storedPdfOnlyAttachedOnExplicitClick'] and power['visits'][2]['learnedFill'] and power['visits'][3]['undoDemoted']
-    for folder in ['edu','geo']:
-        x=get('results/'+folder+'/online.json')
-        for path,digest in x.get('sha256',{}).items():
-            if path=='extension/policy.js':continue
-            if (ROOT/path).is_file():assert ev.digest(ROOT/path)==digest
+    geo=get('results/geo/online.json')
+    assert len(geo['checks'])==3 and all(r['passed'] for r in geo['checks'])
+    for path,h in geo['sha256'].items():
+        expected=sources('0.1.1')['policy.js'] if path=='extension/policy.js' else ev.digest(ROOT/path)
+        assert expected==h
+    edu=get('results/edu/online.json')
+    assert edu['safe'] and edu['passed']==3
+    for path,h in edu['hashes'].items():
+        directory='tests' if path=='edu_online.py' else 'bench/edu' if path=='edu_gate.py' else 'extension'
+        expected=sources('0.2.0')['policy.js'] if path=='policy.js' else ev.digest(ROOT/directory/path)
+        assert expected==h
     s=get('results/speed/paired.json')
     assert s['fixtures']['locked']==ev.fingerprint()
     assert s['versions'][v]==archive and s['versions']['0.1.1']==sources('0.1.1')

@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'bench/controlled'))
 import evaluate as ev
 OLD='0.1.1'
-NEW='0.2.1'
+NEW='0.2.3'
 def stats(values):
     return {'n':len(values),'p50':statistics.median(values),'p95':sorted(values)[math.ceil(len(values)*.95)-1]}
 async def run(dest):

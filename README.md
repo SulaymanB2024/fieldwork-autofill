@@ -1,12 +1,12 @@
-# Fieldwork 0.2.1
+# Fieldwork 0.2.3
 
 A review-first Chrome extension for job application forms. It runs from the toolbar on the selected page, reads a profile stored in the current browser and never intentionally submits a form. No Fieldwork account, model API or telemetry is required. The host page can use its own online search menus. This is an unpacked engineering preview.
 
 ## Start here
 
-[Engineering map](docs/engineering.md) · [Full public-form study](results/fresh/README.md) · [Sampling protocol](bench/fresh/SAMPLING.md) · [Workday](results/workday/README.md) · [Developer setup](CONTRIBUTING.md)
+[Engineering map](docs/engineering.md) · [Full public-form study](results/fresh/README.md) · [Sampling protocol](bench/fresh/SAMPLING.md) · [Workday](results/workday/README.md) · [Developer setup](CONTRIBUTING.md) · [Next experiments](docs/next-tests.md)
 
-The current data cover 168 employers from the pinned SimplifyJobs summer 2027 internship index. The release comparison uses 127 public forms, one supplementary French form and a separate 40-employer Workday access study. See the public-form report for results by employer and question, including every failed observation. No application was submitted.
+The current product is 0.2.3. The broad benchmark measured 0.2.1. Two subsequent patches were checked on selected failure cases and are reported separately. The current data cover 168 employers from the pinned SimplifyJobs summer 2027 internship index. The release comparison uses 127 public forms, one supplementary French form and a separate 40-employer Workday access study. See the public-form report for results by employer and question, including every failed observation. No application was submitted.
 
 ## Installation
 
@@ -15,7 +15,7 @@ The current data cover 168 employers from the pinned SimplifyJobs summer 2027 in
 3. Pin Fieldwork. Open an application page you trust and click the toolbar icon. Click it again whenever the active site changes. The user gesture grants temporary access. If the page uses a cross-origin frame, open the employer’s direct application link in its own tab first.
 4. Open **My profile**, enter facts or import your own JSON, review and save. Optionally select a PDF of up to 5 MB. A local text parser can populate empty contact fields. Add employment and education records in the editor or JSON. Verify current student status, graduation month and any phone country code. The profile example contains invented values. Do not enter the example on employer sites. Start with first and last name, email and phone. Add calling code and phone country for international numbers. Enter a preferred given name separately. Enter dates as year and month.
 5. Review the field preview and click **Fill**. Examine the review queue, use the target icons to inspect individual controls, and rescan after changing a dependent question or advancing the page yourself. Select the intended location from the website's menu if it remains blank. Add missing education or experience rows on the form before a scan.
-6. Check each answer on the actual page. Handle all declarations, account steps, applications and final submissions yourself. **Stop** cancels pending work. **Undo** reverts the last batch of unchanged native fields in the document. It cannot undo website saves, custom menus or uploads.
+6. Check each answer on the actual page. Handle all declarations, account steps, applications and final submissions yourself. During a write, the extension blocks ordinary submit events it can see and stops the run. It cannot prevent direct network requests, website autosaves or browser APIs that bypass a submit event. **Stop** cancels pending work. **Undo** reverts the last batch of unchanged native fields in the document. It cannot undo website saves, custom menus or uploads.
 
 The profile and preferences live in Chrome local extension storage, without application-level encryption. Use a dedicated browser profile on shared devices. Exported JSON contains plaintext personal information. The settings button lets you clear this data. Closing the application tab discards the document's undo state. Avoid entering information on sites you do not trust. Normal use leaves the site online, so it may transmit values immediately even when you never press Submit.
 

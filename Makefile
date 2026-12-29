@@ -3,6 +3,7 @@ export PYTHONDONTWRITEBYTECODE := 1
 unit:
 	@for file in extension/*.js; do node --check "$$file" || exit 1; done
 	node tests/policy.cjs
+	node tests/academic.cjs
 	node tests/learning.cjs
 	node tests/geo_match.cjs
 	node tests/edu_match.cjs

@@ -22,14 +22,14 @@ study=read('results/fresh/study.json')
 workday={name:read('results/workday/'+name+'.json') for name in ['summary','patch-summary','integrated-summary']}
 wd=workday['integrated-summary']
 speed=read('results/speed/paired.json')
-power=read('results/power/0.2.1.json')
+power=read('results/power/0.2.3.json')
 design=read('docs/design-evidence.json')
 observations=study['rows']
 site=study['release']['bySite']
 current=study['release']['totals']
 previous=study['original']['totals']
 all128=study['expanded']['totals']
-summary={'version':'0.2.1','commit':'48c4a76','date':'2026-12-29','unit':'one fixed public application per employer',
+summary={'version':'0.2.1','commit':'48c4a76','followupVersion':'0.2.2','followupCommit':'5b7d4b5','shippedVersion':'0.2.3','shippedCommit':'d2f522b','date':'2026-12-29','unit':'one fixed public application per employer',
     'publicPages':current,'allPublicIncludingTranslated':all128,'workdayFirstStep':wd,
     'submissions':0,'actualSubmissionRate':None,'completedServerValidationRate':None,
     'definitions':{'correct':'Correct valid blank retained twice by an independent page observer. Unmeasured trials get zero.',
@@ -46,7 +46,7 @@ summary={'version':'0.2.1','commit':'48c4a76','date':'2026-12-29','unit':'one fi
         'French FG020 reported separately. Workday evaluated only at the first public guest step.',
         'Cold runs share CPU. Use paired_speed for the controlled comparison.']}
 out={'headline':summary,'fresh':study,'workday':workday,'paired_speed':speed,'power_user':power,'design':design}
-(OUT/'Fieldwork-0.2.1-results.json').write_text(value(out)+'\n')
+(OUT/'Fieldwork-results-2027.json').write_text(value(out)+'\n')
 def row(label,d):
     return [label,f(d,'correct','known'),f(d,'requiredCorrect','requiredKnown'),f(d,'allKnown','forms'),f(d,'wholeForm','forms'),med(d),med(d,'p95')]
 columns=['Scope','Known facts','Required facts','Clean forms¹','All required²','Median','p95']
@@ -71,7 +71,13 @@ def detail(r):
 lookup=''.join(detail(r) for r in sorted(observations,key=lambda x:x['employer'].casefold()))
 cp=speed['bothStrict']
 t=cp['milliseconds']
-timeTable=table(['Build','Passed all checks','Median','p95'],[[v,frac(speed['summary'][v]['strict_passes'],speed['summary'][v]['forms']),sec(t[v]['p50']),sec(t[v]['p95'])] for v in ['0.1.1','0.2.1']])
+timeTable=table(['Build','Passed all checks','Median','p95'],[[v,frac(speed['summary'][v]['strict_passes'],speed['summary'][v]['forms']),sec(t[v]['p50']),sec(t[v]['p95'])] for v in ['0.1.1','0.2.3']])
+safety=study['safetyFollowup']['paired']
+safetyTable=table(columns,[row('0.2.1',safety['before']),row('0.2.3',safety['after'])])
+revision=study['postStudyFix']['paired']
+fix=table(columns,[row('0.2.1',revision['before']),row('0.2.2',revision['after'])])
+reference=study['sameProtocolReference']['paired']
+samegate=table(columns,[row('0.1.1',reference['before']),row('0.2.1',reference['after'])])
 pair=study['paired']
 matched=pair['sameCorrectFieldsWithSafeguards']
 cards=[('Known facts','correct','known'),('All required facts','requiredFacts','forms'),('Picker selections','pickerCorrect','pickers'),('All required items','wholeForm','forms')]
@@ -93,22 +99,29 @@ nav{{display:flex;flex-wrap:wrap;gap:.65em;align-items:center;margin:1rem 0}}inp
 summary{{display:grid;cursor:pointer;gap:.5em;align-items:center;grid-template-columns:2fr 1.6fr 1fr .7fr 1.4fr;padding:.8em .25em;font-size:.91rem}}summary:hover,details[open]{{background:#eef4ee}}summary b::before{{content:'＋ ';color:var(--green)}}details[open] summary b::before{{content:'− '}}em{{font-style:normal;color:var(--green);font-weight:600}}
 section{{padding:.5em 1em 1.5em;overflow-wrap:anywhere}}section p{{font-size:14px}}section .scroll td:first-child{{max-width:60ch}}footer{{margin:2.8rem 0 1rem;color:#45615d}}
 @media(max-width:720px){{.metrics,summary{{grid-template-columns:1fr 1fr}}.metrics div{{padding:.7rem}}summary b{{grid-column:1/-1}}header{{font-size:13px}}}}
-</style><main><header><span>Fieldwork &nbsp; / &nbsp; Engineering study &nbsp; · &nbsp; 0.2.1</span><small>29 Dec 2026</small></header>
+</style><main><header><span>Fieldwork &nbsp; / &nbsp; Engineering study &nbsp; · &nbsp; 0.2.1–0.2.3</span><small>29 Dec 2026</small></header>
 <h1>How far did autofill get<br>across 168 employers?</h1>
 <p>We tested 127 public forms twice, checked a French form separately and visited 40 Workday employers. The profile represented a Boston student with an approved résumé. We never attached a file on a live site, signed in, advanced the form or submitted an application.</p>
 <div class="metrics">{tiles}</div>
 <p><b>Only {current['requiredOnlyKnown']} of {current['forms']} forms had every visible requirement covered by known facts.</b> Required files appeared on {current['needs_file']} forms, personal review on {current['needs_review']} and writing on {current['needs_essay']}. Categories overlap. If every outstanding résumé attachment succeeded, at most {current['exceptResume']} forms would have passed with no other change.</p>
 <h2>Paired public forms</h2>{comparison}
 <p>¹ Every known fact survived readback without a detected integrity issue. ² Every visible mandatory control also had to be satisfied, including required files and declarations. Optional blanks can remain. A clean screen cannot establish acceptance or final application completion.</p>
-<p>Across {current['measured']} measured runs, the extension left {current['failure_blank']} known controls empty. The observer detected {current['failure_unexpected']} unexpected changes, {current['failure_incorrect_or_unverified']} wrong or unverified answers and {current['failure_unstable']} unstable values. Unobserved trials earned zero credit. The original guard blocked {previous['attempts']} events during the first run and {current['attempts']} during the follow-up. Each affected trial failed.</p>
+<p>Across {current['measured']} measured runs, the extension left {current['failure_blank']} known controls empty. The observer detected {current['failure_unexpected']} unexpected changes, {current['failure_incorrect_or_unverified']} wrong or unverified answers and {current['failure_unstable']} unstable values. Unobserved trials earned zero credit. The original guard blocked {previous['attempts']} events during the first run and {current['attempts']} during the follow-up. Each affected trial failed. Before synthetic entry the pages also raised {previous['initialGuardEvents']} and {current['initialGuardEvents']} guard events respectively. The guard was active in both periods.</p>
 <p>Both the extension and the network gate changed. The second run supported region filters and US academic pickers. The baseline and release shared the same answer key. This comparison includes studied employers. The 95% within-sample interval for retained facts was {lo:.1%} to {hi:.1%} using 3,000 stratified employer resamples. It excludes changes in profile, network and site design.</p>
+<h2>Same network rules on 24 employers</h2>{samegate}
+<p>Eight per platform, preselected by an independent hash order. Both builds used identical protocol files and answer keys. Product order and network timing were not randomized. The new release recovered {reference['transition'].get('missToCorrect',0)} previously missed facts and lost {reference['transition'].get('correctToMiss',0)} previously correct facts.</p>
 <h2>Where the known answers failed</h2>{top}
+<p>The frozen key has limitations. FL021 asked for a graduation year. The recorded 2028 was marked unverified against a year and month. FG011 included a degree and specialization constraint that student status alone cannot answer. We preserved the original results in both cases.</p>
+<h2>Six targeted checks after the study</h2>{fix}
+<p>Version 0.2.2 addresses combined city and state fields, ambiguous social links, and student-status questions in Lever radio groups. The six selected pages are regression cases. All broad scores in this report remain tied to the 0.2.1 code. No follow-up value replaces an earlier miss.</p>
+<h2>Eight safety and interpretation checks</h2>{safetyTable}
+<p>Version 0.2.3 added a temporary submit-event guard and reviewed language that triggered misleading matches, including a ranking question mentioning mobile engineering, an essay mentioning GitHub and a doctoral section. This set includes one translated page and one guard intervention from the main study. In a local browser test a submit event during filling was cancelled and normal manual control returned after the fill. A website can still transmit or autosave answers directly.</p>
 <h2>Speed, holding successful work constant</h2>
-<p>The new build was faster on {cp['faster']} of {cp['n']} local forms that passed both versions. The median paired time reduction was {cp['medianRelativeReduction']:.1%}. We alternated build order on Chromium with all network traffic blocked. Times cover the worker call, excluding page load, human interaction and independent observation.</p>
+<p>Version 0.2.3 was faster on {cp['faster']} of {cp['n']} local forms that passed both versions. The median paired time reduction was {cp['medianRelativeReduction']:.1%}. We alternated build order on Chromium with all network traffic blocked. Times cover the worker call, excluding page load, human interaction and independent observation.</p>
 {timeTable}
 <p>On {matched['n']} live pairs with identical correct fields and clean observations, 0.2.1 was faster on {matched['faster']}. Shared CPU, site latency and menu changes limit attribution. Replacing a lookup with a blank can make a run faster without saving the applicant time.</p>
 <h2>Workday access and guest screens</h2>
-<p>{wd['gates']} of 40 employers required an account. The integrated build retained {wd['correct']} of {wd['eligible']} known answers on the three previously examined guest screens. {wd['verifiedVisibleSteps']} met all visible requirements. A later Workday screen was never reached.</p>{wt}
+<p>{wd['gates']} of 40 employers required an account. The integrated 0.2.1 build retained {wd['correct']} of {wd['eligible']} known answers on the three previously examined guest screens. {wd['verifiedVisibleSteps']} met all visible requirements. A later Workday screen was never reached.</p>{wt}
 <h2>Inspect the 128 public forms</h2>
 <p>Includes the supplementary French page FG020. Expand a row for required gaps and exceptions. Employer names and form labels come from public listings.</p>
 <nav><input type="search" id="q" placeholder="Find an employer or page ID" aria-label="Find an employer or page ID"><select id="s" aria-label="Platform"><option value="">All platforms</option><option>Greenhouse</option><option>Ashby</option><option>Lever</option></select>
@@ -121,5 +134,5 @@ const entries=Array.from(document.querySelectorAll('details'));
 function filter(){{let n=0;for(const e of entries){{e.hidden=!!((byId('s').value&&e.dataset.site!==byId('s').value)||(byId('o').value&&e.dataset.outcome!==byId('o').value)||!e.querySelector('summary').textContent.toLowerCase().includes(byId('q').value.trim().toLowerCase()));if(!e.hidden)n++}}byId('n').textContent=n+' form'+(n===1?'':'s')}}
 for(const id of ['q','s','o'])byId(id).addEventListener('input',filter)
 </script></html>"""
-(OUT/'Fieldwork-0.2.1-report.html').write_text(html)
+(OUT/'Fieldwork-report-2027.html').write_text(html)
 print(OUT)
