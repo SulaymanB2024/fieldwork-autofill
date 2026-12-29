@@ -220,7 +220,8 @@ class Study(unittest.TestCase):
                         self.assertEqual(row['checks']['final'],w.GOOD)
 
     def scored(self):
-        city = dict(id='address--city', wrapper='formField-city', label='City or Town *', value='', valid=True)
+        city = dict(id='address--city', wrapper='formField-city', label='City or Town *', value='', valid=True,
+                    tag='input', required=True)
         return dict(page_id='SWC001', status='ran', attempted=True, before=[city],
                     early=[city|dict(value=PERSON['city'])], after=[city|dict(value=PERSON['city'])],
                     checks={k:w.GOOD.copy() for k in ('before','start','early','after','final')},
@@ -244,6 +245,28 @@ class Study(unittest.TestCase):
             corrupt['early'][0][item]='unrecognized'
             self.assertEqual(w.score_one(self.m, corrupt)['mapped']['correct'],0)
         self.assertEqual(w.summarize(self.m,[])['literal']['expected'],0)
+
+    def test_no_credit_for_conflicting_identity_and_no_phantom_edits(self):
+        sample = self.scored()
+        self.assertEqual(w.score_one(self.m,sample)['strict']['correct'],1)
+        failed = dict(page_id='missing',status='timeout',attempted=True,timingNs={},
+                      before=sample['before']+[dict(id='a',wrapper='',label='Extra',value='',valid=True)])
+        one = w.summarize(self.m,[sample,failed])
+        self.assertEqual(one['controls'],dict(complete=1,missing=1,unplannedValues=0,ambiguousOrChanged=0))
+        self.assertEqual(one['strict']['expected'],16)
+        self.assertEqual(w.paired_clock(one,one)['matched'],1)
+        self.assertEqual(w.paired_clock(one,one)['medianCandidateMinusBaseline']['workerMs'],0)
+        self.assertEqual(w.paired_clock(one,w.summarize(self.m,[failed]))['matched'],0)
+        for key in w.MOMENTS:
+            sample[key][0].update(label='City',id='conflicting')
+        result = w.score_one(self.m,sample)
+        self.assertEqual(result['mapped']['correct'],1)
+        self.assertEqual(result['strict']['correct'],0)
+        self.assertEqual(result['observedControls']['unplannedValues'],1)
+        sample['early'].append(sample['early'][0].copy())
+        result = w.score_one(self.m,sample)
+        self.assertEqual(result['observedControls']['ambiguousOrChanged'],1)
+        self.assertEqual(result['observedControls']['unplannedValues'],0)
 
     def test_recheck_offline_chronology_and_timing(self):
         meta = w.identity(self.rows[0], NEW, 'a', 'b')

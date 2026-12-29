@@ -171,7 +171,9 @@ def enrollment(candidate, root=None):
                 design='Complete and seal reach first. Alternate order by eligible draw index, baseline first. '
                        'One fresh browser context per visit. Stop the employer on any 429. '
                        'Count every eligible pair, including failures, at eight fields per build. '
-                       'Literal labels primary, id plus wrapper plus label secondary. No tuning.')
+                       'Literal labels primary. Show legacy alias expansion and a stricter unique '
+                       'control, id, wrapper and label check. Count observed value changes separately '
+                       'from missing reads and structural drift. Compare clocks on jointly observed pairs.')
 
 
 def registered():
@@ -654,17 +656,55 @@ async def collect(stage):
     observations(registered(), rows, stage, seal)
 
 
+def observed_controls(m, row):
+    """Match controls across complete reads. Absence of data does not prove a change."""
+    snapshots = [row.get(k) for k in MOMENTS]
+    complete = all(isinstance(x, list) and x for x in snapshots)
+    if not complete:
+        return dict(complete=False, ambiguousOrChanged=None, unplannedValues=None), set()
+    def identity(x):
+        return (x['id'],x['wrapper'],x['label'],x.get('tag'),x.get('required'))
+    ids = [Counter(map(identity, items)) for items in snapshots]
+    union = set().union(*ids)
+    stable = {k for k in union if all(counts[k] == 1 for counts in ids)}
+    values = [{identity(x):x['value'] for x in fields} for fields in snapshots]
+    eligible, strict = set(), set()
+    for field_id, (wrapper, title, accepted) in m.alias.ALIASES.items():
+        candidates = [k for k in stable if k[0] == field_id and k[1] == 'formField-' + wrapper
+                      and k[2].strip(' *').lower() in accepted]
+        if len(candidates) != 1:
+            continue
+        k = candidates[0]
+        if any(sum(x['id'] == field_id or x['label'].strip(' *').lower() in accepted
+                   for x in fields) != 1 for fields in snapshots):
+            continue
+        eligible.add(k)
+        strict.add(title)
+    changes = sum(len({v[k] for v in values}) > 1 for k in stable - eligible)
+    return dict(complete=True, ambiguousOrChanged=len(union - stable), unplannedValues=changes), strict
+
+
 def score_one(m, row):
     # The two original scorers operate on the same three reads. No label repair
     # is applied to the primary score. Sorting only stabilizes set iteration.
     raw = row | dict(score=m.guest.score(row))
     raw['score']['unplannedChanges'].sort()
     scored = m.alias.mapped(raw)
+    observation, strict = observed_controls(m, row)
+    scored['observedControls'] = observation
     for key in ('literal', 'mapped'):
         s = scored[key]
+        # These historical label diagnostics also flag changed inventories.
+        # Never present them as observed value edits.
+        historical = s.pop('unplannedChanges')
+        s['legacyLabelDifferences'] = historical if observation['complete'] else None
         need(s['expected'] == 8 and s['correct'] == sum(x == 'correct' for x in s['byField'].values())
              and (row['status'] == 'ran' or not s['correct']) and not s['wholeFormComplete'],
              'Scoring or denominator changed')
+    outcomes = {k:('identity_unverified' if v == 'correct' and m.guest.EXPECT[k] not in strict else v)
+                for k,v in scored['mapped']['byField'].items()}
+    scored['strict'] = dict(expected=8, correct=sum(v=='correct' for v in outcomes.values()),
+                            byField=outcomes, wholeFormComplete=False)
     timings = row['timingNs']
     if row['status'] == 'ran':
         for name, begin, end in [('loadMs','loadStart','loadEnd'), ('workerMs','workerStart','workerEnd'),
@@ -680,13 +720,27 @@ def summarize(m, rows):
                   attemptsRecorded=sum(r['attempted'] is True for r in rows), rows=scores)
     for name in ('loadMs', 'workerMs', 'observationMs'):
         result[name] = dict(n=len(ran), median=statistics.median(s[name] for s in ran) if ran else None)
-    for name in ('literal', 'mapped'):
+    observed = [s['observedControls'] for s in scores if s['observedControls']['complete']]
+    result['controls'] = dict(complete=len(observed), missing=len(scores)-len(observed),
+                              unplannedValues=sum(x['unplannedValues'] for x in observed),
+                              ambiguousOrChanged=sum(x['ambiguousOrChanged'] for x in observed))
+    for name in ('literal', 'mapped', 'strict'):
         data = [s[name] for s in scores]
         result[name] = dict(expected=8 * len(rows), correct=sum(x['correct'] for x in data),
-                            allKnown=sum(x['correct'] == 8 and not x['unplannedChanges'] for x in data),
-                            unplannedChanges=sum(len(x['unplannedChanges']) for x in data),
+                            allKnown=sum(s[name]['correct'] == 8 and s['observedControls']['complete']
+                                         and not s['observedControls']['unplannedValues']
+                                         and not s['observedControls']['ambiguousOrChanged'] for s in scores),
                             byField={key:dict(Counter(s['byField'][key] for s in data)) for key in m.guest.EXPECT})
     return result
+
+
+def paired_clock(baseline, candidate):
+    by = [{s['page_id']:s for s in build['rows'] if s['status']=='ran'} for build in (baseline,candidate)]
+    matched = sorted(by[0].keys() & by[1].keys())
+    changes = {key:[by[1][pid][key]-by[0][pid][key] for pid in matched]
+               for key in ('loadMs','workerMs','observationMs')}
+    return dict(matched=len(matched), excluded=baseline['eligible']-len(matched),
+                medianCandidateMinusBaseline={k:statistics.median(v) if v else None for k,v in changes.items()})
 
 
 def report(create):
@@ -699,6 +753,7 @@ def report(create):
     data = dict(scope=plan['study']['scope'], design=plan['study']['design'], plan=digest(OUT / 'plan.json'),
                 seal=digest(OUT / 'seal.json'), evidence=files, drawn=len(reach),
                 access=dict(Counter(r['status'] for r in reach)), pairs=len(guests), builds=versions_report,
+                pairedClock=paired_clock(versions_report[OLD], versions_report[plan['study']['candidate']]),
                 unresolvedSafety=sum(r['status'] in ('guard_failure', 'interrupted') or
                                      (r['attempted'] and r['status'] == 'rate_limited') for r in trials + reach),
                 wholeApplicationCompletionRate=None, finalReviewRate=None)
