@@ -13,11 +13,14 @@ import tempfile
 from datetime import datetime, timezone
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from bench.reviewer import replay
 EXT=ROOT/'extension'
 BROWSER_SUITES=['power','documents','suggestions','records','student_forms','guided']
 SAFETY=['tests/safety/profile.py']
+REVIEW=['bench/reviewer/replay.py',*(str(p.relative_to(ROOT)) for p in sorted(replay.FIXTURES.glob('*.py')))]
 ACADEMIC=['bench/academic/browser.py','bench/academic/check.cjs']
-INPUTS=['tests/run_candidate.py',*('tests/'+s+'.py' for s in BROWSER_SUITES),*ACADEMIC,*SAFETY,
+INPUTS=['tests/run_candidate.py',*('tests/'+s+'.py' for s in BROWSER_SUITES),*ACADEMIC,*SAFETY,*REVIEW,
         'bench/scale/Morgan_Testwell_Resume.pdf']
 digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 read=lambda p:json.loads(p.read_text())
@@ -43,10 +46,16 @@ def collect(out):
         temp=Path(scratch)
         env={**os.environ,'FIELDWORK_EXTENSION':str(EXT),'FIELDWORK_OUTPUT':scratch,
              'FIELDWORK_ACADEMIC_OUTPUT':str(temp/'checks.json'),'PYTHONDONTWRITEBYTECODE':'1'}
-        for suite in [*BROWSER_SUITES,'profile','academic','academic_unit']:
+        for suite in [*BROWSER_SUITES,'profile','academic','academic_unit','review']:
             assert sources()==src and inputs()==meta['tests']
             print('Checking',suite,flush=True)
-            if suite=='academic_unit':
+            if suite=='review':
+                replay.history()
+                cmd=[sys.executable,'-B','scripts/reap.py',sys.executable,'-B','tests/review/run.py']
+                proc=subprocess.run(cmd,cwd=ROOT,env=env,check=False,text=True,stdout=subprocess.PIPE)
+                data=dict(version=version,sources=src,offline=True,transcript=proc.stdout,**replay.parse(proc.stdout))
+                assert not proc.returncode and not data['failed'],data['failed']
+            elif suite=='academic_unit':
                 subprocess.run(['node',ACADEMIC[1],'--write'],cwd=ROOT,env=env,check=True)
                 data=read(temp/'checks.json')
             else:

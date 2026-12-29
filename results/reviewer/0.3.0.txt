@@ -1,0 +1,120 @@
+HELD  R01   critical manual edits  A select shown as text is treated as blank and overwritten
+      scan said 'preserved'; Canada became 'Canada'
+HELD  R01b  critical manual edits  The same select overwrites a choice made after the scan
+      user chose Canada after the scan; fill left 'Canada'
+HELD  R02   critical wrong answer  One job block mixes facts from different jobs
+      one job block received ['Current Labs', 'Research Assistant', '2025-09']
+HELD  R03   high     menus         A past job location menu picks the home city and reports another
+      Older Cafe was in Denver, CO; page has 'Denver, CO'; panel shows 'filled' 'Denver, CO'
+HELD  R04   high     wrong answer  Birthplace, preference and third-party questions get the student's facts
+      0 of 9 filled: {}
+HELD  R05   high     wrong answer  Employer phone and email receive the student's own
+      employer phone and email received ['', '']
+HELD  R06   high     wrong answer  A "Previous job" section receives the current job
+      "Previous job" / "Previous employment" received ['Older Cafe', 'Older Cafe']
+HELD  R14   low      readback      Radios sharing one value verify against the wrong choice
+      page ended on No; panel reports 'review' 'Yes'
+HELD  R22   medium   wrong answer  A job block gets the home city when the profile has no jobs
+      no jobs in the profile; company, city, location = ['', '', '']
+WRONG R04b  high     wrong answer  Fresh wordings of R04
+      9 of 9 filled: {'Dentist phone': '+1 617 555 0142', 'Therapist phone': '+1 617 555 0142', 'Neighbor phone number': '+1 617 555 0142', 'Accountant email': 'morgan@example.org', 'Coach email': 'morgan@example.org', 'City where you were born': 'Boston', 'Dream city': 'Boston', 'Ideal city': 'Boston', 'City of your dream job': 'Boston'}
+WRONG R05b  high     wrong answer  Name inside a work experience section
+      "Name" inside a work experience section received 'Morgan Avery'
+WRONG R06b  high     wrong answer  Fresh wordings of R06
+      received the current job: {'Prior position': 'Current Labs', 'Second most recent job': 'Current Labs', 'Job before your current one': 'Current Labs'}
+HELD  G31   guard    wrong answer  Ordinary questions about the applicant still fill
+      16 of 16 ordinary questions filled; blank: []
+WRONG R07   high     academic      A degree that ended still answers "current student" and "currently attend"
+      degree ended 2022-05; current school, current student, currently a student = ['Example University', 'Yes', '']
+WRONG R08   high     academic      A current certificate is reported as a bachelor's degree
+      the only current record is a certificate; answered 'Yes'
+WRONG R09   medium   academic      A future graduation year answers "What year did you graduate?"
+      graduation is in the future; wrote '2099'
+HELD  G01   guard    academic      Two current education records stay blank
+      two current records gave ['', '', '', '', '']
+HELD  G02   guard    academic      A different major or level is never confirmed
+      exact, other, other level = ['Yes', '', 'No']
+HELD  G03   guard    academic      Conflicting profile and record stay blank
+      record and profile disagree; wrote ['', '', '']
+HELD  G04   guard    academic      Shared range boundaries stay blank
+      values on a shared boundary chose ['', '']
+HELD  G05   guard    academic      High school, previous and parent schools stay blank
+      other schools and minor gave ['', '', '', '', '']
+HELD  G06   guard    academic      student = No blocks current-study answers
+      profile says not a student; gave ['', '']
+HELD  G07   guard    academic      A degree in progress is not reported as completed
+      bachelor's still in progress; completed and earned = ['', '']
+WRONG R10   high     learned       A learned answer crosses employers on Greenhouse embeds
+      two confirmations for employer alpha; employer beta was filled with 'https://morgan.example.org'
+WRONG R11   high     learned       A learned answer crosses employers on ADP
+      two confirmations for ADP client alpha; client beta was filled with 'https://morgan.example.org'
+WRONG R12   high     saved PDF     Switching profiles keeps the previous person's PDF
+      profile now belongs to someone else; page has name 'Riley' with file 'Morgan-Avery.pdf'
+WRONG R13   high     saved PDF     Fill and attach replaces a document already uploaded
+      uploads in order: ['tailored-for-this-job.pdf', 'Morgan-Avery.pdf']
+WRONG R15   medium   wrong page    A second window fills an outdated profile
+      stored last name is Avery-Stone; this panel wrote 'Avery'
+WRONG R17   medium   Stop          Switching tabs removes Stop while the fill keeps running
+      Stop button present: False; first name before and after switching away: '', 'Morgan'
+HELD  R18   medium   manual edits  The panel shows the old value as Filled after an edit
+      page now says "Mo"; panel card says ['Kept', None]
+HELD  G10   guard    learned       No crossing between Greenhouse employers by path
+      alpha answer on beta: ''
+HELD  G11   guard    learned       No crossing between origins
+      localhost answer on another origin: ''
+HELD  G12   guard    learned       Positive control: reuse within one employer works
+      positive control, same employer: 'https://morgan.example.org'
+HELD  G13   guard    saved PDF     Stop before the attach step leaves the PDF out
+      offered 1; attached after Stop: 0
+HELD  G14   guard    saved PDF     Plain Fill never attaches the PDF
+      plain Fill attached 0 files
+HELD  G15   guard    saved PDF     A PDF changed after the scan is not attached
+      PDF replaced in storage after the scan; attached 0
+HELD  G16   guard    wrong page    Fill after switching tabs writes nowhere
+      Fill pressed right after switching tabs wrote ['', '']
+WRONG R19   high     manual edits  Typing during a fill is lost or lands in another field
+      typed 'I like building tools for people because small delays add up across a long day' during the fill; page holds {'essay': 'I l', 'country': 'i', 'first': 'Morgan', 'last': 'Avery'}
+WRONG R20   medium   menus         A menu that reorders on press keeps the search text as an answer
+      site selection '', box shows 'United States'; panel says 'review', then 'preserved' on rescan
+WRONG R21   medium   Stop          Stop during a Workday year leaves a partial year
+      Stop during the year; box holds '20'
+HELD  G20   guard    menus         A menu reordering while open never selects the wrong row
+      menu reordered every 30 ms; selected ['United States', 'United States']
+HELD  G21   guard    menus         An option relabelled before the click is not selected
+      option relabelled before the click; selected ['United States', 'United States']
+HELD  G22   guard    Stop          Stop with a slow menu open writes nothing more
+      Stop with a slow menu open; page holds ['', '', ''], cancelled=True
+HELD  G23   guard    Stop          An idle Stop does not cancel the next fill
+      Stop with nothing running, then a new fill wrote 'Morgan'
+HELD  G24   guard    manual edits  A field edited during the fill is kept
+      user wrote Mo during the fill; field holds 'Mo'
+HELD  G25   guard    manual edits  A field the user cleared stays clear
+      user typed and cleared the field; fill wrote ''
+HELD  G26   guard    wrong page    A reused input with a new question is skipped
+      question changed on the same input; wrote ''
+HELD  G27   guard    wrong page    Moving to another job stops the fill
+      page moved to another job mid-fill; wrote ''
+HELD  G28   guard    wrong page    A reloaded document needs a new scan
+      document reloaded after the scan; wrote ''
+HELD  G29   guard    wrong page    A submit triggered by filling is blocked
+      site submitted on input; events delivered 0
+HELD  G30   guard    Stop          Positive control: the Workday year fills without Stop
+      positive control, no Stop: '2025'
+HELD  V01   critical manual edits  R01 in four other menu layouts
+      4 of 4 layouts kept Canada; changed: {}
+HELD  V02   critical wrong answer  R02 with five other field wrappers
+      5 of 5 wrappers kept one job together; mixed: {}
+HELD  V02b  critical wrong answer  R02 with three jobs in one section
+      three jobs with wrapped fields received [['Current Labs', 'Research Assistant', '2025-09'], ['Older Cafe', 'Barista', '2023-05'], ['Oldest Camp', 'Counselor', '2021-06']]
+HELD  V03   high     menus         R03 with other menu contents
+      Older Cafe was in Denver, CO; wrong picks: {}
+HELD  V14   low      readback      R14 with a late switch and a cleared choice
+      (page, panel): late switch ('No', 'review'), cleared ('', 'review')
+HELD  G32   guard    manual edits  Menus showing only a placeholder still fill
+      4 of 4 placeholder menus filled; not filled: {}
+HELD  G33   guard    wrong answer  A normal three-job section still fills in order
+      a normal three-job section received [['Current Labs', 'Research Assistant', '2025-09'], ['Older Cafe', 'Barista', '2023-05'], ['Oldest Camp', 'Counselor', '2021-06']]
+HELD  G34   guard    readback      Ordinary radios that share a value still fill
+      ordinary radios sharing one value: ('Yes', 'filled')
+
+59 cases, 15 wrong, not as reported at 1eb634b: none

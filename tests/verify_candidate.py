@@ -7,7 +7,7 @@ import zipfile
 from datetime import datetime
 from pathlib import Path
 
-from run_candidate import ROOT, EXT, BROWSER_SUITES, inputs, sources, read, digest
+from run_candidate import ROOT, EXT, BROWSER_SUITES, inputs, sources, read, digest, replay
 
 VERSION='0.3.1'
 EVIDENCE=ROOT/'results/release_qa'/VERSION
@@ -58,7 +58,7 @@ def verify(folder=EVIDENCE,*,archived=True):
     assert lock['version']==VERSION and lock['sources']==expected and lock['tests']==inputs()
     assert datetime.fromisoformat(lock['finishedUTC'])>=datetime.fromisoformat(lock['startedUTC'])
     reports={}
-    for suite in BROWSER_SUITES+['profile','academic','academic_unit']:
+    for suite in BROWSER_SUITES+['profile','academic','academic_unit','review']:
         path=folder/(suite+'.json')
         assert lock['reports'][path.name]==digest(path),suite
         data=reports[suite]=read(path)
@@ -67,6 +67,12 @@ def verify(folder=EVIDENCE,*,archived=True):
         only_js=suite=='academic'
         assert data['offline'] is True and data['version']==VERSION
         assert data['sources']=={n:h for n,h in expected.items() if not only_js or n.endswith('.js')}
+        if suite=='review':
+            replay.history()
+            evaluated=replay.parse(data['transcript'])
+            assert all(data[k]==v for k,v in evaluated.items())
+            assert evaluated['cases']==evaluated['passed']==59
+            continue
         assert re.match(r'^\d+\.',data['chromium' if only_js else 'browser'])
     assert set(lock['reports'])=={name+'.json' for name in reports}
     assert {x.name for x in folder.iterdir()}=={'lock.json',*lock['reports']}
