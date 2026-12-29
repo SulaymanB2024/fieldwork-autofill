@@ -12,7 +12,8 @@ from browser import READY, NEXT, HOST, ROOT, HERE, digest, setup, load_fixture
 TOP=HOST+'/nav/top'
 CHILD=HOST+'/nav/child'
 CAPTURE="""()=>{
- const controls=()=>[...document.querySelectorAll('input,textarea,select')].map(e=>[e.id,e.value]);
+ const controls=()=>[...document.querySelectorAll('input,textarea,select,[role=radio]')]
+   .map(e=>[e.id,e.value,e.getAttribute('aria-checked'),e.getAttribute('aria-valuetext')]);
  const snapshot=JSON.stringify(controls());
  const events={writes:0,focus:[],settled:[]};
  const listener=e=>{events.writes++};
@@ -48,6 +49,8 @@ INSTRUMENT="""mode=>{
    if(mode==='wrong-id')return {...r,fields:[{...r.fields[0],id:'9999'}]};
    if(mode==='bad-status')return {...r,fields:[{...r.fields[0],status:'missing'}]};
    if(mode==='partial')return {...r,fields:r.fields.slice(0,1)};
+   if(mode==='no-envelope')return {fields:r.fields};
+   if(mode==='wrong-frame')return {...r,fields:r.fields.map(f=>({...f,frameId:99}))};
    return r;
  };
  if(mode==='missing-doc')delete fields.find(f=>f.label==='Project detail A 0').documentId;
@@ -89,14 +92,35 @@ CASES={
     'wrong-doc':('', 'A0','changed','A'),
     'interrupted':('A0 A1 A2','','stop','A'),
     'cancelled':('A0 A1 A2','','stop','A'),
+    'no-envelope':('A0 A1 A2','','changed','A'),
+    'wrong-frame':('A0 A1 A2','','changed','A'),
+    'new-form':('','','changed','A'),
+    'new-name':('','','changed','A'),
+    'late-redirect':('', 'A2','redirect','A'),
+    'late-owner':('', 'A0','changed','A'),
+    'cleared-automatic':('A0 A1 A2 B0 B1 B2','Aname','focused','A'),
+    'combo-query':('A0','A0','focused','A'),
+    'combo-chosen':('A0','A1','focused','A'),
+    'combo-open':('A0','A0','focused','A'),
+    'group-empty':('','A0','focused','A'),
+    'group-chosen':('','A1','focused','A'),
+    'group-invalid':('','A0','focused','A'),
 }
 
 
-def layout(tag):
+def layout(tag,name=''):
     parts=['<!doctype html><meta charset="utf-8"><form>']
     if tag=='A':
         parts.append('<label>First name<input id=name required></label>')
     for i in range(3):
+        if tag=='A' and i==0 and name.startswith('combo-'):
+            parts.append('<div><label for=q0>Project detail A 0</label><input role=combobox aria-expanded=false id=q0 required></div>')
+            continue
+        if tag=='A' and i==0 and name.startswith('group-'):
+            parts.append('<div role=radiogroup aria-label="Project detail A 0" aria-required=true>'
+                         '<div role=radio id=q0 tabindex=0 aria-checked=false onclick="this.setAttribute(\'aria-checked\',\'true\')">No</div>'
+                         '<div role=radio tabindex=-1 aria-checked=false>Yes</div></div>')
+            continue
         parts.append(f'<div><label for=q{i}>Project detail {tag} {i}</label><textarea id=q{i} required></textarea></div>')
     parts.append("""</form><script>
         window.submits=0;window.trustedInputs=0;
@@ -120,19 +144,21 @@ def good(name,trial):
                 or proof['trustedInputs']<expected):
             return False
     a,b=trial['frames']['A'],trial['frames']['B']
-    active=('A'+a['active'][1:] if a['active'].startswith('q') else
+    active=('Aname' if a['active']=='name' else 'A'+a['active'][1:] if a['active'].startswith('q') else
             'B'+b['active'][1:] if a['active']=='child' and b['active'].startswith('q') else '')
-    focus=[k+v[1:] for k in ('A','B') for v in trial['frames'][k]['focus']]
-    arrived=[k+v[1:] for k in ('A','B') for v in trial['frames'][k]['settled']]
-    if arrived!=([target] if target else []):
+    def stream(key):
+        return [k+(v[1:] if v.startswith('q') else v) for k in ('A','B') for v in trial['frames'][k][key]]
+    focus,arrived=stream('focus'),stream('settled')
+    expected=[target] if target else []
+    if arrived!= (['A0','A2'] if name=='late-redirect' else expected):
         return False
-    if active!=target or focus!=(['A0','A2'] if name=='redirect' else [target] if target else []):
+    if active!=target or focus!=(['A0','A2'] if status=='redirect' else expected):
         return False
     if trial['advanced']!=(status=='focused' and name!='wrap'):
         return False
     message=trial['text']
     if status=='focused':
-        return message=='Project detail '+target[0]+' '+target[1]
+        return message==('First name' if target=='Aname' else 'Project detail '+target[0]+' '+target[1])
     if status=='changed':
         return 'changed' in message.lower() and 'scan' in message.lower()
     return message.startswith({'empty':'No more empty','redirect':'Focus moved','stop':'Navigation stopped'}[status])
@@ -140,7 +166,7 @@ def good(name,trial):
 
 async def attempt(state,name):
     endpoint,app,ui,fixtures=state
-    fixtures.update({TOP:layout('A'),CHILD:layout('B')})
+    fixtures.update({TOP:layout('A',name),CHILD:layout('B')})
     await ui.goto('about:blank')
     await load_fixture(app,TOP)
     child=app.frame(url=CHILD)
@@ -169,6 +195,28 @@ async def attempt(state,name):
         await child.evaluate("()=>history.replaceState({},'',location.pathname+'#changed')")
     elif name=='redirect':
         await app.evaluate("()=>document.querySelector('#q0').onfocus=()=>document.querySelector('#q2').focus()")
+    elif name=='late-redirect':
+        await app.evaluate("()=>document.querySelector('#q0').onfocus=()=>setTimeout(()=>document.querySelector('#q2').focus(),0)")
+    elif name in ('new-form','late-owner'):
+        await app.evaluate("""late=>{
+          const next=document.createElement('form');next.id='next';document.body.appendChild(next);
+          const q=document.querySelector('#q0'),move=()=>q.setAttribute('form','next');
+          if(late)q.onfocus=()=>queueMicrotask(move);
+          else move();
+        }""",name=='late-owner')
+    elif name=='new-name':
+        await app.locator('#q0').evaluate("e=>e.name='other'")
+    elif name=='cleared-automatic':
+        await app.locator('#name').fill('')
+    elif name in ('combo-chosen','combo-open'):
+        await app.locator('#q0').evaluate("""(e,opened)=>{
+          e.setAttribute('aria-valuetext','No');e.setAttribute('aria-expanded',String(opened))
+        }""",name=='combo-open')
+    elif name in ('group-chosen','group-invalid'):
+        await app.locator('#q0').click()
+        assert await app.locator('#q0').get_attribute('aria-checked')=='true'
+        if name=='group-invalid':
+            await app.locator('[role=radiogroup]').evaluate("e=>e.setAttribute('aria-invalid','true')")
     await child.evaluate('()=>document.activeElement?.blur()')
     await app.evaluate('()=>document.activeElement?.blur()')
     for frame in frames.values():

@@ -268,7 +268,7 @@ async function inspect(){
 }
 async function guide(){
   if(guiding||busy||!data)return;
-  const list=data.fields.filter(manualRequired),base=data,session=epoch;
+  const list=data.fields.filter(f=>f.required),base=data,session=epoch;
   const start=list.findIndex(f=>rowKey(f)===guideAfter)+1;
   // Rotate before grouping. On wrap the same document can appear twice,
   // separated by another frame whose questions come first.
@@ -291,8 +291,11 @@ async function guide(){
       // Accept only a full answered run or an answered prefix followed by
       // precisely one confirmed focus, all in the requested document.
       const fields=result.fields;
-      if(result.errors?.length||!Array.isArray(fields)||!fields.length||fields.length>ids.length||
+      if(result.frames!==1||!Array.isArray(result.errors)||result.errors.length||
+         result.blockedSubmission!==false||result.interrupted!==false||result.cancelled!==false||
+         !Array.isArray(fields)||!fields.length||fields.length>ids.length||
          fields.some((r,i)=>r?.documentId!==documentId||r.id!==ids[i]||
+           !Number.isInteger(r.frameId)||r.frameId!==queue[first+i].frameId||
            r.status!=='answered'&&!(r.status==='focused'&&i===fields.length-1)))return notify(changed);
       if(fields.at(-1).status==='focused'){
         const f=queue[first+fields.length-1];

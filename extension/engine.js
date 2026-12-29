@@ -298,7 +298,11 @@ function signature(f,options){
   return JSON.stringify([doc,date,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,
     f.collection,f.row,f.recordGroup,(options||list(f)).map(o=>[o.label,o.value])]);
 }
-function viewKey(f){return JSON.stringify([f.semantic,f.label,f.group,f.section,f.kind,f.required])}
+function viewKey(f){
+  const e=f.e,form='form' in e?e.form:e.closest('form');
+  return JSON.stringify([f.semantic,f.label,f.group,f.section,f.kind,f.required,
+    e.name,attr(e,'role'),id(e.getRootNode()),form?id(form):null]);
+}
 let scopeUrl='',scopeId='';
 function scope(){
   if(scopeUrl!==location.href){scopeUrl=location.href;scopeId=FWLearn.site(scopeUrl)}
@@ -1041,29 +1045,56 @@ async function settle(token,until){
     if(remaining>0&&!token.cancelled)await pause(Math.ceil(remaining));
   }finally{observer.disconnect()}
 }
-// Read only the navigation state, once per contiguous document run. A trusted
-// edit affects where to stop, so the write-specific changed set is irrelevant.
-function focusPreview(o,token){
+// These checks are only for navigation. They cannot confer permission to write.
+function guideState(f){
+  const {e,kind}=f;
+  const valid=node=>node.validity?.valid!==false&&attr(node,'aria-invalid')!=='true';
+  if(attr(e,'role')==='radiogroup'&&!f.peers){
+    const choices=all(e,'[role=radio]').filter(x=>x.closest('[role=radiogroup]')===e&&visible(x)
+      &&!x.matches(':disabled,[aria-disabled=true]'));
+    const selected=choices.filter(x=>attr(x,'aria-checked')==='true');
+    return {answered:valid(e)&&selected.length===1&&valid(selected[0]),
+      target:choices.find(x=>x.tabIndex===0)||choices[0]||e};
+  }
+  const value=clean(read(f));
+  let answered=!!value&&(f.peers||[e]).every(valid);
+  if(answered&&kind==='combo'&&e.matches('input,textarea')&&!FWWorkday.handles(f)){
+    // An uncommitted search filter can be nonempty and natively valid.
+    // A previous write is evidence only until the user edits it.
+    const proof=verifiedWrites.get(e);
+    answered=attr(e,'aria-expanded')!=='true'&&!!(selectedText(e)||
+      !changed.has(e)&&proof&&proof.after===read(f)&&proof.signature===signature(f));
+  }
+  if(answered&&e.form?.querySelector('input[name=selectedLocation]')?.value===''&&
+     (f.key==='location'||FWGeo.handles(f)))answered=false;
+  return {answered,target:kind==='file'?fileOwner(e)?.trigger||e:e};
+}
+// Inspect once per contiguous document run. A student can have cleared a
+// previously preserved answer between the last scan and this interaction.
+async function focusPreview(o,token){
   const ids=o.ids??[o.id],fields=[];
   const changedMessage='The question changed. Scan the page again.';
   if(!Array.isArray(ids)||!ids.length||ids[0]!==o.id||ids.length>signatures.size||
      new Set(ids).size!==ids.length||ids.length>1&&!o.skipAnswered)throw Error(changedMessage);
+  if(document.hidden)return {fields:[],cancelled:true};
   const live=new Map(tree().map(f=>[f.id,f]));
   for(const key of ids){
     if(token.cancelled)return {fields:[],cancelled:true};
     const f=live.get(key),prior=signatures.get(key);
     if(!f||!f.e.isConnected||prior?.url!==location.href||token.url!==location.href||
        prior.view!==viewKey(f))throw Error(changedMessage);
-    if(o.skipAnswered&&clean(read(f))&&(f.peers||[f.e]).every(e=>
-       e.validity?.valid!==false&&attr(e,'aria-invalid')!=='true')){
+    const {answered,target}=guideState(f);
+    if(o.skipAnswered&&answered){
       fields.push({id:key,status:'answered'});
       continue;
     }
-    const target=f.kind==='file'?fileOwner(f.e)?.trigger||f.e:f.e;
     target.scrollIntoView({behavior:'instant',block:'center'});
-    if(token.cancelled)return {fields:[],cancelled:true};
+    if(token.cancelled||document.hidden)return {fields:[],cancelled:true};
     target.focus({preventScroll:true});
-    if(token.cancelled)return {fields:[],cancelled:true};
+    // Keep the operation guard through the next task so that a page callback
+    // can redirect or replace the target before a success is reported.
+    await pause(0);
+    if(token.cancelled||document.hidden)return {fields:[],cancelled:true};
     if(!target.isConnected||!f.e.isConnected||token.url!==location.href||
        viewKey(describe(f.e,f.peers))!==prior.view)throw Error(changedMessage);
     if(target.getRootNode().activeElement!==target)throw Error('Focus moved. Check the active field.');
@@ -1086,7 +1117,7 @@ async function drive(p,o={}){
   const timing={discoveryMs:0,writeMs:0,geoMs:0,readbackMs:0,passes:0};
   const batch=[],out=new Map(),attempted=new Set(),written=new Map();
   try{
-    if(mode==='focus')return focusPreview(o,token);
+    if(mode==='focus')return await focusPreview(o,token);
     const bound=signatures.get(o.id);
     const first=snapshot(p,o.memory,o.localSuggestions);timing.discoveryMs=Math.round(performance.now()-token.started);
     const excluded=new Set();

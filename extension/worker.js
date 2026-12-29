@@ -28,6 +28,7 @@ async function fieldworkRun(tabId, profile = {}, opts = {}) {
   }
   try {
     const tab = await chrome.tabs.get(tabId);
+    if(mode==='focus'&&tab.active===false)return stopped();
     if (!tab.url || !/^https?:/.test(tab.url)) throw Error('Click the Fieldwork toolbar icon while viewing a job application to give access.');
     if (opts.targetURL && tab.url !== opts.targetURL) throw Error('The page changed. Scan again.');
     if(mode!=='cancel'&&operation.cancelled)return stopped();
