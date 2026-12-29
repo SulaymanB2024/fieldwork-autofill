@@ -83,7 +83,11 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
     ['tel','email'].includes(kind)||['tel','email','given-name','family-name'].includes(autocomplete);
   if(contact&&(history||/\b(company|employer|organization|organisation|business|office|department|workplace)\b/.test(q)))
     return differentOwner('Check the employer contact on this record');
-  if(q!=='school email'&&/^(your |current )?(school|university|college|student|academic|edu) (e ?mail|email address)( address)?$/.test(q)&&!/\b(reference|manager|emergency|supervisor)\b/.test(g+' '+s))return result('schoolEmail');
+  if(/\bif (?:you )?(?:answered|selected|responded|chose|said|indicated|marked)\b|\b(?:in the previous question|answer above|response above)\b/.test(q))
+    return skip('Check the earlier answer before filling');
+  if(q!=='school email'&&/^(?:(?:(?:please )?(?:provide|enter|list)|what is) )?(?:your )?(?:current )?(?:school|university|college|student|academic|edu) e ?mail(?: address)?$/.test(q)&&
+     !/\b(reference|manager|emergency|supervisor|recruiter|department|employer|parent|guardian|staff|admissions|family|spouse|friend|alternate|secondary|counselor)\b/.test(g+' '+s+' '+h))
+    return result('schoolEmail');
   if(/\b(previous employer|employers)\b/.test(q))return skip('Check the requested employer');
   if(/\b(refer\w*|referr\w*|recommend\w*|recruiter|supervisor|emergency|parent|guardian|manager|colleague|friend|family(?! name)|relative|partner|other person|contact person|employee who|hiring team|mentor|counselor|recommender|company email|work email|business email|school email|alternate|alternative|secondary|backup|additional email|email 2|other email|preferred contact method|email domain|email opt|notification|receive|sms|whatsapp)\b/.test(safety+' '+s+' '+h)) return skip('Different person or purpose');
   if(kind!=="select"&&!/how you heard|how did you hear/.test(q)&&/\b(why|what interests|tell us|describe|explain|motivation|cover letter|writing sample|essay|in your own words|personal statement|introduce yourself|what excites|additional information|anything else|elaborate|give an example|share an example)\b/.test(q)&&!/(what is your|tell us your) (full name|email|phone)/.test(q))return result('essay','essay');
