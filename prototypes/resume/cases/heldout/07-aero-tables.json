@@ -1,0 +1,57 @@
+{
+  "note": "bordered tables with header rows, same school twice, student org table excluded",
+  "education": [
+    {
+      "school": "University of Colorado Boulder",
+      "degree": "M.S.",
+      "major": "Aerospace Engineering Sciences",
+      "startDate": "2026-08",
+      "endDate": "2028-05",
+      "gpa": "4.00",
+      "gpaScale": "4.00"
+    },
+    {
+      "school": "University of Colorado Boulder",
+      "degree": "B.S.",
+      "major": "Aerospace Engineering",
+      "startDate": "2022-08",
+      "endDate": "2026-05",
+      "gpa": "3.77",
+      "gpaScale": "4.00"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Laboratory for Atmospheric and Space Physics",
+      "jobTitle": "Graduate Research Assistant",
+      "location": "Boulder, CO",
+      "startDate": "2026-08",
+      "endDate": "",
+      "current": true
+    },
+    {
+      "company": "CU Experimental Aerodynamics Lab",
+      "jobTitle": "Undergraduate Researcher",
+      "location": "Boulder, CO",
+      "startDate": "2024-01",
+      "endDate": "2025-05",
+      "current": false
+    },
+    {
+      "company": "Meridian Orbital",
+      "jobTitle": "Propulsion Test Intern",
+      "location": "Littleton, CO",
+      "startDate": "2026-05",
+      "endDate": "2026-08",
+      "current": false
+    },
+    {
+      "company": "Kestrel Aerostructures",
+      "jobTitle": "Stress Analysis Intern",
+      "location": "Wichita, KS",
+      "startDate": "2025-05",
+      "endDate": "2025-08",
+      "current": false
+    }
+  ]
+}
