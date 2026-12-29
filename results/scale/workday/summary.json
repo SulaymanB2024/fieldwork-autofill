@@ -1,0 +1,408 @@
+{
+ "version": "0.2.4",
+ "draw": 60,
+ "access": {
+  "login_required": 57,
+  "guest_form": 1,
+  "posting_unavailable": 1,
+  "possible_guest_form": 1
+ },
+ "accessRetries": 3,
+ "guestAttempts": 1,
+ "firstStepsObserved": 1,
+ "eligibleFirstScreenFields": 8,
+ "correct": 7,
+ "completeKnown": 0,
+ "unexpected": 1,
+ "medianWorkerMs": 1110,
+ "advanced": 0,
+ "submitted": 0,
+ "finalReviewRate": null,
+ "pages": [
+  {
+   "page_id": "SW001",
+   "employer": "Central Hudson",
+   "url": "https://cenhud.wd5.myworkdayjobs.com/cenhud/job/Poughkeepsie/Data-Analytics-Intern_R2141",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW002",
+   "employer": "TJX",
+   "url": "https://tjx.wd1.myworkdayjobs.com/tjx_external/job/Watford-HER-WD17-1TX/IT-Engineer-Placement_REQ156551",
+   "status": "guest_form"
+  },
+  {
+   "page_id": "SW003",
+   "employer": "Lennar",
+   "url": "https://lennar.wd1.myworkdayjobs.com/Early_Careers/job/Miami-FL-Job-Posting-Location/Intern---Data-Engineering_R26_0000004248",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW004",
+   "employer": "BlackRock",
+   "url": "https://blackrock.wd1.myworkdayjobs.com/en-US/BlackRock_Professional/job/New-York-NY/XMLNAME-2027-Quantitative-Masters-Internship-Program---Investments---Global-Capital-Markets---New-York_R266468",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW005",
+   "employer": "Saab",
+   "url": "https://saabusa.wd1.myworkdayjobs.com/saab_careers/job/East-Syracuse-NY-Collamer/Systems-Engineering-Co-Op--Spring---Summer-2027-_R-03230-1",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW006",
+   "employer": "Toyota",
+   "url": "https://toyota.wd503.myworkdayjobs.com/TMNA_College/job/Plano-Texas/Toyota-Financial-Services-2027-Internship-Opportunities---Internal-Referral_10334324",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW007",
+   "employer": "Booz Allen",
+   "url": "https://bah.wd1.myworkdayjobs.com/bah_jobs/job/McLean-VA/University--2027-Summer-Games-Software-Developer-Intern---McLean--VA_R0255033",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW008",
+   "employer": "Marsh",
+   "url": "https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/New-York---1166/Summer-Intern--Master-s-Finance-Innovation---Technology--FIT---New-York--2027_R_369586",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW009",
+   "employer": "Willis Re",
+   "url": "https://willisre.wd107.myworkdayjobs.com/careers/job/Atlanta-US/Intern---Catastrophe-Analytics---Advisory_JR309",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW010",
+   "employer": "American Family Insurance Group",
+   "url": "https://amfam.wd1.myworkdayjobs.com/AmFamGroupInternCareers/job/WI-Madison/Enterprise-Data-Intern_R39527-1",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW011",
+   "employer": "Ancestry",
+   "url": "https://ancestry.wd501.myworkdayjobs.com/Careers/job/Remote/AI-Discovery-Co-Op---Agentic-Personalization_R003511",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW012",
+   "employer": "Altera",
+   "url": "https://altera.wd1.myworkdayjobs.com/altera/job/Marlow-Buckinghamshire-United-Kingdom/Internship---FPGA-Software-Design-Engineer_R02749",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW013",
+   "employer": "Greystar Worldwide",
+   "url": "https://greystar.wd1.myworkdayjobs.com/Campus/job/Remote-Texas-Remote-Texas-TX/Analytics-Engineering-Intern_R0201258",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW014",
+   "employer": "Axos Bank",
+   "url": "https://axos.wd5.myworkdayjobs.com/Axos/job/Edison-NJ/Product-Intern_JR5663",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW015",
+   "employer": "Biogen",
+   "url": "https://biibhr.wd3.myworkdayjobs.com/external/job/Remote-USA/Intern--Real-World-Data-Analytics_REQ24750",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW016",
+   "employer": "Rockwell Automation",
+   "url": "https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation/job/Mayfield-Heights-Ohio-United-States/Co-op--Hardware-Development-Engineer--June---Dec-2027-_R26-6891-1",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW017",
+   "employer": "Keyera",
+   "url": "https://keyera.wd10.myworkdayjobs.com/Keyera_Careers/job/Calgary-Suncor-Building/Leak-Detection-Co-op_JR3018",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW018",
+   "employer": "University of Miami",
+   "url": "https://umiami.wd1.myworkdayjobs.com/UMCareerStaff/job/Miami-FL/Data-Science---AI-Intern_R100102549",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW019",
+   "employer": "Carrier Global",
+   "url": "https://carrier.wd5.myworkdayjobs.com/jobs/job/CAI19-UTEC-Huntington-111-East-Wayne-Street-Fort-Wayne-IN-46802-USA/Lab-Assistant-Engineering---Co-Op_30220677",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW020",
+   "employer": "Trinzic",
+   "url": "https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/Defense---Intel--D-I----Computer-Science-Internship_R3001231-1",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW021",
+   "employer": "Ryan",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Burlington/Summer-2027-Intern--Application-Development_R0020810-1",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW022",
+   "employer": "M&T Bank",
+   "url": "https://mtb.wd5.myworkdayjobs.com/Campus/job/Buffalo-NY/Technology-Intern---Summer-2027_R92627",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW023",
+   "employer": "Simons Foundation",
+   "url": "https://simonsfoundation.wd1.myworkdayjobs.com/en-US/simonsfoundationcareers/job/162-Fifth-Avenue-New-York-NY/Software-Engineer-Intern_R0002210",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW024",
+   "employer": "Creative Artists Agency",
+   "url": "https://caa.wd1.myworkdayjobs.com/en-US/Careers/job/Denver-CO/CAA-ICON-Data-Analytics-Intern---Summer-2027--Denver--CO-_JR9391",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW025",
+   "employer": "Oregon State University",
+   "url": "https://oregonstate.wd501.myworkdayjobs.com/OSU_Careers_Site/job/Corvallis-Main-Campus/EECS-Graduate-Student-Web-Developer_JR0002215",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW026",
+   "employer": "The Federal Reserve System",
+   "url": "https://rb.wd5.myworkdayjobs.com/en-US/FRS/job/Chicago-IL/Summer-2027-Intern-Data-Science-and-Business-Analytics_R-0000033609",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW027",
+   "employer": "Veradigm",
+   "url": "https://veradigm.wd12.myworkdayjobs.com/VR/job/Raleigh-NC/Product-Management-Intern---Payerpath_JR11252",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW028",
+   "employer": "Arizona State University",
+   "url": "https://asuep.wd5.myworkdayjobs.com/ASUEP/job/Scottsdale-AZ/Student-Assistant---Data-Science_R1568",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW029",
+   "employer": "Firefly Aerospace",
+   "url": "https://fireflyspace.wd115.myworkdayjobs.com/firefly/job/Cedar-Park-TX/Internship---Software-Engineering---Summer-2027_JR100491",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW030",
+   "employer": "ROCKWOOL Group",
+   "url": "https://rockwoolgroup.wd3.myworkdayjobs.com/ROCKWOOL/job/Chicago-Illinois/Associate-Product-Management-Intern_R0036805-2",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW031",
+   "employer": "HNTB",
+   "url": "https://hntb.wd5.myworkdayjobs.com/hntb_careers/job/Tampa-FL/GIS-Intern_R-32235-1",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW032",
+   "employer": "Nexstar",
+   "url": "https://nexstar.wd5.myworkdayjobs.com/nexstar/job/FL-Tampa/Unpaid-Programming-Intern_REQ-43464",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW033",
+   "employer": "Postman",
+   "url": "https://postman.wd108.myworkdayjobs.com/careers/job/San-Francisco-CA-US/AI-Engineer--Intern_JR1000055",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW034",
+   "employer": "GE Vernova",
+   "url": "https://gevernova.wd5.myworkdayjobs.com/vernova_externalsite/job/Bellevue/GE-Vernova---Project-Engineer-Intern---Summer-2027_R5050023-2",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW035",
+   "employer": "Arch Capital Group",
+   "url": "https://archgroup.wd1.myworkdayjobs.com/careers/job/Farmington-CT-United-States-of-America/Data-and-Analytics-Intern_R26_845",
+   "status": "posting_unavailable"
+  },
+  {
+   "page_id": "SW036",
+   "employer": "Schnucks",
+   "url": "https://schnucks.wd5.myworkdayjobs.com/SchnucksCareers/job/Schnucks-Store-Support-Center-Corporate-Office/XMLNAME-2027-Data-Science---Generative-AI-Internship_R-0043971",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW037",
+   "employer": "The Clearing House",
+   "url": "https://theclearinghouse.wd108.myworkdayjobs.com/TheClearingHouse/job/North-Carolina---Winston-Salem-Office/Intern--RTP-Tech_JR100259",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW038",
+   "employer": "Oshkosh",
+   "url": "https://oshkoshcorporation.wd5.myworkdayjobs.com/Oshkosh/job/Hagerstown-Maryland-United-States/Supply-Chain-Intern---Data-Analytics---AI_R49953-1",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW039",
+   "employer": "Vizient",
+   "url": "https://vizient.wd1.myworkdayjobs.com/Vizient_Careers/job/Irving-TX-75062-Vizient-Corporate-HQ/XMLNAME-2027-Summer-Internship---Revenue-Intelligence_36048R-1",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW040",
+   "employer": "Genentech",
+   "url": "https://roche.wd3.myworkdayjobs.com/ROG-A2O-GENE/job/South-San-Francisco/XMLNAME-2027-Summer-Intern---Data-and-Digital-Catalysts_202612-132043",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW041",
+   "employer": "Bio-Techne",
+   "url": "https://biotechne.wd5.myworkdayjobs.com/en-US/Biotechne/job/San-Jose-CA/Hardware-Engineering-Intern_JR101533",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW042",
+   "employer": "KLA Corporation",
+   "url": "https://kla.wd1.myworkdayjobs.com/UR/job/Ann-Arbor-MI/Applications-Engineering-Intern_2642296",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW043",
+   "employer": "Bank of Montreal",
+   "url": "https://bmo.wd3.myworkdayjobs.com/Campus/job/Toronto-ON-CAN/Junior-Mainframe-Developer--Summer-2027--Co-op-Internship----4-Months_R260031620-2",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW044",
+   "employer": "Trellix",
+   "url": "https://trellix.wd1.myworkdayjobs.com/en-US/EnterpriseCareers/job/England-Aylesbury/Undergraduate-Intern---Technical_JR0038191",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW045",
+   "employer": "Constellation Brands",
+   "url": "https://cbrands.wd5.myworkdayjobs.com/en-US/CBI_External_Careers/job/Rochester-New-York/Intern--Sales-Enablement-Product-Management_R-41858",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW046",
+   "employer": "Cohesity",
+   "url": "https://cohesity.wd5.myworkdayjobs.com/Cohesity_Careers/job/Santa-Clara-CA---USA-Office/Software-Engineering-Intern--Summer-2027-_R04791-2",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW047",
+   "employer": "LexisNexis Risk Solutions",
+   "url": "https://relx.wd3.myworkdayjobs.com/en-US/RiskSolutions/job/London-Wall/Intern_R119888",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW048",
+   "employer": "7-Eleven",
+   "url": "https://my7elevenhr.wd12.myworkdayjobs.com/Careers/job/SSC-Irving-TX/Robotics-Engineering-Intern_R26_5977",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW049",
+   "employer": "University Corporation for Atmospheric Research",
+   "url": "https://ucar.wd5.myworkdayjobs.com/UCAR_Careers/job/Boulder-CO/XMLNAME-2027-EOL-Summer-Undergraduate-Program-for-Engineering-Research--SUPER--Internship---Benchmark--Application-Programming-Interface--API--for-weather-radar-products_REQ-2026-256-2",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW050",
+   "employer": "Corpay",
+   "url": "https://corpay.wd103.myworkdayjobs.com/en-US/ext_001/job/Vancouver---Parking/Software-Developer--Co-op-_R05866",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW051",
+   "employer": "Life Time",
+   "url": "https://lifetime.wd1.myworkdayjobs.com/lifetime/job/Corporate-Office/AI-Software-Engineer---Internship_R-178181",
+   "status": "possible_guest_form"
+  },
+  {
+   "page_id": "SW052",
+   "employer": "General Motors",
+   "url": "https://generalmotors.wd5.myworkdayjobs.com/en-CA/Careers_GM/job/Sunnyvale-California-United-States-of-America/XMLNAME-2027-Intern---Product-Management--Vehicle-Autonomy--MS-or-MBA-_JR-202622449",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW053",
+   "employer": "PIMCO",
+   "url": "https://pimco.wd1.myworkdayjobs.com/pimco-careers/job/Newport-Beach-CA-USA/XMLNAME-2027-Summer-Intern---PhD-Quant-Research-Analyst--Client-Solutions---Analytics--US_R106815",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW054",
+   "employer": "SWBC",
+   "url": "https://swbc.wd1.myworkdayjobs.com/swbccareers/job/San-Antonio-TX/Software-Engineering-Intern_R0015482-2",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW055",
+   "employer": "KION Group",
+   "url": "https://kiongroup.wd3.myworkdayjobs.com/en-US/KION_SCS/job/Grand-Rapids-MI-United-States/Quality-Intern_JR-0099334",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW056",
+   "employer": "Entegris",
+   "url": "https://entegris.wd1.myworkdayjobs.com/entegriscareers/job/Chaska-MN/Associate-Product-Manager-Intern_REQ-15844",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW057",
+   "employer": "TransUnion",
+   "url": "https://transunion.wd5.myworkdayjobs.com/en-US/TransUnion/job/Chicago-Illinois/Data-Science---Analytics-Internship---Summer-2027_19043450",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW058",
+   "employer": "Cigna Group",
+   "url": "https://cigna.wd5.myworkdayjobs.com/cignacareers/job/United-States-Work-at-Home/Managed-Care-Resident---Evernorth---Remote-Hybrid--Product-Strategy---Development-_26015016",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW059",
+   "employer": "Federal Home Loan Bank of Dallas",
+   "url": "https://fhlb.wd1.myworkdayjobs.com/FHLB_Careers/job/Irving-TX/Accounting-Tech-Solutions-Intern_REQ-444",
+   "status": "login_required"
+  },
+  {
+   "page_id": "SW060",
+   "employer": "Dow Chemical Company",
+   "url": "https://dow.wd1.myworkdayjobs.com/ExternalCareers/job/Midland-MI-USA/Local-College-Co-op--Infrastructure-Mapping---Data-Quality--Michigan-Operations-_R2069169",
+   "status": "login_required"
+  }
+ ],
+ "firstSteps": [
+  {
+   "page_id": "SW002",
+   "status": "ran",
+   "score": {
+    "expected": 8,
+    "correct": 7,
+    "byField": {
+     "firstName": "correct",
+     "lastName": "correct",
+     "address": "correct",
+     "city": "missing",
+     "state": "correct",
+     "postalCode": "correct",
+     "email": "correct",
+     "phone": "correct"
+    },
+    "unplannedChanges": [
+     "city or town"
+    ],
+    "wholeFormComplete": false
+   },
+   "workerMs": 1110
+  }
+ ]
+}
