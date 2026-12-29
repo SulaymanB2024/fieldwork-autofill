@@ -9,7 +9,16 @@ async function fieldworkRun(tabId, profile = {}, opts = {}) {
   const mode = opts.mode || 'scan';
   if (!Number.isInteger(tabId)) throw Error('Choose a web page first.');
   if (running.has(tabId) && mode !== 'cancel') throw Error('This tab is busy. Wait or cancel the current fill.');
-  const operation=mode==='cancel'?running.get(tabId):{id:++sequence,url:opts.targetURL};
+  if(mode==='focus'){
+    if(!opts.documentId||!opts.id)throw Error('This question changed. Scan again.');
+    const {id,ids,documentId,targetURL,guideToken,skipAnswered}=opts;
+    opts={mode,id,ids,documentId,targetURL,guideToken,skipAnswered};
+    profile={};
+  }
+  const operation=mode==='cancel'?running.get(tabId):{id:++sequence,url:opts.targetURL,guideToken:opts.guideToken};
+  // A delayed cancel between two document runs has no matching command.
+  // It cannot cancel a later fill or install modules in unrelated frames.
+  if(mode==='cancel'&&(!operation||opts.guideToken&&opts.guideToken!==operation.guideToken))return stopped();
   if(mode!=='cancel')running.set(tabId,operation);
   else if(operation){
     if(opts.targetURL&&operation.url&&opts.targetURL!==operation.url)throw Error('The page changed. Scan again.');
@@ -43,6 +52,7 @@ async function fieldworkRun(tabId, profile = {}, opts = {}) {
     const results = await Promise.all(frames.map(async frame=>{
       if (opts.documentId && opts.documentId !== frame.documentId) return null;
       const options = {...opts};
+      delete options.guideToken;
       if(operation)options.operation=operation.id;
       if(opts.preview) options.preview=opts.preview.filter(x=>x.documentId===frame.documentId).map(x=>x.id);
       if(options.preview && !options.preview.length) return null;
@@ -66,6 +76,7 @@ async function fieldworkRun(tabId, profile = {}, opts = {}) {
       }
     }));
     const ok=results.filter(Boolean);
+    if(mode==='focus'&&operation.cancelled)return stopped();
     if(!ok.length) throw Error('This document has changed. Scan it again.');
     if(ok.every(f=>f.error)) throw Error(ok[0].error);
     return {

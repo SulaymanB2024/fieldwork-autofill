@@ -11,7 +11,7 @@ from run_candidate import ROOT, EXT, BROWSER_SUITES, inputs, sources, read, dige
 import calendar_cases
 import chronology
 
-VERSION='0.3.1'
+VERSION='0.3.2'
 EVIDENCE=ROOT/'results/release_qa'/VERSION
 ZIP=ROOT/'versions'/(VERSION+'.zip')
 
@@ -31,16 +31,22 @@ def unique(items,n):
 
 def previous():
     """The reviewed package is a historical benchmark, even after replacing the active sources."""
-    old=ROOT/'versions/0.3.0.zip'
-    folder=ROOT/'results/release_qa/0.3.0'
-    assert digest(old)=='2f057852bcf5bf07c14b70968ef00ffa208810e90ab16874863fce87562908bc'
-    assert digest(folder/'lock.json')=='2fd72ecef4141f023f29bbae7d077d9683e2da13155fedee834b11d30e3dd14f'
-    lock=read(folder/'lock.json')
-    assert lock['version']=='0.3.0' and lock['sources']==release_files(old)
-    assert len(lock['reports'])==8
-    assert {f.name for f in folder.iterdir()}=={'lock.json',*lock['reports']}
-    for name,h in lock['reports'].items():
-        assert digest(folder/name)==h
+    archives={
+        '0.3.0':('2f057852bcf5bf07c14b70968ef00ffa208810e90ab16874863fce87562908bc',
+                 '2fd72ecef4141f023f29bbae7d077d9683e2da13155fedee834b11d30e3dd14f',8),
+        '0.3.1':('77010dc82e1e849b7ae1cdde1cfcb92a8b87c666a4d57f9160b05ba703c1d8b7',
+                 '2e408de9cb8f5cf180cfac67612b481649dac22bfb9156542417d87bb8df2828',14),
+    }
+    for version,(archive,proof,n) in archives.items():
+        old=ROOT/'versions'/(version+'.zip')
+        folder=ROOT/'results/release_qa'/version
+        assert digest(old)==archive and digest(folder/'lock.json')==proof
+        lock=read(folder/'lock.json')
+        assert lock['version']==version and lock['sources']==release_files(old)
+        assert len(lock['reports'])==n
+        assert {f.name for f in folder.iterdir()}=={'lock.json',*lock['reports']}
+        for name,h in lock['reports'].items():
+            assert digest(folder/name)==h
 
 
 def verify(folder=EVIDENCE,*,archived=True):

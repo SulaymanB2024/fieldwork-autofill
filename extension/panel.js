@@ -100,7 +100,7 @@ function collect(){
   return p;
 }
 function navigate(to){
-  if(busy)return;
+  if(busy||guiding)return;
   route=to;for(const id of ['app','profile','manage'])$('#'+id).hidden=id!==to;
   $('#fillTab').setAttribute('aria-pressed',to==='app');$('#profileTab').setAttribute('aria-pressed',to==='profile');
   if(to==='profile'){
@@ -152,7 +152,7 @@ async function saveProfile(){
 const statuses={ready:'Ready',filled:'Filled',suggested:'Confirm first',essay:'Writing',preserved:'Kept',review:'Review',file:'Attachment',undone:'Undone'};
 const pending=f=>['suggested','review','file'].includes(f.status);
 const manualRequired=f=>f.required&&(pending(f)||f.status==='essay');
-let guideAfter='',guiding=false;
+let guideAfter='',guiding=false,guideToken='';
 const rowKey=f=>f.documentId+'/'+f.id;
 function fieldCard(f,i,proposal=null){
   const saved=f.source==='saved',family=f.policy==='suggest';
@@ -245,7 +245,7 @@ async function current(){return (await chrome.tabs.query({active:true,currentWin
 async function send(options,withProfile=true){
   if(!tab?.id)throw Error('Choose an application tab first.');
   const bound=tab,requestEpoch=epoch;
-  const expected=snapshot(profile);
+  const expected=withProfile?snapshot(profile):null;
   const [target,saved]=await Promise.all([current(),withProfile?
     chrome.storage.local.get(['profile','memory','localSuggestions']):null]);
   if(tab!==bound||requestEpoch!==epoch||bound.id!==target?.id||bound.url!==target?.url)throw Error('Tab changed. Scan again.');
@@ -259,7 +259,7 @@ async function send(options,withProfile=true){
   return r;
 }
 async function inspect(){
-  if(busy||!Object.keys(profile).length)return;
+  if(busy||guiding||!Object.keys(profile).length)return;
   guideAfter='';
   const run=++epoch;busy=true;data=null;problem='';lastAction='scan';filter='all';
   try{tab=await current();render();const r=await send({mode:'scan'});if(epoch===run)data=r}
@@ -270,21 +270,41 @@ async function guide(){
   if(guiding||busy||!data)return;
   const list=data.fields.filter(manualRequired),base=data,session=epoch;
   const start=list.findIndex(f=>rowKey(f)===guideAfter)+1;
-  guiding=true;
+  // Rotate before grouping. On wrap the same document can appear twice,
+  // separated by another frame whose questions come first.
+  const queue=list.slice(start).concat(list.slice(0,start));
+  const changed='The question changed. Scan the page again.';
+  if(queue.some(f=>!f.id||!f.documentId)||new Set(queue.map(rowKey)).size!==queue.length)return notify(changed);
+  const stale=()=>session!==epoch||data!==base||route!=='app';
+  guideToken=crypto.randomUUID();guiding=true;
   try{
-    for(let n=0;n<list.length;n++){
-      if(session!==epoch||data!==base||route!=='app')return;
-      const f=list[(start+n)%list.length];
-      const result=await send({mode:'focus',skipAnswered:true,documentId:f.documentId,id:f.id},false);
-      if(session!==epoch||data!==base||route!=='app')return;
+    for(let n=0;n<queue.length;){
+      if(stale())return;
+      const {documentId,id}=queue[n];
+      const first=n;
+      while(n<queue.length&&queue[n].documentId===documentId)n++;
+      const ids=queue.slice(first,n).map(f=>f.id);
+      const result=await send({mode:'focus',skipAnswered:true,documentId,id,ids,guideToken},false);
+      if(stale())return;
       if(result.blockedSubmission)return notify('A submit event was blocked. Check the page.');
-      if(result.fields[0]?.status==='focused'){
+      if(result.interrupted||result.cancelled)return notify('Navigation stopped. Check the active field.');
+      // Accept only a full answered run or an answered prefix followed by
+      // precisely one confirmed focus, all in the requested document.
+      const fields=result.fields;
+      if(result.errors?.length||!Array.isArray(fields)||!fields.length||fields.length>ids.length||
+         fields.some((r,i)=>r?.documentId!==documentId||r.id!==ids[i]||
+           r.status!=='answered'&&!(r.status==='focused'&&i===fields.length-1)))return notify(changed);
+      if(fields.at(-1).status==='focused'){
+        const f=queue[first+fields.length-1];
         guideAfter=rowKey(f);
         return notify(f.label,2700);
       }
+      if(fields.length!==ids.length)return notify(changed);
     }
     notify('No more empty required fields found in this scan. Check the page for new questions.');
-  }finally{guiding=false}
+  }catch(error){
+    if(!stale())throw error;
+  }finally{guiding=false;guideToken=''}
 }
 async function operate(mode,f=null,card=null,decision=''){
   if(busy)return;
@@ -516,9 +536,11 @@ $('#json').onchange=handle(async()=>{
   editor(obj);showResume();dirty=true;notify('Imported into the editor. Review, then save.');
 });
 function stopPreviousTab(){
-  if(!busy||!tab?.id)return;
+  if((!busy&&!guiding)||!tab?.id)return;
   stopEpoch=epoch;
-  chrome.runtime.sendMessage({op:'run',tabId:tab.id,profile:{},options:{mode:'cancel',targetURL:tab.url}}).catch(()=>{});
+  const options={mode:'cancel',targetURL:tab.url};
+  if(guiding)options.guideToken=guideToken;
+  chrome.runtime.sendMessage({op:'run',tabId:tab.id,profile:{},options}).catch(()=>{});
 }
 async function tabChange(){
   stopPreviousTab();

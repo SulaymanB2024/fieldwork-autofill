@@ -1041,6 +1041,37 @@ async function settle(token,until){
     if(remaining>0&&!token.cancelled)await pause(Math.ceil(remaining));
   }finally{observer.disconnect()}
 }
+// Read only the navigation state, once per contiguous document run. A trusted
+// edit affects where to stop, so the write-specific changed set is irrelevant.
+function focusPreview(o,token){
+  const ids=o.ids??[o.id],fields=[];
+  const changedMessage='The question changed. Scan the page again.';
+  if(!Array.isArray(ids)||!ids.length||ids[0]!==o.id||ids.length>signatures.size||
+     new Set(ids).size!==ids.length||ids.length>1&&!o.skipAnswered)throw Error(changedMessage);
+  const live=new Map(tree().map(f=>[f.id,f]));
+  for(const key of ids){
+    if(token.cancelled)return {fields:[],cancelled:true};
+    const f=live.get(key),prior=signatures.get(key);
+    if(!f||!f.e.isConnected||prior?.url!==location.href||token.url!==location.href||
+       prior.view!==viewKey(f))throw Error(changedMessage);
+    if(o.skipAnswered&&clean(read(f))&&(f.peers||[f.e]).every(e=>
+       e.validity?.valid!==false&&attr(e,'aria-invalid')!=='true')){
+      fields.push({id:key,status:'answered'});
+      continue;
+    }
+    const target=f.kind==='file'?fileOwner(f.e)?.trigger||f.e:f.e;
+    target.scrollIntoView({behavior:'instant',block:'center'});
+    if(token.cancelled)return {fields:[],cancelled:true};
+    target.focus({preventScroll:true});
+    if(token.cancelled)return {fields:[],cancelled:true};
+    if(!target.isConnected||!f.e.isConnected||token.url!==location.href||
+       viewKey(describe(f.e,f.peers))!==prior.view)throw Error(changedMessage);
+    if(target.getRootNode().activeElement!==target)throw Error('Focus moved. Check the active field.');
+    fields.push({id:key,status:'focused'});
+    break;
+  }
+  return {fields};
+}
 async function drive(p,o={}){
   const mode=o.mode||'scan';
   if(mode==='cancel'){
@@ -1055,6 +1086,7 @@ async function drive(p,o={}){
   const timing={discoveryMs:0,writeMs:0,geoMs:0,readbackMs:0,passes:0};
   const batch=[],out=new Map(),attempted=new Set(),written=new Map();
   try{
+    if(mode==='focus')return focusPreview(o,token);
     const bound=signatures.get(o.id);
     const first=snapshot(p,o.memory,o.localSuggestions);timing.discoveryMs=Math.round(performance.now()-token.started);
     const excluded=new Set();
@@ -1071,18 +1103,9 @@ async function drive(p,o={}){
       }
     }
     checkPreview(first);
-    if(['focus','apply','attach','decide'].includes(mode)){
+    if(['apply','attach','decide'].includes(mode)){
       const f=first.find(f=>f.id===o.id);
       if(!f||!bound||bound.url!==token.url||bound.view!==viewKey(f))throw Error('The question changed. Scan the page again.');
-      if(mode==='focus'){
-        // Navigation needs no applicant profile and cannot authorize a write.
-        const answered=o.skipAnswered&&!!f.before&&f.e.validity?.valid!==false&&attr(f.e,'aria-invalid')!=='true';
-        if(!answered){
-          const target=f.kind==='file'?fileOwner(f.e)?.trigger||f.e:f.e;
-          target.scrollIntoView({behavior:'instant',block:'center'});target.focus({preventScroll:true});
-        }
-        return {fields:[{id:f.id,status:answered?'answered':'focused'}]};
-      }
       if(bound.signature!==f.signature||bound.before!==f.before)throw Error('The question changed. Scan the page again.');
       if(f.before||!connected(f))throw Error('This question already has an answer or was edited.');
       if(mode==='attach'){
