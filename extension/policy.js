@@ -90,6 +90,12 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/^(numéro de téléphone|téléphone|teléfono|telefone|telefono|rufnummer)$/.test(q))return result('phone');
   if(/\b(country (phone |calling |dial )?code|dial(ing)? code|phone prefix|calling code)\b/.test(q))return result('phoneCode');
   if(/\b(location|country|city|state|province|address)\b/.test(q)&&/\b(prefer|preference|interested|open to|commute|office|available to|working from|payroll|job posting|applying|onsite|work site|willing|move to|prospective|preferred|look for|relocation|selection|start work|other)\b/.test(q))return skip('Job-specific location needs review');
+  if(/\b(social (media )?(url|link|profile|account)s?|twitter|instagram)\b/.test(q)&&/\b(website|portfolio|github|linked ?in)\b/.test(q))return skip('Multiple link types');
+  // Never reduce a multi-part geography prompt to a state, country or postcode.
+  if(/\b(city|town) (and )?(state|province|region)\b/.test(q)){
+    if(kind==='text'&&/^(please )?(confirm |list |provide |enter |what is )?(your |the )?(current )?(city|town) (and )?(state|province|region)( province)?( of residence| (where|that) you (currently |are )?(live|reside|located)( in)?( today)?)?$/.test(q))return result('cityAndState');
+    return skip('Check all parts of the location');
+  }
   if(/\b(linked ?in|linkedinurl)\b/.test(q))return /\b(website|twitter|github|portfolio|blog)\b/.test(q)?skip('Multiple link types'):result('linkedin');
   if(/\b(git ?hub|githuburl)\b/.test(q))return result('github');
   if(/\b(portfolio|work samples)\b/.test(q)&&kind!=='textarea')return result('portfolio');

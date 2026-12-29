@@ -70,6 +70,18 @@ function describe(e,peers){
   let label=clean(refs(e)||attr(e,'aria-label')||Array.from(e.labels||[]).map(labelText).join(' '));
   const hint=clean([e.name,e.id,attr(e,'data-automation-id')].filter(Boolean).join(' '));
   if(peers)label=legend||nearby(e,true)||label;
+  // A radio's individual Yes/No label doesn't identify the question. Only use
+  // the public application row when ownership and the full prompt are clear.
+  if(kind==='radio'&&/^(?:jobs|jobs\.eu)\.lever\.co$/.test(location.hostname)&&!legend){
+    const row=e.closest('li.application-question');
+    const prompt=row?.querySelector('.application-label,.text');
+    if(prompt&&peers.length===2&&peers.every(x=>x.closest('li.application-question')===row)&&
+       row.querySelectorAll('input[type=radio]').length===peers.length&&!prompt.querySelector('input')&&visible(prompt)){
+      const question=labelText(prompt);
+      // Keep consent, complex enrollment criteria and declarations out of this fallback.
+      if(classify({label:question,kind}).key==='student')label=question;
+    }
+  }
   if(kind==='toggle'){
     const outer=e.parentElement?.parentElement;
     label=legend||text(outer?.querySelector('label,.ashby-application-form-question-title,legend'))||labelText(outer)||label;
@@ -215,6 +227,7 @@ function fact(f,p){
     v=preferred&&p.lastName?(norm(preferred).endsWith(' '+norm(p.lastName))?preferred:preferred+' '+p.lastName):'';
   }
   if(k==='middleInitial')v=p.middleName?.[0];
+  if(k==='cityAndState')v=!f.record&&clean(p.city)&&clean(p.state)?[clean(p.city),clean(p.state)].join(', '):'';
   if(k==='location'&&!v&&!f.record)v=[p.city,p.state].filter(Boolean).join(', ');
   if(!f.record&&['company','jobTitle'].includes(k)&&!v)v=p.experience?.find(x=>x.current)?.[k];
   if(k==='phone'&&v){
