@@ -1,0 +1,184 @@
+{
+  "asOf": "2026-12-29",
+  "priorStudy": "design-evidence.json",
+  "method": "Public source review at pinned Git revisions. Independent implementations of design ideas. No third-party source included. No competitor completion or speed measurement implied.",
+  "additionalQueries": [
+    {
+      "query": "\"job\" \"autofill\" \"local\" \"extension\" pushed:>=2026-09-01 is:public",
+      "items": [
+        "AhmadHassan-BTed/FormFilla",
+        "ManasNikte/job-autopilot",
+        "ChiHo120/resume-autofill-extension",
+        "aprameyak/applyfill",
+        "aridawoodi/job-apply-assistant",
+        "aaas72/zero-delay-autofill-pro",
+        "hieu-nguyen-nth/local-job-autofill",
+        "vamshidharre/job-autofill-extension",
+        "sree-code/job-autofill",
+        "CC-out-spring/jobfill-lite",
+        "devanshvpurohit/ai-job-autofill-extension",
+        "kledawson/job-autofill",
+        "arya2919/Autofill",
+        "BodhiOng/Jobfill-Job-Application-Autofill-Extension",
+        "megokul/job-fill",
+        "RaunakSachdeva2004/brave-job-autofill-extension",
+        "localhost7f-ascent/job-copilot-autofill",
+        "armaanahemed/job-form-autofill-extension"
+      ]
+    },
+    {
+      "query": "\"workday\" \"autofill\" pushed:>=2026-10-01 is:public",
+      "items": [
+        "pqthangv/AutoInternshipClaude",
+        "HarshadLambate/workday-autofill",
+        "Azoo92i/AutoApplyMax",
+        "averatec0773/offeros",
+        "Rubenpombo/job-autofill",
+        "mohasoori/clockodo-autofill",
+        "andrewh1001/workday_autofill",
+        "Shiva17011999/workday-autofill",
+        "MananJain19/workday-autofill",
+        "Joppenheimer1/workday-autofill",
+        "arya2919/Autofill",
+        "Nayef06/Workday-Autofill-Extension",
+        "puneet20011/Punto",
+        "kushariforyou/workday-autofill-fixer",
+        "pixotags/workday-application-autofill",
+        "OpenJobLists/workday-job-application-autofill",
+        "N2pium/Workday-Better-Autofill-GCE",
+        "Insight14/WorkingDay"
+      ]
+    },
+    {
+      "query": "\"autofill\" \"learns\" \"application\" is:public pushed:>=2026-07-01",
+      "items": [
+        "FindMalek/skiffr",
+        "vamshidharre/job-autofill-extension",
+        "myowinthein/job-buddy",
+        "manju1807/job-autofill-india",
+        "R-Dilipkumar/job-form-autofill",
+        "YawningAPI/vita-autofill",
+        "alexanderlmoran/prefill",
+        "yypark120/fairplane",
+        "kunal202426/Simplify_Job",
+        "BradyD11/JobAgent",
+        "gaderOussama/skiffr",
+        "daniellockyer/skiffr",
+        "nurul-hasan27/Fillie-AI",
+        "Sailesh3000/Snag",
+        "migs-bit/JobApply",
+        "Andyy58/rolefill"
+      ]
+    },
+    {
+      "query": "\"job\" \"autofill\" \"offline\" is:public pushed:>=2026-06-01",
+      "items": [
+        "23aaaa/jobfill",
+        "armaanahemed/job-form-autofill-extension",
+        "raahul-kr/ApplyNama",
+        "itskeshavm-sketch/itskeshavm-sketch",
+        "Moulayconanlwl/LosJobios"
+      ]
+    }
+  ],
+  "resultsReturned": 57,
+  "uniqueRepositoriesReturned": 54,
+  "engineeringDecisions": [
+    {
+      "repo": "aaas72/zero-delay-autofill-pro",
+      "revision": "aa285de850c9cdb647ac0b3644b08fb4ee7cdfd8",
+      "committed": "2026-11-17T23:55:08Z",
+      "blob": "1639eb81348676d454dbbf2697f7d6c7f8d1ed63",
+      "permalink": "https://github.com/aaas72/zero-delay-autofill-pro/blob/aa285de850c9cdb647ac0b3644b08fb4ee7cdfd8/src/content/content.ts#L149-L173",
+      "concept": "Option evidence",
+      "decision": "Cross-check autocomplete against the displayed prompt, the field type and context before deriving a profile key. A conflicting signal vetoes a decision.",
+      "file": "extension/intelligence.js",
+      "entry": "features",
+      "test": "bench/intelligence/check.cjs"
+    },
+    {
+      "repo": "hieu-nguyen-nth/local-job-autofill",
+      "revision": "439fa24edf48db157664eed2e726eba8bce474d4",
+      "committed": "2026-12-26T06:33:04Z",
+      "blob": "076d8e923f31c1658f93366532e997325cacbf48",
+      "permalink": "https://github.com/hieu-nguyen-nth/local-job-autofill/blob/439fa24edf48db157664eed2e726eba8bce474d4/extension/workday.js#L69-L81",
+      "concept": "Repeated sections",
+      "decision": "A real education row must have evidence of ownership. Bind numbered and explicit record wrappers separately from scalar summary questions, and withhold an ambiguous record.",
+      "file": "extension/engine.js",
+      "entry": "assignRows",
+      "test": "bench/academic/check.cjs"
+    },
+    {
+      "repo": "ChiHo120/resume-autofill-extension",
+      "revision": "f0fad18e7699d978e577a91a7086f339bb032131",
+      "committed": "2026-10-15T16:00:09Z",
+      "blob": "5ccf89cde2c195f2ec2ea2b0a5ef7c16b2826a03",
+      "permalink": "https://github.com/ChiHo120/resume-autofill-extension/blob/f0fad18e7699d978e577a91a7086f339bb032131/shared/plan.js#L1-L17",
+      "concept": "Plan validation",
+      "decision": "Constrain a reviewed action to the exact previewed document and controls. Revalidate every newly rendered pass. Never promote a prediction directly into an allowed write.",
+      "file": "extension/engine.js",
+      "entry": "checkPreview",
+      "test": "bench/performance/dispatch.cjs"
+    },
+    {
+      "repo": "YawningAPI/vita-autofill",
+      "revision": "acc6d81e2271a28fc2e039799ac7484e57693ff9",
+      "committed": "2026-12-26T15:10:32Z",
+      "blob": "7f1548ad068b8aad3a951743b79b54ecfd8f2ed7",
+      "permalink": "https://github.com/YawningAPI/vita-autofill/blob/acc6d81e2271a28fc2e039799ac7484e57693ff9/modules/question-match.js#L32-L48",
+      "concept": "Prompt equivalence",
+      "decision": "Dates, numbers, jurisdiction, polarity and explicit conditions change a question. Cross-site inference uses a closed vocabulary and must abstain outside it. Explicit links are confirmed against a fixed label, site and section.",
+      "file": "extension/learning.js",
+      "entry": "identity, contextOK",
+      "test": "tests/learning.cjs"
+    },
+    {
+      "repo": "alexanderlmoran/prefill",
+      "revision": "284bf2ebd19337fe948f13ef2033c90585e7b5ee",
+      "committed": "2026-08-13T19:40:11Z",
+      "blob": "f567247e749a4e396a4903779ea81938d5afbf09",
+      "permalink": "https://github.com/alexanderlmoran/prefill/blob/284bf2ebd19337fe948f13ef2033c90585e7b5ee/src/answer-audit.js#L133-L150",
+      "concept": "Answer reuse",
+      "decision": "Check nearby headings and accessibility descriptions again when applying an association. Exclude protected contexts, conflicting parties and unrelated prompts.",
+      "file": "extension/learning.js",
+      "entry": "contextOK",
+      "test": "tests/learning.cjs"
+    },
+    {
+      "repo": "Andyy58/rolefill",
+      "revision": "6550505c3fb143202a82da025740e5960bb0f689",
+      "committed": "2026-09-06T12:25:02Z",
+      "blob": "e0267c91b81bba1e8130103c5d6cc47257fe54e6",
+      "permalink": "https://github.com/Andyy58/rolefill/blob/6550505c3fb143202a82da025740e5960bb0f689/src/learning/rules.ts#L14-L19",
+      "concept": "Scope and expiration",
+      "decision": "The site, logical prompt and approved profile key identify an association. Independent confirmations expire individually and a stale context does not inherit votes.",
+      "file": "extension/learning.js",
+      "entry": "vote, evidence, prune",
+      "test": "tests/learning.cjs"
+    },
+    {
+      "repo": "vamshidharre/job-autofill-extension",
+      "revision": "ffe25c4fe0ee7bcdf8c855a85f151cccf4ae51a8",
+      "committed": "2026-10-30T15:43:17Z",
+      "blob": "e5300fb70d8bd49e068dc2a2ec970a55d35f4fa8",
+      "permalink": "https://github.com/vamshidharre/job-autofill-extension/blob/ffe25c4fe0ee7bcdf8c855a85f151cccf4ae51a8/src/content/correction-memory.ts#L49-L69",
+      "concept": "Duplicate prompts",
+      "decision": "A portal can regenerate identifiers. Use semantic identity for suggestions and current DOM identity for writes. Two identical prompts on one page disable automatic reuse.",
+      "file": "extension/engine.js",
+      "entry": "snapshot",
+      "test": "tests/suggestions.py"
+    },
+    {
+      "repo": "vamshidharre/job-autofill-extension",
+      "revision": "ffe25c4fe0ee7bcdf8c855a85f151cccf4ae51a8",
+      "committed": "2026-10-30T15:43:17Z",
+      "blob": "20a41f4c84610592a667a1a57cfb435ccc559483",
+      "permalink": "https://github.com/vamshidharre/job-autofill-extension/blob/ffe25c4fe0ee7bcdf8c855a85f151cccf4ae51a8/src/content/field-context.ts#L5-L22",
+      "concept": "Question versus answer",
+      "decision": "Keep the group question separate from the selected option. A degree-completion date, a start date and a degree itself need different evidence.",
+      "file": "extension/academic.js",
+      "entry": "classify, resolve, choose",
+      "test": "bench/academic/check.cjs"
+    }
+  ]
+}

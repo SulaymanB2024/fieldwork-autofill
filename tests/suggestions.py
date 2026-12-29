@@ -44,7 +44,10 @@ async def check(pw, tmp):
             if req.method!='GET' or key not in [URL_A,URL_B,URL_C]:
                 return await rt.abort()
             title={URL_A:'Showcase URL',URL_B:'Please share your showcase link',URL_C:'Showcase URL'}[key]
-            return await rt.fulfill(content_type='text/html',body=PAGE.format(title))
+            markup=PAGE.format(title)
+            if req.url.endswith('=duplicate'):
+                markup=markup.replace('</form>','<label>Showcase URL<input id="answer2" type="url"></label></form>')
+            return await rt.fulfill(content_type='text/html',body=markup)
         await app.route('**/*',fixture)
         await app.goto(URL_A+'?v=1')
         await app.bring_to_front()
@@ -96,6 +99,19 @@ async def check(pw, tmp):
         await expect(suggest).to_have_count(0)
         await rescan(URL_A,4)
         await teach()
+        await app.goto(URL_A+'?v=duplicate')
+        await app.bring_to_front()
+        await ui.locator('#rescan').click()
+        await expect(card).to_have_count(2)
+        await idle()
+        for j in range(2):
+            await expect(card.nth(j)).to_contain_text('Repeated question')
+        await ui.locator('[data-action=fill]').click()
+        await expect(app.locator('#first')).to_have_value('Morgan')
+        await idle()
+        await expect(answer).to_have_value('')
+        await expect(app.locator('#answer2')).to_have_value('')
+        checks.append('duplicate questions cannot share one association')
         await rescan(URL_B,5)
         await expect(suggest).to_be_visible()
         await ui.locator('[data-action="fill"]').click()
