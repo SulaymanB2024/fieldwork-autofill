@@ -1,18 +1,31 @@
-.PHONY: check unit evidence local report
+.PHONY: check unit evidence local report candidate
 export PYTHONDONTWRITEBYTECODE := 1
 unit:
 	@for file in extension/*.js; do node --check "$$file" || exit 1; done
 	node tests/policy.cjs
+	node tests/context.cjs
+	node tests/decisions.cjs
+	node tests/documents.cjs
 	node tests/academic.cjs
+	node tests/student.cjs
+	node bench/academic/check.cjs
 	node tests/learning.cjs
+	node bench/intelligence/check.cjs
+	node bench/performance/dispatch.cjs extension
 	node tests/geo_match.cjs
 	node tests/edu_match.cjs
 	python -B tests/geo_gate_checks.py
 	python -B tests/expanded_gate_checks.py
 	python -B tests/edu_gate_checks.py
 	python -B tests/scoring.py
+	python -B tests/scale_gates.py
+	python -B tests/scale_scoring.py
+	python -B tests/independent_scoring.py
+	python -B -m unittest bench.coverage.test_coverage bench.time_saved.test_model bench.panel_time.test_analysis
 	python -B mail/test_mail.py
 evidence:
+	node bench/intelligence/run.cjs --verify
+	python -B bench/scale/verify_sample.py
 	python -B bench/controlled/evaluate.py check
 	python -B bench/controlled/verify.py
 	python -B bench/fresh/verify_sample.py
@@ -23,6 +36,8 @@ evidence:
 	python -B bench/fresh/analysis.py
 	python -B tests/verify_release.py
 check: unit evidence
+candidate:
+	python -B tests/run_candidate.py .tmp/qa-$$(date -u +%Y%m%dT%H%M%S)
 local:
 	mkdir -p .tmp
 	FIELDWORK_OUTPUT=.tmp/power python -B tests/power.py

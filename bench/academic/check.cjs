@@ -228,7 +228,7 @@ const paper = {
 };
 console.log(paper.counts);
 assert.equal(passed,results.length);
-const dest = path.join(root,'results/academic/checks.json');
+const dest = process.env.FIELDWORK_ACADEMIC_OUTPUT || path.join(root,'results/academic/checks.json');
 const serialized = JSON.stringify(paper,null,2)+'\n';
 if (process.argv.includes('--write')) fs.writeFileSync(dest,serialized);
 else if (process.argv.includes('--verify')) assert.equal(fs.readFileSync(dest,'utf8'),serialized);
