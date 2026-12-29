@@ -32,7 +32,7 @@ async function fieldworkRun(tabId, profile = {}, opts = {}) {
     else if(mode==='fill'&&opts.preview)
       frames=[...new Set(opts.preview.map(x=>x.documentId))].map(documentId=>({documentId}));
     else {
-      const inject = allFrames => chrome.scripting.executeScript({target:{tabId,allFrames},files:['policy.js','academic.js','learning.js','intelligence.js','workday.js','geo.js','education.js','engine.js']});
+      const inject = allFrames => chrome.scripting.executeScript({target:{tabId,allFrames},files:['policy.js','academic.js','student.js','learning.js','intelligence.js','workday.js','geo.js','education.js','engine.js']});
       try {frames = await inject(true)} catch {frames = await inject(false)}
     }
     if (!frames?.length) throw Error('Page unavailable. Open the application in its own tab and try again.');

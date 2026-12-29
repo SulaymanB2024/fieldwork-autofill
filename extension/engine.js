@@ -137,7 +137,7 @@ function describe(e,peers){
   }
   const prompt={label,hint,group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)};
   const base=classify(prompt);
-  let q=FWAcademic.classify(prompt,base)||base;
+  let q=FWStudent.inspect(prompt)||FWAcademic.classify(prompt,base)||base;
   if(kind==='file'&&(!pdfCompatible(e)||upload?.existing))q={key:'',policy:'manual',reason:upload?.existing?'Document already present':'Choose this document on the site'};
   if(e.form?.querySelector('input[type=password]')||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
   const semantic=norm(label||e.name||e.id||'');
@@ -261,6 +261,16 @@ function assignRows(fields,p){
   }
 }
 function fact(f,p){
+  const student=FWStudent.answer(f,p);
+  if(student){
+    f.reason=student.reason;
+    if(student.value){
+      f.basis=student.reason;
+      f.source='derived';
+      if(f.key==='currentHighestLevel')f.matchKey='degreeLevel';
+    }
+    return student.value;
+  }
   const academic=FWAcademic.resolve(f,p);
   if(academic){
     f.academic=academic;
@@ -659,7 +669,7 @@ function disposition(f){
   if(f.policy==='suggest')return info(f,'suggested',f.reason);
   if(f.policy==='file')return info(f,'file','Choose a PDF to attach');
   if(f.policy==='manual')return info(f,'review',f.reason);
-  if(allowed(f))return info(f,'ready',f.learned?'Learned from '+f.votes+' confirmations · '+f.link:'Local profile');
+  if(allowed(f))return info(f,'ready',f.learned?'Learned from '+f.votes+' confirmations · '+f.link:(f.basis||'Local profile'));
   return info(f,'review',f.reason||(!f.key?'No reliable match':f.value?'Check this input and its options':'Missing profile value'));
 }
 function remember(f,batch){
@@ -800,6 +810,7 @@ async function drive(p,o={}){
         if(!connected(f)||read(f)!=='')continue;
         const fresh=describe(f.e,f.peers);
         if(fresh.key!==f.key||fresh.semantic!==f.semantic||fresh.section!==f.section)continue;
+        if(f.derivation&&(fresh.group!==f.group||fresh.kind!==f.kind||FWStudent.answer(fresh,p)?.value!==f.value))continue;
         if(f.learned){
           if(fresh.policy!=='unknown'||fresh.group!==f.group||fresh.kind!==f.kind||fresh.label!==f.label)continue;
           const current=FWLearn.plan({...fresh,scope:scope(),memoryId:f.memoryId},p,o.memory||[]);
@@ -842,7 +853,7 @@ async function drive(p,o={}){
     }
     for(const f of written.values()){
       const problem=validate(f);
-      out.set(f.id,info(f,problem?'review':'filled',problem||'Read back after fill'));
+      out.set(f.id,info(f,problem?'review':'filled',problem||f.basis||'Read back after fill'));
     }
     return {timing,fields:[...out.values()],undos:tx.length+Number(batch.length>0),blocked:[...new Set(blocked)],cancelled:stop()};
   } finally {if(batch.length){tx.push(batch);if(tx.length>12)tx.shift()}active=null}
