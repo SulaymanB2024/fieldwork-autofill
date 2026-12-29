@@ -136,8 +136,8 @@ def sanitize(start, end):
                 loadEvents=n, idleEvents=stop - n, events=events)
 
 
-async def visit(browser, target, load, guard):
-    gate = Gate(target)
+async def visit(browser, target, load, guard, gate_type=Gate):
+    gate = gate_type(target)
     ctx = await browser.new_context(service_workers='block', accept_downloads=False,
                                     viewport={'width': 1440, 'height': 1040})
     scratch = {}
@@ -178,15 +178,15 @@ async def visit(browser, target, load, guard):
     return result
 
 
-async def serial(browser, chosen, targets, load, guard):
+async def serial(browser, chosen, targets, load, guard, gate_type=Gate):
     for pid, group in chosen.items():
-        report = await visit(browser, targets[pid], load, guard)
+        report = await visit(browser, targets[pid], load, guard, gate_type)
         yield dict(page_id=pid, baseline=group, **report)
         if report['status'] == 'rate_limited':
             break
 
 
-async def observe(chosen):
+async def observe(chosen, gate_type=Gate):
     from playwright.async_api import async_playwright
     sys.path.insert(0, str(ROOT))
     from bench.scale.preflight import GUARD, PANEL, load
@@ -199,7 +199,7 @@ async def observe(chosen):
         browser = await playwright.chromium.launch(channel='chromium', headless=True, args=[
             '--disable-extensions', '--disable-background-networking', '--disable-sync', '--disable-quic'])
         try:
-            async for row in serial(browser, chosen, targets, load, GUARD):
+            async for row in serial(browser, chosen, targets, load, GUARD, gate_type):
                 print(json.dumps(row, separators=(',', ':')), flush=True)
         finally:
             await browser.close()
