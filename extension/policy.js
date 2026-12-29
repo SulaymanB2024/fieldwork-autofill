@@ -44,6 +44,14 @@ function choose(list,value,key){
   }
   return null;
 }
+// The same heading must constrain both the ownership of contact fields
+// and the choice of job record. Match ranking language in either order.
+function jobHeading(title){
+  return /^(?:employment|experience|employer|company)$/.test(title)||
+    /\b(work (?:experience|history|entry|record)|employment (?:history|record|details|experience)|experience \d+|job \d+|employer \d+)\b/.test(title)||
+    /\b(?:job|role|employer|company|position|employment|experience)\b/.test(title)&&
+    /\b(?:current|present|previous|last|earlier|former|prior|past|before|after|preceding|following|next|recent|latest|oldest|earliest|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\d+(?:st|nd|rd|th))\b/.test(title);
+}
 function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   const t=norm(label), h=norm(hint), g=norm(group), s=norm(section);
   const result=(key,policy='fact')=>({key,policy});
@@ -80,9 +88,7 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/\b(where you will|where you would|during (?:the|your) (?:internship|employment)|while working|when you start|following graduation)\b/.test(q)&&
      /\b(locations?|city|state|country|based|reside|region|address)\b/.test(q))
     return skip('Confirm where you will work');
-  const history=[s,g].some(title=>/^(?:employment|experience|employer|company)$/.test(title)||
-    /\b(?:previous|earlier|former|prior|past|second|third|fourth|last|current)\b.*\b(?:job|position|company|employer|role)\b|\bjob before\b/.test(title)||
-    /\b(work (?:experience|history|entry|record)|employment (?:history|record|details|experience)|experience \d+|job \d+|employer \d+|(?:current|prior|previous|former|past) (?:employer|job|role|employment))\b/.test(title));
+  const history=[s,g].some(jobHeading);
   const contact=/\b(e ?mail|phones?|telephone|mobile|contact number|cell|fax|(?:first|last|family|middle|given|preferred|full) name|surname)\b/.test(q)||
     ['tel','email'].includes(kind)||['tel','email','given-name','family-name'].includes(autocomplete);
   if(history&&/^(?:name|full name|contact name|your name)$/.test(q))return differentOwner('Check the name requested on this work record');
@@ -224,12 +230,13 @@ function ownedFact(input){
   const words=personalContact.has(answer.key)?contactWords:personalResidence.has(answer.key)?residenceWords:
     personalName.has(answer.key)?nameWords:null;
   if(!words)return answer;
-  const label=norm(input.label).normalize('NFD').replace(/\p{M}/gu,'');
+  const owned=personalContact.has(answer.key)?clean(input.label).replace(/^student['’]s\s+/i,'student '):input.label;
+  const label=norm(owned).normalize('NFD').replace(/\p{M}/gu,'');
   const tokens=label.split(' ');
   if(tokens.some(w=>w&&!/^[\d+#]+$/.test(w)&&!words.has(w))||
      /\b(?:do not|never|no contact|someone|if|except|only if)\b/.test(label))
     return {key:'',policy:'manual',reason:'Check who or what this question refers to',differentOwner:true};
   return answer;
 }
-globalThis.FWPolicy={norm,clean,matches,choose,classify:ownedFact,aliases,reviewChoice};
+globalThis.FWPolicy={norm,clean,matches,choose,classify:ownedFact,aliases,reviewChoice,jobHeading};
 })();

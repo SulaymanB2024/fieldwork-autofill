@@ -64,6 +64,19 @@ def examples():
     yield 'student-email',"<label>Student’s email<input type=email></label>",HISTORY,[PROFILE['email']],''
     yield 'heading-contact',f'<section><h3>{THIRD}</h3><label>Email<input type=email></label></section>',HISTORY,[''],''
     yield 'sibling-headings','<section><h3>Current job</h3><label>Company<input></label><h3>'+THIRD+'</h3><label>Company<input></label></section>',HISTORY,['North','West'],''
+    concurrent=[HISTORY[0],HISTORY[1]|dict(current=True,endDate=''),HISTORY[2]]
+    yield 'two-current',row('Current job'),concurrent,BLANK,''
+    yield 'anchor-current',row('Current job',company='South'),concurrent,JOBS[1],''
+    yield 'conflicting-period',row('Previous job').replace('Company<input','Current company<input'),HISTORY,BLANK,''
+    yield 'date-ordered-without-current',row('Most recent job'),HISTORY[1:][::-1],JOBS[1],''
+    yield 'missing-year-expectation',row('Third most recent role'),HISTORY[:2],BLANK,''
+    yield 'duplicate-rank',single(SECOND)+single(SECOND),HISTORY,['',''],''
+    yield 'repeated-unclear-roles',row(THIRD)+row('Current job'),UNDATED,BLANK+[JOBS[0][0],JOBS[0][1],'',''],''
+    yield 'mixed-child',"<label>Student’s parent's email<input type=email></label>",HISTORY,[''],''
+    yield 'student-phone',"<label>Student's phone number<input type=tel></label>",HISTORY,[PROFILE['phone']],''
+    yield 'earlier-anchor',row('Previous job',company='West'),HISTORY,JOBS[2],''
+    yield 'current-block',row('Current role')+row('Third most recent job'),HISTORY[::-1],JOBS[0]+JOBS[2],''
+    yield 'inactive-only',single('Current job'),HISTORY[1:],[''],''
 
 
 def check(data,expected):

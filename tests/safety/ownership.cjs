@@ -23,7 +23,7 @@ for(const label of ['Dream city','Ideal location','Preferred country for work','
   assert.notEqual(classify({label,kind:'text'}).policy,'fact',label);
   refused++;
 }
-for(const section of ['Work experience','Work history','Employment history','Former employer','Current job','Second most recent position','Prior position','Job before your current one']){
+for(const section of ['Work experience','Work history','Employment history','Former employer','Current job','Second most recent position','Prior position','Job before your current one','Employment before current role','Fifth most recent position','3rd most recent role','Position after college']){
   for(const label of ['Name','First name','Last name','Email','Phone']){
     assert.notEqual(classify({label,section,kind:'text'}).policy,'fact',section+' '+label);
     refused++;
@@ -34,6 +34,7 @@ for(const [label,key] of [
   ['Preferred email','email'],['Provide your university email address','schoolEmail'],
   ['Best phone number to reach you','phone'],['Mobile phone','phone'],['Phone number','phone'],
   ['Contact number','phone'],['Preferred email address','email'],['Email for correspondence','email'],
+  ["Student's email",'email'],['Student’s phone number','phone'],['Student email','schoolEmail'],
   ["Applicant's first name",'firstName'],['Candidate’s last name','lastName'],['Legal full name','fullName'],
   ['Given name(s)','firstName'],['Family name','lastName'],['Your legal first name','firstName'],
   ['Your current city','city'],['What city do you live in?','city'],['City of residence','city'],

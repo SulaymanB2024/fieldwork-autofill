@@ -94,9 +94,13 @@ function nearby(e,group=false){
 }
 function section(e){
   let fallback='';
-  for(let p=e.parentElement,i=0;p&&i<7&&p!==document.body;p=p.parentElement,i++){
-    const t=text(p.querySelector(':scope > :is(legend,h2,h3,h4,h5,[role=heading],.section-title)'));
-    if(t&&t.length<95&&/experience|employment|work history|work record|education|reference|emergency|academic|demographic|(?:current|previous|prior|former|past|second|third|fourth|earlier|last)\b.*\b(?:job|role|employer|position|company)|job before|supervisor|employment history|contact details|personal information|work entry|job \d|employer \d|school \d|professor|landlord|parent|guardian|mother|father|next of kin/.test(norm(t)))return t;
+  for(let branch=e,p=e.parentElement,i=0;p&&i<7&&p!==document.body;branch=p,p=p.parentElement,i++){
+    // Adjacent records can share a parent. A preceding heading at the
+    // same level belongs to this branch, a following one does not.
+    const headings=all(p,':scope > :is(legend,h2,h3,h4,h5,h6,[role=heading],.section-title)');
+    const heading=headings.reverse().find(h=>h===branch||(h.compareDocumentPosition(branch)&Node.DOCUMENT_POSITION_FOLLOWING));
+    const t=text(heading),title=norm(t);
+    if(t&&t.length<180&&(FWPolicy.jobHeading(title)||/experience|employment|work history|work record|education|reference|emergency|academic|demographic|supervisor|contact details|personal information|work entry|school \d|professor|landlord|parent|guardian|mother|father|next of kin/.test(title)))return t;
     const mark=norm([p.className,p.id,attr(p,'data-automation-id')].join(' '));
     if(/\b(reference|emergency|supervisor|professor|landlord|guardian)\b/.test(mark)&&p!==e.form)return mark;
     if(!fallback&&/\b(education|experience|employment|work history)\b/.test(mark)&&p!==e.form)fallback=mark;
@@ -307,17 +311,55 @@ function ghRow(e){
 function rowType(f){
   if(f.key==='schoolEmail')return null;
   const t=norm(f.section+' '+f.e.name+' '+f.e.id);
+  const job=!['yearsExperience','email','phone','firstName','lastName','fullName'].includes(f.key);
+  if(job&&(FWPolicy.jobHeading(norm(f.section))||FWPolicy.jobHeading(norm(f.group))))return 'experience';
   if((f.key==='endDate'&&/graduat/.test(f.semantic))||/\b(education|school|academic|university)\b/.test(t)||['school','degree','major','gpa'].includes(f.key))return 'education';
-  if(/\b(experience|employment(?! application)|work history|work record|job \d|employer \d|work entry|(?:current|past|previous|former|prior|second|third|fourth|earlier|last)\b.*\b(?:job|role|employer|position|company)|job before)\b/.test(t)&&!['yearsExperience','email','phone','firstName','lastName','fullName'].includes(f.key))return 'experience';
+  if(job&&/\b(experience|employment(?! application)|work history|work record|job \d|employer \d|work entry)\b/.test(t))return 'experience';
   return null;
 }
+function jobConstraint(title){
+  const s=norm(title).replace(/^(?:your|the) /,'').replace(/ (?:details|information)$/,'');
+  if(!FWPolicy.jobHeading(s))return '';
+  const ranked=/^(?:(first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th) )?most recent (?:position|job|role|employment|employer|company)$/.exec(s);
+  if(ranked){
+    const n=ranked[1]||'first';
+    return ({first:1,second:2,third:3,fourth:4,fifth:5})[n]||Number(n[0]);
+  }
+  if(/^(?:employment|job|role|position|employer|company) (?:immediately )?before (?:(?:your|the) )?current(?: (?:role|job|position|employment|employer|company|one))?$/.test(s))return 'before';
+  if(/^(?:current|present) (?:employment|employer|job|role|position|company|work experience)$/.test(s))return 'current';
+  if(/^(?:previous|prior|former|past|earlier) (?:employment|employer|job|role|position|company|work experience|experience)(?: \d+)?$/.test(s))return 'past';
+  if(/^(?:employment|work|professional|job|experience|employer|company)(?: employment| history| record| entry| experience)?(?: \d+)?$/.test(s))return '';
+  return 'review';
+}
 function rolePeriod(row){
-  const wording=norm(row.map(f=>f.section+' '+f.group).join(' '));
-  const past=/\b(previous|prior|former|past|before|earlier|second|third|fourth|last)\b/.test(wording);
-  const present=/\bcurrent (?:job|employer|role|position|employment)\b/.test(wording);
-  return past&&!present?'past':present&&!past?'current':'';
+  const headers=row.flatMap(f=>[f.section,f.group]);
+  for(const f of row){
+    if(['company','jobTitle'].includes(f.key)&&/\b(current|present|most recent|last)\b/.test(f.semantic)){
+      headers.push(f.semantic.replace(/^(?:your |the )/,'').replace(/ (?:name|title)$/,''));
+    }
+  }
+  const values=new Set(headers.map(jobConstraint).filter(Boolean));
+  return values.size>1?'review':[...values][0]||'';
+}
+// Use an explicit rank only if the profile dates prove a single timeline.
+// An undated entry, overlap, future start or simultaneous end is ambiguous.
+function timeline(records,now=new Date()){
+  const month=x=>typeof x==='string'&&/^(?:19|20)\d{2}-(0[1-9]|1[0-2])$/.test(x);
+  const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const rows=[];
+  for(const [index,r] of records.entries()){
+    const start=r?.startDate,current=r?.current===true||r?.current==='Yes';
+    const end=current?'9999-12':r?.endDate;
+    if(!month(start)||start>today||current&&r.endDate||
+       !current&&(!month(end)||start>end||end>today))return [];
+    rows.push({start,end,current,index});
+  }
+  rows.sort((a,b)=>b.end.localeCompare(a.end));
+  if(rows.some((r,i)=>i>0&&r.end>=rows[i-1].start))return [];
+  return rows;
 }
 function inPeriod(record,period){
+  if(period==='review'||period==='before'||typeof period==='number')return false;
   if(!period)return true;
   const current=record.current===true||record.current==='Yes';
   if(period==='current')return current&&!record.endDate;
@@ -385,11 +427,32 @@ function assignRows(fields,p){
     if(!records.length&&type!=='experience')continue;
     const used=new Set();
     const periods=rows.map(row=>type==='experience'?rolePeriod(row):'');
+    const orderedDates=periods.some(Boolean)?timeline(records):[];
     const candidates=rows.map((row,idx)=>{
       if(type==='experience'&&['company','jobTitle'].some(key=>row.filter(f=>f.key===key).length>1))return [];
       const observed=row.filter(f=>clean(read(f))&&['company','jobTitle','school','major','degree'].includes(f.key));
+      const fits=r=>observed.every(f=>matches(f.kind==='select'?f.e.selectedOptions[0]?.label:read(f),r[f.key],f.key));
+      const request=periods[idx];
+      if(request==='before'||typeof request==='number'){
+        const role=request==='before'?(orderedDates[0]?.current?orderedDates[1]:null):orderedDates[request-1];
+        if(!role||!fits(records[role.index])){
+          row.forEach(f=>{f.reason='Check the order and dates of these jobs'});
+          periods[idx]='review';
+          return null;
+        }
+        return [role.index];
+      }
+      if(request==='review'){
+        row.forEach(f=>{f.reason='Confirm which job this section describes'});
+        return null;
+      }
+      if(request==='current'&&!observed.length&&records.filter(r=>inPeriod(r,'current')).length>1){
+        row.forEach(f=>{f.reason='Choose one of the current jobs in your profile'});
+        periods[idx]='review';
+        return null;
+      }
       if(!observed.length)return null;
-      return records.map((r,i)=>inPeriod(r,periods[idx])&&observed.every(f=>matches(f.kind==='select'?f.e.selectedOptions[0]?.label:read(f),r[f.key],f.key))?i:-1).filter(i=>i>=0);
+      return records.map((r,i)=>inPeriod(r,request)&&fits(r)?i:-1).filter(i=>i>=0);
     });
     const bind=(row,i)=>row.forEach(f=>{f.record=records[i]||{};f.row=i;f.collection=type;});
     // Resolve constrained records first. Never reuse a record or break a tie by score.
@@ -408,7 +471,8 @@ function assignRows(fields,p){
     // The editor asks for most recent first within each such section.
     for(const constrained of [true,false])rows.forEach((row,i)=>{
       if(row[0].record||Boolean(periods[i])!==constrained)return;
-      const j=pending.size?-1:records.findIndex((r,n)=>!used.has(n)&&inPeriod(r,periods[i]));
+      const available=periods[i]==='past'&&orderedDates.length?orderedDates.map(r=>r.index):records.map((_,n)=>n);
+      const j=pending.size?-1:(available.find(n=>!used.has(n)&&inPeriod(records[n],periods[i]))??-1);
       bind(row,j);if(j>=0)used.add(j);
     });
   }
@@ -839,7 +903,8 @@ async function write(f,token){
     setNative(e,'files',dt.files);emit(e);
   }else{
     e.focus({preventScroll:true});
-    if(!connected(f)||read(f)!==f.before||token.cancelled||!sameGraduation(f))return false;
+    if(!connected(f)||read(f)!==f.before||token.cancelled||!sameGraduation(f)||
+       f.collection==='experience'&&!sameQuestion(f))return false;
     if((f.learned||f.explicitLink)&&!FWLearn.contextOK(f))return false;
     if(f.reviewFeatures&&JSON.stringify(FWIntelligence.features(f))!==JSON.stringify(f.reviewFeatures))return false;
     if(kind==='select'){

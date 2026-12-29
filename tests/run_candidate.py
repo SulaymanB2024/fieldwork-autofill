@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from bench.reviewer import replay
 EXT=ROOT/'extension'
-BROWSER_SUITES=['power','documents','suggestions','records','student_forms','guided','locations','calendar_cases']
+BROWSER_SUITES=['power','documents','suggestions','records','student_forms','guided','locations','calendar_cases','chronology']
 SAFETY=['tests/safety/profile.py','tests/safety/windows.py']
 REVIEW=['bench/reviewer/replay.py',*(str(p.relative_to(ROOT)) for p in sorted(replay.FIXTURES.glob('*.py')))]
 ACADEMIC=['bench/academic/browser.py','bench/academic/check.cjs']

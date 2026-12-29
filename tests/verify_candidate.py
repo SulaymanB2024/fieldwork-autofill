@@ -9,6 +9,7 @@ from pathlib import Path
 
 from run_candidate import ROOT, EXT, BROWSER_SUITES, inputs, sources, read, digest, replay
 import calendar_cases
+import chronology
 
 VERSION='0.3.1'
 EVIDENCE=ROOT/'results/release_qa'/VERSION
@@ -80,6 +81,12 @@ def verify(folder=EVIDENCE,*,archived=True):
     checks=reports['profile']['checks']
     windows=reports['windows']['checks']
     dates=reports['calendar_cases']['checks']
+    jobs=reports['chronology']['checks']
+    responses={k:expected for k,_,_,expected,_ in chronology.examples()}
+    assert len(jobs)==85 and jobs.keys()==responses.keys()
+    for name,case in jobs.items():
+        assert case['passed'] is True and chronology.check(case,responses[name]),name
+    assert jobs['012-third']['after']==['West'] and jobs['012-before']['after']==['South']
     assert len(dates)==49 and dates.keys()==calendar_cases.CASES.keys()
     for name,case in dates.items():
         assert case['passed'] is True and calendar_cases.correct(name,case),name
