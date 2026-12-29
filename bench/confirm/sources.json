@@ -1,0 +1,66 @@
+{
+  "seed": "fieldwork-student-confirmation-2026-12-29-v1",
+  "limits": {
+    "internship": 120,
+    "graduate": 120
+  },
+  "sample_sha256": "156bf762c8ba090cc2f3d9730745c1c813f35ead831b9fd75527ce5ef51ff239",
+  "sources": {
+    "internship": {
+      "repository": "SimplifyJobs/Summer2027-Internships",
+      "url": "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/7efa130c1258a0debf4337409e89c2f1385d2854/.github/scripts/listings.json",
+      "commit": "7efa130c1258a0debf4337409e89c2f1385d2854",
+      "blob": "6fc351c7c4b934ace46147e6e7c8c2477c0c9d33",
+      "sha256": "d854b917f3755f10b68923e10f189de7fae7ea765f295df39292b95f6d15838a",
+      "rows": 19058,
+      "visibleAndActive": 5828
+    },
+    "graduate": {
+      "repository": "SimplifyJobs/New-Grad-Positions",
+      "url": "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/620e1b440356ece53575a1d342b9b92c38efae96/.github/scripts/listings.json",
+      "commit": "620e1b440356ece53575a1d342b9b92c38efae96",
+      "blob": "e46ce6e2e612c0fd3a7e1a74fa1dab36a6679bc4",
+      "sha256": "1dd45d4823fe91b8a28890518814c3dee4fa5e001116529919dbdfc6414f0c6a",
+      "rows": 17991,
+      "visibleAndActive": 3490
+    }
+  },
+  "inputs": {
+    "bench/live/panel.json": "bc119c6d08a90eb91eeeea4398bb5e870dc99271592444eb2b7a95867c9999d7",
+    "bench/fresh/sample.json": "8b8a06c204a994a97c34849d69e067d42de93cbf06a58d11b6e1a88eaf3b9bc3",
+    "bench/workday/panel.json": "28a04ad7e00de1a3fd601bdbbc25fafd805ce1f1d456e941ba588aa60fb0d9bc",
+    "bench/scale/sample.json": "9eb1ddd2d5191b8759a1eb6d8d6f3110d5df954a1c277819200b99a6f3d82a46",
+    "bench/confirm/draw.py": "8f8b3862befe883a7eee4609b25b71bd708a223d6273a75e409ad6a20639f7f9",
+    "bench/scale/sample.py": "04d0169c7adf43b258cefc1b475cd176c3cc0560ddb601b7901669682a800c3e"
+  },
+  "originalIndex": {
+    "url": "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/d46b89e4f17c057e2ae88a3600ce8d2804ddab9c/.github/scripts/listings.json",
+    "sha256": "17ab994d1e58c5d713374babba43759640ddd4439a624c362540c43264783689"
+  },
+  "counts": {
+    "internship": {
+      "activePublicRows": 1086,
+      "seenOrUnidentifiedEmployer": 1083,
+      "eligibleEmployerGroups": 3,
+      "selected": 3
+    },
+    "graduate": {
+      "activePublicRows": 696,
+      "seenOrUnidentifiedEmployer": 288,
+      "eligibleEmployerGroups": 279,
+      "selected": 120
+    }
+  },
+  "platforms": {
+    "internship": {
+      "Greenhouse": 2,
+      "Ashby": 1
+    },
+    "graduate": {
+      "Ashby": 59,
+      "Greenhouse": 43,
+      "Lever": 18
+    }
+  },
+  "policy": "Prioritize internship employers. Exclude all connected prior identifiers, listing IDs and links. One offering per employer. No replacements. Report markets separately."
+}
