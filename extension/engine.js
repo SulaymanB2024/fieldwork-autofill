@@ -369,7 +369,20 @@ function snapshot(p,memory=[],localSuggestions=false){
     if(f.kind==='combo'&&f.key==='country'&&f.e.id==='country'&&/greenhouse\.io$/.test(location.hostname))f.phoneMenu=true;
     f.options=list(f); f.signature=signature(f,f.options);
     f.source='profile'; f.value=fact(f,p);
-    if((f.kind==='combo'||FWGeo.handles(f))&&['location','city'].includes(f.key))f.geo={city:p.city,state:p.state,country:p.country};
+    if((f.kind==='combo'||FWGeo.handles(f))&&['location','city'].includes(f.key)){
+      // The home address is never a fallback for a school or workplace.
+      const owner=f.record||p;
+      const parts=f.key==='location'?clean(f.value).split(/\s*,\s*/):[];
+      const region={city:owner.city,state:owner.state,country:owner.country};
+      if(f.record&&!region.city&&parts.length>=2&&parts.length<=3){
+        [region.city,region.state,region.country]=parts;
+      }
+      if(f.value&&region.city&&region.state&&(norm(f.value)===norm(region.city)||FWGeo.exact(f.value,region)))
+        f.geo=region;
+      else if(FWGeo.handles(f)){
+        f.value='';f.reason='Check the city and region for this location';
+      }
+    }
     const memoryId=['unknown','suggest'].includes(f.policy)?JSON.stringify([here,f.semantic,f.group,f.kind,f.options.map(x=>[x.label,x.value])]):'';
     f.memoryId=memoryId;f.scope=here;
     if(f.policy==='suggest'){
@@ -624,6 +637,8 @@ function testValue(f){
       const got=f.e.closest('.select__control')?.querySelector('.select__single-value .iti__flag');
       return !!got?.classList.contains(f.flag);
     }
+    if(['location','city'].includes(f.key))
+      return matches(after,f.value,f.key)||!!f.geo&&FWGeo.exact(after,f.geo)&&norm(after)===norm(f.chosen);
     return matches(after,f.value,f.key)||norm(after)===norm(f.chosen);
   }
   if(f.kind==='file')return after===f.value;
