@@ -35,6 +35,9 @@ HOLD="""([mode,reject])=>{
    const r=await send(message);
    if(which==='scan'){
      late.realReadback=r.fields.some(f=>f.label==='First name');
+     // Starting an operation takes its own epoch even in the control arm.
+     // Only changes after its scan was taken can invalidate the response.
+     late.readbackEpoch=epoch;
      late.waiting=true;
      await new Promise(resolve=>late.release=()=>{late.started=true;resolve()});
      if(reject)throw Error('Old response failed');
@@ -50,7 +53,8 @@ READ="""()=>({submits,offline:!navigator.onLine,trace:[...window.events],
    answer:document.querySelector('#auth').value,
    extra:!!document.querySelector('#extra').value})"""
 FINISH="""()=>({requests:late.requests,seen:late.seen,readback:late.realReadback,done:late.done,
-   switched:epoch!==late.initialEpoch,action:lastAction,hasData:!!data,oldCard:!!document.querySelector('#review article'),
+   operationAdvance:late.readbackEpoch-late.initialEpoch,switched:epoch!==late.readbackEpoch,
+   action:lastAction,hasData:!!data,oldCard:!!document.querySelector('#review article'),
    identity:profile.firstName==='Other'?'other':profile.firstName==='Robin'?'initial':'unknown',
    samePage:tab.url===locationOfTest,busy})"""
 CASES={f'{act}-{cause}-{status}':(act,cause,status=='error') for act in ('decide','undo')
@@ -62,7 +66,7 @@ def check(key,x):
     a=x['before']
     r=x['result']
     if (a!=x['after'] or a['extra'] or a['submits'] or not a['offline'] or
-            not r['readback'] or r['busy'] or not r['done']):
+            r['operationAdvance']!=1 or not r['readback'] or r['busy'] or not r['done']):
         return False
     if mode=='decide':
         if not (a['correct'] and a['answer']=='n' and a['trace']==['name','auth']):
