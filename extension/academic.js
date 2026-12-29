@@ -35,12 +35,14 @@ function graduationQuestionInfo(q,label) {
     .replace(/^graduation month year or expected$/,'graduation month year')
     .replace(/^when (?:are you expected to|do you expect to|will you) complete your studies$/,'expected graduation date')
     .replace(/\bdegree completion (date|month|year)\b/,'graduation $1');
-  const unformatted = text.replace(/ (?:mm yyyy|yyyy mm)$/,'');
+  const yearMask = / yyyy$/.test(text) && !/ mm yyyy$/.test(text);
+  const unformatted = text.replace(/ (?:mm yyyy|yyyy mm|yyyy)$/,'');
   const core = unformatted
     .replace(/ (?:please (?:list|enter|provide) (?:the )?)?(?:full )?month (?:and )?year(?: e g [a-z]+ 20\d{2})?$/,'');
   if (![unformatted,core].some(s => graduationName.test(s) || graduationQuestion.test(s))) return null;
   const year = /\byear\b/.test(text), month = /\bmonth\b/.test(text);
-  const part = year && !month ? 'year' : month && !year ? 'month' : 'date';
+  if (yearMask && month) return null;
+  const part = yearMask || year && !month ? 'year' : month && !year ? 'month' : 'date';
   const format = /\b(mm[\/-]yyyy|yyyy[\/-]mm)\b/i.exec(label)?.[1].toLowerCase() ||
     (/\bfull month and year\b/.test(text) ? 'month yyyy' : '');
   if (format && part!=='date') return null;
@@ -151,27 +153,97 @@ function grade(a,r,f) {
 }
 
 const months = 'January February March April May June July August September October November December'.split(' ');
+// A YYYY-MM fact is a calendar month, never a local instant. Some text
+// inputs silently add a day (or roll back a month) on blur. Inspect the
+// input and its single-field wrapper before focus and again before writing.
+const dayMask = /\b(?:dd?|days?|mmddyyyy|ddmmyyyy|yyyymmdd|mmddyy|ddmmyy|yymmdd|today|tomorrow|full date)\b|\b\d{1,4}\s*[./-]\s*\d{1,2}\s*[./-]\s*\d{1,4}\b|\b[a-z]{3,9} \d{1,2},? \d{4}\b/;
+const picker = /\b(?:date ?(?:picker|input|field|mask)|calendar|flatpickr|day ?picker|pikaday)\b/;
+const yearHint = /^(?:(?:select|enter|choose)(?: a| the| your| graduation)? )?(?:yyyy|year|year only|4 digit year)$/;
+const monthHint = /^(?:mm[/-]?yyyy|yyyy[/-]?mm|month yyyy)$/;
+const lower = v => clean(v).normalize('NFKC').toLowerCase();
+function dateHint(f) {
+  const e = f.e;
+  if (f.academic?.key!=='endDate') return '';
+  const attr = (node,key) => node?.getAttribute?.(key) || '';
+  if ([e?.type,attr(e,'type'),f.kind].some(s=>/^(date|time|week|datetime(?:-local)?)$/.test(lower(s)))) return null;
+  const notes = [e?.placeholder ?? f.placeholder,e?.title,attr(e,'aria-description'),attr(e,'aria-label')];
+  const root = e?.getRootNode?.();
+  for (const key of ['aria-describedby','aria-labelledby']) {
+    for (const id of attr(e,key).split(/\s+/).filter(Boolean)) {
+      const note = root?.getElementById?.(id)?.textContent;
+      if (!note || note.length>350) return null;
+      notes.push(note);
+    }
+  }
+  const hints = notes.map(lower);
+  if (hints.some(s=>dayMask.test(s))) return null;
+  const formats = new Set(hints.filter(s=>yearHint.test(s)||monthHint.test(s)).map(s=>yearHint.test(s)?'year':s));
+  if (formats.size>1) return null;
+  const format = [...formats][0] || '';
+  if (format==='year' && hints.some(s=>/\b(?:month|mm)\b/.test(s))) return null;
+  if (['select','radio','radiogroup','toggle','month'].includes(f.kind)) return format;
+  if (e?.type==='month'||e?.list||e?.hasAttribute?.('list')||e?.pattern||
+      !/^(?:false|listbox)?$/.test(lower(attr(e,'aria-haspopup')))) return null;
+  for (const key of ['aria-controls','aria-owns']) {
+    for (const id of attr(e,key).split(/\s+/).filter(Boolean)) {
+      const owner = root?.getElementById?.(id);
+      if (owner ? attr(owner,'role')!=='listbox' : f.kind!=='combo') return null;
+    }
+  }
+  for (let el=e,level=0; el && el!==e.form && level<4; el=el.parentElement,level++) {
+    if (level && el.querySelectorAll('input:not([type=hidden]),select,textarea').length>1) break;
+    const structure = [el.className,el.id,attr(el,'data-automation-id')].join(' ')
+      .replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[^a-zA-Z]+/g,' ').toLowerCase();
+    if (picker.test(structure) || el.matches?.('[data-mask],[data-date-format],[data-date-picker],[data-datepicker]') ||
+        level && el.querySelector('[role=grid],[role=dialog],button[aria-label*="calendar" i],button[aria-label*="choose date" i]')) return null;
+  }
+  if (hints.some(s=>/\b(?:pick|choose|select|open|enter)(?: a| an| the| your| graduation| expected)* date\b/.test(s))) return null;
+  if (hints[0] && !yearHint.test(hints[0]) && !monthHint.test(hints[0]) && /[0-9]/.test(hints[0])) return null;
+  return format;
+}
+
+function validDateInput(f,value) {
+  if (!f.e?.cloneNode || !['month','number','text','textarea'].includes(f.kind)) return true;
+  if (f.e.maxLength>=0 && value.length>f.e.maxLength || f.e.minLength>value.length) return false;
+  const copy=f.e.cloneNode(false);
+  copy.value=value;
+  return copy.value===value && copy.validity.valid;
+}
+
 function graduation(a,f,raw) {
   const m = /^((?:19|20|21)\d{2})(?:-(0[1-9]|1[0-2]))?$/.exec(raw);
-  const placeholder = clean(f.placeholder || f.e?.placeholder || '').toLowerCase();
-  const format = a.format || placeholder;
+  const placeholder = lower(f.e?.placeholder ?? f.placeholder);
+  const hint = dateHint(f);
   const unsure = () => denied(a,'Confirm the graduation date and format');
+  if (hint===null) return denied(a,'Check the calendar. A graduation month does not specify a day');
+  if (hint==='year') {
+    if (a.part==='month'||a.both||a.format||f.kind==='month') return unsure();
+    a={...a,part:'year'};
+  } else if (hint) {
+    if (a.part!=='date'||a.format && a.format!==hint) return unsure();
+    a={...a,both:true};
+  }
+  a={...a,hint};
+  const format = a.format || hint || placeholder;
+  const answer = (target,value) => validDateInput(f,value) ? given({...a,target},value) : unsure();
   if (!m || (a.part!=='year' && !m[2]) || (f.kind==='month' && a.part!=='date') ||
       (f.kind==='number' && a.part==='date')) return unsure();
   const [,yyyy,mm] = m;
   if (a.part==='year' && /\b(?:mm|dd|month|day)\b/.test(placeholder)) return unsure();
   if (a.part==='month' && /\b(?:yy|yyyy|dd|year|day)\b/.test(placeholder)) return unsure();
-  if (a.part==='year') return given({...a,target:+yyyy},yyyy);
-  if (a.part==='month') return given({...a,target:+mm},mm);
+  if (a.part==='year') return answer(+yyyy,yyyy);
+  if (a.part==='month') return answer(+mm,mm);
   let value = raw;
   if (f.kind==='text' || f.kind==='textarea') {
     if (a.format && /\b(?:mm|yy|yyyy|dd|month|year|day)\b/.test(placeholder) && a.format!==placeholder) return unsure();
     if (/^mm[\/-]yyyy$/.test(format)) value = mm+format[2]+yyyy;
     else if (/^yyyy[\/-]mm$/.test(format)) value = yyyy+format[4]+mm;
+    else if (format==='mmyyyy') value = mm+yyyy;
+    else if (format==='yyyymm') value = yyyy+mm;
     else if (/^month yyyy$/.test(format)) value = months[+mm-1]+' '+yyyy;
     else if (format && /\b(?:mm|yy|yyyy|dd|month|year|day)\b/.test(format)) return unsure();
   }
-  return given({...a,target:12*Number(yyyy)+Number(mm)-1},value);
+  return answer(12*Number(yyyy)+Number(mm)-1,value);
 }
 
 function monthBoundary(now){
@@ -351,5 +423,5 @@ function choose(options,value,key,f) {
   return match;
 }
 
-globalThis.FWAcademic = Object.freeze({classify,resolve,choose,conflictsWithCurrent});
+globalThis.FWAcademic = Object.freeze({classify,resolve,choose,conflictsWithCurrent,dateHint,validDateInput});
 })();

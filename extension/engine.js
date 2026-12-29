@@ -290,7 +290,8 @@ function read(f){
 }
 function signature(f,options){
   const doc=f.kind==='file'?[f.e.id,attr(f.e,'accept'),pdfCompatible(f.e),fileOwner(f.e)?.label,!!f.required]:null;
-  return JSON.stringify([doc,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,
+  const date=f.academic?.key==='endDate'?FWAcademic.dateHint(f):null;
+  return JSON.stringify([doc,date,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,
     f.collection,f.row,f.recordGroup,(options||list(f)).map(o=>[o.label,o.value])]);
 }
 function viewKey(f){return JSON.stringify([f.semantic,f.label,f.group,f.section,f.kind,f.required])}
@@ -612,6 +613,11 @@ function sameQuestion(f){
   return live.key===f.key&&live.semantic===f.semantic&&live.kind===f.kind&&
     live.policy===f.policy&&live.section===f.section&&live.group===f.group;
 }
+function sameGraduation(f){
+  return f.academic?.key!=='endDate'||(
+    f.academic.hint!=null&&FWAcademic.dateHint(f)===f.academic.hint&&sameQuestion(f)&&
+    FWAcademic.validDateInput(f,f.value));
+}
 function comboBox(e,preexisting){
   const root=e.getRootNode();
   const ids=[...new Set((attr(e,'aria-controls')+' '+attr(e,'aria-owns')).split(/\s+/).filter(Boolean))];
@@ -653,7 +659,7 @@ async function combo(f,token){
   const focused=()=>root.activeElement===e||!e.matches('input,button,[tabindex]')&&
     (!root.activeElement||root.activeElement===e.ownerDocument.body);
   const current=()=>connected(f)&&!token.cancelled&&location.href===token.url&&
-    focused()&&read(f)===(typed?f.value:'');
+    focused()&&read(f)===(typed?f.value:'')&&sameGraduation(f);
   const choice=()=>{
     if(attr(e,'aria-expanded')==='false')return null;
     const hit=optionFor(openOptions(box(),f),f);
@@ -710,6 +716,10 @@ async function combo(f,token){
       const canSearch=attr(box(),'aria-busy')!=='true'||performance.now()>=searchAt+250;
       if(!typed&&canSearch&&performance.now()>=searchAt&&e.matches('input')&&!e.readOnly){
         if(!sameQuestion(f))return false;
+        // Never search a menu of incompatible date options or type a
+        // month into a short filter. A visible year can still be selected.
+        if(f.academic?.key==='endDate'&&(
+          openOptions(box(),f).length||e.maxLength>=0&&e.maxLength<f.value.length))break;
         watch.reset();changedAt=performance.now();
         typed=true;setNative(e,'value',f.value);
         e.dispatchEvent(new InputEvent('input',{bubbles:true,composed:true,inputType:'insertText',data:f.value}));
@@ -748,6 +758,7 @@ function allowed(f){
   if(f.kind==='url'&&!['website','linkedin','github','portfolio'].includes(f.key))return false;
   if(f.kind==='number'&&!/^[-+]?(?:\d*\.)?\d+$/.test(f.value))return false;
   if(f.kind==='combo'&&f.e.isContentEditable)return false;
+  if(f.kind==='combo'&&f.e.maxLength===4&&f.academic?.key==='endDate'&&f.academic.part==='date'&&!f.academic.both)return true;
   return f.e.maxLength==null||f.e.maxLength<0||f.e.maxLength>=f.value.length;
 }
 function testValue(f){
@@ -784,6 +795,7 @@ function testValue(f){
 function validate(f){
   if(!f.e.isConnected)return 'Control replaced. Scan again';
   if(changed.has(f.e)&&f.kind!=='file')return 'Manually edited. Check the page';
+  if(!sameGraduation(f))return 'Graduation format changed. Check the date on the page';
   if(!testValue(f))return f.filterOnly?'Selection unconfirmed. Check the site menu':'Value did not persist';
   if(attr(f.e,'aria-invalid')==='true'||f.e.validity?.valid===false)return 'Form validation failed';
   if(f.key==='location'&&f.e.form?.querySelector('input[name=selectedLocation]')?.value==='')return 'Text visible. Choose a location in the site menu';
@@ -806,7 +818,7 @@ function pdfBytes(file){
 }
 async function write(f,token){
   const {kind,e,match,value}=f;
-  if(!connected(f)||token.cancelled||read(f)!==f.before||location.href!==token.url||signature(f)!==f.signature)return false;
+  if(!connected(f)||token.cancelled||read(f)!==f.before||location.href!==token.url||signature(f)!==f.signature||!sameGraduation(f))return false;
   if(FWWorkday.handles(f))return await FWWorkday.write(f,token,()=>connected(f));
   if(FWEdu.handles(f))return await FWEdu.pick(f,token,()=>connected(f));
   if(FWGeo.handles(f))return await FWGeo.pick(f,token,()=>connected(f));
@@ -827,7 +839,7 @@ async function write(f,token){
     setNative(e,'files',dt.files);emit(e);
   }else{
     e.focus({preventScroll:true});
-    if(!connected(f)||read(f)!==f.before||token.cancelled)return false;
+    if(!connected(f)||read(f)!==f.before||token.cancelled||!sameGraduation(f))return false;
     if((f.learned||f.explicitLink)&&!FWLearn.contextOK(f))return false;
     if(f.reviewFeatures&&JSON.stringify(FWIntelligence.features(f))!==JSON.stringify(f.reviewFeatures))return false;
     if(kind==='select'){

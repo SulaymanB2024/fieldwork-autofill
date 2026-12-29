@@ -38,7 +38,21 @@ def verify():
                 s=r['signals']
                 assert s['observed'] and s['type']=='text' and not s['patternLength']
                 assert any('datepicker' in tokens for tokens in s['dateTokens'][1:])
-    print('PASS blank calendar observations, two development controls')
+    historical={}
+    for name,expected,count,passing in [
+        ('before','6b681be7ee789fb13e869e624e00fedc46711b2e26ba06f1af707d4d47275f9f',40,12),
+        ('iteration','2e01bf5b519f1d4ac5fbc4ad801d42b14eca5da373fae34e99c3daae5de5d84b',40,39),
+        ('replay','7c1f1b20b430c0a40a9d3d1ab018da1be2afed42b5e64f4346077fb6fb6d4f9e',49,14),
+    ]:
+        path=DATA/(name+'.json')
+        assert digest(path)==expected
+        result=historical[name]=json.loads(path.read_text())
+        cases=result['checks']
+        assert result['offline'] and len(cases)==count and sum(r['passed'] for r in cases.values())==passing
+        assert all(r['offline'] and r['submits']==0 for r in cases.values())
+    assert historical['replay']['sources']==historical['before']['sources']
+    assert historical['iteration']['checks']['year-menu-search']['result'][0]['status']=='review'
+    print('PASS blank calendar observations, two development controls and three offline probes')
 
 
 if __name__=='__main__':

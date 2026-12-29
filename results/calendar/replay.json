@@ -1,0 +1,1278 @@
+{
+  "version": "0.3.1",
+  "sources": {
+    "academic.js": "42187b0b6b3316f7d79b8476589f91123ae01f36f5beb1b8c153887d540f18c0",
+    "education.js": "2c2c712c6c3ecc53e352567e9d34e1945d901da36ec4b36ce14c785b853825fa",
+    "engine.js": "cd80265309393d25714f8e649db649c685211f9d69dca990e24727655af94a55",
+    "geo.js": "db145c939f568ef18023eda5138472febbfc561c4b3c3aa83f9b76e523b36824",
+    "icon128.png": "b5f9a89b92ee9ebc33fe30b5100dc93f07dc9d1e68e3b43968160898c02a67ce",
+    "icon16.png": "2b8fca62a8d1735873d7be9aec947e414996c1fe14a9d4417c55ff1b5e054f97",
+    "icon32.png": "ba5b730cf12423bb963a4ea77b5af378afb9005cd59fbe8dbc4dbe10985d5958",
+    "icon48.png": "755bd30b690a4b386ce93fa7e53c0f436bbb8d1e3bb673a5f66b324fe5474779",
+    "intelligence.js": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+    "learning.js": "f9e91132fb850b9722cde06bbaf11161db312c244dbb7cee58e6f30ede3bb903",
+    "manifest.json": "9a3d1058bf26d36ddb78c66fe985dd7c95a9e9711711fa93957aadd028bc391d",
+    "panel.css": "9e884b1f3550054ae5985689374df8d0b9de2584d6eb52dc94808fd8256aa63f",
+    "panel.html": "ee9f93b03af8ba2386b7fd7ffede91e8248d0d2d2f437ec50353a7abf1f30ac3",
+    "panel.js": "06c86546c21eecae3d397e1b4756c1d5ffe750b35d06e12c606e975bd922a0a3",
+    "policy.js": "5b1c61e1993b2a950341248ec2d5d6f368ea12475dbbf3289107d77502699e8e",
+    "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+    "student.js": "6fc67b31d17607dd17e5b588df33b7094812fa9007bca7c2a005d81aec2ccba3",
+    "vendor/PDFJS-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "vendor/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+    "vendor/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+    "workday.js": "c2c16b4dad50ce9fe142e60924ae8bd90f08cde9dea44b6f414d50e3551c88b0",
+    "worker.js": "5f2900095c4f2897c521c0cc0489d114a4d642d18914af7dc918e0b7679cf25a"
+  },
+  "browser": "151.0.7922.34",
+  "offline": true,
+  "checks": {
+    "plain": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "date-name": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "month": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "year": {
+      "events": [
+        "2028"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "slash": {
+      "events": [
+        "05/2028"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "05/2028",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "05/2028",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "05/2028",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "year-code": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "",
+          "reason": "Confirm the graduation date and format"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "",
+          "reason": "Confirm the graduation date and format"
+        }
+      ],
+      "passed": false
+    },
+    "year-in-title": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "year-prompt": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "",
+          "value": "",
+          "reason": "Check the academic question and its scope"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "",
+          "value": "",
+          "reason": "Check the academic question and its scope"
+        }
+      ],
+      "passed": false
+    },
+    "year-menu": {
+      "events": [],
+      "chosen": [
+        "2028"
+      ],
+      "submits": 0,
+      "value": "2028",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "year-menu-short": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "passed": false
+    },
+    "year-menu-search": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "passed": false
+    },
+    "year-menu-confirmed": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "passed": false
+    },
+    "year-menu-no-commit": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "passed": false
+    },
+    "month-menu": {
+      "events": [],
+      "chosen": [
+        "May 2028"
+      ],
+      "submits": 0,
+      "value": "May 2028",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "menu-too-broad": {
+      "events": [
+        "2028-05",
+        ""
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Menu needs a unique selection on the page"
+        }
+      ],
+      "passed": false
+    },
+    "month-hint-menu": {
+      "events": [],
+      "chosen": [
+        "2028"
+      ],
+      "submits": 0,
+      "value": "2028",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "year-hint-menu": {
+      "events": [],
+      "chosen": [
+        "May 2028"
+      ],
+      "submits": 0,
+      "value": "May 2028",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "picker": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "completion-picker": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "nested": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "native": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "",
+          "value": "",
+          "reason": "Check the academic question and its scope"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "",
+          "value": "",
+          "reason": "Check the academic question and its scope"
+        }
+      ],
+      "passed": true
+    },
+    "native-combo": {
+      "events": [],
+      "chosen": [
+        "2028"
+      ],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Value did not persist"
+        }
+      ],
+      "passed": false
+    },
+    "day": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "",
+          "reason": "Confirm the graduation date and format"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "",
+          "reason": "Confirm the graduation date and format"
+        }
+      ],
+      "passed": true
+    },
+    "compact": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "mask": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "grid": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "described": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "missing-help": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "button": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "focus-picker": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "focus-year": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "focus-instruction": {
+      "events": [
+        "2028"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "focus-other-person": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "focus-menu": {
+      "events": [],
+      "chosen": [
+        "2028"
+      ],
+      "submits": 0,
+      "value": "2028",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "after-scan": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "",
+          "reason": "Confirm the graduation date and format"
+        }
+      ],
+      "passed": true
+    },
+    "min": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Form validation failed"
+        }
+      ],
+      "passed": false
+    },
+    "step": {
+      "events": [
+        "2028"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028",
+          "reason": "Form validation failed"
+        }
+      ],
+      "passed": false
+    },
+    "pattern": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Form validation failed"
+        }
+      ],
+      "passed": false
+    },
+    "too-broad": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "",
+          "reason": "Confirm the graduation date and format"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "",
+          "reason": "Confirm the graduation date and format"
+        }
+      ],
+      "passed": true
+    },
+    "short-code": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "passed": true
+    },
+    "conflict": {
+      "events": [
+        "05/2028"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "05/2028",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "05/2028",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "05/2028",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "day-example": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "incompatible-precision": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "",
+          "reason": "Confirm the graduation date and format"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "",
+          "reason": "Confirm the graduation date and format"
+        }
+      ],
+      "passed": true
+    },
+    "unrecognized": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "compact-month": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "passed": false
+    },
+    "compact-first-year": {
+      "events": [],
+      "chosen": [],
+      "submits": 0,
+      "value": "",
+      "offline": true,
+      "scan": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "result": [
+        {
+          "status": "review",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Check this input and its options"
+        }
+      ],
+      "passed": false
+    },
+    "explicit-month": {
+      "events": [
+        "05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "with-help": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    },
+    "after-focus-limit": {
+      "events": [
+        "2028-05"
+      ],
+      "chosen": [],
+      "submits": 0,
+      "value": "2028-05",
+      "offline": true,
+      "scan": [
+        {
+          "status": "ready",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Local profile"
+        }
+      ],
+      "result": [
+        {
+          "status": "filled",
+          "key": "endDate",
+          "value": "2028-05",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": false
+    }
+  }
+}

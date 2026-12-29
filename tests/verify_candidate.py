@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 from run_candidate import ROOT, EXT, BROWSER_SUITES, inputs, sources, read, digest, replay
+import calendar_cases
 
 VERSION='0.3.1'
 EVIDENCE=ROOT/'results/release_qa'/VERSION
@@ -78,6 +79,13 @@ def verify(folder=EVIDENCE,*,archived=True):
     assert {x.name for x in folder.iterdir()}=={'lock.json',*lock['reports']}
     checks=reports['profile']['checks']
     windows=reports['windows']['checks']
+    dates=reports['calendar_cases']['checks']
+    assert len(dates)==49 and dates.keys()==calendar_cases.CASES.keys()
+    for name,case in dates.items():
+        assert case['passed'] is True and calendar_cases.correct(name,case),name
+    assert not dates['picker']['events'] and not dates['completion-picker']['events']
+    assert dates['year-menu-confirmed']['result'][0]['status']=='filled'
+    assert dates['year-menu-search']['result'][0]['status']=='review'
     city=reports['locations']['checks']
     modes='normal new-owner other-person outside-instruction help-added specific-aria existing manual-edit focus-loss duplicate'.split()
     assert set(city)=={s+'-'+m for s in ('ashby','lever') for m in modes}|{

@@ -29,7 +29,10 @@ CASES={
     'year-prompt':dict(label='Expected graduation date (YYYY)',value='2028'),
     'year-menu':dict(attrs=MENU,value='2028',menu='open'),
     'year-menu-short':dict(attrs=MENU+' maxlength="4"',value='2028',menu='open'),
-    'year-menu-search':dict(attrs=MENU+' placeholder="YYYY" maxlength="4"',value='2028',menu='search'),
+    # The clicked option equals the search text. In the first case the
+    # page silently closes, providing no independent proof of selection.
+    'year-menu-search':dict(attrs=MENU+' placeholder="YYYY" maxlength="4"',value='2028',menu='search',unverified=True),
+    'year-menu-confirmed':dict(attrs=MENU+' placeholder="YYYY" maxlength="4"',value='2028',menu='confirmed'),
     'year-menu-no-commit':dict(attrs=MENU+' placeholder="YYYY" maxlength="4"',value='',menu='no-commit'),
     'month-menu':dict(attrs=MENU,menu='month',value='May 2028'),
     'menu-too-broad':dict(label=BOTH,attrs=MENU,menu='open',value=''),
@@ -59,6 +62,14 @@ CASES={
     'too-broad':dict(attrs='placeholder="YYYY"',label=BOTH,value=''),
     'short-code':dict(attrs='maxlength="4"',value=''),
     'conflict':dict(attrs='placeholder="MM/YYYY" title="Year only"',value=''),
+    'day-example':dict(attrs='placeholder="May 31, 2028"',value=''),
+    'incompatible-precision':dict(attrs='placeholder="Month" title="Year only"',value=''),
+    'unrecognized':dict(attrs='placeholder="00 / 0000"',value=''),
+    'compact-month':dict(attrs='placeholder="MMYYYY" maxlength="6"',value='052028'),
+    'compact-first-year':dict(attrs='placeholder="YYYYMM" maxlength="6"',value='202805'),
+    'explicit-month':dict(label='Graduation month',attrs='placeholder="MM"',value='05'),
+    'with-help':dict(attrs='aria-describedby="help"',extra='<p id="help">MM/YYYY</p>',value='05/2028'),
+    'after-focus-limit':dict(change='focus-limit',value=''),
 }
 OP="""async ({mode,url,profile,preview})=>{
  const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
@@ -84,6 +95,7 @@ INSTALL="""({menu,change})=>{
      item.onclick=()=>{
        if(menu==='no-commit')return;
        stats.chosen.push(text);q.value=text;q.setAttribute('aria-expanded','false');list.remove();
+       if(menu==='confirmed')q.dispatchEvent(new Event('change',{bubbles:true}));
      };
      list.append(item);
    }
@@ -91,12 +103,13 @@ INSTALL="""({menu,change})=>{
  }
  q.oninput=()=>{
    stats.events.push(q.value);
-   if(['search','no-commit'].includes(menu)&&q.value==='2028')show();
+   if(['search','no-commit','confirmed'].includes(menu)&&q.value==='2028')show();
  };
  q.onfocus=()=>{
    if(change==='focus-picker')wrapper.className='calendar';
    if(change==='focus-year')q.placeholder='YYYY';
    if(change==='focus-instruction')q.title='Enter MM/DD/YYYY';
+   if(change==='focus-limit')q.maxLength=4;
    if(change==='focus-other-person')document.querySelector('label').textContent='Graduation date of your supervisor';
    if(['open','month'].includes(menu))show();
  };
@@ -107,12 +120,13 @@ def correct(name,data):
     spec=CASES[name]
     expected=spec.get('value',PROFILE['expectedGraduation'])
     clicked=[expected] if spec.get('menu') and expected else []
-    inputs=(['2028',''] if name=='year-menu-no-commit' else ['2028'] if name=='year-menu-search'
+    inputs=(['2028',''] if name=='year-menu-no-commit' else ['2028'] if name in ('year-menu-search','year-menu-confirmed')
             else [expected] if expected and not clicked else [])
-    return (data['value']==expected and data['events']==inputs and data['chosen']==clicked
-            and sum(f['status']=='filled' for f in data['result'])==int(bool(expected))
+    return bool(data['value']==expected and data['events']==inputs and data['chosen']==clicked
+            and sum(f['status']=='filled' for f in data['result'])==int(bool(expected) and not spec.get('unverified'))
             and data['offline'] and not data['submits']
             and len(data['scan'])==1 and len(data['result'])==1
+            and (not spec.get('unverified') or data['result'][0]['status']=='review' and 'unconfirmed' in data['result'][0]['reason'])
             and (not expected or data['scan'][0]['status']=='ready')
             and (expected or data['scan'][0]['status']=='review' or spec.get('menu') or spec.get('change')))
 
