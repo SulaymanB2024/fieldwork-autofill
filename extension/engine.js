@@ -229,6 +229,9 @@ function describe(e,peers,checking=false){
       help.push(linked?.textContent?.trim()??null);
     }
     q=FWAcademic.constrain(q,prompt,labels,help);
+    if(q.academicContext&&q.key==='gpa'){
+      q.academicContext+=JSON.stringify(['min','max','step','pattern','maxlength','minlength'].map(k=>attr(e,k)));
+    }
   }
   if(kind==='file'){
     const present=upload?.existing??existingUpload(e);
@@ -941,6 +944,7 @@ async function write(f,token){
     if(!connected(f)||read(f)!==f.before||token.cancelled||!sameGraduation(f)||f.academicContext&&!sameQuestion(f)||
        f.collection==='experience'&&!sameQuestion(f))return false;
     if((f.learned||f.explicitLink)&&!FWLearn.contextOK(f))return false;
+    if(f.academic?.key==='gpa'&&!FWAcademic.validNativeValue(f,value))return false;
     if(f.reviewFeatures&&JSON.stringify(FWIntelligence.features(f))!==JSON.stringify(f.reviewFeatures))return false;
     if(kind==='select'){
       if(!sameQuestion(f)||signature(f)!==f.signature||e.options[match.e.index]!==match.e)return false;

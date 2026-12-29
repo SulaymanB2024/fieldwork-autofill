@@ -74,24 +74,33 @@ function gradeQuestion(label) {
     ...(m[4]?{places:digits(m[4])}:{})};
 }
 
+// Extract masks from the original text. A period, slash, or a blank are
+// different when a site validates the literal text entered by an applicant.
+const monthYearMask=/\b(?:mm(?:\s*[./-]\s*| )?yyyy|yyyy(?:\s*[./-]\s*| )?mm)\b/gi;
 function graduationQuestionInfo(q,label) {
   const text = q.replace(/^when do you expect to complete your current degree program please provide your /,'')
     .replace(/^graduation month year or expected$/,'graduation month year')
-    .replace(/^when (?:are you expected to|do you expect to|will you) complete your studies$/,'expected graduation date')
+    .replace(/^when (?:are you expected to|do you expect to|will you) complete your (?:studies|degree)(?= |$)/,'expected graduation date')
+    .replace(/\bcompletion (date|month|year) of your degree\b/,'graduation $1')
+    .replace(/^when is your (expected |anticipated )?date of graduation$/,'when is your $1graduation date')
     .replace(/\bdegree completion (date|month|year)\b/,'graduation $1');
   const yearMask = / yyyy$/.test(text) && !/ mm yyyy$/.test(text);
-  const unformatted = text.replace(/ (?:mm yyyy|yyyy mm|yyyy)$/,'');
+  const monthMask = / mm$/.test(text)&& !/ yyyy mm$/.test(text);
+  const unformatted = text.replace(/ (?:mm ?yyyy|yyyy ?mm|yyyy|mm)$/,'');
   const core = unformatted
     .replace(/ (?:please (?:list|enter|provide) (?:the )?)?(?:full )?month (?:and )?year(?: e g [a-z]+ 20\d{2})?$/,'');
   if (![unformatted,core].some(s => graduationName.test(s) || graduationQuestion.test(s))) return null;
   const year = /\byear\b/.test(text), month = /\bmonth\b/.test(text);
-  if (yearMask && month) return null;
+  if (yearMask && month || monthMask && (!month||year)) return null;
   const part = yearMask || year && !month ? 'year' : month && !year ? 'month' : 'date';
-  const format = /\b(mm[\/-]yyyy|yyyy[\/-]mm)\b/i.exec(label)?.[1].toLowerCase() ||
+  const masks=clean(label).match(monthYearMask)||[];
+  if(masks.length>1||/\b(?:mm|yyyy) (?:mm|yyyy)$/.test(text)&&!masks.length)return null;
+  const format = masks[0]?.toLowerCase() ||
     (/\bfull month and year\b/.test(text) ? 'month yyyy' : '');
   if (format && part!=='date') return null;
   const past = /\b(did|graduated)\b/.test(text) && !text.includes('or are expected');
-  return academic('endDate',{part,both:(month && year) || !!format,past,format});
+  const future=!past&&!text.includes('or are expected')&&/\b(?:expected|estimated|anticipated|projected|planned|plan to|expect to|will you|are you graduating)\b/.test(text);
+  return academic('endDate',{part,both:(month && year) || !!format,past,future,format});
 }
 
 function classify(input,base = baseline(input)) {
@@ -117,7 +126,7 @@ function classify(input,base = baseline(input)) {
   const current = /\b(currently|current|pursuing|attend|attending|enrolled|studying|majoring)\b/.test(q) &&
     !/\b(most recent|graduate from|graduated from)\b/.test(q);
   let result;
-  if (/\b(grad|graduat\w*|degree completion|complete your studies)\b/.test(q)) {
+  if (/\b(grad|graduat\w*|degree completion|completion (?:date|year|month) of your degree|complete your (?:studies|degree))\b/.test(q)) {
     // A single month identifies a date band only if the page actually
     // supplies the bands. A free-text timeline may ask for an explanation.
     const band = /^(?:when is your )?(?:(?:expected|anticipated|estimated) )?graduation (?:timeline|date range|date (?:please )?select (?:a |your )?graduation date range)$/.test(q);
@@ -208,7 +217,7 @@ function grade(a,r,f) {
   }
   if ((scale!=null && max!==scale) || +s[0]>(max || 10)) return denied(a,scaleWarning);
   if (a.undergrad && !['associate','bachelor'].includes(degreeLevel(r.degree))) return denied(a,ambiguity);
-  if (!validDateInput(f,s[0]))return denied(a,scaleWarning);
+  if (!validNativeValue(f,s[0]))return denied(a,scaleWarning);
   return given({...a,profileScale:max,scale},s[0]);
 }
 
@@ -219,7 +228,7 @@ const months = 'January February March April May June July August September Octo
 const dayMask = /\b(?:dd?|days?|mmddyyyy|ddmmyyyy|yyyymmdd|mmddyy|ddmmyy|yymmdd|today|tomorrow|full date)\b|\b\d{1,4}\s*[./-]\s*\d{1,2}\s*[./-]\s*\d{1,4}\b|\b[a-z]{3,9} \d{1,2},? \d{4}\b/;
 const picker = /\b(?:date ?(?:picker|input|field|mask)|calendar|flatpickr|day ?picker|pikaday)\b/;
 const yearHint = /^(?:(?:select|enter|choose)(?: a| the| your| graduation)? )?(?:yyyy|year|year only|4 digit year)$/;
-const monthHint = /^(?:mm[/-]?yyyy|yyyy[/-]?mm|month yyyy)$/;
+const monthHint = /^(?:mm(?:\s*[./-]\s*| )?yyyy|yyyy(?:\s*[./-]\s*| )?mm|month yyyy)$/;
 const lower = v => clean(v).normalize('NFKC').toLowerCase();
 function dateHint(f) {
   const e = f.e;
@@ -231,13 +240,28 @@ function dateHint(f) {
   for (const key of ['aria-describedby','aria-labelledby']) {
     for (const id of attr(e,key).split(/\s+/).filter(Boolean)) {
       const note = root?.getElementById?.(id)?.textContent;
-      if (!note || note.length>350) return null;
+      // Sites reserve an empty description for future inline instructions.
+      // A missing node or missing label is different. Re-read it on focus.
+      if (note==null || note.length>350 || (key==='aria-labelledby'&&!note.trim())) return null;
       notes.push(note);
     }
   }
   const hints = notes.map(lower);
-  if (hints.some(s=>dayMask.test(s))) return null;
-  const formats = new Set(hints.filter(s=>yearHint.test(s)||monthHint.test(s)).map(s=>yearHint.test(s)?'year':s));
+  if (hints.some(s=>dayMask.test(s)||/\b(?:exact (?:calendar )?date|calendar day|specific date|date on (?:your|the) diploma|yy)\b/.test(s))) return null;
+  const formats = new Set();
+  for(const s of hints){
+    if(!s)continue;
+    const matches=s.match(monthYearMask)||[];
+    if(matches.length>1)return null;
+    if(matches.length){
+      if(/\b(?:or|instead|yy|yyyy|mm)\b/.test(s.replace(matches[0],'')))return null;
+      formats.add(matches[0]);
+    }else if(yearHint.test(s)||/\byear only\b/.test(s))formats.add('year');
+    else if(s==='month yyyy'||/\bfull month and year\b/.test(s))formats.add('month yyyy');
+    else if(/\b(?:full month name|month in words)\b/.test(s))formats.add('month name');
+    else if(/\b(?:mm|yyyy)\b/.test(s)&&!(s==='mm'&&f.academic.part==='month')&&
+        !(f.academic.part==='year'&&/\byyyy\b/.test(s)&&!/\bmm\b/.test(s)))return null;
+  }
   if (formats.size>1) return null;
   const format = [...formats][0] || '';
   if (format==='year' && hints.some(s=>/\b(?:month|mm)\b/.test(s))) return null;
@@ -262,7 +286,7 @@ function dateHint(f) {
   return format;
 }
 
-function validDateInput(f,value) {
+function validNativeValue(f,value) {
   if (!f.e?.cloneNode || !['month','number','text','textarea'].includes(f.kind)) return true;
   if (f.e.maxLength>=0 && value.length>f.e.maxLength || f.e.minLength>value.length) return false;
   const copy=f.e.cloneNode(false);
@@ -279,28 +303,27 @@ function graduation(a,f,raw) {
   if (hint==='year') {
     if (a.part==='month'||a.both||a.format||f.kind==='month') return unsure();
     a={...a,part:'year'};
+  } else if (hint==='month name') {
+    if (a.part!=='month'||!['text','textarea'].includes(f.kind))return unsure();
   } else if (hint) {
     if (a.part!=='date'||a.format && a.format!==hint) return unsure();
     a={...a,both:true};
   }
   a={...a,hint};
   const format = a.format || hint || placeholder;
-  const answer = (target,value) => validDateInput(f,value) ? given({...a,target},value) : unsure();
+  const answer = (target,value) => validNativeValue(f,value) ? given({...a,target},value) : unsure();
   if (!m || (a.part!=='year' && !m[2]) || (f.kind==='month' && a.part!=='date') ||
       (f.kind==='number' && a.part==='date')) return unsure();
   const [,yyyy,mm] = m;
   if (a.part==='year' && /\b(?:mm|dd|month|day)\b/.test(placeholder)) return unsure();
   if (a.part==='month' && /\b(?:yy|yyyy|dd|year|day)\b/.test(placeholder)) return unsure();
   if (a.part==='year') return answer(+yyyy,yyyy);
-  if (a.part==='month') return answer(+mm,mm);
+  if (a.part==='month') return answer(+mm,hint==='month name'?months[+mm-1]:mm);
   let value = raw;
   if (f.kind==='text' || f.kind==='textarea') {
     if (a.format && /\b(?:mm|yy|yyyy|dd|month|year|day)\b/.test(placeholder) && a.format!==placeholder) return unsure();
-    if (/^mm[\/-]yyyy$/.test(format)) value = mm+format[2]+yyyy;
-    else if (/^yyyy[\/-]mm$/.test(format)) value = yyyy+format[4]+mm;
-    else if (format==='mmyyyy') value = mm+yyyy;
-    else if (format==='yyyymm') value = yyyy+mm;
-    else if (/^month yyyy$/.test(format)) value = months[+mm-1]+' '+yyyy;
+    if (format==='month yyyy') value = months[+mm-1]+' '+yyyy;
+    else if (monthHint.test(format)) value = format.replace('mm',mm).replace('yyyy',yyyy);
     else if (format && /\b(?:mm|yy|yyyy|dd|month|year|day)\b/.test(format)) return unsure();
   }
   return answer(12*Number(yyyy)+Number(mm)-1,value);
@@ -338,6 +361,10 @@ function resolve(f,p,now=new Date()) {
     const direct = !a.past && !indexed ? fact(p.expectedGraduation) : '';
     const recorded = fact(r.endDate);
     if (direct && recorded && direct!==recorded) return denied(a,ambiguity);
+    if(a.future){
+      const end=direct||recorded;
+      if(end && end<(end.length===4?String(now.getFullYear()):monthBoundary(now)))return denied(a,ambiguity);
+    }
     if (a.past && (yes(p.student)||!dateKey(recorded)||recorded>=monthBoundary(now))) return denied(a,ambiguity);
     return graduation(a,f,direct || recorded);
   }
@@ -485,6 +512,6 @@ function choose(options,value,key,f) {
   return match;
 }
 
-globalThis.FWAcademic = Object.freeze({classify,resolve,choose,conflictsWithCurrent,dateHint,validDateInput,
+globalThis.FWAcademic = Object.freeze({classify,resolve,choose,conflictsWithCurrent,dateHint,validDateInput:validNativeValue,validNativeValue,
   isStudy,constrain,otherScope:t=>otherScope.test(t)});
 })();

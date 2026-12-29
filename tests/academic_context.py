@@ -70,9 +70,9 @@ add('selected','Select your major',options=['Biology',ACTIVE['major']],initial='
 for moment in ('between','focus'):
     for issue,label,kind in [('helper','Current GPA','text'),('heading','School','text'),
             ('title','GPA','text'),('required','Expected graduation date','text'),
-            ('owner','Current major','text'),('first-label','Major','text')]:
+            ('owner','Current major','text'),('first-label','Major','text'),('scale','GPA','number')]:
         add(moment+'-'+issue,label,moment=moment,issue=issue,kind=kind,
-            aria='Major' if issue=='first-label' else '',note='')
+            aria='Major' if issue=='first-label' else '',note='',attrs='step="any"' if issue=='scale' else '')
 
 
 def markup(spec):
@@ -109,6 +109,7 @@ INSTALL="""({initial,moment,issue})=>{
    if(issue==='title')field.title='Enter your major GPA only';
    if(issue==='required')field.title='MM/DD/YYYY';
    if(issue==='owner')field.name='spouseMajor';
+   if(issue==='scale')field.max='5';
    if(issue==='first-label')q('label').innerText='Your dependent’s major';
  };
  if(moment==='focus')field.onfocus=alter;
