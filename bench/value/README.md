@@ -29,3 +29,11 @@ A second calculation asks how much avoiding the remaining required typing might 
 One click is a cost unit, independent of whether a shortcut can remove that action. The review and repair scenarios are also sensitivities. They cannot authorize unattended decisions. These calculations do not change completion, predict adoption or measure any student's speed. Version 0.2.4 here uses the first set of panel timings. Use the matched recheck time report for its direct comparison with 0.3.1.
 
 Run `python -B -m unittest bench.value.test_levers`, then `python -B bench/value/levers.py 0.3.1 --verify` once the cost reports exist. Use `--write` to create a new file.
+
+## Which answers recovered?
+
+`trajectories.py` matches the pinned fact identifiers and whole forms in version order 0.2.4, 0.3.0 and 0.3.1. A history of `101` means that a fact or form passed, failed and passed again. This is a recovery. A history of `001` is a new success. For example, adding recoveries to a count of gains versus 0.2.4 would overstate progress.
+
+The main counts include unmeasured attempts as failures. The measurement mask and a restricted set of forms with usable observations on every attempt separate browser access from outcomes. The pairwise counts also distinguish changes on two measured forms from changes coinciding with missing evidence on either side. The single changed required fact breakdown is descriptive. An optional-field error, a changed site, a file or a validation state could have changed at the same time. Repeated openings do not represent independent employers.
+
+Use `python -B -m unittest bench.value.test_trajectories` to check all eight trajectories, including changes in input order and invalid evidence. After verifying all three studies run `python -B bench/value/trajectories.py --write` followed by `--verify`.
