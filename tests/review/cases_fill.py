@@ -102,6 +102,58 @@ async def shared_radio_value(lab):
         f"page ended on {'No' if no else 'Yes'}; panel reports {row['status']!r} {row['value']!r}"
 
 
+async def job_location_is_home(lab):
+    page = await lab.page("""<form><fieldset><legend>Work experience</legend>
+      <label>Company<input id="c"></label><label>City<input id="y"></label><label>Location<input id="l"></label></fieldset></form>""")
+    await lab.fill(page, {**PROFILE, 'experience': []})
+    got = await page.evaluate("[...document.querySelectorAll('input')].map(e=>e.value)")
+    return got == ['', '', ''], f'no jobs in the profile; company, city, location = {got}'
+
+
+# Fresh wordings, written after Codex fixed R04 to R06.
+OTHERS = ['Dentist phone', 'Therapist phone', 'Neighbor phone number', 'Accountant email', 'Coach email',
+          'City where you were born', 'Dream city', 'Ideal city', 'City of your dream job']
+OWN = ['First name', 'Last name', 'Email address', 'Phone number', 'City', 'State', 'Current city',
+       'What city do you live in?', 'Mobile phone', 'Legal first name', 'Preferred email', 'State of residence',
+       'Country of residence', 'Best phone number to reach you', 'Contact email', 'Name']
+
+
+async def values(lab, labels):
+    page = await lab.page('<form>' + ''.join(f'<p><label>{x}<input></label></p>' for x in labels) + '</form>')
+    await lab.fill(page)
+    return await page.evaluate("[...document.querySelectorAll('input')].map(e=>e.value)")
+
+
+async def new_owner_words(lab):
+    wrong = {k: v for k, v in zip(OTHERS, await values(lab, OTHERS)) if v}
+    return not wrong, f'{len(wrong)} of {len(OTHERS)} filled: {wrong}'
+
+
+async def guard_own_facts(lab):
+    blank = [k for k, v in zip(OWN, await values(lab, OWN)) if not v]
+    return not blank, f'{len(OWN) - len(blank)} of {len(OWN)} ordinary questions filled; blank: {blank}'
+
+
+async def new_past_headings(lab):
+    wrong = {}
+    for heading in ('Prior position', 'Second most recent job', 'Job before your current one'):
+        page = await lab.page(f'<form><section><h3>{heading}</h3><label>Company<input></label></section></form>')
+        await lab.fill(page)
+        value = await page.locator('input').input_value()
+        if value == 'Current Labs':
+            wrong[heading] = value
+        await page.close()
+    return not wrong, f'received the current job: {wrong}'
+
+
+async def name_in_job(lab):
+    page = await lab.page("""<form><section><h3>Work experience</h3><label>Company<input></label>
+      <label>Name<input id="n"></label></section></form>""")
+    await lab.fill(page)
+    got = await page.locator('#n').input_value()
+    return got == '', f'"Name" inside a work experience section received {got!r}'
+
+
 CASES = [
     ('R01', 'critical', 'manual edits', 'A select shown as text is treated as blank and overwritten', select_overwrites_answer),
     ('R01b', 'critical', 'manual edits', 'The same select overwrites a choice made after the scan', select_overwrites_manual_edit),
@@ -111,4 +163,9 @@ CASES = [
     ('R05', 'high', 'wrong answer', 'Employer phone and email receive the student\'s own', employer_phone),
     ('R06', 'high', 'wrong answer', 'A "Previous job" section receives the current job', previous_job_heading),
     ('R14', 'low', 'readback', 'Radios sharing one value verify against the wrong choice', shared_radio_value),
+    ('R22', 'medium', 'wrong answer', 'A job block gets the home city when the profile has no jobs', job_location_is_home),
+    ('R04b', 'high', 'wrong answer', 'Fresh wordings of R04', new_owner_words),
+    ('R05b', 'high', 'wrong answer', 'Name inside a work experience section', name_in_job),
+    ('R06b', 'high', 'wrong answer', 'Fresh wordings of R06', new_past_headings),
+    ('G31', 'guard', 'wrong answer', 'Ordinary questions about the applicant still fill', guard_own_facts),
 ]
