@@ -60,6 +60,8 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   const q=t||norm(hint.split(" ")[0])||h;
   const safety=q+' '+g;
   if(/^(password|new-password|one-time-code|cc-.*|current-password|username)$/.test(autocomplete))return skip('Protected field');
+  if(/\b(?:depend[ea]nts?|recommenders?|childs?|children|siblings?|spouses?)\b/.test(s+' '+g+' '+h))
+    return differentOwner('This may describe another person');
   if(kind==='file'){
     // A generic “Attach” action and a machine ID are insufficient on their own.
     // Preserve the entire title to reject requests for combined documents.

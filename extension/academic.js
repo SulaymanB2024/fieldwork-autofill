@@ -20,6 +20,44 @@ const enrollment = /^(?:are you (?:currently |presently )?(?:a (?:current |regis
 const scoreNumber = '(?:0|[1-9]\\d?)(?:\\.\\d{1,4})?';
 const decimal = new RegExp('^'+scoreNumber+'$');
 
+// Headings and instructions can rule a match out, even when the input itself
+// has an otherwise exact label. Machine names never establish a positive match.
+const otherScope=/\b(?:spouses?|partners?|depend[ea]nts?|family|siblings?|parents?|guardians?|children|childs?|relatives?|recommenders?|emergency|referr?\w*|references?|advis[oe]rs?|supervisors?|teachers?|instructors?|someone else|another person|on behalf|high school|secondary school|graduate (?:school|program|studies)|second (?:major|degree|school)|(?:previous|prior|former|other) (?:institution|education|school|college|university|program|degree)|highest completed degree)\b/;
+const otherRequest=/\b(?:minors?|campus (?:location|city|address)|class rank|availability|earliest start|starting date|denominator|both score and scale|include (?:all|the|your)|if yes|if no|if applicable|complete on behalf|do not|only if)\b/;
+const isStudy = q => !!(q.academic||q.derivation||q.key==='enrollmentAndField'||
+  /^(?:school|degree|degreeLevel|major|gpa|student)$/.test(q.key));
+function constrain(q,input,labels,help) {
+  if(!isStudy(q)||q.policy!=='fact')return q;
+  const {kind,label,group,section,hint}=input;
+  const context=norm([hint,section,group].join(' '));
+  const rejected=()=>review(generic);
+  if(otherScope.test(context)||help.some(n=>n==null||n.length>350))return rejected();
+  const notes=help.filter(Boolean);
+  const heading=norm(label);
+  for(const n of notes){
+    const s=norm(n);
+    if(!s||s===heading)continue;
+    if(otherScope.test(s)||otherRequest.test(s)||protectedContext.test(s))return rejected();
+  }
+  // Independent accessible and visible question text must agree. A radio
+  // label describes its option, not the group question.
+  if(!['toggle','radio','radiogroup'].includes(kind)) {
+    const comparable = n=>norm(n).replace(/^(?:(?:please )?(?:select|choose|enter) (?:your )?)?/,'')
+      .replace(/ (?:optional|required)$/,'');
+    for(const name of labels.filter(Boolean)) {
+      const alternate=norm(name);
+      if(!alternate||name===label||/^(?:choose|select|type here|search|start typing|optional|required)$/.test(alternate))continue;
+      if(otherScope.test(alternate)||comparable(name)!==comparable(label))return rejected();
+      // GPA decimal points and date separators carry meaning lost by norm().
+      if(/[0-9]|\b(?:mm|yyyy)\b/i.test(name)&&clean(name.replace(/[*✱]/g,''))!==clean(label.replace(/[*✱]/g,'')))return rejected();
+    }
+  }
+  if(q.key==='gpa'&&/\b(?:weighted|unweighted|major|department\w*|percentage|percent)\b/.test(context))return rejected();
+  if(q.derivation&&section&&/\b(?:prior|previous|former|highest|doctoral|secondary|completed)\b/.test(norm(section)))return rejected();
+  // Keep local to the isolated world. A changed scope requires another scan.
+  return {...q,academicContext:JSON.stringify([label,labels,notes,hint]),academicNotes:notes};
+}
+
 function gradeQuestion(label) {
   const s = clean(label.normalize('NFKC').toLowerCase()
     .replace(/[*✱?():]/g,' ').replace(/\.$/,'').replace(/-point/g,' point'))
@@ -423,5 +461,6 @@ function choose(options,value,key,f) {
   return match;
 }
 
-globalThis.FWAcademic = Object.freeze({classify,resolve,choose,conflictsWithCurrent,dateHint,validDateInput});
+globalThis.FWAcademic = Object.freeze({classify,resolve,choose,conflictsWithCurrent,dateHint,validDateInput,
+  isStudy,constrain,otherScope:t=>otherScope.test(t)});
 })();

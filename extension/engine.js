@@ -93,20 +93,21 @@ function nearby(e,group=false){
   return '';
 }
 function section(e){
-  let fallback='';
+  let fallback='',nearest='';
   for(let branch=e,p=e.parentElement,i=0;p&&i<7&&p!==document.body;branch=p,p=p.parentElement,i++){
     // Adjacent records can share a parent. A preceding heading at the
     // same level belongs to this branch, a following one does not.
     const headings=all(p,':scope > :is(legend,h2,h3,h4,h5,h6,[role=heading],.section-title)');
     const heading=headings.reverse().find(h=>h===branch||(h.compareDocumentPosition(branch)&Node.DOCUMENT_POSITION_FOLLOWING));
     const t=text(heading),title=norm(t);
-    if(t&&t.length<180&&(FWPolicy.jobHeading(title)||/experience|employment|work history|work record|education|reference|emergency|academic|demographic|supervisor|contact details|personal information|work entry|school \d|professor|landlord|parent|guardian|mother|father|next of kin/.test(title)))return t;
+    if(t&&FWAcademic.otherScope?.(title))return t;
+    if(!nearest&&t&&t.length<180&&(FWPolicy.jobHeading(title)||/experience|employment|work history|work record|education|reference|emergency|academic|demographic|supervisor|contact details|personal information|work entry|school \d|professor|landlord|parent|guardian|mother|father|next of kin/.test(title)))nearest=t;
     const mark=norm([p.className,p.id,attr(p,'data-automation-id')].join(' '));
-    if(/\b(reference|emergency|supervisor|professor|landlord|guardian)\b/.test(mark)&&p!==e.form)return mark;
+    if((FWAcademic.otherScope?.(mark)||/\b(reference|emergency|supervisor|professor|landlord|guardian)\b/.test(mark))&&p!==e.form)return mark;
     if(!fallback&&/\b(education|experience|employment|work history)\b/.test(mark)&&p!==e.form)fallback=mark;
     if(p===e.form)break;
   }
-  return fallback;
+  return nearest||fallback;
 }
 // Many portals clear the native input after an upload. Check the surrounding
 // document state at preview and again immediately before assigning any bytes.
@@ -194,7 +195,7 @@ function describe(e,peers,checking=false){
     label=legend||text(outer?.querySelector('label,.ashby-application-form-question-title,legend'))||labelText(outer)||label;
   }
   if(!label)label=nearby(e);
-  if(/^(type here|start typing|search|select|choose|enter|your answer|type your response|hello example com)/i.test(norm(label)))label='';
+  if(/^(type here|start typing|search|(?:select|choose)(?: an? option)?|enter|your answer|type your response|hello example com)$/i.test(norm(label)))label='';
   if(!label&&/^[\p{L} ]+$/u.test(attr(e,'placeholder')))label=attr(e,'placeholder');
   const upload=kind==='file'?fileOwner(e):null;
   if(upload){
@@ -208,7 +209,7 @@ function describe(e,peers,checking=false){
   if(!label&&legend)label=legend;
   let sec=section(e);
   ({label,section:sec,group}=FWWorkday.describe(e,{label,section:sec,group}));
-  if(ghRow(e))sec='Education';
+  if(ghRow(e)&&!FWAcademic.otherScope?.(norm(sec)))sec='Education';
   const entry=e.closest('.ashby-application-form-field-entry');
   if(entry){
     const prompt=entry.querySelector('.ashby-application-form-question-title,label');
@@ -219,6 +220,16 @@ function describe(e,peers,checking=false){
     group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)};
   const base=classify(prompt);
   let q=base.differentOwner?base:FWStudent.inspect(prompt)||FWAcademic.classify(prompt,base)||base;
+  if(FWAcademic.isStudy?.(q)){
+    const labels=[attr(e,'aria-label'),refs(e),...Array.from(e.labels||[]).map(n=>labelText(n))];
+    const help=[attr(e,'title'),attr(e,'aria-description'),attr(e,'placeholder')];
+    for(const key of attr(e,'aria-describedby').split(/\s+/).filter(Boolean)){
+      const linked=e.getRootNode().getElementById(key);
+      if(linked?.matches?.('[aria-live],[role=status]'))continue;
+      help.push(linked?.textContent?.trim()??null);
+    }
+    q=FWAcademic.constrain(q,prompt,labels,help);
+  }
   if(kind==='file'){
     const present=upload?.existing??existingUpload(e);
     if(!pdfCompatible(e)||present)q={key:'',policy:'manual',reason:present?'Document already present':'Choose this document on the site'};
@@ -295,7 +306,7 @@ function read(f){
 function signature(f,options){
   const doc=f.kind==='file'?[f.e.id,attr(f.e,'accept'),pdfCompatible(f.e),fileOwner(f.e)?.label,!!f.required]:null;
   const date=f.academic?.key==='endDate'?FWAcademic.dateHint(f):null;
-  return JSON.stringify([doc,date,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,
+  return JSON.stringify([doc,date,f.academicContext,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,
     f.collection,f.row,f.recordGroup,(options||list(f)).map(o=>[o.label,o.value])]);
 }
 function viewKey(f){
@@ -513,7 +524,11 @@ function fact(f,p){
   }
   let v=r[k];
   if(k==='degreeLevel'&&!v)v=p.degreeLevel;
-  if(k==='enrollmentAndField')v=p.student===true&&p.education?.[0]?.school&&p.education[0].major?['Yes',p.education[0].school,p.education[0].major].join(', '):'';
+  if(k==='enrollmentAndField'){
+    const active=FWStudent.enrollment(p);
+    v=(p.student===true||p.student==='Yes')&&active?.active&&active.school&&active.major?
+      ['Yes',active.school,active.major].join(', '):'';
+  }
   if(k==='degree'&&f.kind==='combo'&&p.degreeLevel&&(!f.record||f.row===0))v=p.degreeLevel;
   if(k==='student')v=p.student===true||p.student==='Yes'?'Yes':p.student===false||p.student==='No'?'No':'';
   if(k==='endDate'&&/graduat/.test(label)&&!v)v=p.expectedGraduation;
@@ -686,7 +701,7 @@ function menuWatch(token,e,box){
 function sameQuestion(f){
   const live=describe(f.e,f.peers,true);
   return live.key===f.key&&live.semantic===f.semantic&&live.kind===f.kind&&
-    live.policy===f.policy&&live.section===f.section&&live.group===f.group;
+    live.policy===f.policy&&live.section===f.section&&live.group===f.group&&live.academicContext===f.academicContext;
 }
 function sameGraduation(f){
   return f.academic?.key!=='endDate'||(
@@ -914,7 +929,7 @@ async function write(f,token){
     setNative(e,'files',dt.files);emit(e);
   }else{
     e.focus({preventScroll:true});
-    if(!connected(f)||read(f)!==f.before||token.cancelled||!sameGraduation(f)||
+    if(!connected(f)||read(f)!==f.before||token.cancelled||!sameGraduation(f)||f.academicContext&&!sameQuestion(f)||
        f.collection==='experience'&&!sameQuestion(f))return false;
     if((f.learned||f.explicitLink)&&!FWLearn.contextOK(f))return false;
     if(f.reviewFeatures&&JSON.stringify(FWIntelligence.features(f))!==JSON.stringify(f.reviewFeatures))return false;
@@ -1194,7 +1209,8 @@ async function drive(p,o={}){
         if(stop())break;
         if(!connected(f)||read(f)!=='')continue;
         const fresh=describe(f.e,f.peers);
-        if(fresh.key!==f.key||fresh.semantic!==f.semantic||fresh.section!==f.section)continue;
+        if(fresh.key!==f.key||fresh.semantic!==f.semantic||fresh.section!==f.section||
+           fresh.academicContext!==f.academicContext)continue;
         if(f.derivation&&(fresh.group!==f.group||fresh.kind!==f.kind||FWStudent.answer(fresh,p)?.value!==f.value))continue;
         if(f.learned){
           if(fresh.policy!=='unknown'||fresh.group!==f.group||fresh.kind!==f.kind||fresh.label!==f.label)continue;
