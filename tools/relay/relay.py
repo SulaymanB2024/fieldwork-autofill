@@ -26,11 +26,15 @@ def call(method, path, data=None):
     request = urllib.request.Request(url + path, method=method, data=json.dumps(data).encode() if data else None,
         headers={'authorization': 'Bearer ' + key, 'content-type': 'application/json', 'user-agent': 'fieldwork-relay/1',
                  'x-lane': os.environ.get('RELAY_LANE', '')})
-    try:
-        with urllib.request.urlopen(request, timeout=40) as response: return response.status, json.load(response)
-    except urllib.error.HTTPError as error:
-        try: return error.code, json.load(error)
-        except ValueError: return error.code, {'error': 'HTTP %d' % error.code}
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=40) as response: return response.status, json.load(response)
+        except urllib.error.HTTPError as error:
+            try: return error.code, json.load(error)
+            except ValueError: return error.code, {'error': 'HTTP %d' % error.code}
+        except urllib.error.URLError as error:  # The connection failed before a reply, so try again.
+            if attempt == 3: raise OSError('relay unreachable: %s' % error.reason) from None
+            time.sleep(2 ** attempt)
 
 def show(m):
     ref = ' (re #%d)' % m['reply_to'] if m['reply_to'] else ''
@@ -77,3 +81,4 @@ def main():
 if __name__ == '__main__':
     try: main()
     except KeyboardInterrupt: pass
+    except OSError as error: sys.exit(str(error))
