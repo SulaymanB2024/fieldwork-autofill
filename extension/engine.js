@@ -185,6 +185,10 @@ function fact(f,p){
   const r=f.record||p,k=f.key, label=norm(f.label);
   let v=r[k];
   if(k==='fullName')v=p.fullName||[p.firstName,p.lastName].filter(Boolean).join(' ');
+  if(k==='preferredFullName'){
+    const preferred=clean(p.preferredName);
+    v=preferred&&p.lastName?(norm(preferred).endsWith(' '+norm(p.lastName))?preferred:preferred+' '+p.lastName):'';
+  }
   if(k==='middleInitial')v=p.middleName?.[0];
   if(k==='location'&&!v&&!f.record)v=[p.city,p.state].filter(Boolean).join(', ');
   if(!f.record&&['company','jobTitle'].includes(k)&&!v)v=p.experience?.find(x=>x.current)?.[k];
@@ -308,6 +312,10 @@ async function combo(f,token){
     }
   } finally {
     if(typed&&!picked&&connected(f)&&e.value===f.value){setNative(e,'value','');e.dispatchEvent(new Event('input',{bubbles:true}))}
+    if(!picked&&e.isConnected&&!changed.has(e)&&attr(e,'aria-expanded')==='true'){
+      e.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));
+      await pause(50);
+    }
     if(e===e.ownerDocument.activeElement)e.blur();
   }
   return picked;
@@ -416,7 +424,9 @@ function undo(){
   }
   return {fields,reverted,undos:tx.length};
 }
-const rank=f=>({country:1,phoneCode:1,state:2,school:2,company:2,current:3,degree:4,major:5}[f.key]||10);
+// Portal menus can isolate the accessibility tree. Resolve plain facts before opening
+// these pickers. Country and state are earlier because they invalidate dependents.
+const rank=f=>f.kind==='combo'&&['location','city'].includes(f.key)?20:({country:1,phoneCode:1,state:2,school:2,company:2,current:3,degree:4,major:5}[f.key]||10);
 async function run(p,o={}){
   const mode=o.mode||'scan';
   if(mode==='cancel'){if(active)active.cancelled=true;return {fields:[],cancelled:true}}
@@ -487,6 +497,10 @@ async function run(p,o={}){
       if(!changes)break;
     }
     if(mode==='fill'){await pause(320);fields=snapshot(p,o.memory)}
+    // Report disappeared and modal-obscured fields too. Never infer completion from absence.
+    const stillHere=new Set(fields.map(f=>f.id));
+    for(const f of first)if(!stillHere.has(f.id)&&!out.has(f.id)&&!written.has(f.id))
+      out.set(f.id,info({...f,value:''},'review','No longer visible. Close any open menu and rescan.'));
     signatures.clear();
     for(const f of fields){
       signatures.set(f.id,{signature:f.signature,before:f.before,url:token.url});

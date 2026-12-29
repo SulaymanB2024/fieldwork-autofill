@@ -50,6 +50,9 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/^(are|do|did|can|could|would|will|have|has|is|should|may|does)\b/.test(q) && !/^(what|where)/.test(q))return skip();
   if(/\b(graduation|graduating|graduate) (year|month|date)\b|\byear (of |you )(graduation|graduated)\b/.test(q))return result('endDate');
   if(/\b(years of|how many years).*\b(experience|work)\b/.test(q)&&/\b(specific|relevant|post college|post graduate|post graduation|in the|with|managing|as a|related|using)\b/.test(q))return skip('Specialized experience needs your confirmation');
+  // An organization identifies a record. A question about that entity is a different fact.
+  if(/\b(company|employer|employers|business|organi[zs]ation|institution|school|university|college)\b/.test(q)&&
+    /\b(where|located|based|headquartered|offices?|contact|street|address|phone|headcount|employees|revenue|mailing|industry|description|sector|industry|headquarters|hiring|founded|fax|postal|zip|email|location|website|url|country|city|province|size|relationship|reason|leave|leaving)\b/.test(q))return skip('Organization details require a separate fact');
   if(/\b(company|school|organization|employer|university) (street |contact |mailing )?(address|phone|email|web site|website|url|city|location|postal code|zip)\b/.test(q))return skip('Institution contact details');
   if(/\b(office|your preferred|work|job|preferred work) (address|country|city|location|state)\b/.test(q))return skip('Confirm your preferred workplace');
   if(/\b(country (phone |calling |dial )?code|dial(ing)? code|phone prefix|calling code)\b/.test(q))return result('phoneCode');
@@ -59,6 +62,8 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/\b(website|web site|personal url|personal site|personal homepage|homepage|web page|personal link|sitio web)\b/.test(q)&&!/company|organization|school|workplace/.test(q))return result('website');
   if(!/^(?:how|when|where|which|what (?!is your))/.test(q)&&/\b(e ?mail|correo electrónico|courriel|emailaddress|emailconfirm|confirmemail|mail address|correo electronico)\b/.test(q)&&!/(contact me|communication|email type|updates|mailing|send|alerts|contact by|invitation|sign up|corporate|other than|application status)/.test(q))return result('email');
   if(!/telugu/.test(q)&&/\b(phone|tel|telephone|mobile|cellphone|cell number|teléfono|téléphone|telefon|telefono|phonenumber)\b/.test(q)&&!/type|extension|landline|home phone|office|fax/.test(q))return result('phone');
+  if(/\b(preferred|chosen) (full name|first (name )?(and )?(last name|surname))\b/.test(q))return result('preferredFullName');
+  if(/\b(preferred|chosen) (last name|surname|family name)\b/.test(q))return skip('Confirm preferred surname');
   if(/\b(preferred|chosen|nickname|go by)\b/.test(q)&&/name|go by/.test(q))return result('preferredName');
   if(/\b(first name|given names?|forename|firstname|fname|prénom|vorname|nombre de pila|primeiro nome)\b/.test(q)&&!/(last name|surname|family name)/.test(q))return result('firstName');
   if(/\b(last name|family name|surname|lastname|lname|apellidos?|nachname|nom de famille|sobrenome)\b/.test(q)&&!/\b(first name|given name)\b/.test(q))return result('lastName');
@@ -72,10 +77,13 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/\b(currently work here|current position checkbox|i still work|currently employed here|i currently work here|current job)\b/.test(q)&&kind==='checkbox')return result('current');
   if(/^(description|role description|duties|responsibilities|job description)$/.test(q)&&/employment|experience|work history/.test(s))return result('description');
   if(/\b(job title|current role|role title|position title|current title|current position|current job title|occupation)\b/.test(q)||(/^(position|title|role)$/.test(q)&&/work|experience|employment/.test(s)))return result('jobTitle');
+  if(/\b(company|employer|organization|organisation|business name)\b/.test(q)&&
+     !/^(?:what is |please (?:list|provide|enter) |name of )?(?:the |your )?(?:current |most recent |current or most recent |last |current or last )?(?:company|employer|organization|organisation|business name)(?: (?:name|optional|required|if employed|you work for))?(?: \d+)?$/.test(q))return skip('Please check the organization question');
   if(/\b(company|employer|organization|organisation|business name)\b/.test(q)&&!/size|url|address|location|type|website|number|industry|worked|when|working|date|phone|email|join|left|\bany\b|interest/.test(q))return result('company');
   if(/\b(postal code|postalcode|zip code|zip|zipcode|postcode|post code|código postal|code postal|plz)\b/.test(q))return result('postalCode');
   if(/\b(country|país|pays|country region|land of residence)\b/.test(q)&&!/birth|origin|authorized|work in|preference|launch|citizenship|other|target/.test(q))return result('country');
   if(/\b(state|province|region|state province|provincia)\b/.test(q)&&!/(please state|state your)/.test(q))return result('state');
+  if(/\b(location|city|country)\b/.test(q)&&/\b(apply|applying|which office|job site|work out of|option to work)\b/.test(q))return skip('Choose a work site');
   if(/\b(location city|city of residence|town|city|ciudad|ville|stadt)\b/.test(q)&&!/(city state|city country|city and|city province|city region)/.test(q))return result('city');
   if(/\b(location|where are you (currently )?(based|located)|where do you (currently )?live|city state|city country|city and|residence location|ubicación)\b/.test(q)&&!/office|work location|other|interested|multiple|positions|eligible|choice|work from|relocation/.test(q))return result('location');
   if(/\b(address line 2|address 2|apt|apartment|unit number|suite)\b/.test(q))return result('address2');
