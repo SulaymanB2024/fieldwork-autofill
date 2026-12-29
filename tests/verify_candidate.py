@@ -9,7 +9,7 @@ from pathlib import Path
 
 from run_candidate import ROOT, EXT, BROWSER_SUITES, inputs, sources, read, digest
 
-VERSION='0.3.0'
+VERSION='0.3.1'
 EVIDENCE=ROOT/'results/release_qa'/VERSION
 ZIP=ROOT/'versions'/(VERSION+'.zip')
 
@@ -27,9 +27,24 @@ def unique(items,n):
     assert len(items)==len(set(items))==n and all(items)
 
 
+def previous():
+    """The reviewed package is a historical benchmark, even after replacing the active sources."""
+    old=ROOT/'versions/0.3.0.zip'
+    folder=ROOT/'results/release_qa/0.3.0'
+    assert digest(old)=='2f057852bcf5bf07c14b70968ef00ffa208810e90ab16874863fce87562908bc'
+    assert digest(folder/'lock.json')=='2fd72ecef4141f023f29bbae7d077d9683e2da13155fedee834b11d30e3dd14f'
+    lock=read(folder/'lock.json')
+    assert lock['version']=='0.3.0' and lock['sources']==release_files(old)
+    assert len(lock['reports'])==8
+    assert {f.name for f in folder.iterdir()}=={'lock.json',*lock['reports']}
+    for name,h in lock['reports'].items():
+        assert digest(folder/name)==h
+
+
 def verify(folder=EVIDENCE,*,archived=True):
     if not __debug__:
         raise ValueError('Assertions are required')
+    previous()
     manifest=read(EXT/'manifest.json')
     expected=sources()
     assert manifest['version']==VERSION and manifest['manifest_version']==3
@@ -43,7 +58,7 @@ def verify(folder=EVIDENCE,*,archived=True):
     assert lock['version']==VERSION and lock['sources']==expected and lock['tests']==inputs()
     assert datetime.fromisoformat(lock['finishedUTC'])>=datetime.fromisoformat(lock['startedUTC'])
     reports={}
-    for suite in BROWSER_SUITES+['academic','academic_unit']:
+    for suite in BROWSER_SUITES+['profile','academic','academic_unit']:
         path=folder/(suite+'.json')
         assert lock['reports'][path.name]==digest(path),suite
         data=reports[suite]=read(path)
@@ -55,6 +70,9 @@ def verify(folder=EVIDENCE,*,archived=True):
         assert re.match(r'^\d+\.',data['chromium' if only_js else 'browser'])
     assert set(lock['reports'])=={name+'.json' for name in reports}
     assert {x.name for x in folder.iterdir()}=={'lock.json',*lock['reports']}
+    checks=reports['profile']['checks']
+    assert len(checks)>=20 and all(passed is True for passed in checks.values())
+    assert set('save-firstName save-lastName save-email save-fullName stale-save stale-reset stale-changed late hiddenAttachment existingNative removeText clean'.split())<=checks.keys()
     p=reports['power']
     assert p['pdfContactExtractionWithoutOverwrite'] and p['storedPdfOnlyAttachedOnExplicitClick']
     assert p['submitEventBlockedDuringFillAndGuardRemovedAfterwards']
@@ -85,7 +103,7 @@ def verify(folder=EVIDENCE,*,archived=True):
     assert a['after']['audit']==a['afterUndo']['audit']==dict(submit=0,decoy=0,committed=dict(dateMenu='correct',gradeMenu='upper'))
     assert a['previewSize']==19 and a['reverted']==7 and len(a['after']['fields'])==19
     unit=reports['academic_unit']
-    assert unit['counts']['trials']==unit['counts']['passed']==len(unit['results'])>=377
+    assert unit['counts']['trials']==unit['counts']['passed']==len(unit['results'])>=383
     assert all(d['actual']==d['expected'] for d in unit['results'])
     for n,h in unit['sources'].items():
         assert digest(ROOT/n)==h
