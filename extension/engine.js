@@ -66,6 +66,24 @@ function section(e){
   }
   return fallback;
 }
+// Many portals clear the native input after an upload. Check the surrounding
+// document state at preview and again immediately before assigning any bytes.
+function existingUpload(e,scope=null){
+  if(e.files?.length||e.value)return true;
+  const box=scope||e.closest('[role=group],.ashby-application-form-field-entry,li.application-question,.file-upload,.field-wrapper,.form-group,.form-field,.upload-field,fieldset')||
+    (e.parentElement?.matches('form,body')?null:e.parentElement);
+  if(!box)return false;
+  const action=/^(?:remove|delete|replace|change file|clear|supprimer|retirer|reemplazar|eliminar|quitar|entfernen|remover)\b/i;
+  if(all(box,'button,[role=button],a,[data-testid],[title]').some(x=>visible(x)&&(
+    action.test(clean(x.innerText))||[attr(x,'aria-label'),attr(x,'title')].some(t=>action.test(clean(t))||/\b(?:remove|delete|replace)\b/i.test(t))||
+    /remove|delete|replace/i.test(attr(x,'data-testid')))))return true;
+  if(all(box,'textarea').some(x=>visible(x)&&x.value.trim()))return true;
+  if(all(box,'input[type=hidden]').some(x=>x.value.trim()&&
+      /(?:attachment|resume|document|uploaded[_-]?file|file[_-]?(?:id|url|name)|\bcv\b)/i.test(x.name+' '+x.id)))return true;
+  if(box.matches('[data-uploaded=true]')||box.querySelector('[data-uploaded=true],[data-file-name]:not([data-file-name=""])'))return true;
+  // A bare list of accepted extensions is not evidence of an existing upload.
+  return /[\p{L}\p{N}_)\]-]\.(?:pdf|docx?|rtf|odt|txt)\b/iu.test(box.innerText||'');
+}
 // A visible, accessible single-document upload group can legitimately own a
 // visually hidden native input. Never surface a bare hidden input or traverse
 // an unrelated group to infer the document role.
@@ -80,8 +98,7 @@ function fileOwner(e){
   const label=labelText(prompt);
   if(!label||label.length>210)return null;
   const required=attr(container,'aria-required')==='true'||!!prompt.querySelector('.required,[class*=required]')||/[✱*]/.test(label);
-  const existing=!!all(container,'[data-testid*=remove],[data-testid*=delete],button[aria-label*=remove i],button[aria-label*=delete i]').some(visible)||
-    !!all(container,'textarea').some(x=>visible(x)&&x.value.trim());
+  const existing=existingUpload(e,container);
   const trigger=all(container,'button[type=button],label,[role=button]').find(x=>visible(x)&&
     (x.control===e||/^(attach|upload|choose|select|add file|browse|joindre|anexar|anhängen|adjuntar|fichier|hochladen)\b/i.test(clean(x.innerText||attr(x,'aria-label')))));
   return {label,required,existing,trigger};
@@ -160,7 +177,10 @@ function describe(e,peers){
     group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)};
   const base=classify(prompt);
   let q=base.differentOwner?base:FWStudent.inspect(prompt)||FWAcademic.classify(prompt,base)||base;
-  if(kind==='file'&&(!pdfCompatible(e)||upload?.existing))q={key:'',policy:'manual',reason:upload?.existing?'Document already present':'Choose this document on the site'};
+  if(kind==='file'){
+    const present=upload?.existing??existingUpload(e);
+    if(!pdfCompatible(e)||present)q={key:'',policy:'manual',reason:present?'Document already present':'Choose this document on the site'};
+  }
   if(e.form?.querySelector('input[type=password]')||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
   const semantic=norm(label||e.name||e.id||'');
   const required=!!(upload?.required||e.required||attr(e,'aria-required')==='true'||peers?.some(p=>p.required)||
@@ -752,7 +772,7 @@ async function write(f,token){
     token.own=target;
     try{target.click()}finally{token.own=null}
   }else if(kind==='file'){
-    if(!pdfCompatible(e)||!fileVisible(e)||fileOwner(e)?.existing)return false;
+    if(!pdfCompatible(e)||!fileVisible(e)||existingUpload(e))return false;
     const current=describe(e);
     if(current.policy!=='file'||current.key!=='resume'||signature(current)!==f.signature)return false;
     const file=token.file,bin=pdfBytes(file);
