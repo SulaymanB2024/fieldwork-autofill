@@ -1,0 +1,197 @@
+{
+  "assumptions": "Distinct school plus at least one major, degree or GPA anywhere on the same form. Unknown grouping, profile ambiguity, section wording, existing entries and menu matches. Native is a necessary screen within this inventory. It is not the count of eligible applications.",
+  "authored": {
+    "conditions": {
+      "extra review for every group": {
+        "current only": 28,
+        "current rule": 22,
+        "current rule + pick": 12,
+        "one click per field": 24,
+        "pick program": 16,
+        "two programs": 32
+      },
+      "no groups": {
+        "current only": 8,
+        "current rule": 8,
+        "current rule + pick": 8,
+        "one click per field": 8,
+        "pick program": 8,
+        "two programs": 8
+      },
+      "no prior program requested": {
+        "current only": 8,
+        "current rule": 16,
+        "current rule + pick": 9,
+        "one click per field": 17,
+        "pick program": 11,
+        "two programs": 26
+      },
+      "one gesture per manual field": {
+        "current only": 18,
+        "current rule": 15,
+        "current rule + pick": 10,
+        "one click per field": 20,
+        "pick program": 12,
+        "two programs": 20
+      },
+      "one grouped application only": {
+        "current only": 8,
+        "current rule": 16,
+        "current rule + pick": 9,
+        "one click per field": 12,
+        "pick program": 9,
+        "two programs": 16
+      },
+      "standard": {
+        "current only": 28,
+        "current rule": 22,
+        "current rule + pick": 10,
+        "one click per field": 20,
+        "pick program": 12,
+        "two programs": 32
+      }
+    },
+    "correctedAfterWithNativeUndo": 15,
+    "correctedBefore": 13,
+    "normal": {
+      "current only": {
+        "avoidedWrong": 3,
+        "bound": 0,
+        "extraReview": 0,
+        "fields": 26,
+        "fills": 8,
+        "gestures": 28,
+        "manualFields": 10,
+        "ordinary": 16,
+        "rule": 0,
+        "selections": 0,
+        "unavailable": 10
+      },
+      "current rule": {
+        "avoidedWrong": 0,
+        "bound": 0,
+        "extraReview": 0,
+        "fields": 26,
+        "fills": 8,
+        "gestures": 22,
+        "manualFields": 7,
+        "ordinary": 14,
+        "rule": 5,
+        "selections": 0,
+        "unavailable": 0
+      },
+      "current rule + pick": {
+        "avoidedWrong": 0,
+        "bound": 7,
+        "extraReview": 0,
+        "fields": 26,
+        "fills": 8,
+        "gestures": 10,
+        "manualFields": 0,
+        "ordinary": 14,
+        "rule": 5,
+        "selections": 2,
+        "unavailable": 0
+      },
+      "one click per field": {
+        "avoidedWrong": 0,
+        "bound": 12,
+        "extraReview": 0,
+        "fields": 26,
+        "fills": 8,
+        "gestures": 20,
+        "manualFields": 0,
+        "ordinary": 14,
+        "rule": 0,
+        "selections": 12,
+        "unavailable": 0
+      },
+      "pick program": {
+        "avoidedWrong": 0,
+        "bound": 12,
+        "extraReview": 0,
+        "fields": 26,
+        "fills": 8,
+        "gestures": 12,
+        "manualFields": 0,
+        "ordinary": 14,
+        "rule": 0,
+        "selections": 4,
+        "unavailable": 0
+      },
+      "two programs": {
+        "avoidedWrong": 0,
+        "bound": 0,
+        "extraReview": 0,
+        "fields": 26,
+        "fills": 8,
+        "gestures": 32,
+        "manualFields": 12,
+        "ordinary": 14,
+        "rule": 0,
+        "selections": 0,
+        "unavailable": 0
+      }
+    }
+  },
+  "denominator": 573,
+  "includingOptionalAnyType": {
+    "distinctFactsWithinPage": 426,
+    "openings": 186,
+    "patterns": {
+      "degree+gpa+major+school": 6,
+      "degree+major+school": 3,
+      "degree+school": 4,
+      "gpa+major+school": 39,
+      "gpa+school": 9,
+      "major+school": 125
+    }
+  },
+  "includingOptionalPlain": {
+    "distinctFactsWithinPage": 28,
+    "openings": 12,
+    "patterns": {
+      "degree+school": 4,
+      "gpa+major+school": 4,
+      "major+school": 4
+    }
+  },
+  "method": "The model counts authored gestures. Exposure counts come from the original blank-page key only.",
+  "requiredAnyType": {
+    "distinctFactsWithinPage": 329,
+    "openings": 146,
+    "patterns": {
+      "degree+gpa+school": 4,
+      "degree+major+school": 3,
+      "degree+school": 4,
+      "gpa+major+school": 30,
+      "gpa+school": 9,
+      "major+school": 96
+    }
+  },
+  "requiredPlain": {
+    "distinctFactsWithinPage": 24,
+    "openings": 12,
+    "patterns": {
+      "degree+school": 4,
+      "major+school": 8
+    }
+  },
+  "sources": {
+    "bench/programs/exposure.py": "99e4477714d9b33808cc2467115e27dcc2cd8d939c54a503113cb1a935d8c5e9",
+    "bench/programs/fixtures.cjs": "4873a0374b07f6e9eab733c53183aad74d5af1de31276556fd8faa05399d5088",
+    "bench/programs/program.cjs": "f754e7cf1ac77557013101fab1395f21eaf698130dcc1eeacdb3c22578c90e97",
+    "bench/programs/study.cjs": "ed9b0325ad73646ad8cf28b6a9c6553782c2bb234e6b34d64ea153984785012f",
+    "bench/programs/test.cjs": "e4456133d198f8b5978a22e3ba6c0a991457cc90afefbf58168c47ed04d9472e",
+    "bench/scale/key.json": "75a8b7c2887f3fccc77ea7d50e2e1ba93b33556608cab80651283e508e1f2b89",
+    "versions/0.3.1.zip": "77010dc82e1e849b7ae1cdde1cfcb92a8b87c666a4d57f9160b05ba703c1d8b7"
+  },
+  "tests": [
+    "Passed testProductionRules",
+    "Passed testCurrent",
+    "Passed testScope",
+    "Passed testExplicit",
+    "Passed testStale",
+    "Passed testArithmetic"
+  ]
+}
