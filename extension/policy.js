@@ -138,6 +138,8 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/^(adresse e mail|adresse email|courriel|correo electronico|correo electrónico|e mail adresse)$/.test(q))return result('email');
   if(/^(numéro de téléphone|téléphone|teléfono|telefone|telefono|rufnummer)$/.test(q))return result('phone');
   if(/\b(country (phone |calling |dial )?code|dial(ing)? code|phone prefix|calling code)\b/.test(q))return result('phoneCode');
+  if(/^(?:(?:your|personal|preferred|best) )?contact number(?: required| optional)?$/.test(q))return result('phone');
+  if(/^(?:your )?preferred e ?mail address(?: required| optional)?$/.test(q))return result('email');
   if(/\b(location|country|city|state|province|address)\b/.test(q)&&/\b(prefer|preference|interested|open to|commute|office|available to|working from|payroll|job posting|applying|onsite|work site|willing|move to|prospective|preferred|look for|relocation|selection|start work|other)\b/.test(q))return skip('Job-specific location needs review');
   if(/\b(social (media )?(url|link|profile|account)s?|twitter|instagram)\b/.test(q)&&/\b(website|portfolio|github|linked ?in)\b/.test(q))return skip('Multiple link types');
   // Never reduce a multi-part geography prompt to a state, country or postcode.
@@ -210,14 +212,17 @@ function reviewChoice({label='',kind,group='',section='',options=[],policy,requi
 // Limit contact and residence answers to language describing the applicant.
 // A recognized noun alone cannot establish who owns a number, email or city.
 const commonWords='a an and applicant applicants are as at best by can candidate candidates complete confirm confirmation contact current currently do enter field for full home i in indicate including is list main me my of on optional or personal please preferred primary provide re required specify the to type us valid verify we what where which with you your';
-const contactWords=new Set((commonWords+' address area available calling cell cellphone cellular code country daytime dial digits e email emailaddress emailconfirm confirmemail extension format international mail mobile national no number per phone phonenumber prefix reach tel telephone text university college school student academic edu use using correo electronico telefono courriel ville telefon numero adresse adresselectronique electronique mailadresse telefonnummer').split(' '));
-const residenceWords=new Set((commonWords+' address am based canadian city country countries district live living located location physical province region reside residing residence residency state that today town zip postal code canada united states usa u s ciudad pais provincia pays ville stadt land de en ou actual localidad').split(' '));
+const contactWords=new Set((commonWords+' address area available calling cell cellphone cellular code correspondence country daytime dial digits e email emailaddress emailconfirm confirmemail format international mail mobile national no number per phone phonenumber prefix reach tel telephone text university college school student academic edu use using correo electronico telefono courriel telefon numero adresse adresselectronique electronique mailadresse telefonnummer telefone rufnummer de').split(' '));
+const residenceWords=new Set((commonWords+' address am based canadian city country countries district live living located location physical province region reside residing residence residency state that today town zip postal code canada united states usa u s ciudad pais provincia pays ville stadt land de en ou actual localidad lieu localisation ubicacion localizacao atual emplacement').split(' '));
+const nameWords=new Set((commonWords+' name names legal first middle last family given surname initial initials forename firstname lastname fullname fname lname students student chosen nickname as appears it shown printed on document documents id card government identification resume cv exactly use go called s nom prenom prefere usuel d usage voornaam achternaam nombre proprio completo complet vollstandiger nome vorname de pila primeiro apellido apellidos nachname famille sobrenome').split(' '));
+const personalName=new Set(['firstName','lastName','fullName','preferredFullName','preferredName','middleName','middleInitial']);
 const personalContact=new Set(['email','schoolEmail','phone','phoneCode']);
 const personalResidence=new Set(['city','state','location','country','cityAndState','cityAndCountry','residence']);
 function ownedFact(input){
   const answer=classify(input);
   if(answer.policy!=='fact')return answer;
-  const words=personalContact.has(answer.key)?contactWords:personalResidence.has(answer.key)?residenceWords:null;
+  const words=personalContact.has(answer.key)?contactWords:personalResidence.has(answer.key)?residenceWords:
+    personalName.has(answer.key)?nameWords:null;
   if(!words)return answer;
   const label=norm(input.label).normalize('NFD').replace(/\p{M}/gu,'');
   const tokens=label.split(' ');
