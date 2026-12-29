@@ -1,13 +1,19 @@
-# Fieldwork 0.1.1
+# Fieldwork 0.2.1
 
-A review-first Chrome extension for job application forms. It runs from the toolbar on the selected page, reads a profile stored in the current browser and never intentionally submits a form. There is no model API, account, external service, telemetry or subscription. This is an unpacked engineering preview.
+A review-first Chrome extension for job application forms. It runs from the toolbar on the selected page, reads a profile stored in the current browser and never intentionally submits a form. No Fieldwork account, model API or telemetry is required. The host page can use its own online search menus. This is an unpacked engineering preview.
+
+## Start here
+
+[Engineering map](docs/engineering.md) · [Full public-form study](results/fresh/README.md) · [Sampling protocol](bench/fresh/SAMPLING.md) · [Workday](results/workday/README.md) · [Developer setup](CONTRIBUTING.md)
+
+The current data cover 168 employers from the pinned SimplifyJobs summer 2027 internship index. The release comparison uses 127 public forms, one supplementary French form and a separate 40-employer Workday access study. See the public-form report for results by employer and question, including every failed observation. No application was submitted.
 
 ## Installation
 
 1. Extract the extension ZIP into a folder you will keep. The folder to load contains `manifest.json` directly. In the source bundle, that folder is `extension/`.
 2. In desktop Chrome or Chromium 116 or later, visit `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select that folder. Managed browsers can disallow unpacked extensions.
 3. Pin Fieldwork. Open an application page you trust and click the toolbar icon. Click it again whenever the active site changes. The user gesture grants temporary access. If the page uses a cross-origin frame, open the employer’s direct application link in its own tab first.
-4. Open **My profile**, enter facts or import your own JSON, and save. The profile example contains invented values. Do not enter the example on employer sites. Start with first and last name, email and phone. Add calling code and phone country for international numbers. Enter a preferred given name separately. Enter dates as year and month.
+4. Open **My profile**, enter facts or import your own JSON, review and save. Optionally select a PDF of up to 5 MB. A local text parser can populate empty contact fields. Add employment and education records in the editor or JSON. Verify current student status, graduation month and any phone country code. The profile example contains invented values. Do not enter the example on employer sites. Start with first and last name, email and phone. Add calling code and phone country for international numbers. Enter a preferred given name separately. Enter dates as year and month.
 5. Review the field preview and click **Fill**. Examine the review queue, use the target icons to inspect individual controls, and rescan after changing a dependent question or advancing the page yourself. Select the intended location from the website's menu if it remains blank. Add missing education or experience rows on the form before a scan.
 6. Check each answer on the actual page. Handle all declarations, account steps, applications and final submissions yourself. **Stop** cancels pending work. **Undo** reverts the last batch of unchanged native fields in the document. It cannot undo website saves, custom menus or uploads.
 
@@ -17,12 +23,12 @@ The profile and preferences live in Chrome local extension storage, without appl
 
 * **Policy and interpretation** use labels, accessible names, nearby headings, autocomplete metadata and typed profile facts. Contact questions about referrers, supervisors and other people are excluded. Native radio sets represent one question. Identity, location, links, current role, experience and education are supported in English with some multilingual aliases. The policy is deliberately conservative and can misinterpret unfamiliar wording.
 * **Filling** prioritizes dependent controls, handles native setters and framework events, checks option identity, defers city menus until plain fields are processed and reads results back after settling. It rescans up to four passes. Repeated rows use constrained record assignments when anchors exist and profile order for empty slots. Ambiguity and missing records require review. This is heuristic, so inspect repeated rows carefully.
-* **Learning** is opt-in. A family employment question with unambiguous Yes and No options gets a tentative No in the review panel. A person must explicitly confirm or correct it before writing. A remembered answer is a suggestion for 30 days, scoped by recognized platform tenant or URL path plus normalized question and choice identity. It is never an automatic declaration. Check the employer each time. Unknown simple questions can accept a user-provided answer from the panel. Delete saved suggestions from the settings menu.
+* **Learning** is opt-in. A family employment question with unambiguous Yes and No options gets a tentative No in the review panel. A person must explicitly confirm or correct it before writing. A remembered answer is a suggestion for 30 days, scoped by recognized platform tenant or URL path plus normalized question and choice identity. It is never an automatic declaration. Check the employer each time. Unknown simple questions can accept a user-provided answer from the panel. For eligible simple questions, use Link to profile and opt in on two separate visits. Later fills can reuse the same confirmed profile field on that site, subject to the same profile value, label and context. Undo demotes that mapping. Delete saved suggestions from the settings menu.
 * **Protection** includes blank-only writes, initial preview checks in the panel, change tracking, conservative submission controls, cancellation and undo guards. Input events or a site can still trigger autosave. A readback only means that an observable value was present. It cannot establish accuracy or server acceptance.
 * **Writing and documents** appear separately. Long-answer prompts that the engine identifies are held for human writing. A paid writing service could operate on this separate queue in the future. None is implemented, billed or called. PDF attachment requires an explicit action on the selected form. Production upload acceptance was not tested.
 * **Data flow** runs from `panel.js` to the MV3 worker, then to `policy.js` and `engine.js` in the isolated document world. No remote JavaScript is loaded. The released build uses activeTab and declares optional origins for test and portal access. Chrome may report the requested permissions during installation. The automated test copies pre-granted only the necessary target origin because headless worker calls lack a toolbar gesture.
 
-## Evaluation
+## Historical tests through 0.1.1
 
 The [real-form study](results/live/README.md), [controlled suite](results/controlled/README.md), [mail suite](mail/README.md) and [panel observations](results/panel/panel.json) contain raw data and limitations. The original held-out results remain the relevant signal for unseen employers. The retest is a regression result after inspecting the failures.
 
@@ -50,21 +56,14 @@ The 32 synthetic option cases from the earlier Autofill Lab research are a separ
 
 ## Reproduction
 
-The extension has no build dependencies. Evidence verification and local browser tests use Python 3.12, Playwright 1.62 and Chromium for Testing 151.0.7922.34. The policy and historical helper tests use Node.js 24 with no packages. `PLAYWRIGHT_BROWSERS_PATH` can point at a local Playwright cache. From the source root run the following commands.
+The extension runs directly from source. Offline checks require Python 3.12 and Node.js. Run the following in a virtual environment.
 
 ```sh
 python -m pip install -r requirements.txt
-python -m playwright install chromium
-node tests/policy.cjs
-node bench/choices/replay.cjs
-python -B bench/controlled/evaluate.py check
-python -B bench/controlled/verify.py
-sh bench/live/verify-versions.sh
-python -B tests/panel.py
-python -B tests/location.py
-python -B mail/test_mail.py
-python -B bench/mail_external/score.py
-python -B scripts/report.py .tmp/artifacts
+make check
+make report
 ```
 
-See [controlled reproduction](bench/controlled/README.md) and [live reproduction](bench/live/README.md) for fresh runs. The release archive in `versions/` is retained for source verification. The final extension is in `extension/`. The mail and benchmark code are independent tools and are excluded from the installed package.
+Install Chromium with `python -m playwright install chromium` before running `make local` for browser checks on synthetic fixtures. The online evaluation is explicitly separated. Read [the protocol](bench/fresh/README.md) before conducting a new study. The historical 0.1.1 report is available with `python -B scripts/report.py .tmp/historical`.
+
+Release directories are preserved in versions/. Source archive names identify the release. The fresh research evidence and generation scripts are included so another engineer can verify the reported denominators and repeat the exercise without using an employer account.

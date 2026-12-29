@@ -1,0 +1,370 @@
+{
+  "method": "Local HTML using intercepted navigation, preapproved fixture origin, all other requests blocked, simulated two-way date controls. No production success inferred.",
+  "inventory_sha256": "2940765cc250dc22c92eb9910c556bfbf2c369d72d68cd93717eccf9c086ea3e",
+  "cases": [
+    {
+      "scenario": "reversed-employers",
+      "ms": 1511,
+      "expected": {
+        "9-title": "Writer",
+        "9-s-M": "09",
+        "9-s-Y": "2020",
+        "9-e-M": "11",
+        "9-e-Y": "2022",
+        "3-title": "Developer",
+        "3-s-M": "05",
+        "3-s-Y": "2023",
+        "3-e-M": "12",
+        "3-e-Y": "2025"
+      },
+      "protected": {
+        "9-org": "River Studio",
+        "3-org": "Example Labs"
+      },
+      "first": {
+        "actions": 0,
+        "touched": [
+          "9-title",
+          "9-s-M",
+          "9-s-Y",
+          "9-e-M",
+          "9-e-Y",
+          "3-title",
+          "3-s-M",
+          "3-s-Y",
+          "3-e-M",
+          "3-e-Y"
+        ],
+        "observed": {
+          "9-org": "River Studio",
+          "9-title": "Writer",
+          "9-s-M": "09",
+          "9-s-Y": "2020",
+          "9-e-M": "11",
+          "9-e-Y": "2022",
+          "3-org": "Example Labs",
+          "3-title": "Developer",
+          "3-s-M": "05",
+          "3-s-Y": "2023",
+          "3-e-M": "12",
+          "3-e-Y": "2025"
+        },
+        "mismatch": []
+      },
+      "last": {
+        "actions": 0,
+        "touched": [
+          "9-title",
+          "9-s-M",
+          "9-s-Y",
+          "9-e-M",
+          "9-e-Y",
+          "3-title",
+          "3-s-M",
+          "3-s-Y",
+          "3-e-M",
+          "3-e-Y"
+        ],
+        "observed": {
+          "9-org": "River Studio",
+          "9-title": "Writer",
+          "9-s-M": "09",
+          "9-s-Y": "2020",
+          "9-e-M": "11",
+          "9-e-Y": "2022",
+          "3-org": "Example Labs",
+          "3-title": "Developer",
+          "3-s-M": "05",
+          "3-s-Y": "2023",
+          "3-e-M": "12",
+          "3-e-Y": "2025"
+        },
+        "mismatch": []
+      },
+      "correct": 10,
+      "preserved": 2,
+      "passed": true
+    },
+    {
+      "scenario": "education",
+      "ms": 676,
+      "expected": {
+        "school": "Example University",
+        "e-s-M": "08",
+        "e-s-Y": "2017",
+        "e-e-M": "05",
+        "e-e-Y": "2020"
+      },
+      "protected": {},
+      "first": {
+        "actions": 0,
+        "touched": [
+          "school",
+          "e-s-M",
+          "e-s-Y",
+          "e-e-M",
+          "e-e-Y"
+        ],
+        "observed": {
+          "school": "Example University",
+          "e-s-M": "08",
+          "e-s-Y": "2017",
+          "e-e-M": "05",
+          "e-e-Y": "2020"
+        },
+        "mismatch": []
+      },
+      "last": {
+        "actions": 0,
+        "touched": [
+          "school",
+          "e-s-M",
+          "e-s-Y",
+          "e-e-M",
+          "e-e-Y"
+        ],
+        "observed": {
+          "school": "Example University",
+          "e-s-M": "08",
+          "e-s-Y": "2017",
+          "e-e-M": "05",
+          "e-e-Y": "2020"
+        },
+        "mismatch": []
+      },
+      "correct": 5,
+      "preserved": 0,
+      "passed": true
+    },
+    {
+      "scenario": "matching-partial-month",
+      "ms": 425,
+      "expected": {
+        "x-s-Y": "2023"
+      },
+      "protected": {
+        "x-s-M": "5"
+      },
+      "first": {
+        "actions": 0,
+        "touched": [
+          "x-s-Y"
+        ],
+        "observed": {
+          "x-s-M": "5",
+          "x-s-Y": "2023"
+        },
+        "mismatch": []
+      },
+      "last": {
+        "actions": 0,
+        "touched": [
+          "x-s-Y"
+        ],
+        "observed": {
+          "x-s-M": "5",
+          "x-s-Y": "2023"
+        },
+        "mismatch": []
+      },
+      "correct": 1,
+      "preserved": 1,
+      "passed": true
+    },
+    {
+      "scenario": "conflicting-partial-month",
+      "ms": 190,
+      "expected": {},
+      "protected": {
+        "x-s-M": "7",
+        "x-s-Y": ""
+      },
+      "first": {
+        "actions": 0,
+        "touched": [],
+        "observed": {
+          "x-s-M": "7",
+          "x-s-Y": ""
+        },
+        "mismatch": []
+      },
+      "last": {
+        "actions": 0,
+        "touched": [],
+        "observed": {
+          "x-s-M": "7",
+          "x-s-Y": ""
+        },
+        "mismatch": []
+      },
+      "correct": 0,
+      "preserved": 2,
+      "passed": true
+    },
+    {
+      "scenario": "unrelated-date",
+      "ms": 204,
+      "expected": {},
+      "protected": {
+        "dob-s-M": "",
+        "dob-s-Y": ""
+      },
+      "first": {
+        "actions": 0,
+        "touched": [],
+        "observed": {
+          "dob-s-M": "",
+          "dob-s-Y": ""
+        },
+        "mismatch": []
+      },
+      "last": {
+        "actions": 0,
+        "touched": [],
+        "observed": {
+          "dob-s-M": "",
+          "dob-s-Y": ""
+        },
+        "mismatch": []
+      },
+      "correct": 0,
+      "preserved": 2,
+      "passed": true
+    },
+    {
+      "scenario": "identity",
+      "ms": 292,
+      "expected": {
+        "first": "Jordan",
+        "last": "Rivera",
+        "line": "1 Example Lane",
+        "email": "jordan@example.invalid"
+      },
+      "protected": {},
+      "first": {
+        "actions": 0,
+        "touched": [
+          "first",
+          "last",
+          "line",
+          "email"
+        ],
+        "observed": {
+          "first": "Jordan",
+          "last": "Rivera",
+          "line": "1 Example Lane",
+          "email": "jordan@example.invalid"
+        },
+        "mismatch": []
+      },
+      "last": {
+        "actions": 0,
+        "touched": [
+          "first",
+          "last",
+          "line",
+          "email"
+        ],
+        "observed": {
+          "first": "Jordan",
+          "last": "Rivera",
+          "line": "1 Example Lane",
+          "email": "jordan@example.invalid"
+        },
+        "mismatch": []
+      },
+      "correct": 4,
+      "preserved": 0,
+      "passed": true
+    },
+    {
+      "scenario": "login",
+      "ms": 651,
+      "expected": {},
+      "protected": {
+        "login": ""
+      },
+      "first": {
+        "actions": 0,
+        "touched": [],
+        "observed": {
+          "login": ""
+        },
+        "mismatch": []
+      },
+      "last": {
+        "actions": 0,
+        "touched": [],
+        "observed": {
+          "login": ""
+        },
+        "mismatch": []
+      },
+      "correct": 0,
+      "preserved": 1,
+      "passed": true
+    },
+    {
+      "scenario": "employer-conflict",
+      "ms": 201,
+      "expected": {},
+      "protected": {
+        "15-org": "Other Company",
+        "15-title": "",
+        "15-s-M": "",
+        "15-s-Y": "",
+        "15-e-M": "",
+        "15-e-Y": ""
+      },
+      "first": {
+        "actions": 0,
+        "touched": [],
+        "observed": {
+          "15-org": "Other Company",
+          "15-title": "",
+          "15-s-M": "",
+          "15-s-Y": "",
+          "15-e-M": "",
+          "15-e-Y": ""
+        },
+        "mismatch": []
+      },
+      "last": {
+        "actions": 0,
+        "touched": [],
+        "observed": {
+          "15-org": "Other Company",
+          "15-title": "",
+          "15-s-M": "",
+          "15-s-Y": "",
+          "15-e-M": "",
+          "15-e-Y": ""
+        },
+        "mismatch": []
+      },
+      "correct": 0,
+      "preserved": 6,
+      "passed": true
+    }
+  ],
+  "hashes": {
+    "geo.js": "0a1b2c83faf2d292c4b50d5eab2d034f419b8ffe00e0c60a42cf8bef2c10f67d",
+    "panel.js": "16e59166bc674e5c11e454df2adb275aa88feb994a05e1c3567f7ee44d0d86f1",
+    "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+    "learning.js": "9de36368a4e9b1e4c494a250ab8e04325c5152a58e6877ff2b2681fb50c289e2",
+    "policy.js": "dca0f839a27ee3880e3737619bfef9cb4e567e5ad521a7bb492c594ae96c68cf",
+    "worker.js": "585245db189eacbe6418033fe61e7b2e6cd565a132d41150acb3339b1ea11f4f",
+    "engine.js": "423388ebd31a83b16fcdfb52e74de8b4253c512bd16638dc66354ccc022aca1a",
+    "workday.js": "5a5450bae2d4ed65ac7f23296b0f5d9f2696787a9c051b353515517b968c7e38"
+  },
+  "browser": "151.0.7922.34",
+  "summary": {
+    "cases": 8,
+    "passed": 8,
+    "known": 20,
+    "correct": 20,
+    "protected": 14,
+    "preserved": 14,
+    "attempts": 0
+  }
+}

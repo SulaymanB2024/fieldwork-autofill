@@ -1,0 +1,87 @@
+{
+  "status": "local fixture only",
+  "cases": [
+    {
+      "case": "abbreviation",
+      "options": [
+        "MO",
+        "MA",
+        "MD"
+      ],
+      "expectedSelection": "MA",
+      "observed": {
+        "choice": [
+          "MA"
+        ],
+        "actions": 0,
+        "state": "MA",
+        "phone": "6175550188",
+        "code": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "full-name",
+      "options": [
+        "Maine",
+        "Maryland",
+        "Massachusetts"
+      ],
+      "expectedSelection": "Massachusetts",
+      "observed": {
+        "choice": [
+          "Massachusetts"
+        ],
+        "actions": 0,
+        "state": "Massachusetts",
+        "phone": "6175550188",
+        "code": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "duplicates",
+      "options": [
+        "MA",
+        "Massachusetts"
+      ],
+      "expectedSelection": null,
+      "observed": {
+        "choice": [],
+        "actions": 0,
+        "state": "Select One",
+        "phone": "6175550188",
+        "code": ""
+      },
+      "passed": true
+    },
+    {
+      "case": "unavailable",
+      "options": [
+        "Maryland",
+        "Maine"
+      ],
+      "expectedSelection": null,
+      "observed": {
+        "choice": [],
+        "actions": 0,
+        "state": "Select One",
+        "phone": "6175550188",
+        "code": ""
+      },
+      "passed": true
+    }
+  ],
+  "hashes": {
+    "geo.js": "0a1b2c83faf2d292c4b50d5eab2d034f419b8ffe00e0c60a42cf8bef2c10f67d",
+    "panel.js": "16e59166bc674e5c11e454df2adb275aa88feb994a05e1c3567f7ee44d0d86f1",
+    "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+    "learning.js": "9de36368a4e9b1e4c494a250ab8e04325c5152a58e6877ff2b2681fb50c289e2",
+    "policy.js": "dca0f839a27ee3880e3737619bfef9cb4e567e5ad521a7bb492c594ae96c68cf",
+    "worker.js": "585245db189eacbe6418033fe61e7b2e6cd565a132d41150acb3339b1ea11f4f",
+    "engine.js": "423388ebd31a83b16fcdfb52e74de8b4253c512bd16638dc66354ccc022aca1a",
+    "workday.js": "daac82d6371de9732930ed90dfe68bd9570299153fcae85a2e2c6e3d2b8c9b76"
+  },
+  "passed": 4,
+  "trials": 4
+}

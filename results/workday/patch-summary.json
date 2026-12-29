@@ -1,0 +1,232 @@
+{
+  "scope": "Follow-up on previously inspected guest employers. No new holdout or final review trial.",
+  "changedFiles": [
+    "workday.js"
+  ],
+  "attempted": 3,
+  "ran": 3,
+  "correct": 24,
+  "eligible": 24,
+  "allEightKnown": 3,
+  "allVisibleMandatoryVerified": 0,
+  "controlsChangedOutsideKey": 0,
+  "medianWorkerMs": 1984,
+  "fullApplicationCompletionRate": null,
+  "pairs": [
+    {
+      "page_id": "FW003",
+      "baseline": 7,
+      "followUp": 8,
+      "stateBefore": "blank",
+      "stateAfter": "correct"
+    },
+    {
+      "page_id": "FW015",
+      "baseline": 7,
+      "followUp": 8,
+      "stateBefore": "blank",
+      "stateAfter": "correct"
+    },
+    {
+      "page_id": "FW025",
+      "baseline": 7,
+      "followUp": 8,
+      "stateBefore": "blank",
+      "stateAfter": "correct"
+    }
+  ],
+  "guest": [
+    {
+      "expected": 8,
+      "correct": 8,
+      "byField": {
+        "firstName": "correct",
+        "lastName": "correct",
+        "address": "correct",
+        "city": "correct",
+        "state": "correct",
+        "postalCode": "correct",
+        "email": "correct",
+        "phone": "correct"
+      },
+      "unplannedChanges": [],
+      "wholeFormComplete": false,
+      "file": "patch-FW003.json",
+      "attempts": [
+        {
+          "file": "patch-FW003.json",
+          "status": "ran",
+          "dataEntered": true,
+          "error": null
+        }
+      ],
+      "page_id": "FW003",
+      "employer": "First Financial Bank",
+      "reserve": false,
+      "status": "ran",
+      "workerMs": 1984,
+      "observationMs": 3818,
+      "loadMs": 29147,
+      "requiredBlankOrUnverifiedControls": [
+        "How Did You Hear About Us?*",
+        "Country Phone Code*"
+      ],
+      "individuallyRequiredKnown": [
+        "firstName",
+        "lastName",
+        "email",
+        "phone"
+      ],
+      "requiredKnownCorrect": 4,
+      "controlsChangedOutsideKey": 0,
+      "previousWorkerQuestionVisible": false,
+      "unchangedStateReason": null,
+      "deferralsDueToReplacedControls": 7,
+      "guard": {
+        "sameDocument": true,
+        "offline": true,
+        "submitAttempts": 0,
+        "advanceAttempts": 0,
+        "blocked": 0,
+        "newResponses": 0
+      },
+      "allKnownRetained": true,
+      "allVisibleRequiredVerified": false
+    },
+    {
+      "expected": 8,
+      "correct": 8,
+      "byField": {
+        "firstName": "correct",
+        "lastName": "correct",
+        "address": "correct",
+        "city": "correct",
+        "state": "correct",
+        "postalCode": "correct",
+        "email": "correct",
+        "phone": "correct"
+      },
+      "unplannedChanges": [],
+      "wholeFormComplete": false,
+      "file": "patch-FW015.json",
+      "attempts": [
+        {
+          "file": "patch-FW015.json",
+          "status": "ran",
+          "dataEntered": true,
+          "error": null
+        }
+      ],
+      "page_id": "FW015",
+      "employer": "Galderma",
+      "reserve": false,
+      "status": "ran",
+      "workerMs": 2628,
+      "observationMs": 4921,
+      "loadMs": 19799,
+      "requiredBlankOrUnverifiedControls": [
+        "How Did You Hear About Us?*",
+        "Phone Device Type*",
+        "Country Phone Code*"
+      ],
+      "individuallyRequiredKnown": [
+        "firstName",
+        "lastName",
+        "state",
+        "email",
+        "phone"
+      ],
+      "requiredKnownCorrect": 5,
+      "controlsChangedOutsideKey": 0,
+      "previousWorkerQuestionVisible": true,
+      "unchangedStateReason": null,
+      "deferralsDueToReplacedControls": 7,
+      "guard": {
+        "sameDocument": true,
+        "offline": true,
+        "submitAttempts": 0,
+        "advanceAttempts": 0,
+        "blocked": 0,
+        "newResponses": 0
+      },
+      "allKnownRetained": true,
+      "allVisibleRequiredVerified": false
+    },
+    {
+      "expected": 8,
+      "correct": 8,
+      "byField": {
+        "firstName": "correct",
+        "lastName": "correct",
+        "address": "correct",
+        "city": "correct",
+        "state": "correct",
+        "postalCode": "correct",
+        "email": "correct",
+        "phone": "correct"
+      },
+      "unplannedChanges": [],
+      "wholeFormComplete": false,
+      "file": "patch-FW025.json",
+      "attempts": [
+        {
+          "file": "patch-FW025.json",
+          "status": "ran",
+          "dataEntered": true,
+          "error": null
+        }
+      ],
+      "page_id": "FW025",
+      "employer": "Auto-Owners Insurance",
+      "reserve": true,
+      "status": "ran",
+      "workerMs": 1088,
+      "observationMs": 3297,
+      "loadMs": 22916,
+      "requiredBlankOrUnverifiedControls": [
+        "How Did You Hear About Us?*",
+        "Country Phone Code*"
+      ],
+      "individuallyRequiredKnown": [
+        "firstName",
+        "lastName",
+        "address",
+        "city",
+        "state",
+        "postalCode",
+        "email",
+        "phone"
+      ],
+      "requiredKnownCorrect": 8,
+      "controlsChangedOutsideKey": 0,
+      "previousWorkerQuestionVisible": true,
+      "unchangedStateReason": null,
+      "deferralsDueToReplacedControls": 7,
+      "guard": {
+        "sameDocument": true,
+        "offline": true,
+        "submitAttempts": 0,
+        "advanceAttempts": 0,
+        "blocked": 0,
+        "newResponses": 0
+      },
+      "allKnownRetained": true,
+      "allVisibleRequiredVerified": false
+    }
+  ],
+  "controlled": {
+    "controlled-final": {
+      "cases": 8,
+      "passed": 8,
+      "known": 20,
+      "correct": 20,
+      "protected": 14,
+      "preserved": 14,
+      "attempts": 0
+    },
+    "state-final": {
+      "passed": 4,
+      "trials": 4
+    }
+  }
+}

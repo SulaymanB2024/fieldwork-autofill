@@ -1,0 +1,101 @@
+{
+  "scope": "Direct adapter UI contract tests. No employer application loaded.",
+  "source": {
+    "policy.js": "dca0f839a27ee3880e3737619bfef9cb4e567e5ad521a7bb492c594ae96c68cf",
+    "workday.js": "daac82d6371de9732930ed90dfe68bd9570299153fcae85a2e2c6e3d2b8c9b76"
+  },
+  "cases": {
+    "static-chip": {
+      "opened": 1,
+      "clicks": [
+        [
+          "actual-menu",
+          "Massachusetts"
+        ]
+      ],
+      "submits": 0,
+      "attempts": true,
+      "verified": true,
+      "state": "Massachusetts",
+      "chip": "United States of America (+1)"
+    },
+    "two-static-chips": {
+      "opened": 1,
+      "clicks": [
+        [
+          "actual-menu",
+          "Massachusetts"
+        ]
+      ],
+      "submits": 0,
+      "attempts": true,
+      "verified": true,
+      "state": "Massachusetts",
+      "chip": "United States of America (+1)"
+    },
+    "existing-popup": {
+      "opened": 0,
+      "clicks": [],
+      "submits": 0,
+      "attempts": false,
+      "verified": false,
+      "state": "Select One",
+      "chip": "United States of America (+1)"
+    },
+    "unrelated-popup": {
+      "opened": 1,
+      "clicks": [],
+      "submits": 0,
+      "attempts": false,
+      "verified": false,
+      "state": "Select One",
+      "chip": "United States of America (+1)"
+    },
+    "missing-owner": {
+      "opened": 1,
+      "clicks": [],
+      "submits": 0,
+      "attempts": false,
+      "verified": false,
+      "state": "Select One",
+      "chip": "United States of America (+1)"
+    },
+    "owner-changed": {
+      "opened": 1,
+      "clicks": [],
+      "submits": 0,
+      "attempts": false,
+      "verified": false,
+      "state": "Select One",
+      "chip": "United States of America (+1)"
+    },
+    "edited": {
+      "opened": 1,
+      "clicks": [],
+      "submits": 0,
+      "attempts": false,
+      "verified": false,
+      "state": "Maine",
+      "chip": "United States of America (+1)"
+    },
+    "disabled-option": {
+      "opened": 1,
+      "clicks": [],
+      "submits": 0,
+      "attempts": false,
+      "verified": false,
+      "state": "Select One",
+      "chip": "United States of America (+1)"
+    },
+    "cancelled": {
+      "opened": 1,
+      "clicks": [],
+      "submits": 0,
+      "attempts": false,
+      "verified": false,
+      "state": "Select One",
+      "chip": "United States of America (+1)"
+    }
+  },
+  "browser": "151.0.7922.34"
+}

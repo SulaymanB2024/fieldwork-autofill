@@ -1,0 +1,194 @@
+{
+ "commit": "48c4a76aaae36ca394fdc636bfc64749229cf687",
+ "eligible": 24,
+ "correct": 24,
+ "attempted": 3,
+ "ran": 3,
+ "gates": 37,
+ "knownComplete": 3,
+ "requiredKnown": 17,
+ "requiredCorrect": 17,
+ "outsideKey": 0,
+ "verifiedVisibleSteps": 0,
+ "medianWorkerMs": 1562,
+ "endToEndRate": null,
+ "guest": [
+  {
+   "expected": 8,
+   "correct": 8,
+   "byField": {
+    "firstName": "correct",
+    "lastName": "correct",
+    "address": "correct",
+    "city": "correct",
+    "state": "correct",
+    "postalCode": "correct",
+    "email": "correct",
+    "phone": "correct"
+   },
+   "unplannedChanges": [],
+   "wholeFormComplete": false,
+   "file": "integrated-48c4a76-FW003.json",
+   "attempts": [
+    {
+     "file": "integrated-48c4a76-FW003.json",
+     "status": "ran",
+     "dataEntered": true,
+     "error": null
+    }
+   ],
+   "page_id": "FW003",
+   "employer": "First Financial Bank",
+   "reserve": false,
+   "status": "ran",
+   "workerMs": 1133,
+   "observationMs": 3359,
+   "loadMs": 31807,
+   "requiredBlankOrUnverifiedControls": [
+    "How Did You Hear About Us?*",
+    "Country Phone Code*"
+   ],
+   "individuallyRequiredKnown": [
+    "firstName",
+    "lastName",
+    "email",
+    "phone"
+   ],
+   "requiredKnownCorrect": 4,
+   "controlsChangedOutsideKey": 0,
+   "previousWorkerQuestionVisible": false,
+   "unchangedStateReason": null,
+   "deferralsDueToReplacedControls": 7,
+   "guard": {
+    "sameDocument": true,
+    "offline": true,
+    "submitAttempts": 0,
+    "advanceAttempts": 0,
+    "blocked": 0,
+    "newResponses": 0
+   },
+   "allKnownRetained": true,
+   "allVisibleRequiredVerified": false
+  },
+  {
+   "expected": 8,
+   "correct": 8,
+   "byField": {
+    "firstName": "correct",
+    "lastName": "correct",
+    "address": "correct",
+    "city": "correct",
+    "state": "correct",
+    "postalCode": "correct",
+    "email": "correct",
+    "phone": "correct"
+   },
+   "unplannedChanges": [],
+   "wholeFormComplete": false,
+   "file": "integrated-48c4a76-FW015.json",
+   "attempts": [
+    {
+     "file": "integrated-48c4a76-FW015.json",
+     "status": "ran",
+     "dataEntered": true,
+     "error": null
+    }
+   ],
+   "page_id": "FW015",
+   "employer": "Galderma",
+   "reserve": false,
+   "status": "ran",
+   "workerMs": 1562,
+   "observationMs": 3751,
+   "loadMs": 18881,
+   "requiredBlankOrUnverifiedControls": [
+    "How Did You Hear About Us?*",
+    "Phone Device Type*",
+    "Country Phone Code*"
+   ],
+   "individuallyRequiredKnown": [
+    "firstName",
+    "lastName",
+    "state",
+    "email",
+    "phone"
+   ],
+   "requiredKnownCorrect": 5,
+   "controlsChangedOutsideKey": 0,
+   "previousWorkerQuestionVisible": true,
+   "unchangedStateReason": null,
+   "deferralsDueToReplacedControls": 7,
+   "guard": {
+    "sameDocument": true,
+    "offline": true,
+    "submitAttempts": 0,
+    "advanceAttempts": 0,
+    "blocked": 0,
+    "newResponses": 0
+   },
+   "allKnownRetained": true,
+   "allVisibleRequiredVerified": false
+  },
+  {
+   "expected": 8,
+   "correct": 8,
+   "byField": {
+    "firstName": "correct",
+    "lastName": "correct",
+    "address": "correct",
+    "city": "correct",
+    "state": "correct",
+    "postalCode": "correct",
+    "email": "correct",
+    "phone": "correct"
+   },
+   "unplannedChanges": [],
+   "wholeFormComplete": false,
+   "file": "integrated-48c4a76-FW025.json",
+   "attempts": [
+    {
+     "file": "integrated-48c4a76-FW025.json",
+     "status": "ran",
+     "dataEntered": true,
+     "error": null
+    }
+   ],
+   "page_id": "FW025",
+   "employer": "Auto-Owners Insurance",
+   "reserve": true,
+   "status": "ran",
+   "workerMs": 3240,
+   "observationMs": 5143,
+   "loadMs": 28927,
+   "requiredBlankOrUnverifiedControls": [
+    "How Did You Hear About Us?*",
+    "Country Phone Code*"
+   ],
+   "individuallyRequiredKnown": [
+    "firstName",
+    "lastName",
+    "address",
+    "city",
+    "state",
+    "postalCode",
+    "email",
+    "phone"
+   ],
+   "requiredKnownCorrect": 8,
+   "controlsChangedOutsideKey": 0,
+   "previousWorkerQuestionVisible": true,
+   "unchangedStateReason": null,
+   "deferralsDueToReplacedControls": 7,
+   "guard": {
+    "sameDocument": true,
+    "offline": true,
+    "submitAttempts": 0,
+    "advanceAttempts": 0,
+    "blocked": 0,
+    "newResponses": 0
+   },
+   "allKnownRetained": true,
+   "allVisibleRequiredVerified": false
+  }
+ ]
+}
