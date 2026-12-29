@@ -162,6 +162,40 @@ function clearReview(){
   reviewDrafts.clear();
   $('#review').innerHTML='';
 }
+// Only group explicit, required work authorization and sponsorship choices
+// already admitted by the page engine. Never infer an answer from another row.
+function directQuestion(f){
+  if(!f.required||f.policy!=='manual'||!f.scope||!f.documentId||!f.id||
+     !['radio','toggle','select'].includes(f.kind)||
+     !(f.status==='review'&&f.quickChoice||f.status==='filled'&&f.confirmedChoice&&f.proof))return false;
+  const q=FWLearn.norm(f.label).replace(/[?*.\s]+$/g,'');
+  return /^are you (?:currently |legally |currently legally )?authori[sz]ed to work in (?:the )?(?:u\.?s(?:\.?a)?|united states(?: of america)?|canada|uk|united kingdom|australia|india|germany|ireland)$/.test(q)||
+    /^(?:will|do) you (?:now or in the future,? |currently )?(?:need|require) (?:employment |work )?(?:visa )?sponsorship(?: now(?: or in the future)?| in the future| for employment)?$/.test(q);
+}
+function decisionSet(fields){
+  if(!['pending','all'].includes(filter)||!completeRead(data))return [];
+  const rows=fields.map((f,i)=>[f,i]).filter(([f])=>directQuestion(f));
+  if(rows.length<2||new Set(rows.map(([f])=>f.label)).size!==rows.length||
+     rows.some(([f])=>f.documentId!==rows[0][0].documentId||f.frameId!==rows[0][0].frameId||
+       f.scope!==rows[0][0].scope))return [];
+  return rows;
+}
+function decisionMarkup(rows){
+  const open=rows.some(([f])=>f.quickChoice);
+  return '<section class="card decisions" aria-labelledby="decisions-title">'+
+    '<h2 id="decisions-title">Your answers · Required</h2>'+
+    (open?'<div class="sub" id="decision-help">Sites may save each answer immediately. Fieldwork won’t remember it. Focus a question and press Y or N, or use its buttons.</div>':'')+
+    rows.map(([f,i])=>{
+      const named='role="group" aria-labelledby="question-'+i+'"';
+      const title='<h3 id="question-'+i+'">'+esc(f.label)+'</h3>';
+      if(f.confirmedChoice)return '<article class="decision" data-receipt="'+i+'" tabindex="-1" '+named+'>'+
+        title+'<div class="confirmed" role="status">'+esc(f.value)+' · Checked on page</div></article>';
+      return '<article class="decision" data-question="'+i+'" tabindex="0" '+named+
+        ' aria-keyshortcuts="Y N" aria-describedby="decision-help">'+title+
+        '<div class="pair toolbar"><div class="pair" data-choice>'+['Yes','No'].map(value=>btn('decide:'+i+':'+value,value,'secondary')).join('')+'</div>'+
+        btn('focus:'+i,svg('aim'),'icon','aria-label="Show field on page" title="Show on page"')+'</div></article>';
+    }).join('')+'</section>';
+}
 function reviewCards(fields,sorted,model){
   const old=reviewDrafts,seen=new Set(),duplicates=new Set();
   reviewDrafts=new Map();
@@ -195,7 +229,14 @@ function reviewCards(fields,sorted,model){
     }
     reviewDrafts.set(key,entry);
   }
+  const group=clean&&!duplicates.size?decisionSet(fields):[],members=new Set(group.map(([f])=>f));
+  let shown=false;
   $('#review').innerHTML=sorted.map(([f,i])=>{
+    if(members.has(f)){
+      if(shown)return '';
+      shown=true;
+      return decisionMarkup(group);
+    }
     const entry=reviewDrafts.get(rowKey(f));
     return fieldCard(f,i,entry?entry.proposal:model?.predict(f));
   }).join('');
@@ -295,6 +336,7 @@ function render(){
   if(data?.cancelled)warnings.push('Stopped. Check any edits already made.');
   if(data?.blocked?.length)warnings.push('An embedded application may need its own tab. Open the employer’s direct application link and click Fieldwork there.');
   if(data?.errors?.length)warnings.push('Part of this page could not be read.');
+  if(data?.lostAnswers)warnings.push('An earlier answer could no longer be verified. Check the updated form.');
   if(fields.some(f=>f.status==='suggested'))warnings.push('Check the family employment answer. A suggested “No” is still unconfirmed.');
   if(kept&&lastAction==='undo')warnings.push('Later edits and uploads may remain. Review the page.');
   $('#warning').innerHTML=warnings.map(x=>`<div class="note">${esc(x)}</div>`).join('');
@@ -407,7 +449,7 @@ async function operate(mode,f=null,card=null,decision=''){
   if(includePdf&&!reviewed)return notify('Scan for a single required résumé first.');
   if(includePdf)mode='fill';
   const opts={mode};
-  let preference;
+  let preference,receipt;
   if(mode==='fill')opts.preview=data.fields.map(({documentId,id})=>({documentId,id}));
   if(f){opts.documentId=f.documentId;opts.id=f.id}
   if(mode==='focus'){
@@ -530,11 +572,20 @@ async function operate(mode,f=null,card=null,decision=''){
         verified&&stopEpoch!==run?'Answer confirmed.':'Could not verify that answer. Check the page before continuing.';
       const previous=data.fields.filter(x=>x.status==='filled'&&rowKey(x)!==rowKey(f));
       if(verified)previous.push(row);
+      let retained=0;
       if(completeRead(scanned)&&stopEpoch!==run)for(const x of scanned.fields){
         const old=previous.find(v=>samePrompt(v,x));
-        if(old&&x.status==='preserved'&&old.proof&&old.proof===x.proof)
+        if(old&&x.status==='preserved'&&old.proof&&old.proof===x.proof){
+          retained++;
           Object.assign(x,{status:'filled',value:old.value,reason:old.reason,source:old.source});
+          if(old.confirmedChoice||old===row&&mode==='decide')x.confirmedChoice=true;
+          if(old===row&&x.confirmedChoice&&card?.hasAttribute?.('data-question')){
+            receipt=x;
+            message='';
+          }
+        }
       }
+      scanned.lostAnswers=retained<previous.length;
       data=scanned;
     }
     lastAction=mode==='undo'?'undo':'fill';
@@ -542,7 +593,18 @@ async function operate(mode,f=null,card=null,decision=''){
   }catch(e){
     if(epoch===run){notify(e.message);problem=e.message;data=null}
   }
-  finally{if(run===epoch){busy=false;render()}}
+  finally{
+    if(run===epoch){
+      const keep=receipt&&card?.isConnected&&card.contains(document.activeElement);
+      busy=false;render();
+      // Restore the student's own position, never focus a new answer.
+      if(keep){
+        const el=$('[data-receipt="'+data.fields.indexOf(receipt)+'"]');
+        if(el)el.focus({preventScroll:true});
+        else notify('Answer confirmed.');
+      }
+    }
+  }
 }
 async function act(k,el){
   const [op,arg,answer]=k.split(':');
@@ -550,7 +612,7 @@ async function act(k,el){
   if(busy||guiding)return;
   switch(op){
     case 'nextRequired':return guide();
-    case 'decide':return operate(op,data?.fields[arg],el.closest('.card'),answer);
+    case 'decide':return operate(op,data?.fields[arg],el.closest('article'),answer);
     case 'scan':return inspect();
     case 'setup':navigate('profile');break;
     case 'back':navigate('app');break;
@@ -595,8 +657,21 @@ async function act(k,el){
 }
 function handle(fn){return (...xs)=>Promise.resolve().then(()=>fn(...xs)).catch(e=>notify(e.message||'Unable to finish. Try again.'))}
 document.addEventListener('click',handle(e=>{
-  const el=e.target.closest('[data-action]');if(el)return act(el.dataset.action,el);
+  const el=e.target.closest('[data-action]');
+  if(!el?.isConnected)return;
+  if(el.closest('[data-question]')&&(!e.isTrusted||e.detail>1))return;
+  return act(el.dataset.action,el);
 }));
+document.addEventListener('keydown',e=>{
+  if(busy||guiding||route!=='app'||!e.isTrusted||e.defaultPrevented||e.isComposing||e.repeat||
+     e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||!/^[yn]$/i.test(e.key))return;
+  const row=e.target;
+  if(row!==document.activeElement||!row.isConnected||!row.matches('#review article[data-question]'))return;
+  const f=data?.fields[Number(row.dataset.question)];
+  if(!f?.quickChoice||!directQuestion(f))return;
+  e.preventDefault();
+  operate('decide',f,row,e.key.toLowerCase()==='y'?'Yes':'No').catch(err=>notify(err.message));
+});
 $('#editor').addEventListener('input',e=>{
   dirty=true;
   if(pendingPdf&&identityFields.includes(e.target.dataset.prop))showResume();

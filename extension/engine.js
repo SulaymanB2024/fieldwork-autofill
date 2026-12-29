@@ -248,6 +248,7 @@ function describe(e,peers,checking=false){
 function tree(){
   const roots=[document],items=[];
   for(const root of roots){
+    const start=items.length;
     watch(root);
     for(const host of all(root,'*'))if(host.shadowRoot&&visible(host)&&roots.length<55)roots.push(host.shadowRoot);
     const radios=new Map();
@@ -260,11 +261,22 @@ function tree(){
         radios.get(k).push(e);
       }else items.push(describe(e));
     }
+    const ordinary=items.length;
     for(const b of all(root,'button[type=button][data-option="yes"][aria-pressed]')){
       const peers=all(b.parentElement,'button[type=button][data-option][aria-pressed]').filter(o=>visible(o)&&!o.disabled);
       if(peers.length===2&&peers.some(o=>attr(o,'data-option')==='no'))items.push(describe(b,peers));
     }
     for(const peers of radios.values())items.push(describe(peers[0],peers));
+    // Grouped controls are discovered last. Restore the page's question
+    // order so Tab and Next required don't jump across intervening prompts.
+    if(items.length>ordinary&&items.length-start>1){
+      const ordered=items.splice(start).sort(({e:a},{e:b})=>{
+        const order=a.compareDocumentPosition?.(b);
+        if(!order||order&Node.DOCUMENT_POSITION_DISCONNECTED)return 0;
+        return order&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;
+      });
+      for(const item of ordered)items.push(item);
+    }
   }
   return items;
 }
