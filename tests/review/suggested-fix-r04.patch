@@ -1,0 +1,24 @@
+diff --git a/extension/policy.js b/extension/policy.js
+index 6653379..8b451f6 100644
+--- a/extension/policy.js
++++ b/extension/policy.js
+@@ -205,5 +205,18 @@ function reviewChoice({label='',kind,group='',section='',options=[],policy,requi
+   return !!a&&!!b&&a.value!==b.value&&[a,b].every(o=>o.value!==''&&!o.disabled&&/^(?:yes|no)$/i.test(clean(o.label)))&&
+     norm(a.label)!==norm(b.label);
+ }
+-globalThis.FWPolicy={norm,clean,matches,choose,classify,aliases,reviewChoice};
++// A contact or city label may contain only words that keep it about the applicant.
++// Listing who else it could mean never ends; an unknown word goes to review.
++const own=new Set(`a address an and applicant area are at available best by can candidate cell cellphone cellular city code complete
++ confirm confirmation contact country current currently daytime do e email enter field for full home i id in including is live located
++ location mail main me mobile my number of on optional or per personal phone please preferred primary provide re reach reside
++ residence required state tel telephone text the to town type us valid verify we what where which with you your zip
++ ciudad correo electronico telefono courriel ville stadt telefon`.split(/\s+/));
++const ownOnly=args=>{
++  const r=classify(args);
++  if(r.policy!=='fact'||!['email','phone','city'].includes(r.key)||/[^\x00-\x7f]/.test(args.label||''))return r;
++  return norm(args.label).split(' ').some(w=>w&&!/^\d+$/.test(w)&&!own.has(w))?
++    {key:'',policy:'manual',reason:'Check who or what this asks about',differentOwner:true}:r;
++};
++globalThis.FWPolicy={norm,clean,matches,choose,classify:ownOnly,aliases,reviewChoice};
+ })();
