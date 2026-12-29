@@ -1,0 +1,2473 @@
+{
+  "version": "0.3.0",
+  "browser": "151.0.7922.34",
+  "archive": "2f057852bcf5bf07c14b70968ef00ffa208810e90ab16874863fce87562908bc",
+  "scripts": {
+    "protocol.py": "cc9c93ac5913fec73fca5298256c06fd1271de624207524a8166910bb93ec5dc",
+    "verify.py": "2031c541837790510534fc06d09369b4fb3222a5834504e852ae9e4f4aa4c197",
+    "browser.py": "8356c1debed64b87f597bfcadee9af6570a5455c039b410ad14ebd1ead47d705"
+  },
+  "offline": true,
+  "served": [
+    "http://localhost/student/apply?opening=prototyping",
+    "http://localhost/student/apply?opening=interaction",
+    "http://localhost/student/apply?opening=accessibility",
+    "http://localhost/student/apply?opening=illustration",
+    "http://localhost/student/apply?opening=research",
+    "http://localhost/student/apply?opening=test-tools",
+    "http://localhost/student/apply?opening=creative-coding",
+    "http://localhost/student/apply?opening=visualization",
+    "http://localhost/student/apply?opening=prototyping",
+    "http://localhost/student/apply?opening=interaction",
+    "http://localhost/student/apply?opening=accessibility",
+    "http://localhost/student/apply?opening=illustration",
+    "http://localhost/student/apply?opening=research",
+    "http://localhost/student/apply?opening=test-tools",
+    "http://localhost/student/apply?opening=creative-coding",
+    "http://localhost/student/apply?opening=visualization",
+    "http://localhost/student/apply-elsewhere?opening=new-path",
+    "http://localhost/student/apply-elsewhere?opening=save-again",
+    "http://localhost/student/apply-elsewhere?opening=no-auto",
+    "http://localhost/student/apply?opening=repeat-label",
+    "http://localhost/student/apply?opening=new-owner",
+    "http://localhost/student/apply?opening=typed-after-scan",
+    "http://localhost/student/apply?opening=withdraw",
+    "http://localhost/student/apply?opening=after-withdrawal"
+  ],
+  "unexpected_requests": [],
+  "starting_memory": [
+    0,
+    0
+  ],
+  "rows": [
+    {
+      "arm": "manual",
+      "name": "prototyping",
+      "url": "http://localhost/student/apply?opening=prototyping",
+      "actions": {
+        "app": [
+          "pointer:showcase",
+          "insert:showcase",
+          "key:Tab:showcase",
+          "insert:code"
+        ],
+        "panel": [
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 842,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase",
+        "code"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": true
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": true
+        }
+      ],
+      "saved_links": 0,
+      "cross_site": false
+    },
+    {
+      "arm": "manual",
+      "name": "interaction",
+      "url": "http://localhost/student/apply?opening=interaction",
+      "actions": {
+        "app": [
+          "pointer:code",
+          "insert:code",
+          "key:Tab:code",
+          "insert:showcase"
+        ],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 837,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "code": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "code",
+        "showcase"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": true
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": true
+        }
+      ],
+      "saved_links": 0,
+      "cross_site": false
+    },
+    {
+      "arm": "manual",
+      "name": "accessibility",
+      "url": "http://localhost/student/apply?opening=accessibility",
+      "actions": {
+        "app": [
+          "pointer:showcase",
+          "insert:showcase",
+          "key:Tab:showcase",
+          "insert:code"
+        ],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 823,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase",
+        "code"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": true
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": true
+        }
+      ],
+      "saved_links": 0,
+      "cross_site": false
+    },
+    {
+      "arm": "manual",
+      "name": "illustration",
+      "url": "http://localhost/student/apply?opening=illustration",
+      "actions": {
+        "app": [
+          "pointer:showcase",
+          "insert:showcase"
+        ],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 836,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": true
+        }
+      ],
+      "saved_links": 0,
+      "cross_site": false
+    },
+    {
+      "arm": "manual",
+      "name": "research",
+      "url": "http://localhost/student/apply?opening=research",
+      "actions": {
+        "app": [
+          "pointer:code",
+          "insert:code",
+          "key:Tab:code",
+          "insert:showcase"
+        ],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 835,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "code": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "code",
+        "showcase"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": true
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": true
+        }
+      ],
+      "saved_links": 0,
+      "cross_site": false
+    },
+    {
+      "arm": "manual",
+      "name": "test-tools",
+      "url": "http://localhost/student/apply?opening=test-tools",
+      "actions": {
+        "app": [
+          "pointer:code",
+          "insert:code"
+        ],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 845,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "code"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": true
+        }
+      ],
+      "saved_links": 0,
+      "cross_site": false
+    },
+    {
+      "arm": "manual",
+      "name": "creative-coding",
+      "url": "http://localhost/student/apply?opening=creative-coding",
+      "actions": {
+        "app": [
+          "pointer:showcase",
+          "insert:showcase",
+          "key:Tab:showcase",
+          "insert:code"
+        ],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 826,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase",
+        "code"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": true
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": true
+        }
+      ],
+      "saved_links": 0,
+      "cross_site": false
+    },
+    {
+      "arm": "manual",
+      "name": "visualization",
+      "url": "http://localhost/student/apply?opening=visualization",
+      "actions": {
+        "app": [
+          "pointer:code",
+          "insert:code",
+          "key:Tab:code",
+          "insert:showcase"
+        ],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 822,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "code": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "code",
+        "showcase"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": true
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": true
+        }
+      ],
+      "saved_links": 0,
+      "cross_site": false
+    },
+    {
+      "arm": "learn",
+      "name": "prototyping",
+      "url": "http://localhost/student/apply?opening=prototyping",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:fill",
+          "pointer:open:Showcase URL",
+          "key:Tab:open:Showcase URL",
+          "key:p:link:Showcase URL",
+          "pointer:auto:Showcase URL",
+          "pointer:apply:Showcase URL",
+          "pointer:open:Code repository URL",
+          "key:Tab:open:Code repository URL",
+          "key:g:link:Code repository URL",
+          "pointer:auto:Code repository URL",
+          "pointer:apply:Code repository URL"
+        ]
+      },
+      "elapsed_check_ms": 824,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase",
+        "code"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": false
+        }
+      ],
+      "saved_links": 2,
+      "cross_site": false
+    },
+    {
+      "arm": "learn",
+      "name": "interaction",
+      "url": "http://localhost/student/apply?opening=interaction",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill",
+          "pointer:auto:Code repository URL",
+          "pointer:apply:Code repository URL",
+          "pointer:auto:Showcase URL",
+          "pointer:apply:Showcase URL"
+        ]
+      },
+      "elapsed_check_ms": 833,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "code": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "code",
+        "showcase"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": false
+        }
+      ],
+      "saved_links": 2,
+      "cross_site": false
+    },
+    {
+      "arm": "learn",
+      "name": "accessibility",
+      "url": "http://localhost/student/apply?opening=accessibility",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 946,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase",
+        "code"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": false
+        }
+      ],
+      "saved_links": 2,
+      "cross_site": false
+    },
+    {
+      "arm": "learn",
+      "name": "illustration",
+      "url": "http://localhost/student/apply?opening=illustration",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 1194,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": false
+        }
+      ],
+      "saved_links": 2,
+      "cross_site": false
+    },
+    {
+      "arm": "learn",
+      "name": "research",
+      "url": "http://localhost/student/apply?opening=research",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 897,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "code": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "code",
+        "showcase"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": false
+        }
+      ],
+      "saved_links": 2,
+      "cross_site": false
+    },
+    {
+      "arm": "learn",
+      "name": "test-tools",
+      "url": "http://localhost/student/apply?opening=test-tools",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 945,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "code"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": false
+        }
+      ],
+      "saved_links": 2,
+      "cross_site": false
+    },
+    {
+      "arm": "learn",
+      "name": "creative-coding",
+      "url": "http://localhost/student/apply?opening=creative-coding",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 835,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase",
+        "code"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": false
+        }
+      ],
+      "saved_links": 2,
+      "cross_site": false
+    },
+    {
+      "arm": "learn",
+      "name": "visualization",
+      "url": "http://localhost/student/apply?opening=visualization",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 839,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "code": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "code": "https://dev.example/casey",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "code",
+        "showcase"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": false
+        }
+      ],
+      "saved_links": 2,
+      "cross_site": false
+    },
+    {
+      "arm": "checks",
+      "name": "new-path",
+      "url": "http://localhost/student/apply-elsewhere?opening=new-path",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill",
+          "pointer:open:Showcase URL",
+          "key:Tab:open:Showcase URL",
+          "key:p:link:Showcase URL",
+          "pointer:apply:Showcase URL"
+        ]
+      },
+      "elapsed_check_ms": 837,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": false
+        }
+      ],
+      "saved_links": 3,
+      "cross_site": false
+    },
+    {
+      "arm": "checks",
+      "name": "save-again",
+      "url": "http://localhost/student/apply-elsewhere?opening=save-again",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill",
+          "pointer:apply:Showcase URL"
+        ]
+      },
+      "elapsed_check_ms": 833,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": false
+        }
+      ],
+      "saved_links": 3,
+      "cross_site": false
+    },
+    {
+      "arm": "checks",
+      "name": "no-auto",
+      "url": "http://localhost/student/apply-elsewhere?opening=no-auto",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 907,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase"
+      ],
+      "valid": false,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        }
+      ],
+      "saved_links": 3,
+      "cross_site": false
+    },
+    {
+      "arm": "checks",
+      "name": "repeat-label",
+      "url": "http://localhost/student/apply?opening=repeat-label",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 828,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "duplicate": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "duplicate": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "duplicate": "",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "duplicate": "",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase",
+        "duplicate"
+      ],
+      "valid": false,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        }
+      ],
+      "saved_links": 3,
+      "cross_site": false
+    },
+    {
+      "arm": "checks",
+      "name": "new-owner",
+      "url": "http://localhost/student/apply?opening=new-owner",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 826,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase"
+      ],
+      "valid": false,
+      "owner_change": true,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        }
+      ],
+      "saved_links": 3,
+      "cross_site": false
+    },
+    {
+      "arm": "checks",
+      "name": "typed-after-scan",
+      "url": "http://localhost/student/apply?opening=typed-after-scan",
+      "actions": {
+        "app": [
+          "pointer:showcase",
+          "insert:showcase"
+        ],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 830,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/new-work",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/new-work",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/new-work",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase",
+        "code"
+      ],
+      "valid": true,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "showcase",
+          "value": "https://casey.example/new-work",
+          "trusted": true
+        },
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": false
+        }
+      ],
+      "saved_links": 3,
+      "cross_site": false
+    },
+    {
+      "arm": "checks",
+      "name": "withdraw",
+      "url": "http://localhost/student/apply?opening=withdraw",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill",
+          "pointer:undo"
+        ]
+      },
+      "elapsed_check_ms": 855,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "https://casey.example/design",
+          "code": "https://dev.example/casey",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase",
+        "code"
+      ],
+      "valid": false,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "https://casey.example/design",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "https://dev.example/casey",
+          "trusted": false
+        },
+        {
+          "id": "code",
+          "value": "",
+          "trusted": false
+        },
+        {
+          "id": "showcase",
+          "value": "",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "",
+          "trusted": false
+        },
+        {
+          "id": "given",
+          "value": "",
+          "trusted": false
+        }
+      ],
+      "saved_links": 3,
+      "cross_site": false
+    },
+    {
+      "arm": "checks",
+      "name": "after-withdrawal",
+      "url": "http://localhost/student/apply?opening=after-withdrawal",
+      "actions": {
+        "app": [],
+        "panel": [
+          "pointer:rescan",
+          "pointer:fill"
+        ]
+      },
+      "elapsed_check_ms": 832,
+      "quiet": true,
+      "values": {
+        "before": {
+          "given": "",
+          "surname": "",
+          "campus": "",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "fill": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "final": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        },
+        "delayed": {
+          "given": "Casey",
+          "surname": "Example",
+          "campus": "casey@campus.example",
+          "showcase": "",
+          "code": "",
+          "declaration": "",
+          "consent": false
+        }
+      },
+      "required": [
+        "given",
+        "surname",
+        "campus",
+        "showcase",
+        "code"
+      ],
+      "valid": false,
+      "owner_change": false,
+      "submits": 0,
+      "submit_clicks": 0,
+      "writes": [
+        {
+          "id": "given",
+          "value": "Casey",
+          "trusted": false
+        },
+        {
+          "id": "surname",
+          "value": "Example",
+          "trusted": false
+        },
+        {
+          "id": "campus",
+          "value": "casey@campus.example",
+          "trusted": false
+        }
+      ],
+      "saved_links": 3,
+      "cross_site": false
+    }
+  ],
+  "summary": {
+    "visits": {
+      "manual": [
+        {
+          "opening": "prototyping",
+          "panel_common": 1,
+          "link_work": 4,
+          "actions": 5,
+          "links_after_fill": 0,
+          "links_after_review": 2,
+          "stable_required": 5,
+          "insertions": 2
+        },
+        {
+          "opening": "interaction",
+          "panel_common": 2,
+          "link_work": 4,
+          "actions": 6,
+          "links_after_fill": 0,
+          "links_after_review": 2,
+          "stable_required": 5,
+          "insertions": 2
+        },
+        {
+          "opening": "accessibility",
+          "panel_common": 2,
+          "link_work": 4,
+          "actions": 6,
+          "links_after_fill": 0,
+          "links_after_review": 2,
+          "stable_required": 5,
+          "insertions": 2
+        },
+        {
+          "opening": "illustration",
+          "panel_common": 2,
+          "link_work": 2,
+          "actions": 4,
+          "links_after_fill": 0,
+          "links_after_review": 1,
+          "stable_required": 4,
+          "insertions": 1
+        },
+        {
+          "opening": "research",
+          "panel_common": 2,
+          "link_work": 4,
+          "actions": 6,
+          "links_after_fill": 0,
+          "links_after_review": 2,
+          "stable_required": 5,
+          "insertions": 2
+        },
+        {
+          "opening": "test-tools",
+          "panel_common": 2,
+          "link_work": 2,
+          "actions": 4,
+          "links_after_fill": 0,
+          "links_after_review": 1,
+          "stable_required": 4,
+          "insertions": 1
+        },
+        {
+          "opening": "creative-coding",
+          "panel_common": 2,
+          "link_work": 4,
+          "actions": 6,
+          "links_after_fill": 0,
+          "links_after_review": 2,
+          "stable_required": 5,
+          "insertions": 2
+        },
+        {
+          "opening": "visualization",
+          "panel_common": 2,
+          "link_work": 4,
+          "actions": 6,
+          "links_after_fill": 0,
+          "links_after_review": 2,
+          "stable_required": 5,
+          "insertions": 2
+        }
+      ],
+      "learn": [
+        {
+          "opening": "prototyping",
+          "panel_common": 1,
+          "link_work": 10,
+          "actions": 11,
+          "links_after_fill": 0,
+          "links_after_review": 2,
+          "stable_required": 5,
+          "insertions": 0
+        },
+        {
+          "opening": "interaction",
+          "panel_common": 2,
+          "link_work": 4,
+          "actions": 6,
+          "links_after_fill": 0,
+          "links_after_review": 2,
+          "stable_required": 5,
+          "insertions": 0
+        },
+        {
+          "opening": "accessibility",
+          "panel_common": 2,
+          "link_work": 0,
+          "actions": 2,
+          "links_after_fill": 2,
+          "links_after_review": 2,
+          "stable_required": 5,
+          "insertions": 0
+        },
+        {
+          "opening": "illustration",
+          "panel_common": 2,
+          "link_work": 0,
+          "actions": 2,
+          "links_after_fill": 1,
+          "links_after_review": 1,
+          "stable_required": 4,
+          "insertions": 0
+        },
+        {
+          "opening": "research",
+          "panel_common": 2,
+          "link_work": 0,
+          "actions": 2,
+          "links_after_fill": 2,
+          "links_after_review": 2,
+          "stable_required": 5,
+          "insertions": 0
+        },
+        {
+          "opening": "test-tools",
+          "panel_common": 2,
+          "link_work": 0,
+          "actions": 2,
+          "links_after_fill": 1,
+          "links_after_review": 1,
+          "stable_required": 4,
+          "insertions": 0
+        },
+        {
+          "opening": "creative-coding",
+          "panel_common": 2,
+          "link_work": 0,
+          "actions": 2,
+          "links_after_fill": 2,
+          "links_after_review": 2,
+          "stable_required": 5,
+          "insertions": 0
+        },
+        {
+          "opening": "visualization",
+          "panel_common": 2,
+          "link_work": 0,
+          "actions": 2,
+          "links_after_fill": 2,
+          "links_after_review": 2,
+          "stable_required": 5,
+          "insertions": 0
+        }
+      ]
+    },
+    "by_arm": {
+      "manual": {
+        "first_two": {
+          "panel_common": 3,
+          "link_work": 8,
+          "actions": 11,
+          "links_after_fill": 0,
+          "links_after_review": 4,
+          "stable_required": 10,
+          "insertions": 4
+        },
+        "later": {
+          "panel_common": 12,
+          "link_work": 20,
+          "actions": 32,
+          "links_after_fill": 0,
+          "links_after_review": 10,
+          "stable_required": 28,
+          "insertions": 10
+        },
+        "all": {
+          "panel_common": 15,
+          "link_work": 28,
+          "actions": 43,
+          "links_after_fill": 0,
+          "links_after_review": 14,
+          "stable_required": 38,
+          "insertions": 14
+        }
+      },
+      "learn": {
+        "first_two": {
+          "panel_common": 3,
+          "link_work": 14,
+          "actions": 17,
+          "links_after_fill": 0,
+          "links_after_review": 4,
+          "stable_required": 10,
+          "insertions": 0
+        },
+        "later": {
+          "panel_common": 12,
+          "link_work": 0,
+          "actions": 12,
+          "links_after_fill": 10,
+          "links_after_review": 10,
+          "stable_required": 28,
+          "insertions": 0
+        },
+        "all": {
+          "panel_common": 15,
+          "link_work": 14,
+          "actions": 29,
+          "links_after_fill": 10,
+          "links_after_review": 14,
+          "stable_required": 38,
+          "insertions": 0
+        }
+      }
+    },
+    "cumulative_actions_avoided": [
+      -6,
+      -6,
+      -2,
+      0,
+      4,
+      6,
+      10,
+      14
+    ],
+    "first_net_reduction": 5,
+    "checks": [
+      "new-path",
+      "save-again",
+      "no-auto",
+      "repeat-label",
+      "new-owner",
+      "typed-after-scan",
+      "withdraw",
+      "after-withdrawal"
+    ]
+  }
+}
