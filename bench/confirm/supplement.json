@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "exclusions": {
+      "seenPosting": 811,
+      "knownWorkdayEmployer": 405,
+      "alternateAtGroup": 1137,
+      "reservedForPublicConfirmation": 26
+    },
+    "eligible": {
+      "returning": 89,
+      "access": 317
+    },
+    "selected": {
+      "returning": {
+        "Lever": 19,
+        "Greenhouse": 49,
+        "Ashby": 21
+      },
+      "access": {
+        "Workday": 100
+      }
+    }
+  },
+  "selection": "Pseudorandom order seeded by the confirmation draw. Returning employers each supply one previously unused internship. Workday uses one posting from each of up to 100 unseen employers for guest access only. Do not pool either sample with the fresh employer study.",
+  "inputs": {
+    "bench/confirm/extra.py": "cded5a9d319d586f4121fc77c19a76eb29d9cd10a45b461f0398a0840a875945",
+    "bench/confirm/sample.json": "156bf762c8ba090cc2f3d9730745c1c813f35ead831b9fd75527ce5ef51ff239",
+    "bench/confirm/sources.json": "1066deb2386addeeb79f5dedc144745d17cafea98909ad0af614d35b3dec3078"
+  },
+  "samples": {
+    "new-roles.json": "17009178445d3cb748350e15983f97b17d5a5dfa52d123a054d0fa5c90d1ae39",
+    "access.json": "e24941cb345541bc8b4f8f8fbf60fcd9b47752457a6599b4963916dc2031eb41"
+  }
+}
