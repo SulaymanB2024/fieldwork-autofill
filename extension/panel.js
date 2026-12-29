@@ -262,7 +262,13 @@ async function inspect(){
   if(busy||guiding||!Object.keys(profile).length)return;
   guideAfter='';
   const run=++epoch;busy=true;data=null;problem='';lastAction='scan';filter='all';
-  try{tab=await current();render();const r=await send({mode:'scan'});if(epoch===run)data=r}
+  try{
+    const selected=await current();
+    if(epoch!==run)return;
+    tab=selected;render();
+    const r=await send({mode:'scan'});
+    if(epoch===run)data=r;
+  }
   catch(e){if(epoch===run)problem=e.message}
   finally{if(epoch===run){busy=false;render()}}
 }
@@ -321,6 +327,7 @@ async function operate(mode,f=null,card=null,decision=''){
   if(f){opts.documentId=f.documentId;opts.id=f.id}
   if(mode==='focus'){
     const result=await send(opts,false);
+    if(epoch!==run)return;
     if(result.blockedSubmission)notify('A submit event was blocked. Check the page.');
     return;
   }
@@ -383,13 +390,16 @@ async function operate(mode,f=null,card=null,decision=''){
             message='Check the file on the site. Upload status is unverified.';
           }
         }catch(error){
+          if(epoch!==run)return;
           message='Check the résumé field. '+error.message;
         }
       }
     }
     if(mode==='undo'){
       message='Reverted '+result.reverted+' native fields. Check for later edits.';
-      data=await send({mode:'scan'});
+      const scanned=await send({mode:'scan'});
+      if(epoch!==run)return;
+      data=scanned;
     }else if(mode==='fill'){data=result;filter=result.fields.some(pending)?'pending':'all';window.scrollTo(0,0)}
     else{
       const row=result.fields[0];
@@ -413,6 +423,7 @@ async function operate(mode,f=null,card=null,decision=''){
       }
       message=row?.status==='filled'?'Answer confirmed.':row?.reason||'Check the page.';
       const scanned=await send({mode:'scan'});
+      if(epoch!==run)return;
       const previous=[...data.fields.filter(x=>x.status==='filled'),...result.fields];
       for(const x of scanned.fields){
         const old=previous.find(v=>v.documentId===x.documentId&&v.id===x.id&&v.label===x.label);
@@ -423,7 +434,9 @@ async function operate(mode,f=null,card=null,decision=''){
     }
     lastAction=mode==='undo'?'undo':'fill';
     if(message)notify(message);
-  }catch(e){notify(e.message);if(epoch===run){problem=e.message;data=null}}
+  }catch(e){
+    if(epoch===run){notify(e.message);problem=e.message;data=null}
+  }
   finally{if(run===epoch){busy=false;render()}}
 }
 async function act(k,el){
@@ -547,7 +560,11 @@ function stopPreviousTab(){
 }
 async function tabChange(){
   stopPreviousTab();
-  ++epoch;busy=false;data=null;lastAction='';problem='';tab=await current();
+  const run=++epoch;
+  busy=false;data=null;lastAction='';problem='';guideAfter='';
+  const selected=await current();
+  if(epoch!==run)return;
+  tab=selected;
   if(route==='app')render();
 }
 chrome.tabs.onActivated.addListener(handle(async event=>{
