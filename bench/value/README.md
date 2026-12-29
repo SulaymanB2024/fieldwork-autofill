@@ -37,3 +37,9 @@ Run `python -B -m unittest bench.value.test_levers`, then `python -B bench/value
 The main counts include unmeasured attempts as failures. The measurement mask and a restricted set of forms with usable observations on every attempt separate browser access from outcomes. The pairwise counts also distinguish changes on two measured forms from changes coinciding with missing evidence on either side. The single changed required fact breakdown is descriptive. An optional-field error, a changed site, a file or a validation state could have changed at the same time. Repeated openings do not represent independent employers.
 
 Use `python -B -m unittest bench.value.test_trajectories` to check all eight trajectories, including changes in input order and invalid evidence. After verifying all three studies run `python -B bench/value/trajectories.py --write` followed by `--verify`.
+
+## What accounts for the software wait?
+
+Use `python -B -m unittest bench.value.test_stage_time` then `python -B bench/value/stage_time.py 0.3.1 --verify`. Create missing results with `--write`. The timer starts at worker invocation, excludes the initial preview and ends before the independent observation and document checks. It includes initialization and all elapsed menu waits. The at-most counts keep failed or missing measurements out of the numerator. Use the accessible count as the operational denominator.
+
+Only one instrumented frame with coherent clocks can contribute to phase totals. Rounding differences up to five milliseconds remain signed to preserve the total. The duration for a whole trial remains available even if its phases cannot be separated. Percentiles use nearest ranks for the upper tail. Neither medians nor percentile estimates are additive. The city and education groups depend on requests actually observed, so their membership can change across versions. Use matched click trials for speed comparisons and the student time report for task-level estimates.
