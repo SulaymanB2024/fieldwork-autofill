@@ -1,12 +1,13 @@
 """Run the original guarded worker or panel with fixed, consecutive pairs."""
 import argparse
 import asyncio
+import attempts
 from pathlib import Path
 import tempfile
 from zipfile import ZipFile
 from playwright.async_api import async_playwright
 
-from precheck import OUT,CLOSED,RAW,REGISTRATION,cold,digest,read,registered,seal,require,ui_sample
+from precheck import OUT,CLOSED,RAW,REGISTRATION,cold,digest,read,registered,seal,require,ui_sample,write
 
 TRIALS=OUT/'trials'
 PANEL=OUT/'panel'
@@ -82,13 +83,14 @@ def audit_order(plan,blank,questions,phase,previous,stopped):
     paths=set()
     for r,version,path,expected in visits(plan,blank,questions,phase):
         raw=read(path)
+        attempts.check(path,expected,raw)
         previous=verify(raw,expected,previous)
         paths.add(path)
         require((r['site'] in stopped)==(raw['status']=='rate_limit_deferred'),'Rate limit mismatch')
         if limited(raw):
             stopped.add(r['site'])
     folder=PANEL if phase=='panel' else TRIALS
-    require(paths==set(folder.rglob('*.json')),'Unexpected extra attempts')
+    attempts.inventory(folder,paths)
     return previous,stopped
 
 
@@ -111,9 +113,12 @@ async def collect(phase):
                     raw=read(path)
                 else:
                     require(signature==(digest(REGISTRATION),digest(CLOSED)),'Registration changed')
-                    raw=expected|dict(status='not_started',startedUTC=cold.utc())
+                    when,fresh=attempts.reserve(path,expected)
+                    raw=expected|dict(status='not_started',startedUTC=when)
                     if r['site'] in stopped:
                         raw['status']='rate_limit_deferred'
+                    elif not fresh:
+                        raw.update(status='error',error='Interrupted',exposureUnknown=True)
                     else:
                         try:
                             with tempfile.TemporaryDirectory(dir=tmp,ignore_cleanup_errors=True) as work:
@@ -124,8 +129,10 @@ async def collect(phase):
                             raw.update(status='error',error=type(e).__name__)
                     raw.pop('fields',None)
                     raw['finishedUTC']=cold.utc()
-                    cold.dump(path,raw)
+                    # Use exclusive study writer via an adjacent temporary file.
+                    write(path,raw)
                     print(r['page_id'],version,raw['status'],flush=True)
+                attempts.check(path,expected,raw)
                 previous=verify(raw,expected,previous)
                 if limited(raw):
                     stopped.add(r['site'])
@@ -140,4 +147,6 @@ async def collect(phase):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('phase',choices=['cold','panel'])
-    asyncio.run(collect(parser.parse_args().phase))
+    phase=parser.parse_args().phase
+    with attempts.exclusive(OUT):
+        asyncio.run(collect(phase))

@@ -12,6 +12,7 @@ import pairs
 import results
 import ui
 import adjudicate
+import attempts
 from bench.panel_time.test_analysis import _fixture,QUESTIONS
 
 OLD,NEW=VERSIONS='0.2.4','0.9.9'
@@ -49,6 +50,34 @@ def write(path,o):
 
 
 class Schedule(unittest.TestCase):
+    def test_interrupted_visits_never_get_a_second_start(self):
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            path=root/'cold/v1/one.json'
+            ident=dict(page_id='one',version='v1')
+            with attempts.exclusive(root):
+                with self.assertRaises(FileExistsError),attempts.exclusive(root):
+                    self.fail()
+                start,active=attempts.reserve(path,ident)
+                self.assertTrue(active)
+            with attempts.exclusive(root):
+                self.assertEqual(attempts.reserve(path,ident),(start,False))
+                with self.assertRaises(ValueError):
+                    attempts.reserve(path,ident|dict(version='v2'))
+                with self.assertRaises(ValueError):
+                    attempts.inventory(root,set())
+                row=ident|dict(startedUTC=start,finishedUTC=p.cold.utc(),status='error',error='Interrupted')
+                p.write(path,row)
+                attempts.check(path,ident,row)
+                attempts.inventory(root,{path})
+                with self.assertRaises(FileExistsError):
+                    attempts.reserve(path,ident)
+                with self.assertRaises(ValueError):
+                    attempts.check(path,ident,row|dict(finishedUTC='2020-01-01T00:00:00+00:00'))
+                with self.assertRaises(ValueError):
+                    attempts.check(path,ident,row|dict(finishedUTC='9999-12-31'))
+            self.assertFalse(p.access.eligible(dict(status='interrupted',fields=[])))
+
     def test_review_without_listing_or_profile_identifiers(self):
         job=opening('secret')
         job['fields'][0].update(value=p.answers.VALUES['firstName'])
@@ -164,7 +193,9 @@ class Exercise(unittest.TestCase):
         for mode in ('cold','panel'):
             for r,v,path,meta in pairs.visits(plan,rows,keys,mode):
                 n+=1
-                write(path,mock_trial(r,meta,n))
+                trial=mock_trial(r,meta,n)
+                write(attempts.marker(path),dict(identity=attempts.signature(meta),startedUTC=trial['startedUTC']))
+                write(path,trial)
 
     def change(self,market,mode,transform):
         path=pairs.filename(self.rows[market],NEW,mode)
@@ -235,6 +266,21 @@ class Exercise(unittest.TestCase):
             results.cold_result()
         path.unlink()
         self.change(0,'cold',lambda t:t.update(archive='other'))
+        with self.assertRaises(ValueError):
+            results.cold_result()
+
+    def test_no_missing_or_duplicate_visits(self):
+        path=pairs.filename(self.rows[1],NEW)
+        start=attempts.marker(path)
+        stamp=p.read(start)
+        start.unlink()
+        with self.assertRaises(FileNotFoundError):
+            results.cold_result()
+        write(start,stamp|dict(identity='other'))
+        with self.assertRaises(ValueError):
+            results.cold_result()
+        write(start,stamp)
+        write(start.with_name('extra.start'),stamp)
         with self.assertRaises(ValueError):
             results.cold_result()
 

@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 import json
 import sys
+import attempts
 
 from draw import HERE,ROOT,TABLE,INFO,require,rank
 from extra import REVISIT,SOURCES
@@ -83,7 +84,7 @@ def enrollment(candidate):
     require(digest(REVISIT)==read(SOURCES)['samples'][REVISIT.name],'Returning group changed')
     rows=panel()
     schedule(rows,candidate,'cold')  # Validate the full draw before access.
-    files=[proof,TABLE,INFO,REVISIT,SOURCES,HERE/'precheck.py',HERE/'pairs.py',HERE/'results.py',
+    files=[proof,TABLE,INFO,REVISIT,SOURCES,HERE/'precheck.py',HERE/'pairs.py',HERE/'results.py',HERE/'attempts.py',
            HERE/'ui.py',HERE/'panel_trial.py',HERE/'identity_check.py',HERE/'adjudicate.py',
            HERE.parent/'panel_time/panel_trials.py',HERE.parent/'panel_time/analyze.py',
            HERE.parent/'scale/student_time.py',HERE.parent/'time_saved/model.py',HERE.parent/'coverage/topics.py',
@@ -93,6 +94,8 @@ def enrollment(candidate):
                 inventory=access.RULE|dict(sample_sha256=cold.gold(rows)),protocol=cold.protocol(),
                 files={p.relative_to(ROOT).as_posix():digest(p) for p in files},
                 firstBuild='Alternate among eligible blank forms in draw order by market and site. Freeze before either build.',
+                interruptions='Record each scheduled start before access. Missing results after interruption count '
+                              'as unavailable with unknown exposure. Do not repeat that contact.',
                 method='All jobs are new. Employers are new only for internship and graduate. Compare pairs in order, fresh profiles, '
                        'one at a time. Score missing or guarded attempts as zero and preserve inaccessible pages. '
                        'Report all three markets separately. Workday is outside this check.',
@@ -117,6 +120,7 @@ def check_identity(r,t,attempt):
     if r['status']=='application':
         require(r['submitVisible'] and r['submitAttempts']==0 and access.trusted(r['resolved']) and
                 200<=r['http']<300 and len(r['fields'])>=3,'Blank access drift')
+    attempts.check(file(t['page_id'],attempt),dict(t,attempt=attempt),r)
 
 
 async def collect():
@@ -141,10 +145,14 @@ async def collect():
                         if path.exists():
                             r=read(path)
                         else:
+                            start,fresh=attempts.reserve(path,dict(t,attempt=n))
                             if t['site'] in stopped:
                                 r=dict(t,attempt=n,status='rate_limit_deferred',fields=[])
+                            elif not fresh:
+                                r=dict(t,attempt=n,status='interrupted',fields=[])
                             else:
                                 r=await access.visit(browser,t,n)
+                            r.update(startedUTC=start,finishedUTC=cold.utc())
                             # Unneeded options can include employee names.
                             answers.public_rows([r])
                             write(path,r)
@@ -177,7 +185,7 @@ def resolved():
             if retry['status']=='application':
                 r=retry
         items.append(r)
-    require(expected==set(RAW.glob('*.json')),'Additional or missing blank visits')
+    attempts.inventory(RAW,expected)
     return items
 
 
@@ -232,7 +240,7 @@ def seal(verify):
               approvedDefaults=approvals,
               coldOrder=schedule([r for r in rows if r['page_id'] in inventory],plan['candidate'],'cold'),
               uiOrder=schedule(ui_sample(rows),plan['candidate'],'panel'),
-              blanks={p.name:digest(p) for p in sorted(RAW.glob('*.json'))},
+              blanks={p.name:digest(p) for p in sorted(RAW.iterdir()) if p.suffix in ('.json','.start')},
               denominators=dict(Counter(q['category'] for a in inventory.values() for q in a)))
     if verify:
         require(read(CLOSED)==lock,'Frozen observations changed')
@@ -254,6 +262,7 @@ if __name__=='__main__':
     elif args.command=='check':
         registered()
     elif args.command=='blank':
-        asyncio.run(collect())
+        with attempts.exclusive(OUT):
+            asyncio.run(collect())
     else:
         seal(args.command=='verify')
