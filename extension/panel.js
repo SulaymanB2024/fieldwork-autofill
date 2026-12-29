@@ -101,6 +101,7 @@ function collect(){
 }
 function navigate(to){
   if(busy||guiding)return;
+  if(to!=='app')clearReview();
   route=to;for(const id of ['app','profile','manage'])$('#'+id).hidden=id!==to;
   $('#fillTab').setAttribute('aria-pressed',to==='app');$('#profileTab').setAttribute('aria-pressed',to==='profile');
   if(to==='profile'){
@@ -154,6 +155,68 @@ const pending=f=>['suggested','review','file'].includes(f.status);
 const manualRequired=f=>f.required&&(pending(f)||f.status==='essay');
 let guideAfter='',guiding=false,guideToken='';
 const rowKey=f=>f.documentId+'/'+f.id;
+// Only ordinary, unanswered text editors have a document-local draft token.
+// The rendered editor and any hidden draft live only in the current panel.
+let reviewDrafts=new Map();
+function clearReview(){
+  reviewDrafts.clear();
+  $('#review').innerHTML='';
+}
+function reviewCards(fields,sorted,model){
+  const old=reviewDrafts,seen=new Set(),duplicates=new Set();
+  reviewDrafts=new Map();
+  for(const f of fields){
+    const key=rowKey(f);
+    if(seen.has(key))duplicates.add(key);
+    seen.add(key);
+  }
+  const clean=tab?.id&&tab.url&&!data.cancelled&&!data.interrupted&&!data.blockedSubmission&&
+    !data.errors?.length&&!data.blocked?.length;
+  let owner;
+  // Check hidden cards as well. A dropped or changed prompt cannot recover
+  // its former answer when a later filter makes it visible again.
+  if(clean)for(const f of fields){
+    if(f.status!=='review'||f.policy!=='unknown'||!['text','email','tel','url'].includes(f.kind)||
+       !Array.isArray(f.options)||f.options.length||f.quickChoice||f.learned||f.explicitLink||
+       !f.documentId||!f.id||!Number.isInteger(f.frameId)||f.frameId<0||
+       !Number.isSafeInteger(f.draftToken)||f.draftToken<1||duplicates.has(rowKey(f)))continue;
+    owner??=snapshot([tab.id,tab.url,profile,localSuggestions]);
+    const key=rowKey(f),prior=old.get(key);
+    const proposal=model?.predict(f);
+    const shape=snapshot([f,proposal,memory.find(x=>x.id===f.memoryId&&x.expires>Date.now())]);
+    const entry={owner,shape,proposal};
+    if(prior?.owner===owner&&prior.shape===shape){
+      const input=prior.card?.querySelector('[data-value]');
+      const optedOut=f.source==='saved'&&prior.card?.querySelector('[data-remember]')?.checked===false;
+      // Store an explicit empty edit just like any other text. Never transfer
+      // approval to remember, teach, link, attach, or submit anything.
+      if(input&&(prior.value!==undefined||input.value!==(f.value||'')||optedOut))entry.value=input.value;
+      else entry.value=prior.value;
+    }
+    reviewDrafts.set(key,entry);
+  }
+  $('#review').innerHTML=sorted.map(([f,i])=>{
+    const entry=reviewDrafts.get(rowKey(f));
+    return fieldCard(f,i,entry?entry.proposal:model?.predict(f));
+  }).join('');
+  if(!reviewDrafts.size)return;
+  for(const button of $$('#review [data-action^="apply:"]')){
+    const f=fields[Number(button.dataset.action.slice(6))];
+    if(!f)continue;
+    const entry=reviewDrafts.get(rowKey(f));
+    if(!entry)continue;
+    const card=button.closest('article');
+    if(!card)continue;
+    entry.card=card;
+    if(entry.value===undefined)continue;
+    card.querySelector('[data-value]').value=entry.value;
+    const link=card.querySelector('[data-link]'),details=card.querySelector('details.answer');
+    if(link)link.value='';
+    if(details)details.open=true;
+    for(const control of card.querySelectorAll('[data-remember],[data-auto]'))control.checked=false;
+    button.insertAdjacentHTML('beforebegin','<div class="sub">Unsaved draft. Review and confirm to fill.</div>');
+  }
+}
 function fieldCard(f,i,proposal=null){
   const saved=f.source==='saved',family=f.policy==='suggest';
   let html=`<div class="qhead"><div><span class="status ${esc(f.status)}">${statuses[f.status]||'Review'}${f.required?' · Required':''}</span><h3>${esc(f.label)}</h3></div>${btn('focus:'+i,svg('aim'),'icon','aria-label="Show field on page" title="Show on page"')}</div>`;
@@ -201,6 +264,7 @@ function render(){
   const sum=$('#summary');
   $('#domain').textContent=tab?.url&&/^https?:/.test(tab.url)?new URL(tab.url).hostname:'Current tab';
   $('#warning').innerHTML='';$('#filters').innerHTML='';$('#review').innerHTML='';
+  if(!profileReady||!fields.length&&!(busy&&lastAction==='scan'))reviewDrafts.clear();
   $('#rescan').disabled=busy;
   if(!profileReady){
     sum.innerHTML='<div class="lead"><div class="sub">Welcome to Fieldwork</div><h1>Fill once. Review here.</h1><p class="hint">Start with your contact details. Add work history and education whenever you’re ready.</p></div><h2>How it works</h2><div class="card"><h3>1. Open an application</h3><p>Click the toolbar icon to let Fieldwork read this tab.</p><h3>2. Check the preview</h3><p>See which blank fields match your profile. Existing answers stay in place.</p><h3>3. Fill and review</h3><p>Confirm suggestions and finish personal declarations yourself. You control submission.</p></div>';
@@ -225,7 +289,7 @@ function render(){
     const fn=groups.find(g=>g[0]===filter)[2];
     const sorted=fields.map((f,i)=>[f,i]).filter(([f])=>fn(f)).sort(([a],[b])=>Number(b.status==='suggested')-Number(a.status==='suggested')||Number(b.required)-Number(a.required));
     const model=localSuggestions?FWIntelligence.fit(memory,profile):null;
-    $('#review').innerHTML=sorted.map(([f,i])=>fieldCard(f,i,model?.predict(f))).join('');
+    reviewCards(fields,sorted,model);
   }
   const warnings=[];
   if(data?.cancelled)warnings.push('Stopped. Check any edits already made.');
@@ -336,6 +400,7 @@ async function operate(mode,f=null,card=null,decision=''){
     opts.value=decision;
   }
   if(mode==='apply'){
+    if(f.draftToken)opts.draftToken=f.draftToken;
     opts.link=card.querySelector('[data-link]')?.value;
     if(localSuggestions && f.features)opts.reviewFeatures=f.features;
     opts.value=card.querySelector('[data-value]').value.trim();
@@ -350,6 +415,7 @@ async function operate(mode,f=null,card=null,decision=''){
 
   }
   if(epoch!==run)return;
+  if(includePdf||mode==='attach'||mode==='undo')reviewDrafts.clear();
   busy=true;foot(btn('cancel','Stop','secondary'),'Checking this page…');
   try{
     let result=await send(opts);
@@ -560,6 +626,7 @@ function stopPreviousTab(){
 }
 async function tabChange(){
   stopPreviousTab();
+  clearReview();
   const run=++epoch;
   busy=false;data=null;lastAction='';problem='';guideAfter='';
   const selected=await current();

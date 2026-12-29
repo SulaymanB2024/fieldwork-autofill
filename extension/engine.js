@@ -11,8 +11,8 @@ const text=e=>clean(e?.innerText||e?.textContent||'').slice(0,350);
 const refs=(e,attribute='aria-labelledby')=>attr(e,attribute).split(/\s+/).filter(Boolean).map(id=>text(e.getRootNode().getElementById(id))).filter(Boolean).join(' ');
 const selector='input:not([type=hidden],[type=button],[type=submit],[type=reset],[type=image],[type=range],[type=color],[type=password],[type=search]),select,textarea,[role=combobox]:not(input),[role=radiogroup]:not(:has(input)),[contenteditable=true][role=textbox],button[type="button"][aria-haspopup="listbox"]:is([id*="address--countryRegion"],[id*="address--state"]),[data-automation-id*="address--countryRegion"] button[type="button"][aria-haspopup="listbox"]';
 const ids=new WeakMap(), changed=new WeakSet(), rootsSeen=new WeakSet(), tx=[], signatures=new Map();
-const verifiedWrites=new WeakMap();
-let writeNumber=0;
+const verifiedWrites=new WeakMap(),draftOwners=new WeakMap();
+let writeNumber=0,draftNumber=0;
 let uid=1, active=null, lastEditingAt=-Infinity;
 const editable='input:not([type=hidden]),textarea,select,[contenteditable]:not([contenteditable=false])';
 function userKey(event){
@@ -316,6 +316,27 @@ function viewKey(f){
   const e=f.e,form='form' in e?e.form:e.closest('form');
   return JSON.stringify([f.semantic,f.label,f.group,f.section,f.kind,f.required,
     e.name,attr(e,'role'),id(e.getRootNode()),form?id(form):null]);
+}
+// The panel receives only a document-local generation number. The context
+// stays here. It can veto a stale confirmation but never approve a write.
+function draftContext(f){
+  const e=f.e,evidence=[];
+  if(f.before!==''||f.options.length||
+     e.readOnly||e.multiple||e.list||attr(e,'list')||attr(e,'aria-controls')||attr(e,'aria-owns')||
+     !e.parentNode||!FWLearn.eligible?.(f,evidence)||!connected(f))return;
+  if(!draftOwners.has(e.parentNode))draftOwners.set(e.parentNode,++draftNumber);
+  return JSON.stringify([evidence,draftOwners.get(e.parentNode),e.id,e.placeholder,e.title,e.maxLength,
+    e.minLength,e.pattern,attr(e,'autocomplete'),attr(e,'data-automation-id'),attr(e,'aria-description'),
+    attr(e,'aria-labelledby'),attr(e,'aria-describedby'),refs(e,'aria-describedby'),
+    attr(e.form,'action'),attr(e.form,'aria-label')]);
+}
+function bindDraft(f,item,prior,binding){
+  if(item.status!=='review'||item.policy!=='unknown')return;
+  binding.draftContext=draftContext(f);
+  if(!binding.draftContext)return;
+  const same=prior?.draftToken&&prior.url===binding.url&&prior.signature===binding.signature&&
+    prior.view===binding.view&&prior.draftContext===binding.draftContext;
+  item.draftToken=binding.draftToken=same?prior.draftToken:++draftNumber;
 }
 let scopeUrl='',scopeId='';
 function scope(){
@@ -943,6 +964,7 @@ async function write(f,token){
     e.focus({preventScroll:true});
     if(!connected(f)||read(f)!==f.before||token.cancelled||!sameGraduation(f)||f.academicContext&&!sameQuestion(f)||
        f.collection==='experience'&&!sameQuestion(f))return false;
+    if(f.draftContext&&(location.href!==token.url||!sameQuestion(f)||draftContext(f)!==f.draftContext))return false;
     if((f.learned||f.explicitLink)&&!FWLearn.contextOK(f))return false;
     if(f.academic?.key==='gpa'&&!FWAcademic.validNativeValue(f,value))return false;
     if(f.reviewFeatures&&JSON.stringify(FWIntelligence.features(f))!==JSON.stringify(f.reviewFeatures))return false;
@@ -1185,6 +1207,9 @@ async function drive(p,o={}){
         f.value=f.match.label;f.source='confirmed';f.decision=true;
       }else{
         if(!['suggest','unknown'].includes(f.policy))throw Error('Please answer this item on the page.');
+        if(o.draftToken!==bound.draftToken||bound.draftToken&&draftContext(f)!==bound.draftContext)
+          throw Error('The question context changed. Scan again.');
+        f.draftContext=bound.draftContext;
         if(o.reviewFeatures){
           if(!f.features||JSON.stringify(f.features)!==JSON.stringify(o.reviewFeatures))throw Error('The question context changed. Scan again.');
           f.reviewFeatures=o.reviewFeatures;
@@ -1260,10 +1285,13 @@ async function drive(p,o={}){
     const stillHere=new Set(fields.map(f=>f.id));
     for(const f of first)if(!stillHere.has(f.id)&&!out.has(f.id)&&!written.has(f.id))
       out.set(f.id,info({...f,value:''},'review','No longer visible. Close any open menu and rescan.'));
+    const previous=new Map(signatures);
     signatures.clear();
     for(const f of fields){
       if(!out.has(f.id))out.set(f.id,disposition(f));
-      signatures.set(f.id,{signature:f.signature,before:f.before,url:token.url,view:viewKey(f),quick:!!out.get(f.id)?.quickChoice});
+      const item=out.get(f.id),binding={signature:f.signature,before:f.before,url:token.url,view:viewKey(f),quick:!!item.quickChoice};
+      bindDraft(f,item,previous.get(f.id),binding);
+      signatures.set(f.id,binding);
     }
     for(const f of written.values()){
       const problem=validate(f);

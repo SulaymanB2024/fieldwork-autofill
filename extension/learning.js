@@ -35,7 +35,7 @@ function identity(item,f){
 }
 // Guard the exact-site model as well as the optional cross-site suggestions.
 // Inspect nearby context afresh, without adding it to the saved answer.
-function contextOK(f){
+function contextOK(f,evidence){
   const e=f.e,attr=k=>e?.getAttribute?.(k);
   const tokens=[f.semantic,f.group,f.section,f.label,e?.id,e?.name,
     attr('aria-label'),attr('autocomplete'),attr('placeholder'),attr('aria-description'),attr('title')];
@@ -54,11 +54,12 @@ function contextOK(f){
     if(label)tokens.push(label.textContent.slice(0,240));
     if(box.matches?.('fieldset,[role=group]'))tokens.push(box.getAttribute('aria-label'));
   }
+  if(evidence)evidence.push(...tokens);
   const words=norm(tokens.filter(Boolean).join(' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_.:-]/g,' '));
   return !/\b(passphrase|password|verification code|otp|pin code|authentication|recovery|account number|credit card|cvv|confirmation code|attest\w*|signature|authorization|authorisation|sponsor\w*|citizenship|consent|visa|security|eligib\w*|disability|demographic|veteran|reference\w*|referrer|recruiter|supervisor|emergency|relative|manager|recommender|guarantor|colleague|guardian|third party|someone else|spouse|family member|do not|never|unavailable|availability|start date|end date|work permit|your employer|previous employer|passport|social security|tax id)\b/.test(words);
 }
-function eligible(f){
-  return f.policy==='unknown'&&contextOK(f)&&['text','url','email','tel'].includes(f.kind)&&
+function eligible(f,evidence){
+  return f.policy==='unknown'&&contextOK(f,evidence)&&['text','url','email','tel'].includes(f.kind)&&
     f.label.length>=3&&f.label.length<=100&&f.semantic&&f.memoryId.length<1400&&
     !/\b(work permit|name of|sponsor\w*|hiring|manager|who|other|whose|permission|spouse|relationship|referred|referrer|colleague|reference|authorization|eligible|status|signature|passport|birth|payment|bank|salary|number of|date|ssn|person|emergency|disclose|agree|parent|relative|friend|leave|why|applying|recommend|attest|dependent|previous|third|supervisor|recruiter|not|never|if|consent|gender|expire|visa|security|legal|employers)\b/i.test(f.semantic+' '+f.group+' '+(f.section||''));
 }
