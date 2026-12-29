@@ -134,8 +134,8 @@ def summary(answers):
 
 def evidence():
     paths = [HERE / p for p in ('sample.json', 'sources.json', 'preflight-rule.json', 'access.py',
-                                'key.json', 'reviewed.json')]
-    paths.extend(OUT / p for p in ('preflight.json', 'preflight-rechecks.json', 'preflight-resolved.json'))
+                                'key.json', 'reviewed.json', 'access_summary.py')]
+    paths.extend(OUT / p for p in ('preflight.json', 'preflight-rechecks.json', 'preflight-resolved.json', 'access-summary.json'))
     paths.extend(HERE / 'cohorts' / f'{n:02}.lock.json' for n in range(1, key.BLOCKS + 1))
     return {str(p.relative_to(key.ROOT)): key.digest(p) for p in paths}
 
@@ -158,6 +158,8 @@ def main():
         assert answers == read(HERE / 'key.json')
         assert edits == read(HERE / 'reviewed.json')
         assert evidence() == read(HERE / 'freeze.json')
+        from access_summary import build
+        assert build(panel, first, second, resolved, answers) == read(OUT / 'access-summary.json')
     print(json.dumps({'mode': 'rolling' if args.rolling else 'complete',
                       'public_draw': len(panel), 'rechecks': len(second),
                       'first': Counter(r['status'] for r in first.values()),

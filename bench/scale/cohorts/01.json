@@ -1,0 +1,7822 @@
+{
+ "SG001": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "firstName",
+   "category": "known",
+   "expected": "Morgan"
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "lastName",
+   "category": "known",
+   "expected": "Testwell"
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "preferred_name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "preferredName",
+   "category": "known",
+   "expected": "Mo"
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "countryPhone",
+   "category": "known",
+   "expected": "United States +1"
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "city",
+   "category": "known",
+   "expected": "Boston"
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|School",
+   "id": "school--0",
+   "label": "School*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "school",
+   "category": "known",
+   "expected": "Boston University"
+  },
+  {
+   "uid": "text|Degree",
+   "id": "degree--0",
+   "label": "Degree*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "degreeLevel",
+   "category": "known",
+   "expected": "Bachelor's"
+  },
+  {
+   "uid": "text|Discipline",
+   "id": "discipline--0",
+   "label": "Discipline*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "major",
+   "category": "known",
+   "expected": "Computer Science"
+  },
+  {
+   "uid": "text|Start date month",
+   "id": "start-month--0",
+   "label": "Start date month*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "studyStartMonth",
+   "category": "known",
+   "expected": "09"
+  },
+  {
+   "uid": "number|Start date year",
+   "id": "start-year--0",
+   "label": "Start date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "studyStartYear",
+   "category": "known",
+   "expected": "2024"
+  },
+  {
+   "uid": "text|End date month",
+   "id": "end-month--0",
+   "label": "End date month*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationMonth",
+   "category": "known",
+   "expected": "05"
+  },
+  {
+   "uid": "number|End date year",
+   "id": "end-year--0",
+   "label": "End date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationYear",
+   "category": "known",
+   "expected": "2028"
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_18637291008",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|Which of the following describes your work authorization status?",
+   "id": "question_18637292008",
+   "label": "Which of the following describes your work authorization status?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you able to work from our San Jose office at least 3 times per week?",
+   "id": "question_18637293008",
+   "label": "Are you able to work from our San Jose office at least 3 times per week?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What are your salary requirements?",
+   "id": "question_18637294008",
+   "label": "What are your salary requirements?*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SA001": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Tell us about yourself",
+   "id": "33b66177-f51b-4c9c-94ed-33e207d03d82",
+   "label": "Tell us about yourself",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "toggle|Do you currently have the legal right to work in the UK?",
+   "id": "",
+   "label": "Do you currently have the legal right to work in the UK?",
+   "type": "toggle",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "toggle|Will you now or in the future require visa sponsorship to work in the UK?",
+   "id": "",
+   "label": "Will you now or in the future require visa sponsorship to work in the UK?",
+   "type": "toggle",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Anything else you want to share, e.g. website, github etc.",
+   "id": "29ce9ecc-6db3-44e6-921b-667b3962ff69",
+   "label": "Anything else you want to share, e.g. website, github etc.",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "text|How did you hear about us?",
+   "id": "af6c68cf-c6f8-45e5-9998-332b92f98abe",
+   "label": "How did you hear about us?",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SL001": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "company",
+   "category": "known",
+   "expected": "Sample Testing Ltd"
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|Twitter URL",
+   "id": "urls[Twitter]",
+   "label": "Twitter URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "github",
+   "category": "known",
+   "expected": "https://github.com/testwell-example"
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "portfolio",
+   "category": "known",
+   "expected": "https://example.org/folio"
+  },
+  {
+   "uid": "text|Other website",
+   "id": "urls[Other]",
+   "label": "Other website",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "website",
+   "category": "known",
+   "expected": "https://example.org"
+  },
+  {
+   "uid": "text|Website/Blog URL",
+   "id": "urls[Website/Blog]",
+   "label": "Website/Blog URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "website",
+   "category": "known",
+   "expected": "https://example.org"
+  },
+  {
+   "uid": "radio|Will you be enrolled as a student at a Canadian post-secondary institution for the duration of your internship? (Note enrolled does not necessarily mean taking classes if you are a part of a",
+   "id": "cards[f6189244-e242-4b19-8bac-bac28b3f023a][field0]",
+   "label": "Will you be enrolled as a student at a Canadian post-secondary institution for the duration of your internship? (Note enrolled does not necessarily mean taking classes if you are a part of an official co-op or internship program) ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Will you be returning to your studies after the internship?",
+   "id": "cards[f6189244-e242-4b19-8bac-bac28b3f023a][field1]",
+   "label": "Will you be returning to your studies after the internship? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Are you legally able to work in Canada according to the laws and regulations of the province or territory where you live?",
+   "id": "cards[9c30079c-fb08-459a-a221-e9d67212b174][field0]",
+   "label": "Are you legally able to work in Canada according to the laws and regulations of the province or territory where you live? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|What year of study are you in?",
+   "id": "cards[41b70cbd-a56b-4224-b15d-e1b537f32730][field0]",
+   "label": "What year of study are you in? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|If in your final year of study, does your University have flexibility in pushing out your graduation date?",
+   "id": "cards[41b70cbd-a56b-4224-b15d-e1b537f32730][field1]",
+   "label": "If in your final year of study, does your University have flexibility in pushing out your graduation date?",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Are you able to travel to and work from our Toronto Office, and follow a hybrid schedule of up to 4 days a week in office?",
+   "id": "cards[e6b930fb-4448-4a7e-95b4-339463d37ec6][field0]",
+   "label": "Are you able to travel to and work from our Toronto Office, and follow a hybrid schedule of up to 4 days a week in office? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|What is your age range?",
+   "id": "surveysResponses[c228d8ba-49fc-4102-9760-f057a46e4500][responses][field0]",
+   "label": "What is your age range?",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|With which ethnicity do you identify?",
+   "id": "surveysResponses[c228d8ba-49fc-4102-9760-f057a46e4500][responses][field1]",
+   "label": "With which ethnicity do you identify?",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|With which gender do you identify?",
+   "id": "surveysResponses[c228d8ba-49fc-4102-9760-f057a46e4500][responses][field2]",
+   "label": "With which gender do you identify?",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|With which sexual orientation do you identify?",
+   "id": "surveysResponses[c228d8ba-49fc-4102-9760-f057a46e4500][responses][field3]",
+   "label": "With which sexual orientation do you identify?",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Do you identify as a person with a visible or non-visible disability?",
+   "id": "surveysResponses[c228d8ba-49fc-4102-9760-f057a46e4500][responses][field4]",
+   "label": "Do you identify as a person with a visible or non-visible disability?",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Are you a veteran/have you served in the military?",
+   "id": "surveysResponses[c228d8ba-49fc-4102-9760-f057a46e4500][responses][field5]",
+   "label": "Are you a veteran/have you served in the military?",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Yes, Kepler Communications can contact me about future job opportunities for up to 1 year",
+   "id": "consent[marketing]",
+   "label": "Yes, Kepler Communications can contact me about future job opportunities for up to 1 year",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SG002": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "firstName",
+   "category": "known",
+   "expected": "Morgan"
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "lastName",
+   "category": "known",
+   "expected": "Testwell"
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "countryPhone",
+   "category": "known",
+   "expected": "United States +1"
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone",
+   "type": "tel",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "fileKind": "resume",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_21139524004",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|Website",
+   "id": "question_21139525004",
+   "label": "Website",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "website",
+   "category": "known",
+   "expected": "https://example.org"
+  },
+  {
+   "uid": "text|What is your preferred name?",
+   "id": "question_21139526004",
+   "label": "What is your preferred name?*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "preferredName",
+   "category": "known",
+   "expected": "Mo"
+  },
+  {
+   "uid": "text|Are you over the age of 18?",
+   "id": "question_21139527004",
+   "label": "Are you over the age of 18?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What is your current location?",
+   "id": "question_21139528004",
+   "label": "What is your current location? *",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "text|Are you willing to relocate if needed?",
+   "id": "question_21139529004",
+   "label": "Are you willing to relocate if needed?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|As of today’s date, are you legally authorized to work in the country in which the position is located?",
+   "id": "question_21139530004",
+   "label": "As of today’s date, are you legally authorized to work in the country in which the position is located? *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|If you are a foreign national, will you now or in the future require sponsorship for employment visa status?",
+   "id": "question_21139531004",
+   "label": "If you are a foreign national, will you now or in the future require sponsorship for employment visa status? *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|If you answered, \"yes\" to the previous question, please provide additional context below.",
+   "id": "question_21139532004",
+   "label": "If you answered, \"yes\" to the previous question, please provide additional context below. *",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Do you have any contractual restrictions on your employment?",
+   "id": "question_21139533004",
+   "label": "Do you have any contractual restrictions on your employment? *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Please provide your date of availability.",
+   "id": "question_21139534004",
+   "label": "Please provide your date of availability.*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|When you apply to a job on this site, the personal data contained in your application will be collected by Element Biosciences, Inc., (“Controller”), which is located at 10055 Barnes Canyon ",
+   "id": "question_21139535004",
+   "label": "When you apply to a job on this site, the personal data contained in your application will be collected by Element Biosciences, Inc., (“Controller”), which is located at 10055 Barnes Canyon Road, Suite 100, San Diego, CA 92121. Controller’s team responsible for data privacy can b",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|I certify that the information I have provided to Element Biosciences on this application is correct to the best of my knowledge and I understand that any falsifications, misrepresentations,",
+   "id": "question_21139536004",
+   "label": "I certify that the information I have provided to Element Biosciences on this application is correct to the best of my knowledge and I understand that any falsifications, misrepresentations, and/or omissions may result in my disqualification for consideration of employment or, if",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|If you have any additional requirements or would like to elaborate on any of your responses above, please use the text box below.",
+   "id": "question_21139537004",
+   "label": "If you have any additional requirements or would like to elaborate on any of your responses above, please use the text box below.*",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|How would you describe your gender identity? (mark all that apply)",
+   "id": "4017595004",
+   "label": "How would you describe your gender identity? (mark all that apply)",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|How would you describe your racial/ethnic background? (mark all that apply)",
+   "id": "4017592004",
+   "label": "How would you describe your racial/ethnic background? (mark all that apply)",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|How would you describe your sexual orientation? (mark all that apply)",
+   "id": "4017591004",
+   "label": "How would you describe your sexual orientation? (mark all that apply)",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Do you identify as transgender?",
+   "id": "4017589004",
+   "label": "Do you identify as transgender?",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities, includ",
+   "id": "4017588004",
+   "label": "Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities, including mobility, communication (seeing, hearing, speaking), and learning?",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you a veteran or active member of the United States Armed Forces?",
+   "id": "4017587004",
+   "label": "Are you a veteran or active member of the United States Armed Forces?",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Gender",
+   "id": "gender",
+   "label": "Gender",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you Hispanic/Latino?",
+   "id": "hispanic_ethnicity",
+   "label": "Are you Hispanic/Latino?",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Veteran Status",
+   "id": "veteran_status",
+   "label": "Veteran Status",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|By checking this box, I consent to Element Biosciences collecting, storing, and processing my responses to the demographic data surveys above.",
+   "id": "gdpr_demographic_data_consent_given_1",
+   "label": "By checking this box, I consent to Element Biosciences collecting, storing, and processing my responses to the demographic data surveys above.",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SA002": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Linkedin Profile URL",
+   "id": "4d9f1a6c-90a3-40a4-83cb-5ec53e9d558f",
+   "label": "Linkedin Profile URL",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|Location",
+   "id": "",
+   "label": "Location",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "toggle|Do you require work authorization / sponsorship to work in the required location?",
+   "id": "",
+   "label": "Do you require work authorization / sponsorship to work in the required location?",
+   "type": "toggle",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "toggle|Do the office location and RTO requirements work for you?",
+   "id": "",
+   "label": "Do the office location and RTO requirements work for you?",
+   "type": "toggle",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Man",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_8d7dcc65-3a0b-476a-b679-574b869780bb-labeled-radio-0",
+   "label": "Man",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Yes",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_0a90dc7e-908c-449f-9151-95612d844b10-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Bisexual",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-0",
+   "label": "Bisexual",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Lesbian",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-1",
+   "label": "Lesbian",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Gay",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-2",
+   "label": "Gay",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Queer",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-3",
+   "label": "Queer",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Heterosexual / straight",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-4",
+   "label": "Heterosexual / straight",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Other",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-5",
+   "label": "Other",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|I prefer not to answer",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-6",
+   "label": "I prefer not to answer",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Asian or Asian American",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-0",
+   "label": "Asian or Asian American",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Black or African American",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-1",
+   "label": "Black or African American",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Hispanic or Latine",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-2",
+   "label": "Hispanic or Latine",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Indigenous or Native American",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-3",
+   "label": "Indigenous or Native American",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Native Hawaiian or Other Pacific Islander",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-4",
+   "label": "Native Hawaiian or Other Pacific Islander",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|White",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-5",
+   "label": "White",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Person with disability",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-0",
+   "label": "Person with disability",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Neurodiverse",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-1",
+   "label": "Neurodiverse",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Veteran",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-2",
+   "label": "Veteran",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Parent",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-3",
+   "label": "Parent",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Refugee or immigrant",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-4",
+   "label": "Refugee or immigrant",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|None of the above",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-5",
+   "label": "None of the above",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Self Identify",
+   "id": "73353d97-49d4-47c0-aa4c-2921dce4ebf2",
+   "label": "Self Identify",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Date",
+   "id": "",
+   "label": "Date*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Yes, I have a disability, or have had one in the past",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_fd76652f-5206-4449-bb7f-4594333a2de1-labeled-checkbox-0",
+   "label": "Yes, I have a disability, or have had one in the past",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|No, I do not have a disability and have not had one in the past",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_fd76652f-5206-4449-bb7f-4594333a2de1-labeled-checkbox-1",
+   "label": "No, I do not have a disability and have not had one in the past",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|I do not want to answer",
+   "id": "36bf49c4-a575-4a74-b871-3a894d1aeaab_fd76652f-5206-4449-bb7f-4594333a2de1-labeled-checkbox-2",
+   "label": "I do not want to answer",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Male",
+   "id": "65ad1ec5-5471-45fa-8a75-4501c4b512b1__systemfield_eeoc_gender-labeled-radio-0",
+   "label": "Male",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Hispanic or Latino",
+   "id": "65ad1ec5-5471-45fa-8a75-4501c4b512b1__systemfield_eeoc_race-labeled-radio-0",
+   "label": "Hispanic or Latino",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+   "id": "65ad1ec5-5471-45fa-8a75-4501c4b512b1__systemfield_eeoc_veteran_status-labeled-radio-0",
+   "label": "I identify as one or more of the classifications of protected veteran listed above",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SL002": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "company",
+   "category": "known",
+   "expected": "Sample Testing Ltd"
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "github",
+   "category": "known",
+   "expected": "https://github.com/testwell-example"
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "portfolio",
+   "category": "known",
+   "expected": "https://example.org/folio"
+  }
+ ],
+ "SG003": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "firstName",
+   "category": "known",
+   "expected": "Morgan"
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "lastName",
+   "category": "known",
+   "expected": "Testwell"
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "countryPhone",
+   "category": "known",
+   "expected": "United States +1"
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter*",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "label"
+   ],
+   "fileKind": "coverLetter",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|School",
+   "id": "school--0",
+   "label": "School*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "school",
+   "category": "known",
+   "expected": "Boston University"
+  },
+  {
+   "uid": "text|Degree",
+   "id": "degree--0",
+   "label": "Degree*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "degreeLevel",
+   "category": "known",
+   "expected": "Bachelor's"
+  },
+  {
+   "uid": "text|Discipline",
+   "id": "discipline--0",
+   "label": "Discipline*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "major",
+   "category": "known",
+   "expected": "Computer Science"
+  },
+  {
+   "uid": "text|Start date month",
+   "id": "start-month--0",
+   "label": "Start date month*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "studyStartMonth",
+   "category": "known",
+   "expected": "09"
+  },
+  {
+   "uid": "number|Start date year",
+   "id": "start-year--0",
+   "label": "Start date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "studyStartYear",
+   "category": "known",
+   "expected": "2024"
+  },
+  {
+   "uid": "text|End date month",
+   "id": "end-month--0",
+   "label": "End date month*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationMonth",
+   "category": "known",
+   "expected": "05"
+  },
+  {
+   "uid": "number|End date year",
+   "id": "end-year--0",
+   "label": "End date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationYear",
+   "category": "known",
+   "expected": "2028"
+  },
+  {
+   "uid": "text|Are you available for a 1 year full-time placement between June 2027 and July 2028?",
+   "id": "question_10228419101",
+   "label": "Are you available for a 1 year full-time placement between June 2027 and July 2028?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Will you have the right to work in the UK full-time at the start of this placement?",
+   "id": "question_10228420101",
+   "label": "Will you have the right to work in the UK full-time at the start of this placement? *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What grade(s) are you predicted to achieve upon graduation?",
+   "id": "question_10228421101",
+   "label": "What grade(s) are you predicted to achieve upon graduation? *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Have you previously applied to work at Glencore? If so, when?",
+   "id": "question_10228422101",
+   "label": "Have you previously applied to work at Glencore? If so, when?",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Please describe your proficiency with Microsoft Excel, and any programming languages you know.",
+   "id": "question_10228423101",
+   "label": "Please describe your proficiency with Microsoft Excel, and any programming languages you know.*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "text|Please list all languages you speak and your level of fluency in each.",
+   "id": "question_10228424101",
+   "label": "Please list all languages you speak and your level of fluency in each.",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What is your nationality?",
+   "id": "question_10228425101[]",
+   "label": "What is your nationality?",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What gender do you identify with?",
+   "id": "question_10228426101",
+   "label": "What gender do you identify with?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Do you have a different preferred name you’d like to be called by?",
+   "id": "question_10228427101",
+   "label": "Do you have a different preferred name you’d like to be called by?",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "preferredName",
+   "category": "known",
+   "expected": "Mo"
+  },
+  {
+   "uid": "text|Please share your LinkedIn profile here, if you have one:",
+   "id": "question_10228428101",
+   "label": "Please share your LinkedIn profile here, if you have one:",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|How did you hear about this opportunity?",
+   "id": "question_10228429101",
+   "label": "How did you hear about this opportunity?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|If your university is not listed, please select 'Other' and enter it here.",
+   "id": "question_10228430101",
+   "label": "If your university is not listed, please select 'Other' and enter it here.",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What A-level grades have you achieved?",
+   "id": "question_10228431101",
+   "label": "What A-level grades have you achieved?*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SA003": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Location",
+   "id": "",
+   "label": "Location",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "8f8825ee-db55-4edc-897e-d282aec3cb9a",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "radio|Yes",
+   "id": "ae107174-d29d-41f0-a6dd-49ac6fde35c0_c0359346-cf36-42bd-b8b6-8020d898e658-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Yes#2",
+   "id": "ae107174-d29d-41f0-a6dd-49ac6fde35c0_cd3da85d-72b6-4cc0-a8f2-e1202df3102c-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SL003": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "company",
+   "category": "known",
+   "expected": "Sample Testing Ltd"
+  },
+  {
+   "uid": "file|Upload your cover letter for the hiring manager to read",
+   "id": "cards[2587fa02-acaa-43aa-b2b6-83a4dc25584f][field0]",
+   "label": "Upload your cover letter for the hiring manager to read ✱",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "fileKind": "coverLetter",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Are you a Dynamic Catholic Ambassador?",
+   "id": "cards[2587fa02-acaa-43aa-b2b6-83a4dc25584f][field1]",
+   "label": "Are you a Dynamic Catholic Ambassador? ✱",
+   "type": "select-one",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What is your desired salary?",
+   "id": "cards[2587fa02-acaa-43aa-b2b6-83a4dc25584f][field2]",
+   "label": "What is your desired salary? ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Have you been convicted of a crime?",
+   "id": "cards[2587fa02-acaa-43aa-b2b6-83a4dc25584f][field3]",
+   "label": "Have you been convicted of a crime? ✱",
+   "type": "select-one",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Do you require visa or work authorization sponsorship to participate in this internship?",
+   "id": "cards[2587fa02-acaa-43aa-b2b6-83a4dc25584f][field4]",
+   "label": "Do you require visa or work authorization sponsorship to participate in this internship?",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SG004": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "firstName",
+   "category": "known",
+   "expected": "Morgan"
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "lastName",
+   "category": "known",
+   "expected": "Testwell"
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "preferred_name",
+   "label": "Preferred First Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "preferredName",
+   "category": "known",
+   "expected": "Mo"
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "countryPhone",
+   "category": "known",
+   "expected": "United States +1"
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "city",
+   "category": "known",
+   "expected": "Boston"
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|School",
+   "id": "school--0",
+   "label": "School*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "school",
+   "category": "known",
+   "expected": "Boston University"
+  },
+  {
+   "uid": "text|Degree",
+   "id": "degree--0",
+   "label": "Degree*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "degreeLevel",
+   "category": "known",
+   "expected": "Bachelor's"
+  },
+  {
+   "uid": "text|Discipline",
+   "id": "discipline--0",
+   "label": "Discipline*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "major",
+   "category": "known",
+   "expected": "Computer Science"
+  },
+  {
+   "uid": "text|Start date month",
+   "id": "start-month--0",
+   "label": "Start date month*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "studyStartMonth",
+   "category": "known",
+   "expected": "09"
+  },
+  {
+   "uid": "number|Start date year",
+   "id": "start-year--0",
+   "label": "Start date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "studyStartYear",
+   "category": "known",
+   "expected": "2024"
+  },
+  {
+   "uid": "text|End date month",
+   "id": "end-month--0",
+   "label": "End date month*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationMonth",
+   "category": "known",
+   "expected": "05"
+  },
+  {
+   "uid": "number|End date year",
+   "id": "end-year--0",
+   "label": "End date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationYear",
+   "category": "known",
+   "expected": "2028"
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_67189472",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|Website",
+   "id": "question_67189473",
+   "label": "Website",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "website",
+   "category": "known",
+   "expected": "https://example.org"
+  },
+  {
+   "uid": "file|Please provide a copy of your most recent transcript from your highest degree level.",
+   "id": "question_67915692",
+   "label": "Please provide a copy of your most recent transcript from your highest degree level.*",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "label"
+   ],
+   "fileKind": "transcript",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you legally permitted to work in the UK?",
+   "id": "question_67189474",
+   "label": "Are you legally permitted to work in the UK?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Do you have a current UK work permit?",
+   "id": "question_67189475",
+   "label": "Do you have a current UK work permit?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Will you now or in the future require DRW to sponsor you in the UK?",
+   "id": "question_67189476",
+   "label": "Will you now or in the future require DRW to sponsor you in the UK?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|How did you hear about this job?",
+   "id": "question_67189477",
+   "label": "How did you hear about this job?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Please provide additional detail if appropriate.",
+   "id": "question_67189478",
+   "label": "Please provide additional detail if appropriate.",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Please select the internship program that best aligns to your needs.",
+   "id": "question_67915693",
+   "label": "Please select the internship program that best aligns to your needs.*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What year do you plan on finishing your university studies?",
+   "id": "question_67915694",
+   "label": "What year do you plan on finishing your university studies?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationYear",
+   "category": "known",
+   "expected": "2028"
+  }
+ ],
+ "SA004": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "url|Please share a link to your Github Profile",
+   "id": "2889e9ea-0df6-464b-bbe5-92e47f363de2",
+   "label": "Please share a link to your Github Profile",
+   "type": "url",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "github",
+   "category": "known",
+   "expected": "https://github.com/testwell-example"
+  },
+  {
+   "uid": "url|Video walkthrough (5 minutes max)",
+   "id": "0ce803a6-efd0-4881-8805-1e09efebc11d",
+   "label": "Video walkthrough (5 minutes max)",
+   "type": "url",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Challenge Flag",
+   "id": "826a68b8-c5f6-47dc-aadc-cb4a68442fc8",
+   "label": "Challenge Flag",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Anything else you'd like us to know?",
+   "id": "4da88dc4-df2a-419c-9696-47b309adff85",
+   "label": "Anything else you'd like us to know?",
+   "type": "textarea",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  }
+ ],
+ "SL004": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "company",
+   "category": "known",
+   "expected": "Sample Testing Ltd"
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "portfolio",
+   "category": "known",
+   "expected": "https://example.org/folio"
+  },
+  {
+   "uid": "radio|Are you legally authorized to work for any employer in the United States?",
+   "id": "cards[a6790e0c-a2bb-4987-b5a6-48f23e90def1][field0]",
+   "label": "Are you legally authorized to work for any employer in the United States? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Will you now, or in the future, require sponsorship of an employment visa (e.g. H-1B visa status)",
+   "id": "cards[a6790e0c-a2bb-4987-b5a6-48f23e90def1][field1]",
+   "label": "Will you now, or in the future, require sponsorship of an employment visa (e.g. H-1B visa status)",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Home Address (where you will reside during the summer internship)",
+   "id": "cards[a6790e0c-a2bb-4987-b5a6-48f23e90def1][field2]",
+   "label": "Home Address (where you will reside during the summer internship)",
+   "type": "textarea",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What is your desired hourly rate of pay?",
+   "id": "cards[a6790e0c-a2bb-4987-b5a6-48f23e90def1][field3]",
+   "label": "What is your desired hourly rate of pay?",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Gender",
+   "id": "surveysResponses[43413a62-6f74-4b7d-afd6-318e3217990f][responses][field0]",
+   "label": "Gender",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Race",
+   "id": "surveysResponses[43413a62-6f74-4b7d-afd6-318e3217990f][responses][field1]",
+   "label": "Race",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Veteran status",
+   "id": "surveysResponses[43413a62-6f74-4b7d-afd6-318e3217990f][responses][field2]",
+   "label": "Veteran status",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Disability How do you know if you have a disability? A disability is a condition that substantially limits one or more of your “major life activities.” If you have or have ever had such a co",
+   "id": "surveysResponses[43413a62-6f74-4b7d-afd6-318e3217990f][responses][field3]",
+   "label": "Disability How do you know if you have a disability? A disability is a condition that substantially limits one or more of your “major life activities.” If you have or have ever had such a condition, you are a person with a disability. Disabilities include, but are not limited to:",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SG005": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "firstName",
+   "category": "known",
+   "expected": "Morgan"
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "lastName",
+   "category": "known",
+   "expected": "Testwell"
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "preferred_name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "preferredName",
+   "category": "known",
+   "expected": "Mo"
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "countryPhone",
+   "category": "known",
+   "expected": "United States +1"
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "city",
+   "category": "known",
+   "expected": "Boston"
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Degree",
+   "id": "degree--0",
+   "label": "Degree*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "degreeLevel",
+   "category": "known",
+   "expected": "Bachelor's"
+  },
+  {
+   "uid": "text|Discipline",
+   "id": "discipline--0",
+   "label": "Discipline",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "major",
+   "category": "known",
+   "expected": "Computer Science"
+  },
+  {
+   "uid": "text|End date month",
+   "id": "end-month--0",
+   "label": "End date month*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationMonth",
+   "category": "known",
+   "expected": "05"
+  },
+  {
+   "uid": "number|End date year",
+   "id": "end-year--0",
+   "label": "End date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationYear",
+   "category": "known",
+   "expected": "2028"
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_19595046008",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|GPA:",
+   "id": "question_19595047008",
+   "label": "GPA:*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "gpa",
+   "category": "known",
+   "expected": "3.8"
+  },
+  {
+   "uid": "text|Are you legally authorized to work in the United States?",
+   "id": "question_19595048008",
+   "label": "Are you legally authorized to work in the United States?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Will you now or in the future require sponsorship for employment visa status (e.g. H-1B visa status)?",
+   "id": "question_19595049008",
+   "label": "Will you now or in the future require sponsorship for employment visa status (e.g. H-1B visa status)?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What is your current work authorization status in the United States?",
+   "id": "question_19595050008",
+   "label": "What is your current work authorization status in the United States?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you currently a junior at the University of Washington - Seattle (graduating in 2028)?",
+   "id": "question_19595051008",
+   "label": "Are you currently a junior at the University of Washington - Seattle (graduating in 2028)?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "academicNo",
+   "category": "known",
+   "expected": "No"
+  },
+  {
+   "uid": "text|Are you able to commute to Seattle, WA for an in-person internship?",
+   "id": "question_19595052008",
+   "label": "Are you able to commute to Seattle, WA for an in-person internship? *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you able to work 40 hours a week in person for Summer 2027?",
+   "id": "question_19595053008",
+   "label": "Are you able to work 40 hours a week in person for Summer 2027?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Select your top technical strength:",
+   "id": "question_19595054008",
+   "label": "Select your top technical strength: *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What is your desired start date and end date?",
+   "id": "question_19595055008",
+   "label": "What is your desired start date and end date?*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What is your desired hourly rate?",
+   "id": "question_19595056008",
+   "label": "What is your desired hourly rate?*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Additional Comments:",
+   "id": "question_19595057008",
+   "label": "Additional Comments:",
+   "type": "textarea",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "text|So we can ensure you a comfortable greeting, please let us know your pronouns.",
+   "id": "question_19595058008",
+   "label": "So we can ensure you a comfortable greeting, please let us know your pronouns.",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SA005": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  }
+ ],
+ "SG006": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "firstName",
+   "category": "known",
+   "expected": "Morgan"
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "lastName",
+   "category": "known",
+   "expected": "Testwell"
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "preferred_name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "preferredName",
+   "category": "known",
+   "expected": "Mo"
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "countryPhone",
+   "category": "known",
+   "expected": "United States +1"
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "city",
+   "category": "known",
+   "expected": "Boston"
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|School",
+   "id": "school--0",
+   "label": "School*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "school",
+   "category": "known",
+   "expected": "Boston University"
+  },
+  {
+   "uid": "text|Degree",
+   "id": "degree--0",
+   "label": "Degree*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "degreeLevel",
+   "category": "known",
+   "expected": "Bachelor's"
+  },
+  {
+   "uid": "text|Discipline",
+   "id": "discipline--0",
+   "label": "Discipline*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "major",
+   "category": "known",
+   "expected": "Computer Science"
+  },
+  {
+   "uid": "text|Start date month",
+   "id": "start-month--0",
+   "label": "Start date month*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "studyStartMonth",
+   "category": "known",
+   "expected": "09"
+  },
+  {
+   "uid": "number|Start date year",
+   "id": "start-year--0",
+   "label": "Start date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "studyStartYear",
+   "category": "known",
+   "expected": "2024"
+  },
+  {
+   "uid": "text|End date month",
+   "id": "end-month--0",
+   "label": "End date month*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationMonth",
+   "category": "known",
+   "expected": "05"
+  },
+  {
+   "uid": "number|End date year",
+   "id": "end-year--0",
+   "label": "End date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationYear",
+   "category": "known",
+   "expected": "2028"
+  },
+  {
+   "uid": "text|If your school is not listed above, please enter the school name here.",
+   "id": "question_70207628",
+   "label": "If your school is not listed above, please enter the school name here.",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_70139328",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|Website",
+   "id": "question_70139329",
+   "label": "Website",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "website",
+   "category": "known",
+   "expected": "https://example.org"
+  },
+  {
+   "uid": "text|How did you hear about this job?",
+   "id": "question_70139330",
+   "label": "How did you hear about this job?*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you legally eligible to work in the U.S.?",
+   "id": "question_70139331",
+   "label": "Are you legally eligible to work in the U.S.?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Will you now, or in the future, require visa sponsorship for employment at Ai2?",
+   "id": "question_70139332",
+   "label": "Will you now, or in the future, require visa sponsorship for employment at Ai2? *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|This role is in Seattle. If you are not currently local, are you willing to relocate?",
+   "id": "question_70139333",
+   "label": "This role is in Seattle. If you are not currently local, are you willing to relocate? *",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Please tell us about the research project that you’ve worked on in the past few years that you found most exciting and important. The project does not need to be in artificial intelligence. ",
+   "id": "question_70139553",
+   "label": "Please tell us about the research project that you’ve worked on in the past few years that you found most exciting and important. The project does not need to be in artificial intelligence. Please use 100 words or less. *",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Please tell us about one research question or problem that you’d be excited to work on with our team and why you think this problem is important, challenging, and relevant to our open ecosys",
+   "id": "question_70139554",
+   "label": "Please tell us about one research question or problem that you’d be excited to work on with our team and why you think this problem is important, challenging, and relevant to our open ecosystem efforts. Your answer doesn’t need to be tied to your answer for the previous question.",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "textarea|As we receive many candidates, it can be helpful if you let us know 1-3 keywords to describe your areas of interest. These are by no means binding, but can help us make sure your application",
+   "id": "question_70139555",
+   "label": "As we receive many candidates, it can be helpful if you let us know 1-3 keywords to describe your areas of interest. These are by no means binding, but can help us make sure your application is read by the right people.*",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|What recent advance in NLP do you personally find most exciting (not including work by you or by Ai2), and how do you think it will change future work? We’re especially interested in answers",
+   "id": "question_70139556",
+   "label": "What recent advance in NLP do you personally find most exciting (not including work by you or by Ai2), and how do you think it will change future work? We’re especially interested in answers that will surprise us, e.g., by going off-trend. Please use no more than 100 words to ans",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "text|The OLMo team greatly values diversity and aspires to create an inclusive environment and broaden participation in the field of NLP. By applying for this position, you confirm that you agree",
+   "id": "question_70139557",
+   "label": "The OLMo team greatly values diversity and aspires to create an inclusive environment and broaden participation in the field of NLP. By applying for this position, you confirm that you agree to help with these efforts if you are hired. *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Meet our mentors! Who would you like to work with if you’re accepted into our program?",
+   "id": "question_70139558[]_757778971",
+   "label": "Meet our mentors! Who would you like to work with if you’re accepted into our program? *",
+   "type": "checkbox",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|I hereby certify that all information in my application is true and complete to the best of my knowledge. I understand that Ai2 may perform a background investigation to make inquiries regar",
+   "id": "question_70139334",
+   "label": "I hereby certify that all information in my application is true and complete to the best of my knowledge. I understand that Ai2 may perform a background investigation to make inquiries regarding my education, work experience, credit record, criminal history, and references to det",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Gender",
+   "id": "gender",
+   "label": "Gender",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you Hispanic/Latino?",
+   "id": "hispanic_ethnicity",
+   "label": "Are you Hispanic/Latino?",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Veteran Status",
+   "id": "veteran_status",
+   "label": "Veteran Status",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SA006": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|LinkedIn",
+   "id": "da1f78c6-75ae-41d8-b979-fdcb44371658",
+   "label": "LinkedIn",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "toggle|Are you able and willing to work from our San Francisco HQ 5 days a week (or relocate if needed)?",
+   "id": "",
+   "label": "Are you able and willing to work from our San Francisco HQ 5 days a week (or relocate if needed)?",
+   "type": "toggle",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|What are your strongest programming languages and technical areas? Please list specific languages, frameworks, and technologies you're proficient in (e.g., Go, Python, React, Kubernetes, LLM",
+   "id": "561bdd74-0079-40f2-98e1-184a5e28edd0",
+   "label": "What are your strongest programming languages and technical areas? Please list specific languages, frameworks, and technologies you're proficient in (e.g., Go, Python, React, Kubernetes, LLMs, etc.).",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Describe a product or system you built from scratch (0-to-1). Include: what you built, your specific contributions, the tech stack used, and the outcome or impact.",
+   "id": "1862882e-c6bd-4d02-a20f-998b0de24314",
+   "label": "Describe a product or system you built from scratch (0-to-1). Include: what you built, your specific contributions, the tech stack used, and the outcome or impact.",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Why are you interested in joining an early-stage startup like Serval, and what excites you about this specific role?",
+   "id": "6d42c7a3-0d56-44cc-bfb3-da54321e442e",
+   "label": "Why are you interested in joining an early-stage startup like Serval, and what excites you about this specific role?",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  }
+ ],
+ "SL006": [
+  {
+   "uid": "select-one|Which location are you applying for?",
+   "id": "opportunityLocationId",
+   "label": "Which location are you applying for?",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "company",
+   "category": "known",
+   "expected": "Sample Testing Ltd"
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "github",
+   "category": "known",
+   "expected": "https://github.com/testwell-example"
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "portfolio",
+   "category": "known",
+   "expected": "https://example.org/folio"
+  },
+  {
+   "uid": "text|Other website",
+   "id": "urls[Other]",
+   "label": "Other website",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "website",
+   "category": "known",
+   "expected": "https://example.org"
+  },
+  {
+   "uid": "select-one|Are you currently lawfully authorized to work in the U.S. for any employer?",
+   "id": "cards[d991346c-bf8d-424d-a101-63c8b754bf5d][field0]",
+   "label": "Are you currently lawfully authorized to work in the U.S. for any employer? ✱",
+   "type": "select-one",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Are you currently on a non-immigrant visa (ex. F-1)? If you are, will you now or in the future require Quantinuum to provide work visa sponsorship for you to maintain your employment eligibi",
+   "id": "cards[d991346c-bf8d-424d-a101-63c8b754bf5d][field1]",
+   "label": "Are you currently on a non-immigrant visa (ex. F-1)? If you are, will you now or in the future require Quantinuum to provide work visa sponsorship for you to maintain your employment eligibility? ✱",
+   "type": "select-one",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Will you now or in the future require Quantinuum sponsorship for a work visa or work authorization status (for example, H-1B, O-1, TN, E-3, etc.)?",
+   "id": "cards[d991346c-bf8d-424d-a101-63c8b754bf5d][field2]",
+   "label": "Will you now or in the future require Quantinuum sponsorship for a work visa or work authorization status (for example, H-1B, O-1, TN, E-3, etc.)? ✱",
+   "type": "select-one",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Do your compensation expectations align within our posted range?",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field0]",
+   "label": "Do your compensation expectations align within our posted range? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Which Degree are you pursuing?",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field1]",
+   "label": "Which Degree are you pursuing? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "degreeLevel",
+   "category": "known",
+   "expected": "Bachelor's"
+  },
+  {
+   "uid": "text|When do you plan to graduate?",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field2]",
+   "label": "When do you plan to graduate? ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "expectedGraduation",
+   "category": "known",
+   "expected": "2028-05"
+  },
+  {
+   "uid": "text|When are you able to start an internship?",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field3]",
+   "label": "When are you able to start an internship? ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Are you related to anyone who currently works at Quantinuum?",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field4]",
+   "label": "Are you related to anyone who currently works at Quantinuum? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|If so, whom? (answer N/A if this does not apply)",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field5]",
+   "label": "If so, whom? (answer N/A if this does not apply) ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Have you been previously employed with Quantinuum and/or any Honeywell subsidiaries?",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field6]",
+   "label": "Have you been previously employed with Quantinuum and/or any Honeywell subsidiaries? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Are you able to work 40 hours per week for our 12-week internship program?",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field7]",
+   "label": "Are you able to work 40 hours per week for our 12-week internship program? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Our internships are located onsite at our local facilities. Do you agree to work onsite 100%? Special accommodation could be considered & hours could be flexible based upon your needs.",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field8]",
+   "label": "Our internships are located onsite at our local facilities. Do you agree to work onsite 100%? **Special accommodation could be considered & hours could be flexible based upon your needs. ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|What is your current physical address (Street Address, City, State, Zip Code):",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field9]",
+   "label": "What is your current physical address (Street Address, City, State, Zip Code): ✱",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "fullAddress",
+   "category": "known",
+   "expected": "100 Example Street, Boston, MA 02110"
+  },
+  {
+   "uid": "radio|Do you require relocation for this role?",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field10]",
+   "label": "Do you require relocation for this role? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Why are you interested in working for Quantinuum?",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field11]",
+   "label": "Why are you interested in working for Quantinuum? ✱",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "text|Have you spoken to anyone at Quantinuum about this opportunity or did anyone refer you to apply? If so, whom?",
+   "id": "cards[5fedf905-42a0-4180-a99a-9fdbe5ab54f4][field12]",
+   "label": "Have you spoken to anyone at Quantinuum about this opportunity or did anyone refer you to apply? If so, whom? ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian ",
+   "id": "eeo[race]",
+   "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian (Not Hispanic or Latino) American Indian or Alaska Native (Not Hispanic or Latino) Two or ",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran sta",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran status",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SG007": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "firstName",
+   "category": "known",
+   "expected": "Morgan"
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "lastName",
+   "category": "known",
+   "expected": "Testwell"
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "countryPhone",
+   "category": "known",
+   "expected": "United States +1"
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "city",
+   "category": "known",
+   "expected": "Boston"
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|School",
+   "id": "school--0",
+   "label": "School",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "school",
+   "category": "known",
+   "expected": "Boston University"
+  },
+  {
+   "uid": "text|Degree",
+   "id": "degree--0",
+   "label": "Degree*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "degreeLevel",
+   "category": "known",
+   "expected": "Bachelor's"
+  },
+  {
+   "uid": "text|Discipline",
+   "id": "discipline--0",
+   "label": "Discipline",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "major",
+   "category": "known",
+   "expected": "Computer Science"
+  },
+  {
+   "uid": "number|End date year",
+   "id": "end-year--0",
+   "label": "End date year",
+   "type": "number",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "graduationYear",
+   "category": "known",
+   "expected": "2028"
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "question_7565596009",
+   "label": "Preferred First Name",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "preferredName",
+   "category": "known",
+   "expected": "Mo"
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_7565597009",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|How did you hear about this opportunity?",
+   "id": "question_7565598009",
+   "label": "How did you hear about this opportunity?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Please provide any additional details related to your selected source, if applicable (e.g. referrer name, job board, event name, etc.).",
+   "id": "question_7565599009",
+   "label": "Please provide any additional details related to your selected source, if applicable (e.g. referrer name, job board, event name, etc.).",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What is your desired salary?",
+   "id": "question_7565600009",
+   "label": "What is your desired salary?*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|When can you start?",
+   "id": "question_7565601009",
+   "label": "When can you start?*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Do you have lawful authorization to work in the U.S.?",
+   "id": "question_7565602009",
+   "label": "Do you have lawful authorization to work in the U.S.?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Do you now or will you in the future require any visa sponsorship by National Life Group (e.g., H-1B visa) to work at the company?",
+   "id": "question_7565603009",
+   "label": "Do you now or will you in the future require any visa sponsorship by National Life Group (e.g., H-1B visa) to work at the company?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|If your current employment eligibility is based on F-1 student visa optional practical training (OPT) or another nonimmigrant status (e.g., TN, E-3, etc.), will you be seeking Company suppor",
+   "id": "question_7565604009",
+   "label": "If your current employment eligibility is based on F-1 student visa optional practical training (OPT) or another nonimmigrant status (e.g., TN, E-3, etc.), will you be seeking Company support for either STEM OPT eligibility or maintenance (once your current OPT expires) or H-1B l",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Have you previously been employed by or engaged as a contractor/consultant for National Life Group?",
+   "id": "question_7565605009",
+   "label": "Have you previously been employed by or engaged as a contractor/consultant for National Life Group?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Are you open to relocating to Montpelier, VT or Dallas, TX area(s) if you don’t currently reside there?",
+   "id": "question_7565606009[]_21841571009",
+   "label": "Are you open to relocating to Montpelier, VT or Dallas, TX area(s) if you don’t currently reside there? *",
+   "type": "checkbox",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you licensed with a broker dealer or have a current FINRA/SEC license?",
+   "id": "question_7565607009",
+   "label": "Are you licensed with a broker dealer or have a current FINRA/SEC license?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|How many years of experience do you have in the Life & Annuity insurance industry?",
+   "id": "question_7565608009",
+   "label": "How many years of experience do you have in the Life & Annuity insurance industry?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Do you currently work for an organization that does business with National Life Group or an organization that sells National Life Group or Life Insurance Company of the Southwest products? I",
+   "id": "question_7565609009",
+   "label": "Do you currently work for an organization that does business with National Life Group or an organization that sells National Life Group or Life Insurance Company of the Southwest products? If yes, please identify the organization. If no, type N/A.*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Are you involved in any business activity that you would expect to continue during your employment with National Life Group? If yes, please explain in the space provided here. If no or not a",
+   "id": "question_7565610009",
+   "label": "Are you involved in any business activity that you would expect to continue during your employment with National Life Group? If yes, please explain in the space provided here. If no or not applicable, type N/A.*",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Have you executed any agreement with your current or prior employer which imposes any restriction, limitation or condition on your work activities or employment (e.g. non-compete, non-solici",
+   "id": "question_7565611009",
+   "label": "Have you executed any agreement with your current or prior employer which imposes any restriction, limitation or condition on your work activities or employment (e.g. non-compete, non-solicitation, confidentiality)? If yes, please explain in the space provided here. If no or not ",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Are you named in any pending investment-related civil action that could result in a yes answer to any part of the prior question? If yes, please explain in the space provided here. If no or ",
+   "id": "question_7565612009",
+   "label": "Are you named in any pending investment-related civil action that could result in a yes answer to any part of the prior question? If yes, please explain in the space provided here. If no or not applicable, type N/A.*",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Gender",
+   "id": "gender",
+   "label": "Gender",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you Hispanic/Latino?",
+   "id": "hispanic_ethnicity",
+   "label": "Are you Hispanic/Latino?",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Veteran Status",
+   "id": "veteran_status",
+   "label": "Veteran Status",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SA007": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Location",
+   "id": "",
+   "label": "Location",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "radio|Yes",
+   "id": "c05f2c5d-694f-4461-b3ab-587014102614_d9b88494-10c9-4d5d-91df-ee10db1d69df-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SL007": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "company",
+   "category": "known",
+   "expected": "Sample Testing Ltd"
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "portfolio",
+   "category": "known",
+   "expected": "https://example.org/folio"
+  },
+  {
+   "uid": "select-one|How Did You Hear About Us?",
+   "id": "cards[67405bf2-f8e0-47fe-bffc-46f28145517d][field0]",
+   "label": "How Did You Hear About Us?",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Are you legally authorized to work in the United States?",
+   "id": "cards[db231d48-60ae-4067-8ebb-25f92ceda7d2][field0]",
+   "label": "Are you legally authorized to work in the United States? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Will you now, or in the future, require sponsorship for employment visa status (e.g. H-1B visa status)?",
+   "id": "cards[21042eea-b429-4724-bbf4-5eb14a3dff88][field0]",
+   "label": "Will you now, or in the future, require sponsorship for employment visa status (e.g. H-1B visa status)? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian ",
+   "id": "eeo[race]",
+   "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian (Not Hispanic or Latino) American Indian or Alaska Native (Not Hispanic or Latino) Two or ",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SG008": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "firstName",
+   "category": "known",
+   "expected": "Morgan"
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "lastName",
+   "category": "known",
+   "expected": "Testwell"
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "preferred_name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "preferredName",
+   "category": "known",
+   "expected": "Mo"
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "countryPhone",
+   "category": "known",
+   "expected": "United States +1"
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "city",
+   "category": "known",
+   "expected": "Boston"
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|School",
+   "id": "school--0",
+   "label": "School*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "school",
+   "category": "known",
+   "expected": "Boston University"
+  },
+  {
+   "uid": "text|Degree",
+   "id": "degree--0",
+   "label": "Degree*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "degreeLevel",
+   "category": "known",
+   "expected": "Bachelor's"
+  },
+  {
+   "uid": "text|Discipline",
+   "id": "discipline--0",
+   "label": "Discipline*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "major",
+   "category": "known",
+   "expected": "Computer Science"
+  },
+  {
+   "uid": "number|End date year",
+   "id": "end-year--0",
+   "label": "End date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationYear",
+   "category": "known",
+   "expected": "2028"
+  },
+  {
+   "uid": "text|Which university are you currently attending? Select \"Other\" if not listed",
+   "id": "question_37229094002",
+   "label": "Which university are you currently attending? Select \"Other\" if not listed*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "school",
+   "category": "known",
+   "expected": "Boston University"
+  },
+  {
+   "uid": "text|What degree are you currently pursuing?",
+   "id": "question_37229095002",
+   "label": "What degree are you currently pursuing? *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "degreeLevel",
+   "category": "known",
+   "expected": "Bachelor's"
+  },
+  {
+   "uid": "checkbox|Please select your Area of Study.",
+   "id": "question_37229096002[]_247406453002",
+   "label": "Please select your Area of Study. *",
+   "type": "checkbox",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "key": "major",
+   "category": "known",
+   "expected": "Computer Science"
+  },
+  {
+   "uid": "text|What is your expected graduation year (of the degree you're currently pursuing)?",
+   "id": "question_37229097002",
+   "label": "What is your expected graduation year (of the degree you're currently pursuing)? *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationYear",
+   "category": "known",
+   "expected": "2028"
+  },
+  {
+   "uid": "text|How did you hear about this internship?",
+   "id": "question_37229098002",
+   "label": "How did you hear about this internship?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Do you have any outstanding offers or deadlines?",
+   "id": "question_37229099002",
+   "label": "Do you have any outstanding offers or deadlines?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Do you now, or will you in the future, need sponsorship from an employer in order to obtain, extend or renew your authorization to work in the United States?",
+   "id": "question_37229100002",
+   "label": "Do you now, or will you in the future, need sponsorship from an employer in order to obtain, extend or renew your authorization to work in the United States? *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Please only apply to one internship position. If you are interested in other internship tracks, please select them below:",
+   "id": "question_37229101002[]_247406478002",
+   "label": "Please only apply to one internship position. If you are interested in other internship tracks, please select them below:",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SL008": [
+  {
+   "uid": "select-one|Which location are you applying for?",
+   "id": "opportunityLocationId",
+   "label": "Which location are you applying for?",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "checkbox|Pronouns",
+   "id": "pronouns",
+   "label": "Pronouns",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "company",
+   "category": "known",
+   "expected": "Sample Testing Ltd"
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|Twitter URL",
+   "id": "urls[Twitter]",
+   "label": "Twitter URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "github",
+   "category": "known",
+   "expected": "https://github.com/testwell-example"
+  },
+  {
+   "uid": "text|Other website",
+   "id": "urls[Other Portfolio]",
+   "label": "Other website",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "website",
+   "category": "known",
+   "expected": "https://example.org"
+  },
+  {
+   "uid": "textarea|Un petit mot pour te présenter!",
+   "id": "cards[b14a6816-4cb4-4dc2-8d73-04679fd2a09c][field0]",
+   "label": "Un petit mot pour te présenter! ✱",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "radio|En quelle année prévois-tu avoir terminé tes études? / In what year do you expect to finish your studies?",
+   "id": "cards[07cfd542-b6fb-4a5b-a682-97da53767c45][field0]",
+   "label": "En quelle année prévois-tu avoir terminé tes études? / In what year do you expect to finish your studies?",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "graduationYear",
+   "category": "known",
+   "expected": "2028"
+  },
+  {
+   "uid": "radio|Es-tu actuellement résident.e de la province de Québec?",
+   "id": "cards[93ccad36-cec0-4ca2-821b-5bf8ec722b9d][field0]",
+   "label": "Es-tu actuellement résident.e de la province de Québec?",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Mirego has my consent to contact me about future job opportunities.",
+   "id": "consent[marketing]",
+   "label": "Mirego has my consent to contact me about future job opportunities.",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SG009": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "firstName",
+   "category": "known",
+   "expected": "Morgan"
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "lastName",
+   "category": "known",
+   "expected": "Testwell"
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "preferred_name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "preferredName",
+   "category": "known",
+   "expected": "Mo"
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "countryPhone",
+   "category": "known",
+   "expected": "United States +1"
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "city",
+   "category": "known",
+   "expected": "Boston"
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|School",
+   "id": "school--0",
+   "label": "School*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "school",
+   "category": "known",
+   "expected": "Boston University"
+  },
+  {
+   "uid": "text|Degree",
+   "id": "degree--0",
+   "label": "Degree*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "degreeLevel",
+   "category": "known",
+   "expected": "Bachelor's"
+  },
+  {
+   "uid": "text|Discipline",
+   "id": "discipline--0",
+   "label": "Discipline*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "major",
+   "category": "known",
+   "expected": "Computer Science"
+  },
+  {
+   "uid": "number|Start date year",
+   "id": "start-year--0",
+   "label": "Start date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "studyStartYear",
+   "category": "known",
+   "expected": "2024"
+  },
+  {
+   "uid": "number|End date year",
+   "id": "end-year--0",
+   "label": "End date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationYear",
+   "category": "known",
+   "expected": "2028"
+  },
+  {
+   "uid": "text|Are you currently eligible to work in the United States of America?",
+   "id": "question_39562320002",
+   "label": "Are you currently eligible to work in the United States of America? *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Do you now or in the future require visa sponsorship to continue working in the United States?",
+   "id": "question_39562321002",
+   "label": "Do you now or in the future require visa sponsorship to continue working in the United States?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you available to work on-site in Cleveland for the full internship (start date determined with candidate)?",
+   "id": "question_39562340002",
+   "label": "Are you available to work on-site in Cleveland for the full internship (start date determined with candidate)?*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|We want to hear your answers in your own voice, so we kindly ask that you do not use AI to write your responses. The goal is not polish but rather authentic, thoughtful answers to the below ",
+   "id": "question_39562322002",
+   "label": "We want to hear your answers in your own voice, so we kindly ask that you do not use AI to write your responses. The goal is not polish but rather authentic, thoughtful answers to the below question. What skills or experience would you bring to our team this summer, and how do th",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Describe a time you changed your mind about something (in baseball or otherwise). What lead you to change your view? (100 words)",
+   "id": "question_39562323002",
+   "label": "Describe a time you changed your mind about something (in baseball or otherwise). What lead you to change your view? (100 words)*",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "file|Please attach any project or work you have done that relates to baseball.",
+   "id": "question_39562324002",
+   "label": "Please attach any project or work you have done that relates to baseball.",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "fileKind": "other",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_39562325002",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|Website",
+   "id": "question_39562326002",
+   "label": "Website",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "website",
+   "category": "known",
+   "expected": "https://example.org"
+  }
+ ],
+ "SA009": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "url|Social Media profile (LinkedIn, X, etc.)",
+   "id": "e2cd0d98-0b10-415c-b259-db49cb997e08",
+   "label": "Social Media profile (LinkedIn, X, etc.)",
+   "type": "url",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|City where you currently live",
+   "id": "",
+   "label": "City where you currently live",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "key": "city",
+   "category": "known",
+   "expected": "Boston"
+  },
+  {
+   "uid": "toggle|Unless marked remote, this role is on-site in Palo Alto (4+ days/week). Are you able to meet this requirement?",
+   "id": "",
+   "label": "Unless marked remote, this role is on-site in Palo Alto (4+ days/week). Are you able to meet this requirement?",
+   "type": "toggle",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|When can you start?",
+   "id": "",
+   "label": "When can you start?",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Tell us about things you’ve built (software, research, companies, tools, workflows). What did you personally do? Include links if possible.",
+   "id": "a5fd69ab-b938-4864-95e7-fc6622173159",
+   "label": "Tell us about things you’ve built (software, research, companies, tools, workflows). What did you personally do? Include links if possible.",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "textarea|In 1–2 sentences, what is the most impressive thing you’ve built or achieved outside of school or work requirements?",
+   "id": "83e5ad6e-9da8-4395-9834-aead6cb9c8e2",
+   "label": "In 1–2 sentences, what is the most impressive thing you’ve built or achieved outside of school or work requirements?",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Tell us about a time you most successfully hacked a non-computer system to your advantage (organizational, bureaucratic, social, market, etc.).",
+   "id": "97137faa-0d5b-4ea2-8ced-308a855adcaf",
+   "label": "Tell us about a time you most successfully hacked a non-computer system to your advantage (organizational, bureaucratic, social, market, etc.).",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Tell us about something you built or attempted that failed. What exactly went wrong, and what would you do differently today?",
+   "id": "0c20ae3a-01c4-4fdf-abba-86d25daedee6",
+   "label": "Tell us about something you built or attempted that failed. What exactly went wrong, and what would you do differently today?",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "textarea|What is a commonly accepted belief in your field that you think is wrong or overstated? Why?",
+   "id": "683b1bf8-0b4c-48fa-bcdd-d9d88400175c",
+   "label": "What is a commonly accepted belief in your field that you think is wrong or overstated? Why?",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Why are you interested in working on healthcare data, privacy, or infrastructure problems like GenMD’s?",
+   "id": "2018f61a-55b8-4655-97f7-8645f33390e9",
+   "label": "Why are you interested in working on healthcare data, privacy, or infrastructure problems like GenMD’s?",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Startups are often chaotic, under-resourced, and ambiguous. What excites you about that, and what worries you?",
+   "id": "fbca2491-4713-4b25-84be-cc3e46079a42",
+   "label": "Startups are often chaotic, under-resourced, and ambiguous. What excites you about that, and what worries you?",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "essay",
+   "category": "essay",
+   "expected": null
+  }
+ ],
+ "SL009": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "company",
+   "category": "known",
+   "expected": "Sample Testing Ltd"
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "github",
+   "category": "known",
+   "expected": "https://github.com/testwell-example"
+  },
+  {
+   "uid": "text|Personal Website URL",
+   "id": "urls[Personal Website]",
+   "label": "Personal Website URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "website",
+   "category": "known",
+   "expected": "https://example.org"
+  },
+  {
+   "uid": "text|Google Scholar URL",
+   "id": "urls[Google Scholar]",
+   "label": "Google Scholar URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Other URL",
+   "id": "urls[Other]",
+   "label": "Other URL ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Please enter your personal email ID (If you havent already)",
+   "id": "cards[a933fbe6-6a27-4730-bf5b-5089ff34286d][field0]",
+   "label": "Please enter your personal email ID (If you havent already) ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Current Location (City, State)",
+   "id": "cards[73e7cc5c-55ec-48da-bf14-043eb20c6e3d][field0]",
+   "label": "Current Location (City, State)",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "text|Are you legally authorized to work in the United States?",
+   "id": "cards[8b3a26ba-9fd4-4cd4-ab05-9a613abb7ea7][field0]",
+   "label": "Are you legally authorized to work in the United States? ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?",
+   "id": "cards[8b3a26ba-9fd4-4cd4-ab05-9a613abb7ea7][field1]",
+   "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)? ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian ",
+   "id": "eeo[race]",
+   "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian (Not Hispanic or Latino) American Indian or Alaska Native (Not Hispanic or Latino) Two or ",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SG010": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "firstName",
+   "category": "known",
+   "expected": "Morgan"
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "lastName",
+   "category": "known",
+   "expected": "Testwell"
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "countryPhone",
+   "category": "known",
+   "expected": "United States +1"
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|School",
+   "id": "school--0",
+   "label": "School*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "school",
+   "category": "known",
+   "expected": "Boston University"
+  },
+  {
+   "uid": "text|Degree",
+   "id": "degree--0",
+   "label": "Degree*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "degreeLevel",
+   "category": "known",
+   "expected": "Bachelor's"
+  },
+  {
+   "uid": "text|End date month",
+   "id": "end-month--0",
+   "label": "End date month*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationMonth",
+   "category": "known",
+   "expected": "05"
+  },
+  {
+   "uid": "number|End date year",
+   "id": "end-year--0",
+   "label": "End date year*",
+   "type": "number",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "graduationYear",
+   "category": "known",
+   "expected": "2028"
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_18515855008",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|Website",
+   "id": "question_18515856008",
+   "label": "Website",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "website",
+   "category": "known",
+   "expected": "https://example.org"
+  },
+  {
+   "uid": "text|Are you currently eligible to work in the United States?",
+   "id": "question_18515857008",
+   "label": "Are you currently eligible to work in the United States?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Do you now or in the future require Visa sponsorship to continue working in the United States?",
+   "id": "question_18515858008",
+   "label": "Do you now or in the future require Visa sponsorship to continue working in the United States? *",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you at least 18 years of age?",
+   "id": "question_18515859008",
+   "label": "Are you at least 18 years of age?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you a current university student?",
+   "id": "question_18515860008",
+   "label": "Are you a current university student?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "student",
+   "category": "known",
+   "expected": "Yes"
+  },
+  {
+   "uid": "text|Will you be located in Jacksonville, FL or Highlands Ranch, CO in summer 2026?",
+   "id": "question_18515861008",
+   "label": "Will you be located in Jacksonville, FL or Highlands Ranch, CO in summer 2026?*",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Gender",
+   "id": "gender",
+   "label": "Gender",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Are you Hispanic/Latino?",
+   "id": "hispanic_ethnicity",
+   "label": "Are you Hispanic/Latino?",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Veteran Status",
+   "id": "veteran_status",
+   "label": "Veteran Status",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SA010": [
+  {
+   "uid": "text|Full Name",
+   "id": "_systemfield_name",
+   "label": "Full Name",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "tel|Phone Number",
+   "id": "93bf982c-08b5-4eb9-918f-a00b53203d37",
+   "label": "Phone Number",
+   "type": "tel",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "radio|Yes",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_7ccb341e-ac7f-4120-a1cc-39d9fa701b33-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|H1-B",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_88c037c2-958f-4fca-8649-aa5b750da536-labeled-radio-0",
+   "label": "H1-B",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Yes#2",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_6fe9ebf5-0834-455e-83c4-324546b1a3cf-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Website or LinkedIn Profile",
+   "id": "1d821540-ad43-406c-b80b-ced7b5d1b00c",
+   "label": "Website or LinkedIn Profile",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|Where are you physically based?",
+   "id": "415de771-b98a-4c22-80f1-96feeee8f9ce",
+   "label": "Where are you physically based?",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "radio|LinkedIn",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_f85e03ea-ec35-4691-867b-03a33555b05b-labeled-radio-0",
+   "label": "LinkedIn",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Yes#3",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_006c45f4-3054-4b74-ae10-35eac54a927c-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Yes#4",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_a2f39c2e-33f1-44c7-8e5a-3ec3d6d37b8e-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Female",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_a650600c-74be-460a-914e-1a1fa226e7ff-labeled-checkbox-0",
+   "label": "Female",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Male",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_a650600c-74be-460a-914e-1a1fa226e7ff-labeled-checkbox-1",
+   "label": "Male",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Non Binary",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_a650600c-74be-460a-914e-1a1fa226e7ff-labeled-checkbox-2",
+   "label": "Non Binary",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Transgender Female",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_a650600c-74be-460a-914e-1a1fa226e7ff-labeled-checkbox-3",
+   "label": "Transgender Female",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Transgender Male",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_a650600c-74be-460a-914e-1a1fa226e7ff-labeled-checkbox-4",
+   "label": "Transgender Male",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Prefer to not identify",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_a650600c-74be-460a-914e-1a1fa226e7ff-labeled-checkbox-5",
+   "label": "Prefer to not identify",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Native American or Alaska Native",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_ccde4126-84a6-4bb2-b6b4-5c252f07cb81-labeled-checkbox-0",
+   "label": "Native American or Alaska Native",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|East Asian",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_ccde4126-84a6-4bb2-b6b4-5c252f07cb81-labeled-checkbox-1",
+   "label": "East Asian",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Southeast Asian",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_ccde4126-84a6-4bb2-b6b4-5c252f07cb81-labeled-checkbox-2",
+   "label": "Southeast Asian",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|South Asian",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_ccde4126-84a6-4bb2-b6b4-5c252f07cb81-labeled-checkbox-3",
+   "label": "South Asian",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Black or African American",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_ccde4126-84a6-4bb2-b6b4-5c252f07cb81-labeled-checkbox-4",
+   "label": "Black or African American",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Hispanic",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_ccde4126-84a6-4bb2-b6b4-5c252f07cb81-labeled-checkbox-5",
+   "label": "Hispanic",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Native Hawaiian or other Pacific Islander",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_ccde4126-84a6-4bb2-b6b4-5c252f07cb81-labeled-checkbox-6",
+   "label": "Native Hawaiian or other Pacific Islander",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|White",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_ccde4126-84a6-4bb2-b6b4-5c252f07cb81-labeled-checkbox-7",
+   "label": "White",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Two or more races",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_ccde4126-84a6-4bb2-b6b4-5c252f07cb81-labeled-checkbox-8",
+   "label": "Two or more races",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Prefer to not self-identify",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_ccde4126-84a6-4bb2-b6b4-5c252f07cb81-labeled-checkbox-9",
+   "label": "Prefer to not self-identify",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Not listed",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_ccde4126-84a6-4bb2-b6b4-5c252f07cb81-labeled-checkbox-10",
+   "label": "Not listed",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|I do not wish to answer",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_ccde4126-84a6-4bb2-b6b4-5c252f07cb81-labeled-checkbox-11",
+   "label": "I do not wish to answer",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Bisexual",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_339621d3-718e-44a2-a4a2-888c849ad997-labeled-checkbox-0",
+   "label": "Bisexual",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Gay",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_339621d3-718e-44a2-a4a2-888c849ad997-labeled-checkbox-1",
+   "label": "Gay",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Heterosexual/straight",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_339621d3-718e-44a2-a4a2-888c849ad997-labeled-checkbox-2",
+   "label": "Heterosexual/straight",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Lesbian",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_339621d3-718e-44a2-a4a2-888c849ad997-labeled-checkbox-3",
+   "label": "Lesbian",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Queer",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_339621d3-718e-44a2-a4a2-888c849ad997-labeled-checkbox-4",
+   "label": "Queer",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Prefer not to self-identify",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_339621d3-718e-44a2-a4a2-888c849ad997-labeled-checkbox-5",
+   "label": "Prefer not to self-identify",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Not Listed",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_339621d3-718e-44a2-a4a2-888c849ad997-labeled-checkbox-6",
+   "label": "Not Listed",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|I am not a protected veteran",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_03d239ca-89f5-4460-b9f1-4e175d587883-labeled-radio-0",
+   "label": "I am not a protected veteran",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|Yes, I have (or previously had) a disability",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_fa6a223d-ae2a-4329-8392-cc6ca752ffff-labeled-checkbox-0",
+   "label": "Yes, I have (or previously had) a disability",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "checkbox|No, I do not have a disability",
+   "id": "251ef321-f389-4f77-8989-ab13f67d900f_fa6a223d-ae2a-4329-8392-cc6ca752ffff-labeled-checkbox-1",
+   "label": "No, I do not have a disability",
+   "type": "checkbox",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ],
+ "SL010": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "fileKind": "resume",
+   "manualAlternative": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "fullName",
+   "category": "known",
+   "expected": "Morgan Testwell"
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "required": true,
+   "combo": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "location",
+   "category": "known",
+   "expected": "Boston, MA"
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "company",
+   "category": "known",
+   "expected": "Sample Testing Ltd"
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "github",
+   "category": "known",
+   "expected": "https://github.com/testwell-example"
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "portfolio",
+   "category": "known",
+   "expected": "https://example.org/folio"
+  },
+  {
+   "uid": "text|Other website",
+   "id": "urls[Other]",
+   "label": "Other website",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "website",
+   "category": "known",
+   "expected": "https://example.org"
+  },
+  {
+   "uid": "radio|Are you able to perform the essential functions of the job for which you are applying, with or without reasonable accommodation?",
+   "id": "cards[3091f35e-20f8-4d50-ab60-177cfb8f5209][field0]",
+   "label": "Are you able to perform the essential functions of the job for which you are applying, with or without reasonable accommodation? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Are you at least 18 years old? (If not, you may be required to provide authorization to work.)",
+   "id": "cards[3091f35e-20f8-4d50-ab60-177cfb8f5209][field1]",
+   "label": "Are you at least 18 years old? (If not, you may be required to provide authorization to work.) ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Are you authorized to work in the United States?",
+   "id": "cards[3091f35e-20f8-4d50-ab60-177cfb8f5209][field2]",
+   "label": "Are you authorized to work in the United States? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Will you now, or in the future, require sponsorship for employment visa status (e.g., H-1B visa status)?",
+   "id": "cards[3091f35e-20f8-4d50-ab60-177cfb8f5209][field3]",
+   "label": "Will you now, or in the future, require sponsorship for employment visa status (e.g., H-1B visa status)? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Are you related to anyone who works for Empire State Realty Trust?",
+   "id": "cards[3091f35e-20f8-4d50-ab60-177cfb8f5209][field4]",
+   "label": "Are you related to anyone who works for Empire State Realty Trust? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Please provide the name of the employee you are related to.",
+   "id": "cards[3091f35e-20f8-4d50-ab60-177cfb8f5209][field5]",
+   "label": "Please provide the name of the employee you are related to. ✱",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Have you ever worked for Empire State Realty Trust or any Malkin affiliated entity?",
+   "id": "cards[3091f35e-20f8-4d50-ab60-177cfb8f5209][field6]",
+   "label": "Have you ever worked for Empire State Realty Trust or any Malkin affiliated entity? ✱",
+   "type": "radio",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "textarea|Have you ever been terminated from employment or asked to resign by an employer? If yes, please provide company names and details.",
+   "id": "cards[3091f35e-20f8-4d50-ab60-177cfb8f5209][field7]",
+   "label": "Have you ever been terminated from employment or asked to resign by an employer? If yes, please provide company names and details. ✱",
+   "type": "textarea",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|How did you hear about the position?",
+   "id": "cards[3091f35e-20f8-4d50-ab60-177cfb8f5209][field8]",
+   "label": "How did you hear about the position? ✱",
+   "type": "select-one",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What is the earliest date you will be available to start?",
+   "id": "cards[3091f35e-20f8-4d50-ab60-177cfb8f5209][field9]",
+   "label": "What is the earliest date you will be available to start? ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "text|What is your desired salary?",
+   "id": "cards[3091f35e-20f8-4d50-ab60-177cfb8f5209][field10]",
+   "label": "What is your desired salary? ✱",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "radio|Race Hispanic or Latino A person of Cuban, Mexican, Puerto Rican, South or Central American, or other Spanish culture or origin regardless of race. White (Not Hispanic or Latino) A person ha",
+   "id": "eeo[race]",
+   "label": "Race Hispanic or Latino A person of Cuban, Mexican, Puerto Rican, South or Central American, or other Spanish culture or origin regardless of race. White (Not Hispanic or Latino) A person having origins in any of the original peoples of Europe, the Middle East, or North Africa. B",
+   "type": "radio",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran sta",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran status",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  },
+  {
+   "uid": "select-one|Disability status Select ... Yes, I have a disability, or have had one in the past No, I do not have a disability and have not had one in the past I do not want to answer",
+   "id": "disabilitySelectElement",
+   "label": "Disability status Select ... Yes, I have a disability, or have had one in the past No, I do not have a disability and have not had one in the past I do not want to answer",
+   "type": "select-one",
+   "required": false,
+   "combo": false,
+   "requiredEvidence": [],
+   "key": "review",
+   "category": "review",
+   "expected": null
+  }
+ ]
+}

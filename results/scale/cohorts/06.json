@@ -1,0 +1,8239 @@
+[
+ {
+  "page_id": "SA068",
+  "site": "Ashby",
+  "employer": "Warp Sciences",
+  "url": "https://jobs.ashbyhq.com/warp-sciences/a84447d0-7c08-4000-a019-d6703ffbb2e9/application",
+  "title": "Post-Training Intern",
+  "listing_id": "c59e33ea-a3c4-40e6-837a-f97c5ace7bd2",
+  "board": "warpsciences",
+  "employer_id": "E8e7ccef3ecd6",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:27:13.263862+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Name",
+    "id": "_systemfield_name",
+    "label": "Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone Number",
+    "id": "4e4dc74c-e055-49fa-ac86-a840069ad7ba",
+    "label": "Phone Number",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "text|Location",
+    "id": "",
+    "label": "Location",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "url|Linkedin Profile (Optional)",
+    "id": "ec0195d9-3460-43ba-8ff5-144fcb4cce86",
+    "label": "Linkedin Profile (Optional)",
+    "type": "url",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "toggle|Are you legally authorized to work in the country this role is located in?",
+    "id": "",
+    "label": "Are you legally authorized to work in the country this role is located in?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "toggle|Do you currently or will you in the future require visa sponsorship to continue working in the country in which this role is located?",
+    "id": "",
+    "label": "Do you currently or will you in the future require visa sponsorship to continue working in the country in which this role is located?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "radio|Yes",
+    "id": "2b4c23d3-8d32-4042-9718-b7095cc83fa8_94fdf86c-f34d-4b5e-8300-9690ac34cf75-labeled-radio-0",
+    "label": "Yes",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "Yes, but I would need to relocate",
+     "No"
+    ],
+    "options": 3
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 846,
+  "loadMs": 9830,
+  "resolved": "https://jobs.ashbyhq.com/warp-sciences/a84447d0-7c08-4000-a019-d6703ffbb2e9/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG069",
+  "site": "Greenhouse",
+  "employer": "Sigma Computing",
+  "url": "https://job-boards.greenhouse.io/sigmacomputing/jobs/7861424003",
+  "title": "AI/ML PhD Intern",
+  "listing_id": "c63e2992-9d5c-413d-b83d-c3e7ac272cb1",
+  "board": "sigmacomputing",
+  "employer_id": "Ec38eb8749b15",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:27:19.666062+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Preferred First Name",
+    "id": "preferred_name",
+    "label": "Preferred First Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location (City)",
+    "id": "candidate-location",
+    "label": "Location (City)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV*",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|Degree",
+    "id": "degree--0",
+    "label": "Degree*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|End date month",
+    "id": "end-month--0",
+    "label": "End date month*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "number|End date year",
+    "id": "end-year--0",
+    "label": "End date year*",
+    "type": "number",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you currently enrolled in a PhD program in the U.S.?",
+    "id": "question_31854334003",
+    "label": "Are you currently enrolled in a PhD program in the U.S.?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you able to work in person in our San Francisco, CA or New York, NY office during the summer 2027 program?",
+    "id": "question_31854335003",
+    "label": "Are you able to work in person in our San Francisco, CA or New York, NY office during the summer 2027 program?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Acknowledge, confirm, and agree to the following statements.",
+    "id": "question_31854336003",
+    "label": "Acknowledge, confirm, and agree to the following statements. *",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_31854337003",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Would you require a new H-1B sponsorship to work with us?",
+    "id": "question_31854338003",
+    "label": "Would you require a new H-1B sponsorship to work with us?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|What is your current visa status?",
+    "id": "question_31854339003",
+    "label": "What is your current visa status?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Gender",
+    "id": "gender",
+    "label": "Gender",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you Hispanic/Latino?",
+    "id": "hispanic_ethnicity",
+    "label": "Are you Hispanic/Latino?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Veteran Status",
+    "id": "veteran_status",
+    "label": "Veteran Status",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 2930,
+  "loadMs": 4571,
+  "resolved": "https://job-boards.greenhouse.io/sigmacomputing/jobs/7861424003",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA069",
+  "site": "Ashby",
+  "employer": "Spacial AI",
+  "url": "https://jobs.ashbyhq.com/spacial/67b76194-6cc0-4d37-a3e3-c21a14ff4a26/application",
+  "title": "Software Engineer Intern",
+  "listing_id": "29572b77-0c6f-4521-84e8-0931fe20e8e4",
+  "board": "spacial",
+  "employer_id": "E0fb793802da5",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:27:26.020575+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Name",
+    "id": "_systemfield_name",
+    "label": "Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "text|Location",
+    "id": "",
+    "label": "Location",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 2288,
+  "loadMs": 13240,
+  "resolved": "https://jobs.ashbyhq.com/spacial/67b76194-6cc0-4d37-a3e3-c21a14ff4a26/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG070",
+  "site": "Greenhouse",
+  "employer": "OpenSesame",
+  "url": "https://boards.greenhouse.io/opensesame/jobs/8313424",
+  "title": "AI Product Builder Intern",
+  "listing_id": "815329f1-cd74-499b-977c-33adb4f5150c",
+  "board": "opensesame",
+  "employer_id": "E88a2996673a4",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:27:26.536288+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location (City)",
+    "id": "candidate-location",
+    "label": "Location (City)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|School",
+    "id": "school--0",
+    "label": "School",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Degree",
+    "id": "degree--0",
+    "label": "Degree",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Discipline",
+    "id": "discipline--0",
+    "label": "Discipline",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "number|Start date year",
+    "id": "start-year--0",
+    "label": "Start date year",
+    "type": "number",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "number|End date year",
+    "id": "end-year--0",
+    "label": "End date year",
+    "type": "number",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_70098682",
+    "label": "LinkedIn Profile*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|How did you hear about this job opportunity?",
+    "id": "question_70101238",
+    "label": "How did you hear about this job opportunity?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Do you currently require or will you need sponsorship for employment visa status now or in the future?",
+    "id": "question_70098683",
+    "label": "Do you currently require or will you need sponsorship for employment visa status now or in the future?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you a current student enrolled in a college or university program, or a recent graduate within the past 12 months? (This includes undergraduate, postgraduate, and associate programs.)",
+    "id": "question_70098684",
+    "label": "Are you a current student enrolled in a college or university program, or a recent graduate within the past 12 months? (This includes undergraduate, postgraduate, and associate programs.)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|This internship is an on-site position based in Austin, Texas. Which of the following best describes your ability to work on-site for the duration of the internship?",
+    "id": "question_70101239",
+    "label": "This internship is an on-site position based in Austin, Texas. Which of the following best describes your ability to work on-site for the duration of the internship?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "textarea|Instead of a traditional résumé, we'd love to see what you've built with AI! Please share 1–2 examples of something you've built with AI and what you learned building it. (You can upload you",
+    "id": "question_70101240",
+    "label": "Instead of a traditional résumé, we'd love to see what you've built with AI! Please share 1–2 examples of something you've built with AI and what you learned building it. (You can upload your examples using the résumé or cover letter fields above, attach them directly here, or pr",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 3675,
+  "loadMs": 6783,
+  "resolved": "https://job-boards.greenhouse.io/opensesame/jobs/8313424",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA070",
+  "site": "Ashby",
+  "employer": "Handshake",
+  "url": "https://jobs.ashbyhq.com/handshake/6741d7db-47e5-4ccf-835c-0abb2d03d774/application",
+  "title": "Software Engineer Intern",
+  "listing_id": "b6d632d9-d720-428f-b6e4-599f9905ce5f",
+  "board": "handshake",
+  "employer_id": "E2a95cbbf133c",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:27:34.850369+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Name",
+    "id": "_systemfield_name",
+    "label": "Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Name Pronunciation",
+    "id": "36e042a7-71c3-4d17-a72f-54d355a547b9",
+    "label": "Name Pronunciation",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Pronouns",
+    "id": "ad70a2c7-3548-440d-bd8f-4b72c54fc521",
+    "label": "Pronouns",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone number",
+    "id": "07a6faf7-45d0-4d84-81ae-d404cec151bc",
+    "label": "Phone number",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "radio|Phone number",
+    "id": "communicationConsent",
+    "label": "Phone number",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes - I consent to receiving text messages",
+     "No - I do not consent to receiving text messages"
+    ],
+    "subLabel": "Yes - I consent to receiving text messages",
+    "options": 2
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "bf0351d8-15a5-4fad-a269-406628bcb49a",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": false
+   },
+   {
+    "uid": "text|LinkedIn Profile (indicate N/A if you don't have one)",
+    "id": "aebd5254-2ac1-40d3-827f-01e4eaadaf29",
+    "label": "LinkedIn Profile (indicate N/A if you don't have one)",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "textarea|How did you hear about this job?",
+    "id": "12dbebde-3be7-43d9-8cb8-c58ac278a822",
+    "label": "How did you hear about this job?",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "radio|Yes",
+    "id": "d5f24aa1-2ee6-4bf0-9111-4c8fb99c5d6e_fb61f6eb-5a53-477d-9f04-8f6118f14a4f-labeled-radio-0",
+    "label": "Yes",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No",
+     "I'm already located where the position is based"
+    ],
+    "options": 3
+   },
+   {
+    "uid": "toggle|This role is onsite and in person. Are you willing to work from our local office Monday-Friday?",
+    "id": "",
+    "label": "This role is onsite and in person. Are you willing to work from our local office Monday-Friday?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "toggle|Are you authorized to work lawfully in the United States for Handshake?",
+    "id": "",
+    "label": "Are you authorized to work lawfully in the United States for Handshake?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "toggle|Will you now, or in the future, require sponsorship for employment visa status?",
+    "id": "",
+    "label": "Will you now, or in the future, require sponsorship for employment visa status?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "text|Location",
+    "id": "",
+    "label": "Location",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "radio|Male",
+    "id": "cfa23a89-6078-46cf-b72d-b370a5fcde15__systemfield_eeoc_gender-labeled-radio-0",
+    "label": "Male",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ],
+    "options": 3
+   },
+   {
+    "uid": "radio|Hispanic or Latino",
+    "id": "cfa23a89-6078-46cf-b72d-b370a5fcde15__systemfield_eeoc_race-labeled-radio-0",
+    "label": "Hispanic or Latino",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ],
+    "options": 8
+   },
+   {
+    "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+    "id": "cfa23a89-6078-46cf-b72d-b370a5fcde15__systemfield_eeoc_veteran_status-labeled-radio-0",
+    "label": "I identify as one or more of the classifications of protected veteran listed above",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ],
+    "options": 3
+   },
+   {
+    "uid": "radio|I agree",
+    "id": "13f557d1-819b-4df8-9f13-1527ddfe23dc__systemfield_data_consent_ack-labeled-radio-0",
+    "label": "I agree",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "I agree",
+     "No, I do not agree"
+    ],
+    "options": 2
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 1928,
+  "loadMs": 12540,
+  "resolved": "https://jobs.ashbyhq.com/handshake/6741d7db-47e5-4ccf-835c-0abb2d03d774/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG071",
+  "site": "Greenhouse",
+  "employer": "Enova",
+  "url": "https://job-boards.greenhouse.io/enova/jobs/8366036",
+  "title": "Analytics Intern",
+  "listing_id": "8b3352ea-112b-4f71-918d-804ba9de42a9",
+  "board": "enova",
+  "employer_id": "E4fa2679663b5",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:27:40.420436+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location (City)",
+    "id": "candidate-location",
+    "label": "Location (City)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV*",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|School",
+    "id": "school--0",
+    "label": "School*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Degree",
+    "id": "degree--0",
+    "label": "Degree*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Discipline",
+    "id": "discipline--0",
+    "label": "Discipline*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Start date month",
+    "id": "start-month--0",
+    "label": "Start date month*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "number|Start date year",
+    "id": "start-year--0",
+    "label": "Start date year*",
+    "type": "number",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|End date month",
+    "id": "end-month--0",
+    "label": "End date month*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "number|End date year",
+    "id": "end-year--0",
+    "label": "End date year*",
+    "type": "number",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_70591241",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Website",
+    "id": "question_70591242",
+    "label": "Website",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|How did you hear about this job?",
+    "id": "question_70591243",
+    "label": "How did you hear about this job?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|If you chose Other to the above question, please list where you heard about the job.",
+    "id": "question_70591244",
+    "label": "If you chose Other to the above question, please list where you heard about the job.",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you legally authorized to work in the U.S. for Enova?",
+    "id": "question_70591245",
+    "label": "Are you legally authorized to work in the U.S. for Enova?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Will you now or in the future require Enova sponsorship for employment visa status such as an H1-B or other employment-based immigration case?",
+    "id": "question_70591246",
+    "label": "Will you now or in the future require Enova sponsorship for employment visa status such as an H1-B or other employment-based immigration case? *",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|This internship will be held in our Chicago office in a hybrid model. Will you be local to Chicago for the summer of 2027?",
+    "id": "question_70591247",
+    "label": "This internship will be held in our Chicago office in a hybrid model. Will you be local to Chicago for the summer of 2027?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|What is your expected graduation date (MM/YYYY)?",
+    "id": "question_70591248",
+    "label": "What is your expected graduation date (MM/YYYY)?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 3501,
+  "loadMs": 7115,
+  "resolved": "https://job-boards.greenhouse.io/enova/jobs/8366036",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA071",
+  "site": "Ashby",
+  "employer": "Revise Robotics",
+  "url": "https://jobs.ashbyhq.com/reviserobotics/7b0426d4-cf8c-4fdf-98a8-5a0360706633/application",
+  "title": "Engineer Intern",
+  "listing_id": "0ee5e237-498f-42f6-81bc-b03b8e22e49b",
+  "board": "reviserobotics",
+  "employer_id": "E69354a71d0e7",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:27:49.350056+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Name",
+    "id": "_systemfield_name",
+    "label": "Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "textarea|Tell us about something you have built that you are especially proud of.",
+    "id": "62ea2672-4b0f-4e8c-bece-8147e3ea8bec",
+    "label": "Tell us about something you have built that you are especially proud of.",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "textarea|Why do you want to work at Revise Robotics?",
+    "id": "c3b8cfc5-2e3e-4a58-aa16-0307a220dfbe",
+    "label": "Why do you want to work at Revise Robotics?",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 1731,
+  "loadMs": 11700,
+  "resolved": "https://jobs.ashbyhq.com/reviserobotics/7b0426d4-cf8c-4fdf-98a8-5a0360706633/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG072",
+  "site": "Greenhouse",
+  "employer": "Tenstorrent",
+  "url": "https://job-boards.greenhouse.io/tenstorrentuniversity/jobs/5258901007",
+  "title": "AI Software Intern",
+  "listing_id": "484795df-9f5d-4137-aada-8bc8059146a3",
+  "board": "tenstorrentuniversity",
+  "employer_id": "E77378113e3b5",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:27:50.381337+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location (City)",
+    "id": "candidate-location",
+    "label": "Location (City)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV*",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|School",
+    "id": "school--0",
+    "label": "School*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Discipline",
+    "id": "discipline--0",
+    "label": "Discipline*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Current level of education pursuing",
+    "id": "question_13075006007",
+    "label": "Current level of education pursuing*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_13075007007",
+    "label": "LinkedIn Profile*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Website or Github",
+    "id": "question_13075008007",
+    "label": "Website or Github",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|What is your current cumulative GPA or overall academic score?",
+    "id": "question_13075009007",
+    "label": "What is your current cumulative GPA or overall academic score?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Please upload a copy of your unofficial transcript.",
+    "id": "question_13075010007",
+    "label": "Please upload a copy of your unofficial transcript. *",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "transcript",
+    "manualAlternative": false
+   },
+   {
+    "uid": "text|When do you expect to graduate from your studies?",
+    "id": "question_13075011007",
+    "label": "When do you expect to graduate from your studies?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|What internship terms(s) are you able to work 40 hours/week in office for? Please check all that apply.",
+    "id": "question_13075012007[]",
+    "label": "What internship terms(s) are you able to work 40 hours/week in office for? Please check all that apply. *",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "checkbox|What length of internship are you available for?",
+    "id": "question_13075013007[]_35674608007",
+    "label": "What length of internship are you available for? *",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "fieldset",
+     "class",
+     "label"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [
+     "3 Months",
+     "6 Months",
+     "9 Months",
+     "12 Months",
+     "16 Months"
+    ],
+    "options": 5
+   },
+   {
+    "uid": "text|Depending on the needs of the role, we may have openings in multiple locations. Please choose which locations you are open to working in/relocating to. (Select all that apply)",
+    "id": "question_13075014007[]",
+    "label": "Depending on the needs of the role, we may have openings in multiple locations. Please choose which locations you are open to working in/relocating to. (Select all that apply)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you willing and able to work in the office 5 days a week?",
+    "id": "question_13075015007",
+    "label": "Are you willing and able to work in the office 5 days a week? *",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|What is your earliest available start date?",
+    "id": "question_13075016007",
+    "label": "What is your earliest available start date?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|How did you hear about the role?",
+    "id": "question_13075017007",
+    "label": "How did you hear about the role?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|If you selected \"Other,\" please specify how you heard about us",
+    "id": "question_13075018007",
+    "label": "If you selected \"Other,\" please specify how you heard about us",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|In compliance with federal and state laws, all persons hired will be required to verify identity and eligibility to work in the United States and to complete the required employment eligibil",
+    "id": "question_13075019007",
+    "label": "In compliance with federal and state laws, all persons hired will be required to verify identity and eligibility to work in the United States and to complete the required employment eligibility verification form upon hire. Are you authorized to work lawfully in the United States ",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Work authorization under university programs (such as CPT) is granted solely by academic institutions. If applicable to your situation, candidates are responsible for verifying with their un",
+    "id": "question_13075020007",
+    "label": "Work authorization under university programs (such as CPT) is granted solely by academic institutions. If applicable to your situation, candidates are responsible for verifying with their university’s Designated School Official (DSO) that this position and schedule align with the",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|I have read and understand the Export Control statement included in the job description above.",
+    "id": "question_13075021007",
+    "label": "I have read and understand the Export Control statement included in the job description above.*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "checkbox|Please list down your top 2 team preferences:",
+    "id": "question_13075106007[]_35674921007",
+    "label": "Please list down your top 2 team preferences:",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Kernels: Develops high performance kernels on Tenstorrent hardware",
+     "Models: Optimizes ML models (LLMs, vision models, video and image generation, and other architectures) for our",
+     "Inference Server: development and serving-side optimization",
+     "Runtime: Builds the software engine that manages memory, task scheduling, and code execution on hardware while",
+     "Scale Out: communication and coordination between devices in a distributed AI system.",
+     "Compiler & Infra: Create tools that optimize AI models into high-performance programs on Tenstorrent hardware,"
+    ],
+    "options": 6
+   },
+   {
+    "uid": "text|Gender",
+    "id": "gender",
+    "label": "Gender",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you Hispanic/Latino?",
+    "id": "hispanic_ethnicity",
+    "label": "Are you Hispanic/Latino?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Veteran Status",
+    "id": "veteran_status",
+    "label": "Veteran Status",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 3691,
+  "loadMs": 6284,
+  "resolved": "https://job-boards.greenhouse.io/tenstorrentuniversity/jobs/5258901007",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA072",
+  "site": "Ashby",
+  "employer": "Conveo.ai",
+  "url": "https://jobs.ashbyhq.com/conveo/00915c85-373b-4094-b17e-1dca197e644f/application",
+  "title": "Engineer Intern",
+  "listing_id": "35d530d5-9801-402c-a696-85400b19f2a1",
+  "board": "conveo",
+  "employer_id": "E99998b224664",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:27:58.948292+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Full Name",
+    "id": "_systemfield_name",
+    "label": "Full Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location",
+    "id": "",
+    "label": "Location",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "url|LinkedIn Profile URL",
+    "id": "b5d6198f-7f96-4ac0-9dc1-dc6c4e70c23c",
+    "label": "LinkedIn Profile URL",
+    "type": "url",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "toggle|Will you require sponsorship to live and work in Belgium (if applying for Antwerp) or UK (if applying for London)?",
+    "id": "",
+    "label": "Will you require sponsorship to live and work in Belgium (if applying for Antwerp) or UK (if applying for London)?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "toggle|Are you able to work from our Antwerp or London office 3 days a week? This is a requirement.",
+    "id": "",
+    "label": "Are you able to work from our Antwerp or London office 3 days a week? This is a requirement.",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "textarea|Is there anything else you'd like us to know about you?",
+    "id": "76c21465-873f-4869-aac2-ec6a372ad97a",
+    "label": "Is there anything else you'd like us to know about you?",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 741,
+  "loadMs": 7247,
+  "resolved": "https://jobs.ashbyhq.com/conveo/00915c85-373b-4094-b17e-1dca197e644f/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG073",
+  "site": "Greenhouse",
+  "employer": "Deliveroo",
+  "url": "https://job-boards.greenhouse.io/deliveroo/jobs/8398982",
+  "title": "Software Engineer Intern",
+  "listing_id": "939451e2-8c78-4360-b92b-ed64ad9dbd93",
+  "board": "deliveroo",
+  "employer_id": "Ebe28b03d9a23",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:28:03.163444+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location (City)",
+    "id": "candidate-location",
+    "label": "Location (City)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV*",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|Are you currently enrolled in higher education?",
+    "id": "question_70972956",
+    "label": "Are you currently enrolled in higher education? *",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|When are you expected to complete your studies?",
+    "id": "question_70972957",
+    "label": "When are you expected to complete your studies? *",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you available to work full-time for the duration of the 12-week internship?",
+    "id": "question_70972958",
+    "label": "Are you available to work full-time for the duration of the 12-week internship?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Do you have the right to work in the UK for the full duration of the internship?",
+    "id": "question_71126253",
+    "label": "Do you have the right to work in the UK for the full duration of the internship?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "checkbox|Which of our engineering organisations are you most interested in? Select up to 3 preferences. Please refer to organisation descriptions link below. We’ll use your selections to help inform ",
+    "id": "question_71084717[]_766262262",
+    "label": "Which of our engineering organisations are you most interested in? Select up to 3 preferences. Please refer to organisation descriptions link below. We’ll use your selections to help inform team matching later in the interview process. *",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "fieldset",
+     "class",
+     "label"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [
+     "Marketplace",
+     "New Verticals",
+     "Foundations",
+     "Dasher & Logistics",
+     "Ads & Promotions",
+     "Money",
+     "DashOS"
+    ],
+    "options": 7
+   },
+   {
+    "uid": "text|How would you describe your gender?",
+    "id": "60251",
+    "label": "How would you describe your gender?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Race",
+    "id": "74721",
+    "label": "Race*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 3266,
+  "loadMs": 4868,
+  "resolved": "https://job-boards.greenhouse.io/deliveroo/jobs/8398982",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA073",
+  "site": "Ashby",
+  "employer": "onepot",
+  "url": "https://jobs.ashbyhq.com/onepot/5116ee20-adfa-4177-b120-e3f48354e7e8/application",
+  "title": "Machine Learning Researcher Intern - Machine Learning",
+  "listing_id": "c2b1b1ff-27fa-48bb-909f-52cf19e69b16",
+  "board": "onepot",
+  "employer_id": "E9baf944fba8a",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:28:09.494107+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Name",
+    "id": "_systemfield_name",
+    "label": "Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "textarea|Tell us about a project you're proud of",
+    "id": "5c4ac3f3-d390-4fc3-bdbf-01116d62a190",
+    "label": "Tell us about a project you're proud of",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 3179,
+  "loadMs": 12469,
+  "resolved": "https://jobs.ashbyhq.com/onepot/5116ee20-adfa-4177-b120-e3f48354e7e8/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG074",
+  "site": "Greenhouse",
+  "employer": "Fussball Club Cincinnati LLC (“FC Cincinnati”)",
+  "url": "https://job-boards.greenhouse.io/fccincinnati/jobs/8107647003",
+  "title": "First Team Sports Science Intern",
+  "listing_id": "f335ac5c-ae3f-4e1c-a8b2-adfeda3f6d75",
+  "board": "fccincinnati",
+  "employer_id": "E272b3a1b2380",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:28:10.320854+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Preferred First Name",
+    "id": "preferred_name",
+    "label": "Preferred First Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV*",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|School",
+    "id": "school--0",
+    "label": "School",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_34121574003",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Do you live in the West End Neighborhood?",
+    "id": "question_34121576003",
+    "label": "Do you live in the West End Neighborhood?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Have you ever been employed by FC Cincinnati?",
+    "id": "question_34121577003",
+    "label": "Have you ever been employed by FC Cincinnati?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Which school are you currently attending?",
+    "id": "question_34121578003",
+    "label": "Which school are you currently attending?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "textarea|If you have graduated or expect to graduate, please share your degree completion year.",
+    "id": "question_34121579003",
+    "label": "If you have graduated or expect to graduate, please share your degree completion year.*",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 5849,
+  "loadMs": 8224,
+  "resolved": "https://job-boards.greenhouse.io/fccincinnati/jobs/8107647003",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA074",
+  "site": "Ashby",
+  "employer": "Espa AI",
+  "url": "https://jobs.ashbyhq.com/espa/6fa2d441-971f-44c4-9a4e-3304ea041cc8/application",
+  "title": "Software Engineer Intern",
+  "listing_id": "458415d1-7c6f-417e-9299-30a80dcdf88b",
+  "board": "espa",
+  "employer_id": "E006a89f6ea41",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:28:20.523482+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Name",
+    "id": "_systemfield_name",
+    "label": "Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone Number",
+    "id": "990c79df-c29c-48b6-b179-a6b59abfab34",
+    "label": "Phone Number",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location",
+    "id": "",
+    "label": "Location",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "d77dd803-a26a-42ac-a21a-549942bcb015",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": false
+   },
+   {
+    "uid": "radio|Fall 2026",
+    "id": "c42ab889-27ed-41fc-b703-b0982955eee3_429e934a-7088-4091-84fb-0f3c1f605147-labeled-radio-0",
+    "label": "Fall 2026",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Fall 2026",
+     "Winter 2027",
+     "Spring 2027",
+     "Summer 2027",
+     "Fall 2027"
+    ],
+    "options": 5
+   },
+   {
+    "uid": "text|Length or term/length of availability (10-14 weeks):",
+    "id": "d3eb5d5c-5cc7-467a-8fe0-932731f3cc53",
+    "label": "Length or term/length of availability (10-14 weeks):",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "url|LinkedIn Profile",
+    "id": "9adc57ff-613b-4bfa-a7d4-4f1a88336dc5",
+    "label": "LinkedIn Profile",
+    "type": "url",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "url|Website",
+    "id": "4d9ba096-0afa-4940-8ac9-aaed8f465916",
+    "label": "Website",
+    "type": "url",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "radio|Yes",
+    "id": "c42ab889-27ed-41fc-b703-b0982955eee3_649f3bb5-8b88-4747-9ceb-ab8dfeffa1c8-labeled-radio-0",
+    "label": "Yes",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "radio|Yes#2",
+    "id": "c42ab889-27ed-41fc-b703-b0982955eee3_ba4369f2-a04d-498e-b3a1-86fd64964603-labeled-radio-0",
+    "label": "Yes",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "text|How did you hear about this job?",
+    "id": "8b31627a-0625-48dc-9016-031e798878d0",
+    "label": "How did you hear about this job?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|What is your state/province of residence?",
+    "id": "43a9c3bd-d9b9-42d9-9c61-8156e2d8aae3",
+    "label": "What is your state/province of residence?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "radio|Yes#3",
+    "id": "c42ab889-27ed-41fc-b703-b0982955eee3_94624ede-4946-4a85-80cb-2d4e3270e48e-labeled-radio-0",
+    "label": "Yes",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 1261,
+  "loadMs": 10358,
+  "resolved": "https://jobs.ashbyhq.com/espa/6fa2d441-971f-44c4-9a4e-3304ea041cc8/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG075",
+  "site": "Greenhouse",
+  "employer": "Snorkel AI",
+  "url": "https://job-boards.greenhouse.io/snorkelai/jobs/6277005004",
+  "title": "Research Intern",
+  "listing_id": "ac07ca3a-2ab0-4872-8cfe-b1e6ab1b6849",
+  "board": "snorkelai",
+  "employer_id": "E043829fcde99",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:28:23.622446+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Preferred First Name",
+    "id": "preferred_name",
+    "label": "Preferred First Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location (City)",
+    "id": "candidate-location",
+    "label": "Location (City)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV*",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_20884299004",
+    "label": "LinkedIn Profile*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Website",
+    "id": "question_20884300004",
+    "label": "Website",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|GDPR Disclosure",
+    "id": "question_20884301004",
+    "label": "GDPR Disclosure*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Current Company",
+    "id": "question_20884302004",
+    "label": "Current Company*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Will you require sponsorship or other assistance or support to be authorized to, or otherwise, work from the US?",
+    "id": "question_20884303004",
+    "label": "Will you require sponsorship or other assistance or support to be authorized to, or otherwise, work from the US?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Your authorization to work in the country where you live:",
+    "id": "question_20884304004",
+    "label": "Your authorization to work in the country where you live:*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Legal First Name",
+    "id": "question_20884305004",
+    "label": "Legal First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Legal Last Name",
+    "id": "question_20884306004",
+    "label": "Legal Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Where do you currently reside? (City, State)",
+    "id": "question_20884307004",
+    "label": "Where do you currently reside? (City, State)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Gender",
+    "id": "gender",
+    "label": "Gender",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you Hispanic/Latino?",
+    "id": "hispanic_ethnicity",
+    "label": "Are you Hispanic/Latino?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Veteran Status",
+    "id": "veteran_status",
+    "label": "Veteran Status",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 4827,
+  "loadMs": 6815,
+  "resolved": "https://job-boards.greenhouse.io/snorkelai/jobs/6277005004",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA075",
+  "site": "Ashby",
+  "employer": "Range",
+  "url": "https://jobs.ashbyhq.com/range/5fe3697d-b5b3-4772-9de4-1551cb726718/application",
+  "title": "Software Engineer Intern",
+  "listing_id": "947e0edf-c842-4a59-b67c-747847abf090",
+  "board": "range",
+  "employer_id": "E4e0918be1d64",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:28:33.288868+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Name",
+    "id": "_systemfield_name",
+    "label": "Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "6cb23552-ffcc-4113-8d23-661afc48d349",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Upload a presentation to showcase why we should hire you. You can also share a loom video link of an AI prototype of any product/work you've done",
+    "id": "178efe88-8281-4a18-8839-cb0e7c7f976d",
+    "label": "Upload a presentation to showcase why we should hire you. You can also share a loom video link of an AI prototype of any product/work you've done",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "other",
+    "manualAlternative": false
+   },
+   {
+    "uid": "toggle|Are you currently based in the Washington, D.C. area?",
+    "id": "",
+    "label": "Are you currently based in the Washington, D.C. area?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "toggle|Can you commit to being in office Monday - Friday?",
+    "id": "",
+    "label": "Can you commit to being in office Monday - Friday?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "toggle|Are you authorized to work lawfully in the United States?",
+    "id": "",
+    "label": "Are you authorized to work lawfully in the United States?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "toggle|Will you now or in the future require sponsorship for employment authorization or any immigration-related support (for example, H-1B, F-1 OPT, F-1 STEM OPT, F-1 CPT, J-1, TN, E-3, or O-1)?",
+    "id": "",
+    "label": "Will you now or in the future require sponsorship for employment authorization or any immigration-related support (for example, H-1B, F-1 OPT, F-1 STEM OPT, F-1 CPT, J-1, TN, E-3, or O-1)?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 1369,
+  "loadMs": 6467,
+  "resolved": "https://jobs.ashbyhq.com/range/5fe3697d-b5b3-4772-9de4-1551cb726718/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG076",
+  "site": "Greenhouse",
+  "employer": "AccuWeather",
+  "url": "https://job-boards.greenhouse.io/accuweather/jobs/8509792",
+  "title": "Forecasting Intern",
+  "listing_id": "a1e9501a-dc7e-4cf2-a7d7-d83fffc44608",
+  "board": "accuweather",
+  "employer_id": "Ebfc5f5e07822",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:28:34.860803+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_71884646",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Website",
+    "id": "question_71884647",
+    "label": "Website",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|How did you hear about this job?",
+    "id": "question_71884648",
+    "label": "How did you hear about this job?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Salary Requirements",
+    "id": "question_71884649",
+    "label": "Salary Requirements*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Do you have the unrestricted right to work in the United States?",
+    "id": "question_71884650",
+    "label": "Do you have the unrestricted right to work in the United States?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Will you now or in the future require employment visa sponsorship to work at our company?",
+    "id": "question_71884651",
+    "label": "Will you now or in the future require employment visa sponsorship to work at our company?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Gender",
+    "id": "gender",
+    "label": "Gender",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you Hispanic/Latino?",
+    "id": "hispanic_ethnicity",
+    "label": "Are you Hispanic/Latino?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Veteran Status",
+    "id": "veteran_status",
+    "label": "Veteran Status",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 2289,
+  "loadMs": 4249,
+  "resolved": "https://job-boards.greenhouse.io/accuweather/jobs/8509792",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA076",
+  "site": "Ashby",
+  "employer": "Centerfield",
+  "url": "https://jobs.ashbyhq.com/centerfield/05e6e18c-e4d6-41a2-bd47-32fe984aa8fb/application",
+  "title": "Software Engineer Intern",
+  "listing_id": "308e63b6-4816-44e6-888d-d9ce68fabdef",
+  "board": "centerfield",
+  "employer_id": "E0af9d43624f8",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:28:41.038146+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "text|Full Name",
+    "id": "_systemfield_name",
+    "label": "Full Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Preferred Name",
+    "id": "c879b307-aec4-4ac4-8a5d-274c7427823d",
+    "label": "Preferred Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "d2aab1f5-d07f-4ab1-b53b-dc684f186f46",
+    "label": "Phone",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location",
+    "id": "",
+    "label": "Location",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "radio|Yes",
+    "id": "2098d156-2dd5-4dd9-bf82-992a1c1425f3_549c34b1-9a57-40b5-bc94-9b444a87a80a-labeled-radio-0",
+    "label": "Yes",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "text|LinkedIn URL",
+    "id": "38cb6a2a-86be-4416-82a2-324c1e6f7b96",
+    "label": "LinkedIn URL",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|GitHub URL",
+    "id": "320fd0e9-e3f9-4f4d-adca-9421c168f02a",
+    "label": "GitHub URL",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Portfolio URL",
+    "id": "5a9859a1-5d27-40eb-9072-74fc2ad37144",
+    "label": "Portfolio URL",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Other Website",
+    "id": "27feddf5-000a-4bd9-81ba-f1aa79da3297",
+    "label": "Other Website",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "radio|Yes#2",
+    "id": "2098d156-2dd5-4dd9-bf82-992a1c1425f3_3863a9ca-ba58-4b63-94db-e9137efc2e04-labeled-radio-0",
+    "label": "Yes",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "radio|Yes#3",
+    "id": "2098d156-2dd5-4dd9-bf82-992a1c1425f3_48cc71d9-a448-49cc-8429-799ce46d55dd-labeled-radio-0",
+    "label": "Yes",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "file|Cover Letter (Optional)",
+    "id": "7f1961dd-f458-43c0-aa52-74179dc5e4d0",
+    "label": "Cover Letter (Optional)",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": false
+   },
+   {
+    "uid": "toggle|The pay rate is $30/hour. Are you okay with this rate?",
+    "id": "",
+    "label": "The pay rate is $30/hour. Are you okay with this rate?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "radio|Male",
+    "id": "4c88bfc1-5c5b-4b0e-9986-cb70c6691b57__systemfield_eeoc_gender-labeled-radio-0",
+    "label": "Male",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Male",
+     "Female",
+     "Decline to self-identify"
+    ],
+    "options": 3
+   },
+   {
+    "uid": "radio|Hispanic or Latino",
+    "id": "4c88bfc1-5c5b-4b0e-9986-cb70c6691b57__systemfield_eeoc_race-labeled-radio-0",
+    "label": "Hispanic or Latino",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Hispanic or Latino",
+     "White (Not Hispanic or Latino)",
+     "Black or African American (Not Hispanic or Latino)",
+     "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+     "Asian (Not Hispanic or Latino)",
+     "American Indian or Alaska Native (Not Hispanic or Latino)",
+     "Two or More Races (Not Hispanic or Latino)",
+     "Decline to self-identify"
+    ],
+    "options": 8
+   },
+   {
+    "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+    "id": "4c88bfc1-5c5b-4b0e-9986-cb70c6691b57__systemfield_eeoc_veteran_status-labeled-radio-0",
+    "label": "I identify as one or more of the classifications of protected veteran listed above",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "I identify as one or more of the classifications of protected veteran listed above",
+     "I am not a protected veteran",
+     "I decline to self-identify for protected veteran status"
+    ],
+    "options": 3
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 1289,
+  "loadMs": 9840,
+  "resolved": "https://jobs.ashbyhq.com/centerfield/05e6e18c-e4d6-41a2-bd47-32fe984aa8fb/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG077",
+  "site": "Greenhouse",
+  "employer": "SharkNinja",
+  "url": "https://job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4731368006",
+  "title": "Product Development Co-op",
+  "listing_id": "8978963e-0975-4995-a34b-0312667ae072",
+  "board": "sharkninjaoperating",
+  "employer_id": "E3e43fe21ad72",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:28:42.048227+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Preferred First Name",
+    "id": "preferred_name",
+    "label": "Preferred First Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location (City)",
+    "id": "candidate-location",
+    "label": "Location (City)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV*",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_8835382006",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Website",
+    "id": "question_8835383006",
+    "label": "Website",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you legally authorized to work in the United States?",
+    "id": "question_8835384006",
+    "label": "Are you legally authorized to work in the United States?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status, current F-1 visa)?",
+    "id": "question_8835385006",
+    "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status, current F-1 visa)?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Will you require CPT (Curricular Practical Training) work authorization under an F-1 visa to work in this role?",
+    "id": "question_8835386006",
+    "label": "Will you require CPT (Curricular Practical Training) work authorization under an F-1 visa to work in this role?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Which college did you attend?",
+    "id": "question_8835387006",
+    "label": "Which college did you attend?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|If you selected other, please specify which one",
+    "id": "question_8835388006",
+    "label": "If you selected other, please specify which one*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|What degree level are you currently pursuing, or have you most recently completed?",
+    "id": "question_8835389006",
+    "label": "What degree level are you currently pursuing, or have you most recently completed?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|What is your expected graduation year (or year of most recent graduation)?",
+    "id": "question_8835390006",
+    "label": "What is your expected graduation year (or year of most recent graduation)?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Have you previously worked as an intern or co-op at SharkNinja?",
+    "id": "question_8835391006",
+    "label": "Have you previously worked as an intern or co-op at SharkNinja?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you able to work onsite at the location specified during the role's duration? Please note that, while this role is paid, a separate relocation stipend will not be provided.",
+    "id": "question_8835392006",
+    "label": "Are you able to work onsite at the location specified during the role's duration? Please note that, while this role is paid, a separate relocation stipend will not be provided.*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|How did you hear about us?",
+    "id": "question_8835393006",
+    "label": "How did you hear about us?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|You can choose to receive recruitment marketing communications from us, including updates on job opportunities, career advice, and recruitment events. Select yes if you wish to receive email",
+    "id": "question_8835394006",
+    "label": "You can choose to receive recruitment marketing communications from us, including updates on job opportunities, career advice, and recruitment events. Select yes if you wish to receive email communications from our recruitment team. You can update your preferences or withdraw con",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|How would you describe your gender identity? (mark all that apply)",
+    "id": "4006105006",
+    "label": "How would you describe your gender identity? (mark all that apply)",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|How would you describe your racial/ethnic background? (mark all that apply)",
+    "id": "4006106006",
+    "label": "How would you describe your racial/ethnic background? (mark all that apply)",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|How would you describe your sexual orientation? (mark all that apply)",
+    "id": "4006107006",
+    "label": "How would you describe your sexual orientation? (mark all that apply)",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Do you identify as transgender?",
+    "id": "4006108006",
+    "label": "Do you identify as transgender?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities, includ",
+    "id": "4006109006",
+    "label": "Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities, including mobility, communication (seeing, hearing, speaking), and learning?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you a veteran or active member of the United States Armed Forces?",
+    "id": "4006110006",
+    "label": "Are you a veteran or active member of the United States Armed Forces?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 3912,
+  "loadMs": 6099,
+  "resolved": "https://job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4731368006",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA077",
+  "site": "Ashby",
+  "employer": "First Resonance",
+  "url": "https://jobs.ashbyhq.com/first-resonance/56d901c8-ad63-4206-b5cb-b5691585b741/application",
+  "title": "Product Management Intern",
+  "listing_id": "f991c7b0-97df-4f9d-a32d-33542afe619f",
+  "board": "firstresonance",
+  "employer_id": "Ea583fec2c6de",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:28:50.032185+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Name",
+    "id": "_systemfield_name",
+    "label": "Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "radio|Yes, I will require sponsorship now or in the future",
+    "id": "3d9ce42e-ee55-4000-9ebe-d5bfe14d4d19_901b3122-65bd-4c58-b252-24dc79e8b108-labeled-radio-0",
+    "label": "Yes, I will require sponsorship now or in the future",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes, I will require sponsorship now or in the future",
+     "No, I will not require sponsorship"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "radio|U.S. citizen or national",
+    "id": "3d9ce42e-ee55-4000-9ebe-d5bfe14d4d19_163e80ac-b958-4c6b-8c2c-f3bc81750293-labeled-radio-0",
+    "label": "U.S. citizen or national",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "U.S. citizen or national",
+     "Lawful permanent resident (Green Card holder)",
+     "Admitted to the U.S. as a refugee (8 U.S.C. 1157)",
+     "Granted asylum in the U.S. (8 U.S.C. 1158)",
+     "None of the above"
+    ],
+    "options": 5
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 1986,
+  "loadMs": 13827,
+  "resolved": "https://jobs.ashbyhq.com/first-resonance/56d901c8-ad63-4206-b5cb-b5691585b741/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG078",
+  "site": "Greenhouse",
+  "employer": "Astera Labs",
+  "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4727655005",
+  "title": "Design Engineer Intern",
+  "listing_id": "92d87db9-dd71-4247-ba44-65a8df64f295",
+  "board": "asteraearlycareer2027",
+  "employer_id": "E6c2edbb7c11d",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:28:52.757748+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Preferred First Name",
+    "id": "preferred_name",
+    "label": "Preferred First Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location (City)",
+    "id": "candidate-location",
+    "label": "Location (City)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|School",
+    "id": "school--0",
+    "label": "School*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Degree",
+    "id": "degree--0",
+    "label": "Degree*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Discipline",
+    "id": "discipline--0",
+    "label": "Discipline*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "number|Start date year",
+    "id": "start-year--0",
+    "label": "Start date year",
+    "type": "number",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "number|End date year",
+    "id": "end-year--0",
+    "label": "End date year",
+    "type": "number",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Legal First Name",
+    "id": "question_9013044005",
+    "label": "Legal First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Legal Last Name",
+    "id": "question_9013045005",
+    "label": "Legal Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Would you require visa sponsorship at any time in the future?",
+    "id": "question_9013046005",
+    "label": "Would you require visa sponsorship at any time in the future?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 2525,
+  "loadMs": 8458,
+  "resolved": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4727655005",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA078",
+  "site": "Ashby",
+  "employer": "Skyband Systems",
+  "url": "https://jobs.ashbyhq.com/skyband%20systems/1e68c6d9-c810-418d-9171-f2a23f013d06/application",
+  "title": "Software Engineer Intern",
+  "listing_id": "34d06bf1-ef11-45be-a54b-2ab801dc747a",
+  "board": "skybandsystems",
+  "employer_id": "E386f057a9436",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:29:04.632217+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Name",
+    "id": "_systemfield_name",
+    "label": "Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "textarea|Please List 3 Accomplishments",
+    "id": "384c77de-8c0f-4536-b829-73c2a9b87174",
+    "label": "Please List 3 Accomplishments",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 1858,
+  "loadMs": 15071,
+  "resolved": "https://jobs.ashbyhq.com/skyband%20systems/1e68c6d9-c810-418d-9171-f2a23f013d06/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG079",
+  "site": "Greenhouse",
+  "employer": "HP IQ",
+  "url": "https://job-boards.greenhouse.io/hpiq/jobs/6114781004",
+  "title": "Software Engineer Intern - AML Platform",
+  "listing_id": "335f80f5-c466-4364-a041-7daa9748daa0",
+  "board": "hpiq",
+  "employer_id": "Ef1e7d048812f",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:29:05.898951+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Preferred First Name",
+    "id": "preferred_name",
+    "label": "Preferred First Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV*",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|School",
+    "id": "school--0",
+    "label": "School*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Degree",
+    "id": "degree--0",
+    "label": "Degree*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Discipline",
+    "id": "discipline--0",
+    "label": "Discipline*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|End date month",
+    "id": "end-month--0",
+    "label": "End date month*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "number|End date year",
+    "id": "end-year--0",
+    "label": "End date year*",
+    "type": "number",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_19198877004",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Website",
+    "id": "question_19198878004",
+    "label": "Website",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Will you be graduating before September 2027?",
+    "id": "question_19198879004",
+    "label": "Will you be graduating before September 2027?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|How did you hear about us?",
+    "id": "question_20396805004",
+    "label": "How did you hear about us?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you looking for a summer internship?",
+    "id": "question_19198880004",
+    "label": "Are you looking for a summer internship?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you authorized to work in the US?",
+    "id": "question_19198881004",
+    "label": "Are you authorized to work in the US?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa)?",
+    "id": "question_19198882004",
+    "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa)? *",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "textarea|What are you most excited to work on in your next internship?",
+    "id": "question_19198883004",
+    "label": "What are you most excited to work on in your next internship? *",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "textarea|Why HP IQ?",
+    "id": "question_19198884004",
+    "label": "Why HP IQ?*",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Gender",
+    "id": "gender",
+    "label": "Gender",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you Hispanic/Latino?",
+    "id": "hispanic_ethnicity",
+    "label": "Are you Hispanic/Latino?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Veteran Status",
+    "id": "veteran_status",
+    "label": "Veteran Status",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 2860,
+  "loadMs": 7208,
+  "resolved": "https://job-boards.greenhouse.io/hpiq/jobs/6114781004",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA079",
+  "site": "Ashby",
+  "employer": "Saronic",
+  "url": "https://jobs.ashbyhq.com/saronic/60afb634-5515-4347-824a-3816735541c2/application",
+  "title": "Software Engineer Intern",
+  "listing_id": "3c09c2bd-e95b-43e4-99d1-9e6b16a1a21d",
+  "board": "saronic",
+  "employer_id": "Efaedcc64776f",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:29:15.050010+00:00",
+  "status": "http_error",
+  "fields": [],
+  "browser": "151.0.7922.34",
+  "http": 404,
+  "domMs": 2251,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG080",
+  "site": "Greenhouse",
+  "employer": "CLEAR",
+  "url": "https://job-boards.greenhouse.io/clear/jobs/8501848",
+  "title": "Engineering Intern",
+  "listing_id": "25c61361-a832-45f9-85f8-46bfb5d38014",
+  "board": "clear",
+  "employer_id": "E4e18afd94397",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:29:20.347134+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Preferred First Name",
+    "id": "preferred_name",
+    "label": "Preferred First Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location (City)",
+    "id": "candidate-location",
+    "label": "Location (City)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV*",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|This role is based out of our Headquarters in NYC and has a 5 days in-office expectation for the full 10 week program. Are you comfortable with this expectation and available for summer 2027",
+    "id": "question_71801800",
+    "label": "This role is based out of our Headquarters in NYC and has a 5 days in-office expectation for the full 10 week program. Are you comfortable with this expectation and available for summer 2027?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you authorized to work in the United States?",
+    "id": "question_71801801",
+    "label": "Are you authorized to work in the United States?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Will you require CLEAR to sponsor you for a work permit now or in the future in the United States",
+    "id": "question_71801802",
+    "label": "Will you require CLEAR to sponsor you for a work permit now or in the future in the United States*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_71801803",
+    "label": "LinkedIn Profile*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Website",
+    "id": "question_71801804",
+    "label": "Website",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|How would you describe your gender identity? (mark all that apply)",
+    "id": "5716",
+    "label": "How would you describe your gender identity? (mark all that apply)",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|How would you describe your racial/ethnic background? (mark all that apply)",
+    "id": "5715",
+    "label": "How would you describe your racial/ethnic background? (mark all that apply)",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|How would you describe your sexual orientation? (mark all that apply)",
+    "id": "5714",
+    "label": "How would you describe your sexual orientation? (mark all that apply)",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Do you identify as transgender?",
+    "id": "5713",
+    "label": "Do you identify as transgender?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities, includ",
+    "id": "5712",
+    "label": "Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your major life activities, including mobility, communication (seeing, hearing, speaking), and learning?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you a veteran or active member of the United States Armed Forces?",
+    "id": "5711",
+    "label": "Are you a veteran or active member of the United States Armed Forces?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 3715,
+  "loadMs": 5662,
+  "resolved": "https://job-boards.greenhouse.io/clear/jobs/8501848",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA080",
+  "site": "Ashby",
+  "employer": "Teza Technologies",
+  "url": "https://jobs.ashbyhq.com/teza-technologies/97aa06da-19b6-4baf-b8e4-4cd3b7f229b8/application",
+  "title": "Quantitative Research Intern",
+  "listing_id": "12c9cbe7-cfc0-4977-abc5-d1db7163857b",
+  "board": "tezatechnologies",
+  "employer_id": "Ea303cfd2b1f7",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:29:23.963022+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Name / Surname",
+    "id": "_systemfield_name",
+    "label": "Name / Surname",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "file|Your Research (project) proposal",
+    "id": "e9dd7463-1344-4144-8a76-fa53a22f7c2d",
+    "label": "Your Research (project) proposal",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "other",
+    "manualAlternative": false
+   },
+   {
+    "uid": "radio|LinkedIn",
+    "id": "9e7f71ad-ccd1-489f-8095-c13e25a87b6d_da4e291d-0c61-4577-b377-7f04b969b70a-labeled-radio-0",
+    "label": "LinkedIn",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "LinkedIn",
+     "Other Social Networks",
+     "Heard from a friend",
+     "Teza's website",
+     "Other"
+    ],
+    "options": 5
+   },
+   {
+    "uid": "radio|Futures Team (London, Yerevan)",
+    "id": "9e7f71ad-ccd1-489f-8095-c13e25a87b6d_4989ae0a-525f-4e21-b656-1d2ec55d7113-labeled-radio-0",
+    "label": "Futures Team (London, Yerevan)",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Futures Team (London, Yerevan)",
+     "Crypto Team (Yerevan)",
+     "Equities Team (London, Austin)"
+    ],
+    "options": 3
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 1653,
+  "loadMs": 10039,
+  "resolved": "https://jobs.ashbyhq.com/teza-technologies/97aa06da-19b6-4baf-b8e4-4cd3b7f229b8/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG081",
+  "site": "Greenhouse",
+  "employer": "DEPT",
+  "url": "https://job-boards.greenhouse.io/dept/jobs/8414501",
+  "title": "AI Engineer Trainee - AI Engineer Traineeship",
+  "listing_id": "f22421d0-9ba8-49f6-9e0b-6e2c924538f0",
+  "board": "dept",
+  "employer_id": "E8386e8bc2b7b",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:29:31.432437+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Preferred First Name",
+    "id": "preferred_name",
+    "label": "Preferred First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV*",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_71084495",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Pronouns",
+    "id": "question_71084496",
+    "label": "Pronouns",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|In which of the mentioned locations are you currently located?",
+    "id": "question_71084497",
+    "label": "In which of the mentioned locations are you currently located?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Do you have the legal right to work without a visa sponsorship in the chosen location?",
+    "id": "question_71084498",
+    "label": "Do you have the legal right to work without a visa sponsorship in the chosen location?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|What are your salary expectations in annual gross amount?",
+    "id": "question_71084499",
+    "label": "What are your salary expectations in annual gross amount?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|DEPT® Privacy Statement",
+    "id": "question_71084500",
+    "label": "DEPT® Privacy Statement*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 2564,
+  "loadMs": 4300,
+  "resolved": "https://job-boards.greenhouse.io/dept/jobs/8414501",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA081",
+  "site": "Ashby",
+  "employer": "Pluralis Research",
+  "url": "https://jobs.ashbyhq.com/pluralis-research/c8f78978-a693-4863-bcc0-66af5c3fd0be/application",
+  "title": "Research Scientist Intern",
+  "listing_id": "c9d7a6a4-c813-465b-a38f-7316e0ba7b4d",
+  "board": "pluralisresearch",
+  "employer_id": "Ebb54cf97d1cb",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:29:36.239239+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Name",
+    "id": "_systemfield_name",
+    "label": "Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Linkedin / Twitter URL",
+    "id": "3b8f9cd8-d7a4-4409-8d44-81635c8f055b",
+    "label": "Linkedin / Twitter URL",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location",
+    "id": "",
+    "label": "Location",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "text|Google Scholar URL",
+    "id": "4dd9c681-272d-434a-becf-fd6b4f21aa1b",
+    "label": "Google Scholar URL",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "toggle|Do you require visa sponsorship and relocation support?",
+    "id": "",
+    "label": "Do you require visa sponsorship and relocation support?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "textarea|Please briefly summarise one exceptional thing you have done",
+    "id": "6bd76789-9984-4cd8-adb8-0c6f3f4e74e0",
+    "label": "Please briefly summarise one exceptional thing you have done",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "textarea|Why would you want to join Pluralis?",
+    "id": "d97c002a-6cf1-486e-a9e3-4e1c4bfdc280",
+    "label": "Why would you want to join Pluralis?",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 2062,
+  "loadMs": 7664,
+  "resolved": "https://jobs.ashbyhq.com/pluralis-research/c8f78978-a693-4863-bcc0-66af5c3fd0be/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG082",
+  "site": "Greenhouse",
+  "employer": "Xantium",
+  "url": "https://job-boards.greenhouse.io/xantium/jobs/4371217009",
+  "title": "Quantitative Researcher Intern",
+  "listing_id": "85ec31e6-4d3a-497b-b455-039741edf4df",
+  "board": "xantium",
+  "employer_id": "E74b544a5fb76",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:29:38.656036+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Preferred First Name",
+    "id": "preferred_name",
+    "label": "Preferred First Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV*",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|School",
+    "id": "school--0",
+    "label": "School*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Degree",
+    "id": "degree--0",
+    "label": "Degree*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|What are your preferred pronouns?",
+    "id": "question_7240714009",
+    "label": "What are your preferred pronouns?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|What is your anticipated graduation year?",
+    "id": "question_7256518009",
+    "label": "What is your anticipated graduation year?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|What is your most up-to-date GPA (USA) or degree classifications (UK)?",
+    "id": "question_7393661009",
+    "label": "What is your most up-to-date GPA (USA) or degree classifications (UK)?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "checkbox|What is your desired office?",
+    "id": "question_7240715009[]_20468192009",
+    "label": "What is your desired office? *",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "fieldset",
+     "class",
+     "label"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [
+     "Abu Dhabi",
+     "Hong Kong",
+     "London",
+     "New York City",
+     "Singapore",
+     "Other"
+    ],
+    "options": 6
+   },
+   {
+    "uid": "text|How did you hear about this opportunity?",
+    "id": "question_7256519009",
+    "label": "How did you hear about this opportunity?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_7240720009",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Github / Other Professional Sites",
+    "id": "question_7240721009",
+    "label": "Github / Other Professional Sites",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 1767,
+  "loadMs": 3923,
+  "resolved": "https://job-boards.greenhouse.io/xantium/jobs/4371217009",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SA082",
+  "site": "Ashby",
+  "employer": "Angi",
+  "url": "https://jobs.ashbyhq.com/angi/e8e186ed-5d32-4783-9c6a-7d5ad706a531/application",
+  "title": "AI Data Engineering Intern",
+  "listing_id": "7fa0511f-6996-44ee-b5ca-c334415f954d",
+  "board": "angi",
+  "employer_id": "E0fff40076b46",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:29:43.749789+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|Full Name",
+    "id": "_systemfield_name",
+    "label": "Full Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Preferred First Name",
+    "id": "098e6ea8-3f18-4a78-b89d-fe4ab568385e",
+    "label": "Preferred First Name",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "email|Email",
+    "id": "_systemfield_email",
+    "label": "Email",
+    "type": "email",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "3d2bd8a4-168c-4280-8a85-7907a675d3f3",
+    "label": "Phone",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "radio|Phone",
+    "id": "communicationConsent",
+    "label": "Phone",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes - I consent to receiving text messages",
+     "No - I do not consent to receiving text messages"
+    ],
+    "subLabel": "Yes - I consent to receiving text messages",
+    "options": 2
+   },
+   {
+    "uid": "file|Resume",
+    "id": "_systemfield_resume",
+    "label": "Resume",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": false
+   },
+   {
+    "uid": "file|Cover letter",
+    "id": "aee52923-9c4e-47aa-81b6-62b5955faa99",
+    "label": "Cover letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": false
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "cbe8e5dc-2f06-4258-93b1-be91c8539e1d",
+    "label": "LinkedIn Profile",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|How did you hear about this job?",
+    "id": "2323242c-5b66-4665-a854-065a4820524e",
+    "label": "How did you hear about this job?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|What is your target hourly rate for a new role?",
+    "id": "5ba08e20-de5a-4854-a74f-4e056cb03563",
+    "label": "What is your target hourly rate for a new role?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "toggle|Are you legally authorized to work in the United States?",
+    "id": "",
+    "label": "Are you legally authorized to work in the United States?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "toggle|Will you now, or in the future, require visa sponsorship in order to continue employment?",
+    "id": "",
+    "label": "Will you now, or in the future, require visa sponsorship in order to continue employment?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "text|In which state do you permanently reside?",
+    "id": "",
+    "label": "In which state do you permanently reside?",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "toggle|Have you previously been employed by Angi or any of its subsidiaries?",
+    "id": "",
+    "label": "Have you previously been employed by Angi or any of its subsidiaries?",
+    "type": "toggle",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "class"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "radio|Select to acknowledge review of this notice",
+    "id": "a97156fe-9a1d-40b1-bab8-c3101e0fff4e_227e3ec7-0d9c-49c7-9a0b-d7de90850ef5-labeled-radio-0",
+    "label": "Select to acknowledge review of this notice",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Select to acknowledge review of this notice"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "textarea|What is your working availability from January to April? Please list your time zone, maximum weekly hours, and all available days and time windows.",
+    "id": "e481c228-e0f2-48b1-adb3-9ecb99ebdf12",
+    "label": "What is your working availability from January to April? Please list your time zone, maximum weekly hours, and all available days and time windows.",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "class"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "radio|Man",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_8d7dcc65-3a0b-476a-b679-574b869780bb-labeled-radio-0",
+    "label": "Man",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Man",
+     "Woman",
+     "Non-Binary",
+     "Another Gender Identity",
+     "I prefer not to answer"
+    ],
+    "options": 5
+   },
+   {
+    "uid": "radio|Yes",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_0a90dc7e-908c-449f-9151-95612d844b10-labeled-radio-0",
+    "label": "Yes",
+    "type": "radio",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Yes",
+     "No",
+     "I prefer not to answer"
+    ],
+    "options": 3
+   },
+   {
+    "uid": "checkbox|Bisexual",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-0",
+    "label": "Bisexual",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Bisexual"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Lesbian",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-1",
+    "label": "Lesbian",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Lesbian"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Gay",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-2",
+    "label": "Gay",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Gay"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Queer",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-3",
+    "label": "Queer",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Queer"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Heterosexual / straight",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-4",
+    "label": "Heterosexual / straight",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Heterosexual / straight"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Other",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-5",
+    "label": "Other",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Other",
+     "Other"
+    ],
+    "options": 2
+   },
+   {
+    "uid": "checkbox|I prefer not to answer",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-6",
+    "label": "I prefer not to answer",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "I prefer not to answer",
+     "I prefer not to answer",
+     "I prefer not to answer"
+    ],
+    "options": 3
+   },
+   {
+    "uid": "checkbox|Asian or Asian American",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-0",
+    "label": "Asian or Asian American",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Asian or Asian American"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Black or African American",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-1",
+    "label": "Black or African American",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Black or African American"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Hispanic or Latine",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-2",
+    "label": "Hispanic or Latine",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Hispanic or Latine"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Indigenous or Native American",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-3",
+    "label": "Indigenous or Native American",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Indigenous or Native American"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Native Hawaiian or Other Pacific Islander",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-4",
+    "label": "Native Hawaiian or Other Pacific Islander",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Native Hawaiian or Other Pacific Islander"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|White",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-5",
+    "label": "White",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "White"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Person with disability",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-0",
+    "label": "Person with disability",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Person with disability"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Neurodiverse",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-1",
+    "label": "Neurodiverse",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Neurodiverse"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Veteran",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-2",
+    "label": "Veteran",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Veteran"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Parent",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-3",
+    "label": "Parent",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Parent"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|Refugee or immigrant",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-4",
+    "label": "Refugee or immigrant",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "Refugee or immigrant"
+    ],
+    "options": 1
+   },
+   {
+    "uid": "checkbox|None of the above",
+    "id": "e38aa15d-5381-4780-bdcc-c06e988aaff2_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-5",
+    "label": "None of the above",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "None of the above"
+    ],
+    "options": 1
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 1207,
+  "loadMs": 7603,
+  "resolved": "https://jobs.ashbyhq.com/angi/e8e186ed-5d32-4783-9c6a-7d5ad706a531/application",
+  "submitLabel": "Submit Application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ },
+ {
+  "page_id": "SG083",
+  "site": "Greenhouse",
+  "employer": "Biohub",
+  "url": "https://job-boards.greenhouse.io/biohub/jobs/8400682",
+  "title": "AI Research Scientist Intern",
+  "listing_id": "3e95bd83-3d96-4d6d-b233-f8ff7fe4738b",
+  "board": "biohub",
+  "employer_id": "Efd52f4c87258",
+  "reserve": false,
+  "cohort": "primary",
+  "wave": 1,
+  "attempt": 1,
+  "startedUTC": "2026-12-29T19:29:45.462611+00:00",
+  "status": "application",
+  "fields": [
+   {
+    "uid": "text|First Name",
+    "id": "first_name",
+    "label": "First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Last Name",
+    "id": "last_name",
+    "label": "Last Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Preferred First Name",
+    "id": "preferred_name",
+    "label": "Preferred First Name*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Email",
+    "id": "email",
+    "label": "Email*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Country",
+    "id": "country",
+    "label": "Country*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "tel|Phone",
+    "id": "phone",
+    "label": "Phone*",
+    "type": "tel",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Location (City)",
+    "id": "candidate-location",
+    "label": "Location (City)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "file|Resume/CV",
+    "id": "resume",
+    "label": "Resume/CV*",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "resume",
+    "manualAlternative": true
+   },
+   {
+    "uid": "file|Cover Letter",
+    "id": "cover_letter",
+    "label": "Cover Letter",
+    "type": "file",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [],
+    "fileKind": "coverLetter",
+    "manualAlternative": true
+   },
+   {
+    "uid": "text|School",
+    "id": "school--0",
+    "label": "School*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Degree",
+    "id": "degree--0",
+    "label": "Degree*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Discipline",
+    "id": "discipline--0",
+    "label": "Discipline*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Start date month",
+    "id": "start-month--0",
+    "label": "Start date month*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "number|Start date year",
+    "id": "start-year--0",
+    "label": "Start date year*",
+    "type": "number",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|End date month",
+    "id": "end-month--0",
+    "label": "End date month*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "number|End date year",
+    "id": "end-year--0",
+    "label": "End date year*",
+    "type": "number",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Do you expect to complete your PhD before or during the internship?",
+    "id": "question_70983430",
+    "label": "Do you expect to complete your PhD before or during the internship? *",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Graduation month/year (or expected)",
+    "id": "question_70983431",
+    "label": "Graduation month/year (or expected)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|LinkedIn Profile",
+    "id": "question_70947559",
+    "label": "LinkedIn Profile*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Google Scholar or personal/research website",
+    "id": "question_70983432",
+    "label": "Google Scholar or personal/research website *",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|This role is a hybrid role and will require you to be onsite approximately 3 days a week. Will you be able to commit to this?",
+    "id": "question_70947560",
+    "label": "This role is a hybrid role and will require you to be onsite approximately 3 days a week. Will you be able to commit to this?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you currently eligible to work in the United States of America?",
+    "id": "question_70947561",
+    "label": "Are you currently eligible to work in the United States of America?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Do you now or in the future require visa sponsorship to continue working in the United States?",
+    "id": "question_70947562",
+    "label": "Do you now or in the future require visa sponsorship to continue working in the United States?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "textarea|How do you think an internship will impact the next step/stage in your education and/or career?",
+    "id": "question_70983245",
+    "label": "How do you think an internship will impact the next step/stage in your education and/or career?*",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "textarea|What motivates your interest in this AI research internship at Biohub? How do you think an internship will impact the next step/stage in your education and/or career?",
+    "id": "question_70983251",
+    "label": "What motivates your interest in this AI research internship at Biohub? How do you think an internship will impact the next step/stage in your education and/or career?*",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "checkbox|Which research domain interests you the most? Select up to two.",
+    "id": "question_70983433[]_765697081",
+    "label": "Which research domain interests you the most? Select up to two. *",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "fieldset",
+     "class",
+     "label"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [
+     "General biological foundation models",
+     "Protein and molecular modeling",
+     "Imaging foundation models",
+     "Reasoning and agentic systems",
+     "Virtual Cell Modeling",
+     "No preference / open to any area"
+    ],
+    "options": 6
+   },
+   {
+    "uid": "text|What specific interests do you have in the domain(s) you selected? (One or two sentences)",
+    "id": "question_70983434",
+    "label": "What specific interests do you have in the domain(s) you selected? (One or two sentences)*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "textarea|Briefly describe a research project you led or made a significant contribution to. What was the core question, and what was your role?",
+    "id": "question_70983244",
+    "label": "Briefly describe a research project you led or made a significant contribution to. What was the core question, and what was your role?*",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "textarea|What methods, tools, or techniques from your PhD research are most relevant to a research scientist internship in this domain?",
+    "id": "question_70983250",
+    "label": "What methods, tools, or techniques from your PhD research are most relevant to a research scientist internship in this domain? *",
+    "type": "textarea",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you currently interviewing and/or have offers at other organizations that might affect your timeline?",
+    "id": "question_70983435",
+    "label": "Are you currently interviewing and/or have offers at other organizations that might affect your timeline? *",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|If yes, please share any deadlines or timing constraints we should be aware of.",
+    "id": "question_70983436",
+    "label": "If yes, please share any deadlines or timing constraints we should be aware of. *",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|Our Summer 2027 internship program is expected to run for at least 12 weeks, with a target cohort start date of June 14, 2027. What dates would you be available to start and end your interns",
+    "id": "question_70983437",
+    "label": "Our Summer 2027 internship program is expected to run for at least 12 weeks, with a target cohort start date of June 14, 2027. What dates would you be available to start and end your internship? Please share any scheduling constraints based on your academic calendar. *",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "text|How did you hear about this job?",
+    "id": "question_70947563",
+    "label": "How did you hear about this job?*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|If 'Other', please specify how you heard about this job:",
+    "id": "question_70947564",
+    "label": "If 'Other', please specify how you heard about this job:",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": []
+   },
+   {
+    "uid": "checkbox|Have we met you at one of our events? If so, which one(s)?",
+    "id": "question_70947565[]_765538916",
+    "label": "Have we met you at one of our events? If so, which one(s)? *",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "native",
+     "fieldset",
+     "class",
+     "label"
+    ],
+    "valid": false,
+    "combo": false,
+    "choices": [
+     "Tech Talks",
+     "Sponsored Meetups",
+     "Sponsored Conferences",
+     "University Events / Career Fairs",
+     "None"
+    ],
+    "options": 5
+   },
+   {
+    "uid": "text|Would you like to be invited to our recruiting events and receive information about our work? You’ll have the option to opt out at any time.",
+    "id": "question_70947566",
+    "label": "Would you like to be invited to our recruiting events and receive information about our work? You’ll have the option to opt out at any time.*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Reasonable Accommodation, Data Privacy, Background Check and Artificial Intelligence Usage Notice.",
+    "id": "question_70983194",
+    "label": "Reasonable Accommodation, Data Privacy, Background Check and Artificial Intelligence Usage Notice.*",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": true,
+    "requiredEvidence": [
+     "aria",
+     "label"
+    ],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Gender",
+    "id": "58557",
+    "label": "Gender",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Are you Hispanic/Latino",
+    "id": "58558",
+    "label": "Are you Hispanic/Latino",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|What is your Race/Ethnicity",
+    "id": "58559",
+    "label": "What is your Race/Ethnicity",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "text|Veteran Status",
+    "id": "58560",
+    "label": "Veteran Status",
+    "type": "text",
+    "value": "",
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": true,
+    "choices": []
+   },
+   {
+    "uid": "checkbox|By checking this box, I consent to Biohub collecting, storing, and processing my responses to the demographic data surveys above.",
+    "id": "gdpr_demographic_data_consent_given_1",
+    "label": "By checking this box, I consent to Biohub collecting, storing, and processing my responses to the demographic data surveys above.",
+    "type": "checkbox",
+    "value": [],
+    "selected": "",
+    "required": false,
+    "requiredEvidence": [],
+    "valid": true,
+    "combo": false,
+    "choices": [
+     "By checking this box, I consent to Biohub collecting, storing, and processing my responses to the demographic "
+    ],
+    "options": 1
+   }
+  ],
+  "browser": "151.0.7922.34",
+  "http": 200,
+  "domMs": 1916,
+  "loadMs": 3729,
+  "resolved": "https://job-boards.greenhouse.io/biohub/jobs/8400682",
+  "submitLabel": "Submit application",
+  "submitVisible": true,
+  "submitAttempts": 0
+ }
+]
