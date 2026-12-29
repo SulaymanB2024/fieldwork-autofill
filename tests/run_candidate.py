@@ -16,12 +16,13 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from bench.reviewer import replay
 EXT=ROOT/'extension'
-BROWSER_SUITES=['power','documents','suggestions','records','student_forms','guided','locations','calendar_cases','chronology']
+BROWSER_SUITES=['power','documents','suggestions','records','student_forms','guided','locations','calendar_cases',
+                'chronology','academic_context','drafts','choices_ui']
 SAFETY=['tests/safety/profile.py','tests/safety/windows.py']
 REVIEW=['bench/reviewer/replay.py',*(str(p.relative_to(ROOT)) for p in sorted(replay.FIXTURES.glob('*.py')))]
 ACADEMIC=['bench/academic/browser.py','bench/academic/check.cjs']
 INPUTS=['tests/run_candidate.py',*('tests/'+s+'.py' for s in BROWSER_SUITES),*ACADEMIC,*SAFETY,*REVIEW,
-        'bench/scale/Morgan_Testwell_Resume.pdf']
+        'bench/navigation/browser.py','bench/navigation/protocol.py','bench/scale/Morgan_Testwell_Resume.pdf']
 digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 read=lambda p:json.loads(p.read_text())
 now=lambda:datetime.now(timezone.utc).isoformat()

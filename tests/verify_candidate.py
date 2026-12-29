@@ -10,8 +10,11 @@ from pathlib import Path
 from run_candidate import ROOT, EXT, BROWSER_SUITES, inputs, sources, read, digest, replay
 import calendar_cases
 import chronology
+import academic_context
+import drafts
+import choices_ui
 
-VERSION='0.3.2'
+VERSION='0.3.3'
 EVIDENCE=ROOT/'results/release_qa'/VERSION
 ZIP=ROOT/'versions'/(VERSION+'.zip')
 
@@ -36,6 +39,8 @@ def previous():
                  '2fd72ecef4141f023f29bbae7d077d9683e2da13155fedee834b11d30e3dd14f',8),
         '0.3.1':('77010dc82e1e849b7ae1cdde1cfcb92a8b87c666a4d57f9160b05ba703c1d8b7',
                  '2e408de9cb8f5cf180cfac67612b481649dac22bfb9156542417d87bb8df2828',14),
+        '0.3.2':('c8796a9a2f5f3bb2961b0888fd3fdf6b02ffd0f2c5ee970cf37df49f1e1bbdf8',
+                 'a58e2d00d13885b23dc6b7e31118215fa818fc1f311234d63b99b3ca43eb0d9c',14),
     }
     for version,(archive,proof,n) in archives.items():
         old=ROOT/'versions'/(version+'.zip')
@@ -84,6 +89,11 @@ def verify(folder=EVIDENCE,*,archived=True):
         assert re.match(r'^\d+\.',data['chromium' if only_js else 'browser'])
     assert set(lock['reports'])=={name+'.json' for name in reports}
     assert {x.name for x in folder.iterdir()}=={'lock.json',*lock['reports']}
+    for suite,module,count in [('academic_context',academic_context,51),('drafts',drafts,23),('choices_ui',choices_ui,17)]:
+        cases=reports[suite]['checks']
+        assert len(cases)==count and set(cases)==set(module.CASES),suite
+        for name,row in cases.items():
+            assert row['passed'] is True and module.correct(name,row),(suite,name)
     checks=reports['profile']['checks']
     windows=reports['windows']['checks']
     dates=reports['calendar_cases']['checks']

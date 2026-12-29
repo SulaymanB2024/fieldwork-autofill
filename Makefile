@@ -7,6 +7,12 @@ unit:
 	node tests/safety/scope.cjs
 	node tests/safety/ownership.cjs
 	node tests/decisions.cjs
+	node bench/drafts/contract.cjs
+	node bench/choices_ui/engine.cjs
+	node bench/navigation/guide_contract.cjs extension --batched
+	node bench/navigation/refresh.cjs extension
+	STRICT=1 node bench/academic_context/runner.cjs
+	STRICT=1 PROBES=pairs node bench/academic_context/runner.cjs
 	node tests/documents.cjs
 	node tests/academic.cjs
 	node tests/student.cjs
@@ -27,6 +33,8 @@ unit:
 	python -B bench/scale/test_study.py
 	python -B bench/scale/test_student_time.py
 	python -B -m unittest bench.coverage.test_coverage bench.time_saved.test_model bench.panel_time.test_analysis
+	python -B -m unittest bench.confirm.test_protocol bench.confirm.test_identity_check bench.confirm.test_draw bench.confirm.test_extra
+	python -B bench/confirm/test_workday.py
 	python -B mail/test_mail.py
 evidence:
 	node bench/intelligence/run.cjs --verify

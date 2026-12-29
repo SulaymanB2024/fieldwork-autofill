@@ -11,6 +11,7 @@ profile.json
 .runtime/
 
 !bench/fresh/profile.json
-# These two reports contain source digests and Boolean results only.
+# These reports contain source digests and Boolean results only.
 !results/release_qa/0.3.1/profile.json
 !results/release_qa/0.3.2/profile.json
+!results/release_qa/0.3.3/profile.json
