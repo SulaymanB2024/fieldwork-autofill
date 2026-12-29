@@ -8,6 +8,12 @@ from urllib.parse import urlsplit
 from bench.panel_time.panel_trials import (OPTIONS,GUARD,PERSON,PROBE,LIVE,SUBMIT,
     PANEL_READY,PREVIEW_CLOCK,UI_TIMING,lookup,load,trusted,plain,ms)
 
+# An enabled Scan can appear for a moment before startup inspection.
+# Use the same completed-scan condition in both builds. A genuine terminal
+# Scan without Fill is retained as no_fill_action.
+PANEL_DONE = """()=>typeof lastAction!=='undefined'&&lastAction==='scan'&&
+    !busy&&(""" + PANEL_READY + """)()"""
+
 FINISH="""()=>({
   rendered:!!document.querySelector('#summary .summary')&&/filled/i.test(document.querySelector('#summary h1')?.textContent||''),
   settled:!busy&&lastAction==='fill'&&Array.isArray(data?.fields),
@@ -89,7 +95,7 @@ async def one(pw,tmp,ext,t,meta,r):
         start=time.perf_counter()
         await ui.goto(target,wait_until='domcontentloaded',timeout=16000)
         try:
-            await ui.wait_for_function(PANEL_READY,polling=25,timeout=24000)
+            await ui.wait_for_function(PANEL_DONE,polling=25,timeout=24000)
         except Exception:
             r['startup']=await ui.evaluate("()=>({actions:document.querySelector('#actions')?.innerText,loaded:document.readyState,heading:document.querySelector('h1')?.innerText})")
             raise
