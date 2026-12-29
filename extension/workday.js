@@ -50,23 +50,30 @@ async function pickState(f,token,connected){
   if(f.key!=='state'||!f.value||stateValue(e)||!safe())return false;
   const visible=o=>o.isConnected&&o.getClientRects().length&&getComputedStyle(o).visibility==='visible'&&!o.closest('[hidden],[inert],[aria-hidden="true"]');
   const root=e.getRootNode();
-  const boxes=()=>Array.from(root.querySelectorAll('[role=listbox]')).filter(visible);
-  const original=boxes();
-  if(e.getAttribute('aria-expanded')==='true'||original.length)return false;
+  // Workday exposes selected chips (e.g. the phone country code) as a
+  // persistent listbox. Only a newly opened, explicitly owned menu may supply State.
+  const boxes=()=>Array.from(root.querySelectorAll('[role=listbox]')).filter(b=>visible(b)&&aid(b)!=='selectedItemList');
+  if(e.getAttribute('aria-expanded')==='true'||boxes().length)return false;
+  const popup=()=>{
+    if(e.getAttribute('aria-expanded')!=='true')return null;
+    const ids=[e.getAttribute('aria-controls'),e.getAttribute('aria-owns')].join(' ').split(/\s+/).filter(Boolean);
+    const lists=boxes(), box=lists[0];
+    return lists.length===1&&box.id&&ids.includes(box.id)&&root.getElementById(box.id)===box?box:null;
+  };
   e.click();
   const start=performance.now();
   while(performance.now()-start<1400 && safe()){
     await new Promise(done=>setTimeout(done,55));
     if(!safe()||stateValue(e))return false;
-    const owned=(e.getAttribute('aria-controls')||e.getAttribute('aria-owns')||'').split(/\s+/);
-    const lists=boxes().filter(b=>!owned[0]||owned.includes(b.id));
-    if(lists.length!==1||e.getAttribute('aria-expanded')!=='true')continue;
-    const match=()=>Array.from(lists[0].querySelectorAll('[role=option]')).filter(o=>visible(o)&&
+    const list=popup();
+    if(!list)continue;
+    const match=()=>Array.from(list.querySelectorAll('[role=option]')).filter(o=>visible(o)&&
+      o.closest('[role=listbox]')===list&&aid(o)!=='selectedItem'&&
       !o.closest('a,button:not([type="button"]),[aria-disabled="true"],[role=link],[disabled]')&&matches(clean(o.innerText),f.value,'state'));
     const choices=match();
     if(choices.length===1){
       await new Promise(done=>setTimeout(done,55));
-      if(!safe()||stateValue(e)||match().length!==1||match()[0]!==choices[0])break;
+      if(!safe()||stateValue(e)||popup()!==list||match().length!==1||match()[0]!==choices[0])break;
       choices[0].click();
       return true;
     }

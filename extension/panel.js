@@ -168,6 +168,7 @@ async function operate(mode,f=null,card=null){
   if(f){opts.documentId=f.documentId;opts.id=f.id}
   if(mode==='focus')return send(opts,false);
   if(mode==='apply'){
+    opts.link=card.querySelector('[data-link]')?.value;
     opts.value=card.querySelector('[data-value]').value.trim();
     if(!opts.value)return notify('Choose or enter an answer first.');
   }

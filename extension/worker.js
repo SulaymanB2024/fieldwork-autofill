@@ -13,7 +13,7 @@ async function fieldworkRun(tabId, profile = {}, opts = {}) {
     if (opts.targetURL && tab.url !== opts.targetURL) throw Error('The page changed. Scan again.');
     const start = Date.now();
     let frames;
-    const inject = allFrames => chrome.scripting.executeScript({target:{tabId,allFrames},files:['policy.js','learning.js','workday.js','geo.js','engine.js']});
+    const inject = allFrames => chrome.scripting.executeScript({target:{tabId,allFrames},files:['policy.js','learning.js','workday.js','geo.js','education.js','engine.js']});
     try {frames = await inject(true)} catch {frames = await inject(false)}
     if (!frames?.length) throw Error('Page unavailable. Open the application in its own tab and try again.');
     const results = await Promise.all(frames.map(async frame=>{

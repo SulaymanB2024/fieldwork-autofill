@@ -82,6 +82,7 @@ function describe(e,peers){
   if(!label&&legend)label=legend;
   let sec=section(e);
   ({label,section:sec,group}=FWWorkday.describe(e,{label,section:sec,group}));
+  if(ghRow(e))sec='Education';
   let q=classify({label,hint,group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)});
   if(e.form?.querySelector('input[type=password]')||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
   const semantic=norm(label||e.name||e.id||'');
@@ -145,6 +146,10 @@ function scope(){
     return location.origin+'/'+parts.slice(0,/myworkdayjobs/.test(location.hostname)?2:1).join('/');
   return location.origin+location.pathname;
 }
+function ghRow(e){
+  if(!/(^|\.)greenhouse\.io$/.test(location.hostname))return null;
+  return e.id.match(/^(?:school|degree|discipline|(?:end|start)-(?:year|month))--(\d+)$/);
+}
 function rowType(f){
   const t=norm(f.section+' '+f.e.name+' '+f.e.id);
   if((f.key==='endDate'&&/graduat/.test(f.semantic))||/\b(education|school|academic|university)\b/.test(t)||['school','degree','major','gpa'].includes(f.key))return 'education';
@@ -157,13 +162,20 @@ function assignRows(fields,p){
     if(f.policy!=='fact')continue;
     const type=rowType(f);if(!type)continue;
     let box=FWWorkday.row(f.e)||f.e.closest('fieldset,[data-row],[data-index],[role=group],.row,[class*="entry"],[class*="record"],[data-automation-id*="workExperience"],[data-automation-id*="education-"]');
-    const numbered=norm(f.e.name+' '+f.e.id).match(/(?:education|experience|jobs|work|employment|school) (\d+)\b/);
-    const key=numbered?'n'+numbered[1]:box?id(box):f.section||'single';
+    const numbered=ghRow(f.e)||norm(f.e.name+' '+f.e.id).match(/(?:education|experience|jobs|work|employment|school) (\d+)\b/);
+    // One school can also have a separate summary GPA or graduation prompt.
+    const singular=type==='education'&&p.education?.length===1&&
+      ['endDate','gpa','major','school','degree','degreeLevel'].includes(f.key)&&
+      !numbered&&!box&&!/second|other|previous|prior|earlier|high school/.test(f.semantic);
+    const key=singular?'summary':numbered?'n'+numbered[1]:box?id(box):f.section||'single';
     const map=buckets[type];if(!map.has(key))map.set(key,[]);
     map.get(key).push(f);
   }
   for(const [type,map] of Object.entries(buckets)){
     const records=Array.isArray(p[type])?p[type]:[];
+    if(map.has('summary')&&map.size===2&&map.has('n0')){
+      map.get('n0').push(...map.get('summary'));map.delete('summary');
+    }
     const rows=Array.from(map.values());
     if(!records.length)continue;
     const used=new Set();
@@ -194,7 +206,7 @@ function fact(f,p){
   let v=r[k];
   if(k==='degreeLevel'&&!v)v=p.degreeLevel;
   if(k==='enrollmentAndField')v=p.student===true&&p.education?.[0]?.school&&p.education[0].major?['Yes',p.education[0].school,p.education[0].major].join(', '):'';
-  if(k==='degree'&&f.kind==='combo'&&p.degreeLevel)v=p.degreeLevel;
+  if(k==='degree'&&f.kind==='combo'&&p.degreeLevel&&(!f.record||f.row===0))v=p.degreeLevel;
   if(k==='student')v=p.student===true||p.student==='Yes'?'Yes':p.student===false||p.student==='No'?'No':'';
   if(k==='endDate'&&/graduat/.test(label)&&!v)v=p.expectedGraduation;
   if(k==='fullName')v=p.fullName||[p.firstName,p.lastName].filter(Boolean).join(' ');
@@ -291,7 +303,7 @@ function locationMatch(opts,f){
   });
   return candidates.length===1?candidates[0]:null;
 }
-function optionFor(opts,f){return locationMatch(opts,f)||choose(opts,f.value,f.key)}
+function optionFor(opts,f){return locationMatch(opts,f)||choose(opts,f.value,f.matchKey||f.key)}
 async function combo(f,token){
   const e=f.e;
   if(e.matches('button:not([type="button"]),a')||e.closest('[role=link]'))return false;
@@ -346,6 +358,10 @@ function allowed(f){
   if(f.kind==='checkbox')return f.key==='current'&&f.value==='true';
   if(f.kind==='select'||f.kind==='radio'||f.kind==='radiogroup'||f.kind==='toggle')return !!f.match&&!f.e.multiple;
   if(!['text','email','tel','url','number','date','month','textarea','combo'].includes(f.kind))return false;
+  // The semantic key stays unchanged so the preview signature is still verifiable.
+  if((f.learned||f.explicitLink)&&f.learnable?.includes(f.link)){
+    return ['text','url','email','tel'].includes(f.kind)&&(f.e.maxLength<0||f.e.maxLength>=f.value.length);
+  }
   if(f.kind==='email'&&f.key!=='email'&&f.key!=='schoolEmail'||f.kind==='tel'&&f.key!=='phone'&&f.key!=='phoneCode')return false;
   if(f.kind==='url'&&!['website','linkedin','github','portfolio'].includes(f.key))return false;
   if(f.kind==='number'&&!/^[-+]?(?:\d*\.)?\d+$/.test(f.value))return false;
@@ -354,6 +370,7 @@ function allowed(f){
 }
 function testValue(f){
   if(FWWorkday.handles(f))return FWWorkday.verified(f);
+  if(FWEdu.handles(f))return FWEdu.verified(f);
   if(FWGeo.handles(f))return FWGeo.verified(f);
   const after=read(f);
   if(f.kind==='combo'){
@@ -386,6 +403,7 @@ async function write(f,token){
   const {kind,e,match,value}=f;
   if(!connected(f)||token.cancelled||read(f)!==f.before||location.href!==token.url||signature(f)!==f.signature)return false;
   if(FWWorkday.handles(f))return await FWWorkday.write(f,token,()=>connected(f));
+  if(FWEdu.handles(f))return await FWEdu.pick(f,token,()=>connected(f));
   if(FWGeo.handles(f))return await FWGeo.pick(f,token,()=>connected(f));
   if(kind==='combo')return await combo(f,token);
   if(kind==='radio'||kind==='radiogroup'||kind==='toggle'||kind==='checkbox'){
@@ -484,6 +502,9 @@ async function run(p,o={}){
         if(!['suggest','unknown'].includes(f.policy))throw Error('Please answer this item on the page.');
         f.value=clean(o.value);if(!f.value||f.value.length>500)throw Error('Check your answer.');
         f.match=choose(f.options,f.value,f.key);
+        if(o.link&&f.learnable?.includes(o.link)&&p[o.link]===f.value){
+          f.link=o.link;f.explicitLink=true;
+        }
         if(!allowed({...f,policy:'fact'})||f.kind==='combo')throw Error('No unique match. Please use the page.');
         f.source='confirmed';
       }
@@ -505,7 +526,12 @@ async function run(p,o={}){
         if(stop())break;
         if(!connected(f)||read(f)!=='')continue;
         const fresh=describe(f.e,f.peers);
-        if(fresh.key!==f.key||fresh.semantic!==f.semantic||fresh.policy!==f.policy||fresh.section!==f.section)continue;
+        if(fresh.key!==f.key||fresh.semantic!==f.semantic||fresh.section!==f.section)continue;
+        if(f.learned){
+          if(fresh.policy!=='unknown'||fresh.group!==f.group||fresh.kind!==f.kind||fresh.label!==f.label)continue;
+          const current=FWLearn.plan({...fresh,memoryId:f.memoryId},p,o.memory||[]);
+          if(!current.verified||current.link!==f.link||current.suggestion!==f.value)continue;
+        }else if(fresh.policy!==f.policy)continue;
         if(f.e===document.activeElement&&changed.has(f.e))continue;
         if(f.kind==='select'&&signature(f)!==f.signature)continue;
         attempted.add(f.id);
@@ -522,7 +548,10 @@ async function run(p,o={}){
           else if(changes%4===0)await pause(0);
         }catch(e){out.set(f.id,info(f,'review','Control unavailable'))}
       }
-      await pause(changes?78:22);
+      if(changes){
+        const interactive=queue.some(x=>['combo','select','radio','radiogroup','toggle','checkbox'].includes(x.kind));
+        await pause(interactive?72:16);
+      }
       fields=snapshot(p,o.memory);
       if(!changes)break;
     }
@@ -532,7 +561,7 @@ async function run(p,o={}){
       let touched=false;
       const observer=new MutationObserver(()=>{touched=true});
       observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-invalid','disabled','required','aria-hidden','value']});
-      await pause(125);observer.disconnect();
+      await pause(108);observer.disconnect();
       if(touched)fields=snapshot(p,o.memory);
       timing.readbackMs=Math.round(performance.now()-check);
     }
