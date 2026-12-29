@@ -5,6 +5,31 @@ if(globalThis.FWLearn)return;
 const keys=['firstName','lastName','preferredName','middleName','email','schoolEmail','phone','website','portfolio','linkedin','github','jobTitle','company','city','state','country','postalCode'];
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
 const days=30*86400000;
+// Shared application hosts can put an employer in a parameter instead of
+// the path. Never include free text, posting tokens or tracking parameters.
+// Missing or ambiguous tenants on a shared endpoint disable local reuse.
+function site(url){
+  let u;
+  try{u=new URL(url)}catch{return ''}
+  if(!['http:','https:'].includes(u.protocol))return '';
+  const parts=u.pathname.split('/').filter(Boolean);
+  const green=/(^|\.)greenhouse\.io$/.test(u.hostname),adp=/(^|\.)adp\.com$/.test(u.hostname);
+  const sharedGreen=green&&(!parts.length||/^(?:embed|jobs?|application)$/i.test(parts[0]));
+  const tenant=new Map();
+  for(const [name,value] of u.searchParams){
+    const k=name.toLowerCase();
+    if(!/^(?:for|cid|ccid|client|clientid|partnerid|siteid|company|companyid|companycode|org|orgid|tenant|tenantid)$/.test(k))continue;
+    if(tenant.has(k)||!/^[a-z0-9.~-][a-z0-9._~-]{0,119}$/i.test(value))return '';
+    tenant.set(k,value);
+  }
+  if(sharedGreen&&!tenant.has('for'))return '';
+  if(adp&&!['cid','ccid','client','clientid'].some(k=>tenant.has(k)))return '';
+  const named=green||/(^|\.)(ashbyhq\.com|lever\.co|myworkdayjobs\.com)$/.test(u.hostname);
+  let path=u.pathname;
+  if(named&&parts[0]&&!/^(?:jobs?|embed|application)$/i.test(parts[0]))
+    path='/'+parts.slice(0,/myworkdayjobs/.test(u.hostname)?2:1).join('/');
+  return u.origin+path+(tenant.size?'?'+new URLSearchParams([...tenant].sort()):'');
+}
 function identity(item,f){
   return item&&item.id===f.memoryId&&item.scope===f.scope&&item.label===f.label&&item.section===(f.section||'');
 }
@@ -97,5 +122,5 @@ function prune(memory,now=Date.now()){
     return next;
   });
 }
-globalThis.FWLearn={plan,vote,revoke,eligible,norm,prune,contextOK};
+globalThis.FWLearn={plan,vote,revoke,eligible,norm,prune,contextOK,site};
 })();

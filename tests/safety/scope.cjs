@@ -1,0 +1,25 @@
+'use strict';
+const assert = require('node:assert/strict');
+require('../../extension/learning.js');
+const {site}=FWLearn;
+const gh='https://boards.greenhouse.io/embed/job_app';
+const adp='https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html';
+const same=(x,y)=>{assert.ok(site(x));assert.equal(site(x),site(y))};
+const separate=(x,y)=>{assert.ok(site(x)&&site(y));assert.notEqual(site(x),site(y))};
+separate(gh+'?for=Acme',gh+'?for=Different');
+separate(adp+'?cid=Alpha',adp+'?cid=Beta');
+separate(adp+'?cid=a&ccId=001',adp+'?cid=a&ccId=002');
+separate('https://jobs.lever.co/red/e','https://jobs.lever.co/blue/e');
+separate('https://jobs.ashbyhq.com/red/e','https://jobs.ashbyhq.com/blue/e');
+separate('https://red.wd5.myworkdayjobs.com/en-US/apply','https://blue.wd5.myworkdayjobs.com/en-US/apply');
+separate('https://jobs.example.org/apply?company=one','https://jobs.example.org/apply?company=two');
+separate('https://jobs.example.org/apply/a','https://jobs.example.org/apply/b');
+same(gh+'?for=One&token=999',gh+'?token=111&for=One');
+same(adp+'?cid=Alpha&ccId=1',adp+'?ccid=1&cid=Alpha&jobId=2');
+same('https://job-boards.greenhouse.io/acme/jobs/123','https://job-boards.greenhouse.io/acme/jobs/999');
+same('https://jobs.ashbyhq.com/red/123/application','https://jobs.ashbyhq.com/red/999/application');
+same('http://localhost/apply?visit=1','http://localhost/apply?visit=2');
+for(const bad of [gh,gh+'?for=',gh+'?token=9999',gh+'?for=A&FOR=B',gh+'?for=A%2FB',
+  adp,adp+'?jobID=a',adp+'?cid=&ccId=x',adp+'?cid=a&cid=a','file:///tmp/doc',''])assert.equal(site(bad),'');
+assert.equal(site(gh+'?for=acme&token=private&email=ignore#secret'),gh+'?for=acme');
+console.log('PASS shared ATS employer isolation and positive reuse controls');

@@ -143,7 +143,7 @@ function fieldCard(f,i,proposal=null){
     const answer=f.options?.length?`<select data-value><option value="">Choose…</option>${f.options.map(x=>`<option ${x===f.value?'selected':''} value="${esc(x)}">${esc(x)}</option>`).join('')}</select>`:`<input maxlength="500" data-value value="${esc(f.value)}">`;
     const link=f.learnable?.length?`<label>Link to profile<select data-link><option value="">Manual answer</option>${f.learnable.map(k=>`<option value="${esc(k)}" ${f.link===k?'selected':''}>${esc(labels[k])}</option>`).join('')}</select></label><label class="check"><input type="checkbox" data-auto>Autofill this exact question after two confirmations on this site</label>`:'';
     const c=`<div class="answer stack">${link}<label>${family?'Suggested answer':'Your answer'}${answer}</label>
-    <label class="check"><input type="checkbox" data-remember ${saved?'checked':''}>Remember suggestion on this site for 30 days</label>
+    ${f.memoryId?'<label class="check"><input type="checkbox" data-remember '+(saved?'checked':'')+'>Remember suggestion on this site for 30 days</label>':'<div class="sub">Employer unclear. This answer stays on this page.</div>'}
     ${btn('apply:'+i,'Confirm and fill','secondary')}</div>`;
     if(proposal){
       html+=`<div class="answer stack" data-proposal><strong>Suggested from ${proposal.support} confirmed pages</strong>
@@ -340,7 +340,7 @@ async function operate(mode,f=null,card=null,decision=''){
     }else if(mode==='fill'){data=result;filter=result.fields.some(pending)?'pending':'all';window.scrollTo(0,0)}
     else{
       const row=result.fields[0];
-      if(mode==='apply'&&row?.status==='filled'){
+      if(mode==='apply'&&row?.status==='filled'&&f.memoryId){
         const prior=memory.filter(x=>x.id!==f.memoryId);
         if(card.querySelector('[data-remember]').checked){
           const ref=card.querySelector('[data-link]')?.value;

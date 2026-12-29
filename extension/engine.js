@@ -256,11 +256,10 @@ function signature(f,options){
     f.collection,f.row,f.recordGroup,(options||list(f)).map(o=>[o.label,o.value])]);
 }
 function viewKey(f){return JSON.stringify([f.semantic,f.label,f.group,f.section,f.kind,f.required])}
+let scopeUrl='',scopeId='';
 function scope(){
-  const parts=location.pathname.split('/').filter(Boolean);
-  if(/(^|\.)(ashbyhq\.com|lever\.co|greenhouse\.io|myworkdayjobs\.com)$/.test(location.hostname)&&parts[0]&&!['jobs','embed','application'].includes(parts[0]))
-    return location.origin+'/'+parts.slice(0,/myworkdayjobs/.test(location.hostname)?2:1).join('/');
-  return location.origin+location.pathname;
+  if(scopeUrl!==location.href){scopeUrl=location.href;scopeId=FWLearn.site(scopeUrl)}
+  return scopeId;
 }
 function ghRow(e){
   if(!/(^|\.)greenhouse\.io$/.test(location.hostname))return null;
@@ -462,14 +461,14 @@ function snapshot(p,memory=[],localSuggestions=false){
         f.value='';f.reason='Check the city and region for this location';
       }
     }
-    const memoryId=['unknown','suggest'].includes(f.policy)?JSON.stringify([here,f.semantic,f.group,f.kind,f.options.map(x=>[x.label,x.value])]):'';
+    const memoryId=here&&['unknown','suggest'].includes(f.policy)?JSON.stringify([here,f.semantic,f.group,f.kind,f.options.map(x=>[x.label,x.value])]):'';
     f.memoryId=memoryId;f.scope=here;
     if(f.policy==='suggest'){
       f.value=choose(f.options,'No','family')?.label||'No'; f.source='suggestion'; f.reason='Unconfirmed default. Check this employer before choosing.';
       if(!['radio','select','radiogroup','toggle'].includes(f.kind)||!choose(f.options,'No','family')||!choose(f.options,'Yes','family')){f.policy='manual';f.value='';f.reason='No unambiguous Yes and No options'}
     }
     if(f.policy==='suggest'||f.policy==='unknown'){
-      const plan=FWLearn.plan(f,p,memory);
+      const plan=here?FWLearn.plan(f,p,memory):{opts:[]};
       f.learnable=plan.opts;f.link=plan.link;f.votes=plan.votes;
       if(localSuggestions && f.policy==='unknown' && f.learnable.length)f.features=FWIntelligence.features(f);
       if(plan.suggestion&&f.semantic){
