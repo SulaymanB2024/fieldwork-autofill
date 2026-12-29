@@ -21,6 +21,7 @@ unit:
 	python -B tests/scale_gates.py
 	python -B tests/scale_scoring.py
 	python -B tests/independent_scoring.py
+	python -B bench/scale/test_study.py
 	python -B -m unittest bench.coverage.test_coverage bench.time_saved.test_model bench.panel_time.test_analysis
 	python -B mail/test_mail.py
 evidence:
