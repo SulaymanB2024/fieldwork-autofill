@@ -1,0 +1,17 @@
+{
+ "sample_sha256": "9eb1ddd2d5191b8759a1eb6d8d6f3110d5df954a1c277819200b99a6f3d82a46",
+ "concurrency": 2,
+ "access": "Recognized HTTPS board, HTTP success, >=3 observed controls, visible application submit action in the prespecified language list.",
+ "submit_sha256": "3454b9faba80868a12a0ba21565952c862411580ffd64733a1688c65539a1876",
+ "first": [
+  36000,
+  18000,
+  1050
+ ],
+ "retry": [
+  60000,
+  45000,
+  2200
+ ],
+ "retry_rule": "One second observation only for zero-control unconfirmed/error visits. Never retry HTTP failures, login, redirects, rate limits, or closures. Only successful second observations replace the first for scoring."
+}
