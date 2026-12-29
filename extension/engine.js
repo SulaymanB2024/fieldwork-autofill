@@ -62,6 +62,33 @@ function section(e){
   }
   return '';
 }
+// A visible, accessible single-document upload group can legitimately own a
+// visually hidden native input. Never surface a bare hidden input or traverse
+// an unrelated group to infer the document role.
+function fileOwner(e){
+  if(e.type!=='file'||e.closest('[inert],[hidden]'))return null;
+  const container=e.closest('[role=group][aria-labelledby],.ashby-application-form-field-entry,li.application-question,.file-upload');
+  if(!container||!visible(container)||container.querySelectorAll('input[type=file]').length!==1)return null;
+  const prompts=attr(container,'aria-labelledby').trim().split(/\s+/).filter(Boolean)
+    .map(k=>e.getRootNode().getElementById(k)).filter(x=>x&&container.contains(x)&&visible(x));
+  const prompt=prompts.length===1?prompts[0]:container.querySelector('.ashby-application-form-question-title,.application-label,.upload-label,.file-upload__label');
+  if(!prompt||!visible(prompt))return null;
+  const label=labelText(prompt);
+  if(!label||label.length>210)return null;
+  const required=attr(container,'aria-required')==='true'||!!prompt.querySelector('.required,[class*=required]')||/[✱*]/.test(label);
+  const existing=!!all(container,'[data-testid*=remove],[data-testid*=delete],button[aria-label*=remove i],button[aria-label*=delete i]').some(visible)||
+    !!all(container,'textarea').some(x=>visible(x)&&x.value.trim());
+  const trigger=all(container,'button[type=button],label,[role=button]').find(x=>visible(x)&&
+    (x.control===e||/^(attach|upload|choose|select|add file|browse|joindre|anexar|anhängen|adjuntar|fichier|hochladen)\b/i.test(clean(x.innerText||attr(x,'aria-label')))));
+  return {label,required,existing,trigger};
+}
+function fileVisible(e){
+  return !!(visible(e)||Array.from(e.labels||[]).some(visible)||fileOwner(e)?.trigger);
+}
+function pdfCompatible(e){
+  const types=attr(e,'accept').toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);
+  return !e.multiple&&!e.webkitdirectory&&(!types.length||types.some(x=>['.pdf','application/pdf','application/*','*/*'].includes(x)));
+}
 function describe(e,peers){
   const input=tag(e)==='input';
   const kind=peers?(tag(e)==='button'?'toggle':'radio'):tag(e)==='select'?'select':attr(e,'role')==='combobox'||attr(e,'aria-autocomplete')==='list'?'combo':input?e.type:e.isContentEditable?'rich':tag(e);
@@ -89,7 +116,14 @@ function describe(e,peers){
   if(!label)label=nearby(e);
   if(/^(type here|start typing|search|select|choose|enter|your answer|type your response|hello example com)/i.test(norm(label)))label='';
   if(!label&&/^[\p{L} ]+$/u.test(attr(e,'placeholder')))label=attr(e,'placeholder');
-  if(kind==='file'&&/resume|cover.letter/i.test(hint))label=hint+' '+label;
+  const upload=kind==='file'?fileOwner(e):null;
+  if(upload){
+    // Keep independently named controls that contradict the visible title in the safety check.
+    const direct=clean(attr(e,'aria-label')||Array.from(e.labels||[]).map(labelText).join(' '));
+    if(direct&&!/^(attach|upload|choose file|select file|joindre|anexar|anhängen|adjuntar)$/i.test(direct)&&
+       !norm(direct).includes(norm(upload.label)))label=upload.label+' '+direct;
+    else label=upload.label;
+  }
   let group=legend;
   if(!label&&legend)label=legend;
   let sec=section(e);
@@ -102,9 +136,10 @@ function describe(e,peers){
     if(/\b(phd|ph d|doctoral|doctorate|postdoctoral|dissertation)\b/.test(norm(heading)))sec='Doctoral program';
   }
   let q=classify({label,hint,group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)});
+  if(kind==='file'&&(!pdfCompatible(e)||upload?.existing))q={key:'',policy:'manual',reason:upload?.existing?'Document already present':'Choose this document on the site'};
   if(e.form?.querySelector('input[type=password]')||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
   const semantic=norm(label||e.name||e.id||'');
-  const required=!!(e.required||attr(e,'aria-required')==='true'||peers?.some(p=>p.required)||/[*✱]|\brequired\b/i.test(label));
+  const required=!!(upload?.required||e.required||attr(e,'aria-required')==='true'||peers?.some(p=>p.required)||/[*✱]|\brequired\b/i.test(label));
   const title=clean(label.replace(/[*✱]/g,''))||e.name||e.id||'Unlabeled field';
   return {e,peers,kind,section:sec,label:title.slice(0,250),required,id:id(e),semantic,group,...q};
 }
@@ -116,7 +151,7 @@ function tree(){
     const radios=new Map();
     for(const e of all(root,selector)){
       if(e.matches('input[type=hidden],[role=combobox]:has(input),[role=combobox]:has(select)')||e.disabled||e.matches(':disabled')||attr(e,'aria-disabled')==='true'||e.readOnly&&attr(e,'role')!=='combobox')continue;
-      if(!visible(e)&&!(e.type==='file'&&e.labels?.length&&Array.from(e.labels).some(visible))&&!(e.type==='radio'&&Array.from(e.labels||[]).some(visible)))continue;
+      if(!visible(e)&&!(e.type==='file'&&fileVisible(e))&&!(e.type==='radio'&&Array.from(e.labels||[]).some(visible)))continue;
       if(e.type==='radio'){
         const k=(e.form?id(e.form):'doc')+'_'+(e.name||id(e));
         if(!radios.has(k))radios.set(k,[]);
@@ -156,7 +191,8 @@ function read(f){
   return e.value??'';
 }
 function signature(f,options){
-  return JSON.stringify([f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,(options||list(f)).map(o=>[o.label,o.value])]);
+  const doc=f.kind==='file'?[f.e.id,attr(f.e,'accept'),pdfCompatible(f.e),fileOwner(f.e)?.label,!!f.required]:null;
+  return JSON.stringify([doc,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,(options||list(f)).map(o=>[o.label,o.value])]);
 }
 function scope(){
   const parts=location.pathname.split('/').filter(Boolean);
@@ -253,7 +289,7 @@ function fact(f,p){
   if(k==='state'&&v&&f.e.maxLength===2)v=aliases(v,k)[0].toUpperCase();
   return v===0?'0':v===true?'true':v===false?'false':String(v??'').trim();
 }
-function snapshot(p,memory=[]){
+function snapshot(p,memory=[],localSuggestions=false){
   const fields=tree();assignRows(fields,p);
   const here=scope();
   for(const f of fields){
@@ -271,6 +307,7 @@ function snapshot(p,memory=[]){
     if(f.policy==='suggest'||f.policy==='unknown'){
       const plan=FWLearn.plan(f,p,memory);
       f.learnable=plan.opts;f.link=plan.link;f.votes=plan.votes;
+      if(localSuggestions && f.policy==='unknown' && f.learnable.length)f.features=FWIntelligence.features(f);
       if(plan.suggestion&&f.semantic){
         f.value=plan.suggestion;f.source='saved';f.reason='Saved for this question and site. Confirm before filling.';
         if(plan.verified&&f.policy==='unknown'){
@@ -301,7 +338,7 @@ function trigger(el,type){
   el.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,view:window,button:0,buttons:type==='mousedown'?1:0}));
 }
 function connected(f){
-  return f.e.isConnected && !changed.has(f.e) && !f.e.disabled && !f.e.matches(':disabled') && attr(f.e,'aria-disabled')!=='true' && !f.peers?.some(p=>changed.has(p)) && (visible(f.e)||f.kind==='radio'||f.kind==='file');
+  return f.e.isConnected && !changed.has(f.e) && !f.e.disabled && !f.e.matches(':disabled') && attr(f.e,'aria-disabled')!=='true' && !f.peers?.some(p=>changed.has(p)) && (visible(f.e)||f.kind==='radio'||(f.kind==='file'&&fileVisible(f.e)));
 }
 function safeChoice(e){
   return !e.closest('a,button:not([type="button"]),[role="link"],[type="submit"],[type="reset"]');
@@ -431,6 +468,9 @@ async function write(f,token){
     token.own=target;
     try{target.click()}finally{token.own=null}
   }else if(kind==='file'){
+    if(!pdfCompatible(e)||!fileVisible(e)||fileOwner(e)?.existing)return false;
+    const current=describe(e);
+    if(current.policy!=='file'||current.key!=='resume'||signature(current)!==f.signature)return false;
     const file=token.file;
     if(!file||file.data.length>7100000||!file.name.toLowerCase().endsWith('.pdf'))return false;
     const bin=Uint8Array.from(atob(file.data),c=>c.charCodeAt(0));
@@ -441,6 +481,7 @@ async function write(f,token){
   }else{
     e.focus({preventScroll:true});
     if(!connected(f)||read(f)!==f.before||token.cancelled)return false;
+    if(f.reviewFeatures&&JSON.stringify(FWIntelligence.features(f))!==JSON.stringify(f.reviewFeatures))return false;
     if(kind==='select')setNative(e,'selectedIndex',match.e.index);
     else setNative(e,'value',value);
     emit(e);
@@ -452,7 +493,7 @@ function info(f,status,reason){
   const item={id:f.id,label:f.label,key:f.key,status,kind:f.kind,required:f.required,
     value:f.value||'',source:f.source,policy:f.policy,reason:reason||'',scope:scope()};
   if(f.policy==='unknown'||f.policy==='suggest'||f.learned){
-    Object.assign(item,{learnable:f.learnable,link:f.link,votes:f.votes,section:f.section,learned:f.learned});
+    Object.assign(item,{learnable:f.learnable,link:f.link,votes:f.votes,section:f.section,learned:f.learned,explicitLink:f.explicitLink,features:f.features});
     item.options=f.options.map(x=>x.label).slice(0,150);item.memoryId=f.memoryId;
   }
   if(f.record)item.record=f.row;
@@ -518,7 +559,7 @@ async function drive(p,o={}){
   const batch=[],out=new Map(),attempted=new Set(),written=new Map();
   try{
     const bound=signatures.get(o.id);
-    const first=snapshot(p,o.memory);timing.discoveryMs=Math.round(performance.now()-token.started);
+    const first=snapshot(p,o.memory,o.localSuggestions);timing.discoveryMs=Math.round(performance.now()-token.started);
     const excluded=new Set();
     if(mode==='fill'&&o.preview){
       const approved=new Set(o.preview);
@@ -537,6 +578,10 @@ async function drive(p,o={}){
         f.value=o.file.name;
       }else{
         if(!['suggest','unknown'].includes(f.policy))throw Error('Please answer this item on the page.');
+        if(o.reviewFeatures){
+          if(!f.features||JSON.stringify(f.features)!==JSON.stringify(o.reviewFeatures))throw Error('The question context changed. Scan again.');
+          f.reviewFeatures=o.reviewFeatures;
+        }
         f.value=clean(o.value);if(!f.value||f.value.length>500)throw Error('Check your answer.');
         f.match=choose(f.options,f.value,f.key);
         if(o.link&&f.learnable?.includes(o.link)&&p[o.link]===f.value){
@@ -589,7 +634,7 @@ async function drive(p,o={}){
         const interactive=queue.some(x=>['combo','select','radio','radiogroup','toggle','checkbox'].includes(x.kind));
         await pause(interactive?72:16);
       }
-      fields=snapshot(p,o.memory);
+      fields=snapshot(p,o.memory,o.localSuggestions);
       if(!changes)break;
     }
     if(mode==='fill'){
@@ -599,7 +644,7 @@ async function drive(p,o={}){
       const observer=new MutationObserver(()=>{touched=true});
       observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-invalid','disabled','required','aria-hidden','value']});
       await pause(108);observer.disconnect();
-      if(touched)fields=snapshot(p,o.memory);
+      if(touched)fields=snapshot(p,o.memory,o.localSuggestions);
       timing.readbackMs=Math.round(performance.now()-check);
     }
     // Report disappeared and modal-obscured fields too. Never infer completion from absence.

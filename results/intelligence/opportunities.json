@@ -1,0 +1,64 @@
+{
+  "source": "results/fresh/study.json",
+  "sha256": "396af91c268af29518fa0ff017f9f82e0060ab1f3eea92e91d9b5a86a0829524",
+  "cohort": "0.2.1, excluding the separately localized case. Descriptive counts only.",
+  "forms": 127,
+  "known": 1011,
+  "knownMisses": 82,
+  "uploads": {
+    "formsWithRequiredFile": 105,
+    "formsWithStandaloneResumeLabel": 103,
+    "withOneRequiredFile": 97,
+    "withOnlyOneFileControl": 68,
+    "allMandatoryComplete": 6,
+    "requiredGapsOnlyResume": [
+      "FL005",
+      "FA008",
+      "FL008",
+      "FL010",
+      "FL013",
+      "FA015",
+      "FL015",
+      "FA027",
+      "FA029",
+      "FL029",
+      "FL032",
+      "FA043"
+    ],
+    "upperBoundIfEveryResumeSucceeded": 18
+  },
+  "education": {
+    "misses": 47,
+    "observedMisses": 43,
+    "observedRequiredMisses": 39,
+    "affectedObservedForms": 29,
+    "gpaOrGraduationBlank": 17,
+    "gpaOrGraduationRequiredBlank": 15,
+    "blankByWidget": {
+      "combo": 11,
+      "radio": 3,
+      "select-one": 2,
+      "text": 1
+    },
+    "validGreenhouseTiming": [
+      {
+        "hasAcademicResponse": false,
+        "forms": 20,
+        "medianWorkerMs": 4308,
+        "medianWriteMs": 1799
+      },
+      {
+        "hasAcademicResponse": true,
+        "forms": 22,
+        "medianWorkerMs": 8596,
+        "medianWriteMs": 6199.5
+      }
+    ]
+  },
+  "distinctManualWork": {
+    "mandatoryReviewItems": 546,
+    "formsWithMandatoryReview": 107,
+    "mandatoryWritingItems": 51,
+    "formsWithMandatoryWriting": 29
+  }
+}

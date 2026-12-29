@@ -1,0 +1,24 @@
+{
+  "protocol": "100 records, six active confirmations each. All URL examples, one query and a separate batch of 24 using a prefit model. 50 warmups, 400 measured iterations.",
+  "modelSha256": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "architecture": "x64",
+  "metadataBytes": 11501,
+  "proposalsIncludingWarmup": 11250,
+  "fitMs": {
+    "p50": 1.282,
+    "p95": 34.6619,
+    "p99": 80.6208
+  },
+  "singleQueryMs": {
+    "p50": 0.0798,
+    "p95": 3.1944,
+    "p99": 17.6926
+  },
+  "batch24Ms": {
+    "p50": 3.202,
+    "p95": 57.1567,
+    "p99": 103.6632
+  }
+}

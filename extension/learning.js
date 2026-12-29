@@ -37,6 +37,12 @@ function vote(f,value,link,auto,prior,now=Date.now()){
   const confirmedOn=[...new Set([...stamps,f.documentId])].slice(-6);
   return {...base,link,auto:!!auto,confirmedOn,votes:confirmedOn.length,conflicts};
 }
-function revoke(memory,ids){return memory.map(m=>ids.has(m.id)&&m.link?{...m,auto:false,votes:0,confirmedOn:[],conflicts:1}:m)}
+function revoke(memory,ids){
+  return memory.map(m=>{
+    if(!ids.has(m.id)||!m.link)return m;
+    const {ml,...item}=m;
+    return {...item,auto:false,votes:0,confirmedOn:[],conflicts:1};
+  });
+}
 globalThis.FWLearn={plan,vote,revoke,eligible,norm};
 })();

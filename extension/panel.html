@@ -35,6 +35,11 @@
   <p>Profiles and approved answer preferences live in this Chrome profile. Fieldwork has no cloud service. Websites may save answers immediately, even before submission.</p>
   <h2>Answer preferences</h2>
   <p class="hint">Only approved answers are remembered. After two confirmations in separate documents, an opted-in link can fill an identical question using the same profile value. Other saved responses stay suggestions. Rules expire after 30 days.</p>
+  <div class="card stack">
+   <label class="check"><input type="checkbox" id="localSuggestions" aria-describedby="learningInfo">Suggest profile fields on other sites</label>
+   <div id="learningInfo" class="sub">Learn from new links you confirm and save. After two separate visits, similar questions can show a suggestion here. You choose whether to use it. This model runs locally. Turning it off clears cross-site learning.</div>
+   <div class="sub" id="learningCount" role="status"></div>
+  </div>
   <div id="saved"></div>
   <h2>Local data</h2>
   <div class="stack">
@@ -48,6 +53,6 @@
 </main>
 <div id="notification" role="status" aria-live="polite" hidden></div>
 <footer id="actions"></footer>
-<script src="learning.js"></script><script src="resume.js"></script><script src="panel.js"></script>
+<script src="learning.js"></script><script src="intelligence.js"></script><script src="resume.js"></script><script src="panel.js"></script>
 </body>
 </html>

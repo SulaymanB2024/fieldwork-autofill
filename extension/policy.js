@@ -51,7 +51,15 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   const q=t||norm(hint.split(" ")[0])||h;
   const safety=q+' '+g;
   if(/^(password|new-password|one-time-code|cc-.*|current-password|username)$/.test(autocomplete))return skip('Protected field');
-  if(kind==='file')return /\b(resume|résumé|cv|curriculum vitae)\b/.test(q)&& !/cover letter|additional|other/.test(q)? result('resume','file'):skip('Choose the document manually');
+  if(kind==='file'){
+    // A generic “Attach” action and a machine ID are insufficient on their own.
+    // Preserve the entire title to reject requests for combined documents.
+    const role=(t+' '+g).normalize('NFD').replace(/\p{M}/gu,'');
+    const evidence=role+' '+h.replace(/_/g,' ');
+    const standalone=/\b(resume|cv|curriculum vitae|lebenslauf|curriculo)\b/.test(role);
+    const mixed=/\b(cover|letter|additional|other|supporting|evidence|transcripts?|grades?|diploma|recommendation|portfolio|samples?|references?|photo|photograph|passport|certificates?|certifications?|consent|signature|statement|combined|combine|merge|merged|supplemental|extra|motivation|motivacion|lettre|carta|anschreiben|zeugnisse?|writing|presentation|degree|video|essay|artwork|visa|proposal|signed|both)\b/.test(evidence);
+    return standalone&&!mixed?result('resume','file'):skip('Choose the document manually');
+  }
   if(/\b(password|username|captcha|one time|passcode|security code|verification code|login|sign in|search jobs|subscribe|newsletter|social security|ssn|passport|credit card|bank account|tax id|date of birth|birth date|signature|initials)\b/.test(safety+' '+h+' '+s))return skip('Protected field');
   if(/\b(offer|certify|attest|i agree|privacy|acknowledge|authorization|consent|declaration|legal statement)\b/.test(safety))return skip('Personal decision or declaration');
   if(/\b(family|relative|relatives|related to|relacionado|familiares|spouse|immediate family)\b/.test(safety) && /\b(employ\w*|work\w*|employé|current|former|company|trabaja\w*)\b/.test(safety) && !/\b(not|never|none|confirm|certify|disclose|explain|list|name of|friends|do you have no|no relatives|no family)\b/.test(safety))return result('family','suggest');

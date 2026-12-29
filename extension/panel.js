@@ -15,7 +15,7 @@ const svg=(name,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24
 $('#settings').innerHTML=svg('settings',21);
 $('#globe').innerHTML=svg('globe',16);
 $('#rescan').innerHTML=svg('reload');
-let resumeName=null,profile={},memory=[],tab=null,data=null,filter='all',busy=false,route='app',dirty=false,notice,epoch=0,problem='',lastAction='';
+let stopEpoch=-1,resumeRevision=null,localSuggestions=false,resumeName=null,profile={},memory=[],tab=null,data=null,filter='all',busy=false,route='app',dirty=false,notice,epoch=0,problem='',lastAction='';
 const labels={
  firstName:'First name',lastName:'Last name',preferredName:'Preferred name',middleName:'Middle name',fullName:'Full legal name override',
  schoolEmail:'Student email',student:'Currently a student',degreeLevel:'Degree level',expectedGraduation:'Expected graduation',email:'Personal email',phone:'Phone with calling code',phoneCode:'Calling code, e.g. +1',phoneCountry:'Phone country',
@@ -74,6 +74,10 @@ function navigate(to){
     foot(btn('save','Save profile '+svg('go')),'Stored locally in this browser');
   }else if(to==='manage'){
     foot(btn('back','Back to application','secondary'));
+    $('#localSuggestions').checked=localSuggestions;
+    const learned=localSuggestions?FWIntelligence.fit(memory,profile).documents:0;
+    $('#learningCount').textContent=localSuggestions?
+      'Learning from '+learned+' confirmed page'+(learned===1?'':'s')+'.':'Cross-site learning is off.';
     $('#saved').innerHTML=memory.map((x,i)=>`<div class="card"><div class="sub">${esc(x.scope)}</div><h3>${esc(x.label)}</h3>${x.link?'<p class="sub">'+esc(labels[x.link])+' · '+Number(x.votes)+'/2 confirmations · '+(x.auto&&x.votes>=2?'Linked':'Review')+'</p>':''}<div class="row"><span>${esc(x.value)}</span>${btn('delete:'+i,'Forget','textButton')}</div></div>`).join('')||'<div class="card sub">No saved answers.</div>';
   } else render();
   window.scrollTo(0,0);
@@ -83,16 +87,16 @@ function saveProfile(){
     if(!e.checkValidity()){e.closest('details').open=true;e.focus();e.reportValidity();return}
   }
   const next=collect();if(!Object.keys(next).length)return notify('Add a name or another fact before saving.');
-  return chrome.storage.local.set({profile:next}).then(async()=>{
-    if(profile.email!==next.email||profile.firstName!==next.firstName||profile.lastName!==next.lastName){
-      memory=[];await chrome.storage.local.remove('memory');
-    }
+  const switched=profile.email!==next.email||profile.firstName!==next.firstName||profile.lastName!==next.lastName;
+  const retained=switched?[]:FWIntelligence.forget(memory,next);
+  return chrome.storage.local.set({profile:next,memory:retained}).then(async()=>{
+    memory=retained;
     dirty=false;profile=next;data=null;navigate('app');notify('Profile saved on this device.',1800);await inspect();
   });
 }
 const statuses={ready:'Ready',filled:'Filled',suggested:'Confirm first',essay:'Writing',preserved:'Kept',review:'Review',file:'Attachment',undone:'Undone'};
 const pending=f=>['suggested','review','file'].includes(f.status);
-function fieldCard(f,i){
+function fieldCard(f,i,proposal=null){
   const saved=f.source==='saved',family=f.policy==='suggest';
   let html=`<div class="qhead"><div><span class="status ${esc(f.status)}">${statuses[f.status]||'Review'}${f.required?' · Required':''}</span><h3>${esc(f.label)}</h3></div>${btn('focus:'+i,svg('aim'),'icon','aria-label="Show field on page" title="Show on page"')}</div>`;
   if(f.value&&f.status!=='suggested')html+=`<div class="value">${esc(f.value)}</div>`;
@@ -104,9 +108,27 @@ function fieldCard(f,i){
     const c=`<div class="answer stack">${link}<label>${family?'Suggested answer':'Your answer'}${answer}</label>
     <label class="check"><input type="checkbox" data-remember ${saved?'checked':''}>Remember suggestion on this site for 30 days</label>
     ${btn('apply:'+i,'Confirm and fill','secondary')}</div>`;
+    if(proposal){
+      html+=`<div class="answer stack" data-proposal><strong>Suggested from ${proposal.support} confirmed pages</strong>
+        <div class="sub">${esc(labels[proposal.key])}</div><div class="value">${esc(profile[proposal.key])}</div>
+        ${btn('suggest:'+i,'Review suggestion','secondary')}</div>`;
+    }
     html+=family||saved?c:`<details class="answer"><summary>Answer here</summary>${c}</details>`;
   }
   return `<article class="card">${html}</article>`;
+}
+// A file is never part of an ordinary fill. Offer a separate, explicit action
+// only for the one required standalone résumé on the reviewed top document.
+function uniqueResume(result){
+  if(!result||result.cancelled||result.blockedSubmission||result.errors?.length||result.blocked?.length)return null;
+  const matches=result.fields.filter(x=>x.kind==='file'&&x.key==='resume');
+  const f=matches[0];
+  return matches.length===1&&f.status==='file'&&f.required&&f.frameId===0&&f.documentId?f:null;
+}
+async function savedPdf(){
+  const {resume,resumeRevision:revision}=await chrome.storage.local.get(['resume','resumeRevision']);
+  if(!resume||resume.name!==resumeName||(revision||null)!==resumeRevision)throw Error('Saved PDF changed. Reopen Fieldwork.');
+  return resume;
 }
 function render(){
   if(route!=='app')return;
@@ -126,12 +148,21 @@ function render(){
   }else{
     const post=lastAction==='fill',k=post?filled:ready,n=fields.length;
     sum.innerHTML=`<div class="lead"><div class="summary"><div><div class="sub">${post?'Read back on this page':'Application preview'}</div><h1>${k} ${post?'filled':'ready to fill'}</h1></div><div class="ring" style="--pct:${k*100/n}%"><div>${k}/${n}</div></div></div><div class="counts">${[[review,'Review'],[kept,'Kept'],[essays,'Writing']].map(([v,l])=>`<div><strong>${v}</strong><span class="sub">${l}</span></div>`).join('')}</div></div>`;
+    if(!post&&ready&&!busy&&resumeName&&resumeRevision&&uniqueResume(data)){
+      const host=new URL(tab.url).hostname;
+      sum.insertAdjacentHTML('beforeend',`<div class="card stack" id="withPdf">
+        <div><strong>${esc(resumeName)}</strong><div class="sub">Required résumé · ${esc(host)}</div></div>
+        ${btn('fillPdf','Fill and attach this PDF','secondary')}
+        <div class="sub">This site may upload the file immediately. Use Fill below to leave it out.</div>
+      </div>`);
+    }
     const groups=[['all','All',()=>true],['pending','Review',pending],['profile',post?'Filled':'Ready',f=>post?f.status==='filled':f.status==='ready'],['essay','Writing',f=>f.status==='essay']];
     if(!count(groups.find(g=>g[0]===filter)?.[2]||(()=>false)))filter='all';
     $('#filters').innerHTML=groups.filter(([k,l,fn])=>count(fn)>0).map(([k,l,fn])=>btn('filter:'+k,l+' '+count(fn),'','aria-pressed="'+(filter===k)+'"')).join('');
     const fn=groups.find(g=>g[0]===filter)[2];
     const sorted=fields.map((f,i)=>[f,i]).filter(([f])=>fn(f)).sort(([a],[b])=>Number(b.status==='suggested')-Number(a.status==='suggested')||Number(b.required)-Number(a.required));
-    $('#review').innerHTML=sorted.map(([f,i])=>fieldCard(f,i)).join('');
+    const model=localSuggestions?FWIntelligence.fit(memory,profile):null;
+    $('#review').innerHTML=sorted.map(([f,i])=>fieldCard(f,i,model?.predict(f))).join('');
   }
   const warnings=[];
   if(data?.cancelled)warnings.push('Stopped. Check any edits already made.');
@@ -147,9 +178,10 @@ function render(){
 async function current(){return (await chrome.tabs.query({active:true,currentWindow:true}))[0]}
 async function send(options,withProfile=true){
   if(!tab?.id)throw Error('Choose an application tab first.');
+  const bound=tab,requestEpoch=epoch;
   const target=await current();
-  if(tab.id!==target?.id||tab.url!==target?.url)throw Error('Tab changed. Scan again.');
-  const r=await chrome.runtime.sendMessage({op:'run',tabId:tab.id,profile:withProfile?profile:{},options:{targetURL:tab.url,memory:withProfile?memory:[],...options}});
+  if(tab!==bound||requestEpoch!==epoch||bound.id!==target?.id||bound.url!==target?.url)throw Error('Tab changed. Scan again.');
+  const r=await chrome.runtime.sendMessage({op:'run',tabId:tab.id,profile:withProfile?profile:{},options:{targetURL:tab.url,memory:withProfile?memory:[],localSuggestions:withProfile&&localSuggestions,...options}});
   if(!r||r.error)throw Error(r?.error||'Open the toolbar extension again to reconnect.');
   return r;
 }
@@ -163,12 +195,17 @@ async function inspect(){
 async function operate(mode,f=null,card=null){
   if(busy)return;
   const run=++epoch;
+  const includePdf=mode==='fillPdf';
+  const reviewed=includePdf&&resumeRevision&&uniqueResume(data);
+  if(includePdf&&!reviewed)return notify('Scan for a single required résumé first.');
+  if(includePdf)mode='fill';
   const opts={mode};
   if(mode==='fill')opts.preview=data.fields.map(({documentId,id})=>({documentId,id}));
   if(f){opts.documentId=f.documentId;opts.id=f.id}
   if(mode==='focus')return send(opts,false);
   if(mode==='apply'){
     opts.link=card.querySelector('[data-link]')?.value;
+    if(localSuggestions && f.features)opts.reviewFeatures=f.features;
     opts.value=card.querySelector('[data-value]').value.trim();
     if(!opts.value)return notify('Choose or enter an answer first.');
   }
@@ -176,15 +213,14 @@ async function operate(mode,f=null,card=null){
     const file=card.querySelector('[data-file]').files[0];
     if(file)opts.file=await FWResume.pack(file);
     else if(resumeName){
-      const stored=(await chrome.storage.local.get('resume')).resume;
-      if(!stored||stored.name!==resumeName)return notify('The saved résumé changed. Reopen Fieldwork.');
-      opts.file=stored;
+      opts.file=await savedPdf();
     }else return notify('Choose a PDF up to 5 MB.');
 
   }
+  if(epoch!==run)return;
   busy=true;foot(btn('cancel','Stop','secondary'),'Checking this page…');
   try{
-    const result=await send(opts);
+    let result=await send(opts);
     if(run!==epoch)return;
     if(result.blockedSubmission){
       data=null;problem='A submit event was blocked during autofill. Check the form and scan again.';
@@ -192,8 +228,34 @@ async function operate(mode,f=null,card=null){
     }
     let message='';
     if(mode==='undo'||mode==='fill'){
-      const demote=new Set(result.fields.filter(x=>x.learned&&(mode==='undo'||x.status==='review')).map(x=>x.memoryId));
+      const demote=new Set(result.fields.filter(x=>mode==='undo'?(x.learned||x.explicitLink):(x.learned&&x.status==='review')).map(x=>x.memoryId));
       if(demote.size){memory=FWLearn.revoke(memory,demote);await chrome.storage.local.set({memory})}
+    }
+    if(includePdf&&epoch===run&&stopEpoch!==run){
+      const next=uniqueResume(result);
+      if(!next||next.documentId!==reviewed.documentId||next.id!==reviewed.id||next.label!==reviewed.label){
+        message='PDF skipped. Review the résumé field again.';
+      }else{
+        try{
+          const file=await savedPdf();
+          if(epoch!==run)return;
+          if(stopEpoch!==run){
+            const action=await send({mode:'attach',documentId:next.documentId,id:next.id,file});
+            if(epoch!==run)return;
+            if(action.blockedSubmission){
+              data=null;problem='Submit event blocked. Inspect the page before continuing.';
+              notify(problem,7000);return;
+            }
+            const response=action.fields[0];
+            if(response&&response.id===next.id&&response.documentId===next.documentId){
+              Object.assign(next,response);
+            }
+            message='Check the file on the site. Upload status is unverified.';
+          }
+        }catch(error){
+          message='Check the résumé field. '+error.message;
+        }
+      }
     }
     if(mode==='undo'){
       message='Reverted '+result.reverted+' native fields. Check for later edits.';
@@ -206,7 +268,11 @@ async function operate(mode,f=null,card=null){
         if(card.querySelector('[data-remember]').checked){
           const ref=card.querySelector('[data-link]')?.value;
           const link=ref&&profile[ref]===opts.value?ref:'';
-          prior.unshift(FWLearn.vote(f,opts.value,link,card.querySelector('[data-auto]')?.checked,memory.find(x=>x.id===f.memoryId)));
+          const old=memory.find(x=>x.id===f.memoryId);
+          const item=FWLearn.vote(f,opts.value,link,card.querySelector('[data-auto]')?.checked,old);
+          // Teach only on a successful user-confirmed exact write, never from a prediction.
+          prior.unshift(localSuggestions&&link&&row.features&&row.explicitLink&&row.value===opts.value?
+            FWIntelligence.teach(item,f,profile,old):item);
         }
         memory=prior.slice(0,100);await chrome.storage.local.set({memory});
       }
@@ -226,7 +292,7 @@ async function operate(mode,f=null,card=null){
 }
 async function act(k,el){
   const [op,arg]=k.split(':');
-  if(op==='cancel'){await send({mode:'cancel'},false);return}
+  if(op==='cancel'){stopEpoch=epoch;await send({mode:'cancel'},false);return}
   if(busy)return;
   switch(op){
     case 'scan':return inspect();
@@ -239,6 +305,24 @@ async function act(k,el){
     }
     case 'remove':el.closest('[data-record]').remove();dirty=true;break;
     case 'delete':memory.splice(Number(arg),1);await chrome.storage.local.set({memory});data=null;navigate('manage');break;
+    case 'suggest':{
+      const f=data?.fields[arg],card=el.closest('article');
+      const proposal=localSuggestions&&f&&FWIntelligence.fit(memory,profile).predict(f);
+      if(!proposal)return notify('Suggestion expired. Scan the form again.');
+      const editor=card.querySelector('details.answer');
+      if(!editor||!editor.querySelector('[data-link]'))return;
+      editor.open=true;
+      const answer=editor.querySelector('[data-value]');
+      if(answer.value.trim()||editor.querySelector('[data-link]').value){
+        answer.focus();return notify('Keeping your draft. Confirm or clear it first.');
+      }
+      editor.querySelector('[data-link]').value=proposal.key;
+      answer.value=profile[proposal.key];
+      // This edits only the local review card. Never preapprove saving or future autofill.
+      editor.querySelector('[data-auto]').checked=false;
+      editor.querySelector('[data-remember]').checked=false;
+      answer.focus();break;
+    }
     case 'filter':filter=arg;render();break;
     default:return operate(op,data?.fields[arg],el.closest('.card'));
   }
@@ -253,13 +337,24 @@ $('#settings').onclick=()=>navigate(route==='manage'?'app':'manage');
 $('#profileTab').onclick=()=>navigate('profile');
 $('#fillTab').onclick=handle(async()=>{navigate('app');if(!data)await inspect()});
 $('#rescan').onclick=handle(inspect);
+$('#localSuggestions').onchange=handle(async()=>{
+  const input=$('#localSuggestions');
+  if(busy){input.checked=localSuggestions;return notify('Finish the current action first.')}
+  input.disabled=true;
+  try{
+    const enabled=input.checked;
+    const retained=enabled?memory:FWIntelligence.forget(memory);
+    await chrome.storage.local.set({localSuggestions:enabled,memory:retained});
+    localSuggestions=enabled;memory=retained;data=null;navigate('manage');
+  }finally{input.checked=localSuggestions;input.disabled=false}
+});
 $('#forget').onclick=handle(async()=>{
   if(memory.length&&!confirm('Clear all saved question suggestions?'))return;
   memory=[];data=null;await chrome.storage.local.remove('memory');navigate('manage');
 });
 $('#reset').onclick=handle(async()=>{
   if(!confirm('Delete your local profile, PDF and all saved suggestions?'))return;
-  resumeName=null;profile={};memory=[];data=null;dirty=false;editor({});await chrome.storage.local.remove(['profile','memory','resume','resumeName']);navigate('app');
+  localSuggestions=false;resumeRevision=null;resumeName=null;profile={};memory=[];data=null;dirty=false;editor({});await chrome.storage.local.remove(['profile','memory','resume','resumeName','resumeRevision','localSuggestions']);navigate('app');
 });
 $('#download').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(profile,null,2)],{type:'application/json'}));a.download='fieldwork-profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
@@ -281,7 +376,7 @@ async function tabChange(){
 chrome.tabs.onActivated.addListener(handle(tabChange));
 chrome.tabs.onUpdated.addListener((id,change)=>{if(tab?.id===id&&(change.status==='loading'||change.url))handle(tabChange)()});
 handle(async()=>{
-  ({profile={},memory=[],resumeName=null}=await chrome.storage.local.get(['profile','memory','resumeName']));
+  ({profile={},memory=[],resumeName=null,resumeRevision=null,localSuggestions=false}=await chrome.storage.local.get(['profile','memory','resumeName','resumeRevision','localSuggestions']));
   const live=memory.filter(x=>x.expires>Date.now());if(live.length!==memory.length){memory=live;await chrome.storage.local.set({memory})}
   tab=await current();navigate('app');await inspect();
 })();
@@ -289,15 +384,17 @@ handle(async()=>{
 function showResume(){
  $('#resumeName').textContent=resumeName||'No PDF stored';$('#removeResume').hidden=!resumeName;
 }
-$('#removeResume').onclick=handle(async()=>{await chrome.storage.local.remove(['resume','resumeName']);resumeName=null;showResume();notify('Saved PDF removed. Review the profile fields separately.')});
+$('#removeResume').onclick=handle(async()=>{await chrome.storage.local.remove(['resume','resumeName','resumeRevision']);resumeName=null;resumeRevision=null;showResume();notify('Saved PDF removed. Review the profile fields separately.')});
 $('#pdf').onchange=handle(async()=>{
  const file=$('#pdf').files[0];$('#pdf').value='';if(!file)return;
  const resume=await FWResume.pack(file);
- await chrome.storage.local.set({resume,resumeName:resume.name});resumeName=resume.name;showResume();
+ const revision=crypto.randomUUID();
+ await chrome.storage.local.set({resume,resumeName:resume.name,resumeRevision:revision});
+ resumeRevision=revision;resumeName=resume.name;showResume();
  notify('Reading contact information on this device…');
  try{
    const facts=await FWResume.extract(file);
-   if(resumeName!==file.name)return;
+   if(resumeName!==file.name||resumeRevision!==revision)return;
    let count=0;
    for(const [key,val] of Object.entries(facts)){
      const e=$('#editor [data-prop="'+key+'"]');
