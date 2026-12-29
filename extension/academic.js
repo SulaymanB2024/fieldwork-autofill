@@ -8,7 +8,7 @@ const review = reason => ({key:'',policy:'manual',reason});
 const academic = (key,metadata = {}) => ({key,policy:'fact',academic:{key,...metadata}});
 const generic = 'Check the academic question and its scope';
 const supported = ['text','textarea','number','month','select','radio','toggle','combo','radiogroup'];
-const subject = /\b(grade point|gpa|cgpa|graduat\w*|grad date|degree|major|field of study|discipline|school|university|college|institution|student|enrollment|enrolled|complete your studies)\b/;
+const subject = /\b(grade point|gpa|cgpa|graduat\w*|grad date|degree|major(?:ing)?|field of study|discipline|school|university|college|institution|student|enrollment|enrolled|complete your studies)\b/;
 const protectedContext = /\b(parent|guardian|family|spouse|partner|relative|referr?\w*|reference\w*|emergency|supervisor|manager|colleague|employee|friend|other person|consent|signature|attest\w*|certif\w*|eligib\w*|visa|sponsor\w*|authori[sz]\w*|passport|nationality|citizen\w*|tax|password|username|ssn|social security|veteran|disability|gender|ethnic\w*|demographic\w*|legal|permission|background check|criminal|scholarship|phd|ph d|doctoral|doctorate|advisor|dissertation|employer|work history|work experience)\b/;
 const genericContext = /^(?:your |current )?(?:education(?:al)?(?: (?:information|background|details|and training|history))?|undergraduate education|academic (?:information|history|background|details|profile)|student information|graduation details|school|university|college|degree|application questions|additional questions|personal (?:information|details)|candidate information|application|basic information|additional information|custom questions)(?: \d+)?$/;
 const majorName = /^(?:(?:current|primary|academic|college|university) )?(?:major(?: (?:or )?field of study)?|discipline|field of study(?: (?:or )?major)?|course of study|subject studied|academic discipline)(?: name)?$/;
@@ -114,7 +114,7 @@ function classify(input,base = baseline(input)) {
   if (base.key === 'endDate' && !/\b(grad|graduat\w*)\b/.test(t)) return null;
   const q = t.replace(/^(?:(?:please )?(?:select|indicate|enter|provide|list|choose)|what is|what s|whats) /,'')
     .replace(/^your /,'');
-  const current = /\b(currently|current|pursuing|attend|attending|enrolled|studying)\b/.test(q) &&
+  const current = /\b(currently|current|pursuing|attend|attending|enrolled|studying|majoring)\b/.test(q) &&
     !/\b(most recent|graduate from|graduated from)\b/.test(q);
   let result;
   if (/\b(grad|graduat\w*|degree completion|complete your studies)\b/.test(q)) {
@@ -129,11 +129,14 @@ function classify(input,base = baseline(input)) {
     if (descriptor) result = academic('gpa',descriptor);
   } else if (enrollment.test(q)) result = academic('student');
   else if (/^(?:(?:current|expected) )?(?:degree type|degree level|level of degree|level of study|level of education|degree currently pursuing|degree are you pursuing)(?: you are pursuing)?$/.test(q) ||
-      /^what (?:type of )?degree are you (?:currently )?pursuing$/.test(q)) result = academic('degreeLevel',{current});
+      /^(?:what|which) (?:type of )?degree(?: level)? are you (?:currently )?pursuing$/.test(q)) result = academic('degreeLevel',{current});
   else if (/^(?:degree|degree name|name of degree|academic degree)$/.test(q)) result = academic('degree');
   else if (majorName.test(q) || /^(?:what|which) (?:course|subject) (?:are you|did you are you) (?:currently )?studying (?:at|in) (?:college|university)$/.test(q) ||
-      /^what (?:are you majoring in|is your (?:field of study|major))$/.test(q)) result = academic('major',{current});
-  else if (schoolName.test(q) || attending.test(q)) {
+      /^(?:major area of study|what are you (?:currently )?majoring in)$/.test(q)) result = academic('major',{current});
+  else if (schoolName.test(q) || attending.test(q) ||
+      /^(?:(?:the )?name of (?:the |your )?)?(?:current )?(?:college|school|university|institution|college or university|school or university)(?: you (?:currently )?attend)?$/.test(q) ||
+      /^(?:what|which) (?:college or university|university or college) do you (?:currently )?attend$/.test(q) ||
+      ['select','combo','radio','radiogroup'].includes(kind)&&/^where do you (?:currently )?attend (?:college|university|school)$/.test(q)) {
     result = academic('school',{current});
   }
   if (!result) return watched || base.key==='endDate' || base.policy==='unknown' ? review(generic) : null;
@@ -327,8 +330,10 @@ function resolve(f,p,now=new Date()) {
   if (f.collection && f.collection!=='education') return denied(a,ambiguity);
   const indexed = /^(?:school|degree|discipline|(?:end|start)-(?:year|month))--\d+$/.test(f.e?.id || '') ||
     /\beducation \d+\b/.test(norm(f.section)) || f.academicRow===true;
-  if (f.row === -1 || (rows.length>1 && !indexed && !['endDate','degreeLevel'].includes(a.key))) return denied(a,ambiguity);
-  const r = rows.length>1 && !indexed ? {} : f.record || (rows.length===1 ? rows[0] : null) || {};
+  const active=f.activeStudy&&a.current&&f.record&&f.record===rows[f.row];
+  if (f.row === -1 || (rows.length>1 && !indexed && !active && !['endDate','degreeLevel'].includes(a.key))) return denied(a,ambiguity);
+  const r = rows.length>1 && !indexed && !active ? {} : f.record || (rows.length===1 ? rows[0] : null) || {};
+  if (a.undergrad&&!['associate','bachelor'].includes(degreeLevel(r.degree)))return denied(a,ambiguity);
   if (a.key==='endDate') {
     const direct = !a.past && !indexed ? fact(p.expectedGraduation) : '';
     const recorded = fact(r.endDate);

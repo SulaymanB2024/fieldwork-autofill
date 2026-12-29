@@ -49,7 +49,8 @@ function enrollment(p,now=new Date()){
   // record. A general degree-level preference cannot silently replace it.
   const degree=named||(clean(r.degree)?'':primary);
   const why=[explicit?'Current student':'Current study dates',display[degree],r.endDate||p.expectedGraduation].filter(Boolean).join(' · ');
-  return {active:true,degree,end,major:clean(r.major),country:norm(r.schoolCountry),school:clean(r.school),why};
+  return {active:true,degree,end,major:clean(r.major),country:norm(r.schoolCountry),school:clean(r.school),
+    index:p.education.indexOf(r),why};
 }
 function matchesLevel(degree,wanted){
   if(wanted==='undergrad')return ['bachelor','associate'].includes(degree);

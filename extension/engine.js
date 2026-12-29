@@ -449,6 +449,15 @@ function assignRows(fields,p){
       if(type==='experience'&&['company','jobTitle'].some(key=>row.filter(f=>f.key===key).length>1))return [];
       const observed=row.filter(f=>clean(read(f))&&['company','jobTitle','school','major','degree'].includes(f.key));
       const fits=r=>observed.every(f=>matches(f.kind==='select'?f.e.selectedOptions[0]?.label:read(f),r[f.key],f.key));
+      // An unnumbered current-program question is not a request for record
+      // zero. Existing linked answers must also belong to the active row.
+      if(type==='education'&&records.length>1&&row.some(f=>f.academic?.current)&&
+         !row.some(f=>f.academicRow||/\beducation \d+\b/.test(norm(f.section)))){
+        const current=FWStudent.enrollment(p);
+        if(!current?.active||!fits(records[current.index]))return [];
+        row.forEach(f=>{if(f.academic?.current)f.activeStudy=true});
+        return [current.index];
+      }
       const request=periods[idx];
       if(request==='before'||typeof request==='number'){
         const role=request==='before'?(orderedDates[0]?.current?orderedDates[1]:null):orderedDates[request-1];

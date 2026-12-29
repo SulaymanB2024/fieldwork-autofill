@@ -135,6 +135,8 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/\b(graduation|graduating|graduate) (year|month|date)\b|\byear (of |you )(graduation|graduated)\b/.test(q))return result('endDate');
   if(/\b(years of|how many years).*\b(experience|work)\b/.test(q)&&/\b(specific|relevant|post college|post graduate|post graduation|in the|with|managing|as a|related|using)\b/.test(q))return skip('Specialized experience needs your confirmation');
   // An organization identifies a record. A question about that entity is a different fact.
+  if(['select','combo','radio','radiogroup'].includes(kind)&&
+     /^where do you (?:currently )?attend (?:college|university|school)$/.test(q))return result('school');
   if(/\b(company|employer|employers|business|organi[zs]ation|institution|school|university|college)\b/.test(q)&&
     /\b(where|located|based|headquartered|offices?|contact|street|address|phone|headcount|employees|revenue|mailing|industry|description|sector|industry|headquarters|hiring|founded|fax|postal|zip|email|location|website|url|country|city|province|size|relationship|reason|leave|leaving)\b/.test(q))return skip('Organization details require a separate fact');
   if(/\b(company|school|organization|employer|university) (street |contact |mailing )?(address|phone|email|web site|website|url|city|location|postal code|zip)\b/.test(q))return skip('Institution contact details');
