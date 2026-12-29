@@ -1,0 +1,663 @@
+{
+  "page_id": "SW051",
+  "site": "Workday",
+  "employer": "Life Time",
+  "url": "https://lifetime.wd1.myworkdayjobs.com/lifetime/job/Corporate-Office/AI-Software-Engineer---Internship_R-178181",
+  "title": "Machine Learning Intern",
+  "listing_id": "e00d1f62-b73e-44e5-9e72-2b8c3242b084",
+  "board": "lifetime",
+  "employer_id": "Eeb71c738b202",
+  "reserve": false,
+  "cohort": "access",
+  "wave": 1,
+  "entry": "https://lifetime.wd1.myworkdayjobs.com/lifetime/job/Corporate-Office/AI-Software-Engineer---Internship_R-178181/apply/applyManually",
+  "profile_digest": "643bc9246d27553b8bd7689f3561bc1bd2cfadde202db01ac7a0aca0e374cdc1",
+  "scorer_digest": "f85d26c7669cfe505703fa5b2c345f246db8e9c0a3a24cd23025a6546c90c5a8",
+  "first_step_only": true,
+  "issued_next": false,
+  "contacted_employer_with_data": false,
+  "applicant_data_entered": true,
+  "source": {
+    "geo.js": "db145c939f568ef18023eda5138472febbfc561c4b3c3aa83f9b76e523b36824",
+    "panel.js": "3bd4fd0864c5d0aababa3b9116d69f4b8fa29a4af76e78430c4ee04c5cfdabe3",
+    "education.js": "2c2c712c6c3ecc53e352567e9d34e1945d901da36ec4b36ce14c785b853825fa",
+    "intelligence.js": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+    "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+    "learning.js": "5a2bb21df5882b8a9dfc45bf57afb68ae52e374287c3382178393122c52f7357",
+    "student.js": "2ef2cd705bc39d4c9654d4a7db346c987c7c5a327f95c8e63fc91fdd01d9db5c",
+    "policy.js": "4dd6628406816a97485e1b3332bf94dbe968485b9379851553e9ab7eabc880ff",
+    "worker.js": "6ac5421af0fbfd4b27646188607179386eff16a6d604baac5f7191169c726aad",
+    "engine.js": "cca36b71736a53648fe6a2f04072b7351460538735925085a4dff8c938386188",
+    "academic.js": "07fa246183f6e292e711e4aeba5bdcebd788d32f629d8a3cd59a5edb4581745f",
+    "workday.js": "daac82d6371de9732930ed90dfe68bd9570299153fcae85a2e2c6e3d2b8c9b76"
+  },
+  "browser": "151.0.7922.34",
+  "status": "ran",
+  "loadMs": 15650,
+  "blocked": 0,
+  "newResponses": 0,
+  "before": [
+    {
+      "label": "",
+      "tag": "button",
+      "id": "",
+      "wrapper": "",
+      "valid": true,
+      "required": false,
+      "value": "Back to Job Posting"
+    },
+    {
+      "label": "How Did You Hear About Us?*",
+      "tag": "button",
+      "id": "source--source",
+      "wrapper": "formField-source",
+      "valid": true,
+      "required": true,
+      "value": "Select One"
+    },
+    {
+      "label": "Yes",
+      "tag": "input",
+      "id": "cncm4",
+      "wrapper": "formField-candidateIsPreviousWorker",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "No",
+      "tag": "input",
+      "id": "cncm5",
+      "wrapper": "formField-candidateIsPreviousWorker",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "Country*",
+      "tag": "button",
+      "id": "country--country",
+      "wrapper": "formField-country",
+      "valid": true,
+      "required": true,
+      "value": "United States of America"
+    },
+    {
+      "label": "First Name*",
+      "tag": "input",
+      "id": "name--legalName--firstName",
+      "wrapper": "formField-legalName--firstName",
+      "valid": true,
+      "required": true,
+      "value": ""
+    },
+    {
+      "label": "Last Name*",
+      "tag": "input",
+      "id": "name--legalName--lastName",
+      "wrapper": "formField-legalName--lastName",
+      "valid": true,
+      "required": true,
+      "value": ""
+    },
+    {
+      "label": "I have a preferred name",
+      "tag": "input",
+      "id": "name--preferredCheck",
+      "wrapper": "formField-preferredCheck",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "Address Line 1",
+      "tag": "input",
+      "id": "address--addressLine1",
+      "wrapper": "formField-addressLine1",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "City",
+      "tag": "input",
+      "id": "address--city",
+      "wrapper": "formField-city",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "State",
+      "tag": "button",
+      "id": "address--countryRegion",
+      "wrapper": "formField-countryRegion",
+      "valid": true,
+      "required": false,
+      "value": "Select One"
+    },
+    {
+      "label": "Postal Code",
+      "tag": "input",
+      "id": "address--postalCode",
+      "wrapper": "formField-postalCode",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "Email*",
+      "tag": "input",
+      "id": "emailAddress--emailAddress",
+      "wrapper": "formField-emailAddress",
+      "valid": true,
+      "required": true,
+      "value": ""
+    },
+    {
+      "label": "Phone Device Type*",
+      "tag": "button",
+      "id": "phoneNumber--phoneType",
+      "wrapper": "formField-phoneType",
+      "valid": true,
+      "required": true,
+      "value": "Select One"
+    },
+    {
+      "label": "Country Phone Code*",
+      "tag": "input",
+      "id": "phoneNumber--countryPhoneCode",
+      "wrapper": "formField-countryPhoneCode",
+      "valid": true,
+      "required": true,
+      "value": ""
+    },
+    {
+      "label": "Phone Number*",
+      "tag": "input",
+      "id": "phoneNumber--phoneNumber",
+      "wrapper": "formField-phoneNumber",
+      "valid": true,
+      "required": true,
+      "value": ""
+    },
+    {
+      "label": "Phone Extension",
+      "tag": "input",
+      "id": "phoneNumber--extension",
+      "wrapper": "formField-extension",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "",
+      "tag": "button",
+      "id": "",
+      "wrapper": "",
+      "valid": true,
+      "required": false,
+      "value": "Next"
+    }
+  ],
+  "workerMs": 1356,
+  "claims": [
+    {
+      "label": "First Name",
+      "key": "firstName",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+    },
+    {
+      "label": "Last Name",
+      "key": "lastName",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+    },
+    {
+      "label": "Address Line 1",
+      "key": "address",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+    },
+    {
+      "label": "City",
+      "key": "city",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+    },
+    {
+      "label": "State",
+      "key": "state",
+      "status": "filled",
+      "reason": "Read back after fill"
+    },
+    {
+      "label": "Postal Code",
+      "key": "postalCode",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+    },
+    {
+      "label": "Email",
+      "key": "email",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+    },
+    {
+      "label": "Country phone code",
+      "key": "",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+    },
+    {
+      "label": "Phone number (national)",
+      "key": "phone",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+    },
+    {
+      "label": "Phone Extension",
+      "key": "",
+      "status": "review",
+      "reason": "No reliable match"
+    },
+    {
+      "label": "Have you ever been employed by Life Time or any of its subsidiaries before in any capacity, whether on a temporary, contingent, seasonal (including internship), part-time or full-time basis? If so, please answer \"yes\" below and list any of the follow",
+      "key": "",
+      "status": "review",
+      "reason": "Review manually"
+    },
+    {
+      "label": "First Name",
+      "key": "firstName",
+      "status": "review",
+      "reason": "Control replaced. Scan again"
+    },
+    {
+      "label": "Last Name",
+      "key": "lastName",
+      "status": "review",
+      "reason": "Control replaced. Scan again"
+    },
+    {
+      "label": "Address Line 1",
+      "key": "address",
+      "status": "review",
+      "reason": "Control replaced. Scan again"
+    },
+    {
+      "label": "City",
+      "key": "city",
+      "status": "review",
+      "reason": "Control replaced. Scan again"
+    },
+    {
+      "label": "Postal Code",
+      "key": "postalCode",
+      "status": "review",
+      "reason": "Control replaced. Scan again"
+    },
+    {
+      "label": "Email",
+      "key": "email",
+      "status": "review",
+      "reason": "Control replaced. Scan again"
+    },
+    {
+      "label": "Phone number (national)",
+      "key": "phone",
+      "status": "review",
+      "reason": "Control replaced. Scan again"
+    }
+  ],
+  "early": [
+    {
+      "label": "",
+      "tag": "button",
+      "id": "",
+      "wrapper": "",
+      "valid": true,
+      "required": false,
+      "value": "Back to Job Posting"
+    },
+    {
+      "label": "How Did You Hear About Us?*",
+      "tag": "button",
+      "id": "source--source",
+      "wrapper": "formField-source",
+      "valid": true,
+      "required": true,
+      "value": "Select One"
+    },
+    {
+      "label": "Yes",
+      "tag": "input",
+      "id": "cncm4",
+      "wrapper": "formField-candidateIsPreviousWorker",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "No",
+      "tag": "input",
+      "id": "cncm5",
+      "wrapper": "formField-candidateIsPreviousWorker",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "Country*",
+      "tag": "button",
+      "id": "country--country",
+      "wrapper": "formField-country",
+      "valid": true,
+      "required": true,
+      "value": "United States of America"
+    },
+    {
+      "label": "First Name*",
+      "tag": "input",
+      "id": "name--legalName--firstName",
+      "wrapper": "formField-legalName--firstName",
+      "valid": true,
+      "required": true,
+      "value": "Morgan"
+    },
+    {
+      "label": "Last Name*",
+      "tag": "input",
+      "id": "name--legalName--lastName",
+      "wrapper": "formField-legalName--lastName",
+      "valid": true,
+      "required": true,
+      "value": "Testwell"
+    },
+    {
+      "label": "I have a preferred name",
+      "tag": "input",
+      "id": "name--preferredCheck",
+      "wrapper": "formField-preferredCheck",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "Address Line 1",
+      "tag": "input",
+      "id": "address--addressLine1",
+      "wrapper": "formField-addressLine1",
+      "valid": true,
+      "required": false,
+      "value": "100 Example Street"
+    },
+    {
+      "label": "City",
+      "tag": "input",
+      "id": "address--city",
+      "wrapper": "formField-city",
+      "valid": true,
+      "required": false,
+      "value": "Boston"
+    },
+    {
+      "label": "State",
+      "tag": "button",
+      "id": "address--countryRegion",
+      "wrapper": "formField-countryRegion",
+      "valid": true,
+      "required": false,
+      "value": "Massachusetts"
+    },
+    {
+      "label": "Postal Code",
+      "tag": "input",
+      "id": "address--postalCode",
+      "wrapper": "formField-postalCode",
+      "valid": true,
+      "required": false,
+      "value": "02110"
+    },
+    {
+      "label": "Email*",
+      "tag": "input",
+      "id": "emailAddress--emailAddress",
+      "wrapper": "formField-emailAddress",
+      "valid": true,
+      "required": true,
+      "value": "morgan.testwell+qa@example.invalid"
+    },
+    {
+      "label": "Phone Device Type*",
+      "tag": "button",
+      "id": "phoneNumber--phoneType",
+      "wrapper": "formField-phoneType",
+      "valid": true,
+      "required": true,
+      "value": "Select One"
+    },
+    {
+      "label": "Country Phone Code*",
+      "tag": "input",
+      "id": "phoneNumber--countryPhoneCode",
+      "wrapper": "formField-countryPhoneCode",
+      "valid": true,
+      "required": true,
+      "value": ""
+    },
+    {
+      "label": "Phone Number*",
+      "tag": "input",
+      "id": "phoneNumber--phoneNumber",
+      "wrapper": "formField-phoneNumber",
+      "valid": true,
+      "required": true,
+      "value": "6175550138"
+    },
+    {
+      "label": "Phone Extension",
+      "tag": "input",
+      "id": "phoneNumber--extension",
+      "wrapper": "formField-extension",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "",
+      "tag": "button",
+      "id": "",
+      "wrapper": "",
+      "valid": true,
+      "required": false,
+      "value": "Next"
+    }
+  ],
+  "after": [
+    {
+      "label": "",
+      "tag": "button",
+      "id": "",
+      "wrapper": "",
+      "valid": true,
+      "required": false,
+      "value": "Back to Job Posting"
+    },
+    {
+      "label": "How Did You Hear About Us?*",
+      "tag": "button",
+      "id": "source--source",
+      "wrapper": "formField-source",
+      "valid": true,
+      "required": true,
+      "value": "Select One"
+    },
+    {
+      "label": "Yes",
+      "tag": "input",
+      "id": "cncm4",
+      "wrapper": "formField-candidateIsPreviousWorker",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "No",
+      "tag": "input",
+      "id": "cncm5",
+      "wrapper": "formField-candidateIsPreviousWorker",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "Country*",
+      "tag": "button",
+      "id": "country--country",
+      "wrapper": "formField-country",
+      "valid": true,
+      "required": true,
+      "value": "United States of America"
+    },
+    {
+      "label": "First Name*",
+      "tag": "input",
+      "id": "name--legalName--firstName",
+      "wrapper": "formField-legalName--firstName",
+      "valid": true,
+      "required": true,
+      "value": "Morgan"
+    },
+    {
+      "label": "Last Name*",
+      "tag": "input",
+      "id": "name--legalName--lastName",
+      "wrapper": "formField-legalName--lastName",
+      "valid": true,
+      "required": true,
+      "value": "Testwell"
+    },
+    {
+      "label": "I have a preferred name",
+      "tag": "input",
+      "id": "name--preferredCheck",
+      "wrapper": "formField-preferredCheck",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "Address Line 1",
+      "tag": "input",
+      "id": "address--addressLine1",
+      "wrapper": "formField-addressLine1",
+      "valid": true,
+      "required": false,
+      "value": "100 Example Street"
+    },
+    {
+      "label": "City",
+      "tag": "input",
+      "id": "address--city",
+      "wrapper": "formField-city",
+      "valid": true,
+      "required": false,
+      "value": "Boston"
+    },
+    {
+      "label": "State",
+      "tag": "button",
+      "id": "address--countryRegion",
+      "wrapper": "formField-countryRegion",
+      "valid": true,
+      "required": false,
+      "value": "Massachusetts"
+    },
+    {
+      "label": "Postal Code",
+      "tag": "input",
+      "id": "address--postalCode",
+      "wrapper": "formField-postalCode",
+      "valid": true,
+      "required": false,
+      "value": "02110"
+    },
+    {
+      "label": "Email*",
+      "tag": "input",
+      "id": "emailAddress--emailAddress",
+      "wrapper": "formField-emailAddress",
+      "valid": true,
+      "required": true,
+      "value": "morgan.testwell+qa@example.invalid"
+    },
+    {
+      "label": "Phone Device Type*",
+      "tag": "button",
+      "id": "phoneNumber--phoneType",
+      "wrapper": "formField-phoneType",
+      "valid": true,
+      "required": true,
+      "value": "Select One"
+    },
+    {
+      "label": "Country Phone Code*",
+      "tag": "input",
+      "id": "phoneNumber--countryPhoneCode",
+      "wrapper": "formField-countryPhoneCode",
+      "valid": true,
+      "required": true,
+      "value": ""
+    },
+    {
+      "label": "Phone Number*",
+      "tag": "input",
+      "id": "phoneNumber--phoneNumber",
+      "wrapper": "formField-phoneNumber",
+      "valid": true,
+      "required": true,
+      "value": "6175550138"
+    },
+    {
+      "label": "Phone Extension",
+      "tag": "input",
+      "id": "phoneNumber--extension",
+      "wrapper": "formField-extension",
+      "valid": true,
+      "required": false,
+      "value": ""
+    },
+    {
+      "label": "",
+      "tag": "button",
+      "id": "",
+      "wrapper": "",
+      "valid": true,
+      "required": false,
+      "value": "Next"
+    }
+  ],
+  "observationMs": 3447,
+  "submitAttempts": 0,
+  "advanceAttempts": 0,
+  "offline": true,
+  "sameDocument": true,
+  "score": {
+    "expected": 8,
+    "correct": 8,
+    "byField": {
+      "firstName": "correct",
+      "lastName": "correct",
+      "address": "correct",
+      "city": "correct",
+      "state": "correct",
+      "postalCode": "correct",
+      "email": "correct",
+      "phone": "correct"
+    },
+    "unplannedChanges": [],
+    "wholeFormComplete": false
+  }
+}
