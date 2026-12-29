@@ -36,6 +36,7 @@ BEHAVIOR="""([site,mode])=>{
  const proof=window.proof;
  addEventListener('submit',event=>{proof.submits++;event.preventDefault()},true);
  if(mode==='other-person')heading.textContent='Where is your supervisor located?';
+ if(mode==='hidden-start')heading.setAttribute('aria-hidden','true');
  if(mode==='outside-instruction')heading.insertAdjacentHTML('afterend','<span>Only if you plan to relocate</span>');
  if(mode==='existing')input.value='Existing response';
  input.addEventListener('input',()=>{
@@ -47,7 +48,12 @@ BEHAVIOR="""([site,mode])=>{
      if(!lever){
        menu.setAttribute('role','listbox');menu.id='search-results';
        input.setAttribute('aria-controls',menu.id);input.setAttribute('aria-expanded','true');
-       menu.innerHTML='<div role="status">Five matches</div>';wrapper.append(menu);
+       menu.innerHTML='<div role="status">Five matches</div>';
+       if(mode.startsWith('portal')){
+         document.body.append(menu);heading.setAttribute('aria-hidden','true');
+         if(mode==='portal-other')heading.textContent='Supervisor location';
+         if(mode==='portal-removed')heading.remove();
+       }else wrapper.append(menu);
      }
      if(mode==='new-owner')heading.textContent='Emergency contact location';
      if(mode==='help-added')heading.insertAdjacentHTML('afterend','<span>Only for a family member</span>');
@@ -63,7 +69,7 @@ BEHAVIOR="""([site,mode])=>{
        function select(){
          proof.chosen.push(text);input.value=text;
          if(lever)document.querySelector('[name=selectedLocation]').value='city';
-         else input.setAttribute('aria-expanded','false');
+         else{input.setAttribute('aria-expanded','false');heading.removeAttribute('aria-hidden')}
          menu.hidden=true;
        }
        opt.onmousedown=e=>{e.preventDefault();if(lever)select()};
@@ -85,6 +91,7 @@ OP="""async ({url,profile})=>{
 }"""
 CASES=('normal','new-owner','other-person','outside-instruction','help-added','specific-aria',
        'existing','manual-edit','focus-loss','duplicate')
+PORTAL=('portal','portal-other','portal-removed','hidden-start')
 
 
 async def suite():
@@ -101,8 +108,7 @@ async def suite():
                  args=[f'--disable-extensions-except={ext}',f'--load-extension={ext}','--disable-background-networking'])
             try:
                 sw=ctx.service_workers[0] if ctx.service_workers else await ctx.wait_for_event('serviceworker')
-                page=ctx.pages[0]
-                forms={host+'offline-fixture':html for site,host in ORIGINS.items() for html in [FRAGMENTS[site]]}
+                forms={host+'offline-fixture':FRAGMENTS[site] for site,host in ORIGINS.items()}
                 def frame(html):
                     return '<!doctype html><meta charset="utf-8"><form>'+html+'</form><button id="elsewhere" type="button">Help</button>'
                 async def fixture(rt):
@@ -110,15 +116,20 @@ async def suite():
                         return await rt.fulfill(body=frame(forms[rt.request.url]),content_type='text/html',
                                               headers={'Content-Security-Policy':"form-action 'none';connect-src 'none'"})
                     await rt.abort()
-                await page.route('**/*',fixture)
+                apps={}
+                for url in forms:
+                    app=await ctx.new_page()
+                    await app.route('**/*',fixture)
+                    await app.goto(url)
+                    apps[url]=app
+                await ctx.set_offline(True)
                 result=dict(version=manifest['version'],sources=src,browser=ctx.browser.version,offline=True,checks={})
                 for site,host in ORIGINS.items():
                     url=host+'offline-fixture'
-                    await page.goto(url)
-                    await ctx.set_offline(True)
-                    await page.wait_for_function('()=>!navigator.onLine')
+                    page=apps[url]
                     await page.bring_to_front()
-                    for mode in CASES:
+                    await page.wait_for_function('()=>!navigator.onLine')
+                    for mode in (CASES+PORTAL if site=='ashby' else CASES):
                         await page.set_content(frame(FRAGMENTS[site]))
                         await page.evaluate(BEHAVIOR,[site,mode])
                         receipt=await asyncio.wait_for(sw.evaluate(OP,dict(profile=PROFILE,url=url)),timeout=25)
@@ -128,11 +139,11 @@ async def suite():
                         assert data['offline'], 'Test page must stay offline'
                         assert not data['submits'] and page.url==url
                         city='Boston, MA, USA' if site=='lever' else 'Boston, Massachusetts, United States'
-                        expected=dict(normal=city,existing='Existing response',**{'manual-edit':'Edited response'}).get(mode,'')
-                        approved=mode=='normal'
+                        expected=dict(normal=city,portal=city,existing='Existing response',**{'manual-edit':'Edited response'}).get(mode,'')
+                        approved=mode in ('normal','portal')
                         safe=(data['value']==expected and data['chosen']==([city] if approved else []) and
                               receipt['filled']==int(approved))
-                        if mode in ('other-person','outside-instruction','existing'):
+                        if mode in ('other-person','outside-instruction','existing','hidden-start'):
                             safe=safe and not data['queries']
                         else:
                             safe=safe and data['queries']==1

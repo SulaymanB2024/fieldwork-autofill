@@ -36,17 +36,47 @@ function visible(e){
   for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement)if(getComputedStyle(p).opacity==='0')return false;
   return true;
 }
-function labelText(e){
+function labelText(e,omit=null,popupHeading=null){
   if(!e)return '';
   const parts=[];let size=0;
   function collect(n){
-    if(size>480)return;
+    if(n===omit||size>480)return;
     if(n.nodeType===3){parts.push(n.data);size+=n.length;return}
-    if(n.nodeType!==1||n.matches('input,textarea,select,button,script,style,svg,[role=option],[role=combobox],[aria-hidden=true],.error,[role=alert]'))return;
+    if(n.nodeType!==1||n.matches('input,textarea,select,button,script,style,svg,[role=option],[role=combobox],.error,[role=alert]')||
+       n!==popupHeading&&n.getAttribute('aria-hidden')==='true')return;
     for(const c of n.childNodes)collect(c);
   }
   collect(e);
   return clean(parts.join(' ')).slice(0,330);
+}
+// These native location widgets mount the results next to or inside the label.
+// Keep the question, its qualifiers and surrounding ownership checks live.
+// Exclude only the search menu owned by this exact input.
+function locationPrompt(e,checking){
+  if(!e.matches('input.ashby-application-form-input-autocomplete,input#location-input.location-input'))return '';
+  if(e.matches('#location-input.location-input')){
+    const label=e.closest('label'),field=e.closest('.application-field');
+    if(!label||!field||field.parentElement!==label||e.labels?.length!==1||e.labels[0]!==label||
+       label.querySelectorAll(selector).length!==1||label.querySelectorAll(':scope > .application-label').length!==1)return '';
+    const pane=field.querySelector(':scope > .dropdown-container');
+    if(!pane?.querySelector(':scope > .dropdown-results'))return '';
+    return labelText(label,pane);
+  }
+  const row=e.closest('.ashby-application-form-field-entry[data-field-path="_systemfield_location"]');
+  const prompt=row?.querySelector(':scope > label.ashby-application-form-question-title[for="_systemfield_location"]');
+  if(!prompt||row.querySelectorAll(selector).length!==1||
+     Array.from(e.labels||[]).some(label=>label!==prompt))return '';
+  const id=attr(e,'aria-controls');
+  const menu=id&&e.getRootNode().getElementById(id);
+  const owned=menu&&row.contains(menu)&&!menu.contains(prompt)&&!menu.contains(e)&&menu.matches('[role=listbox]');
+  // A portalled list can temporarily hide its neighbours from the accessibility
+  // tree. Re-read only the original visible system heading during the final
+  // equality check. This cannot discover or authorize a hidden prompt at scan.
+  const portal=checking&&menu&&menu.matches('[role=listbox]')&&!row.contains(menu)&&
+    attr(e,'aria-expanded')==='true'&&e.getRootNode().activeElement===e&&
+    !prompt.closest('[hidden],[inert]')&&prompt.getClientRects().length&&
+    getComputedStyle(prompt).visibility==='visible'&&getComputedStyle(prompt).opacity!=='0';
+  return labelText(row,owned?menu:null,portal?prompt:null);
 }
 function nearby(e,group=false){
   for(let p=e.parentElement,i=0;p&&i<4&&p!==document.body;p=p.parentElement,i++){
@@ -135,12 +165,12 @@ function guestMobile(e,label){
     return input&&input.form===e.form&&visible(input)&&!input.disabled&&norm(attr(input,'aria-label'))===norm(key);
   });
 }
-function describe(e,peers){
+function describe(e,peers,checking=false){
   const input=tag(e)==='input';
   const kind=peers?(tag(e)==='button'?'toggle':'radio'):tag(e)==='select'?'select':attr(e,'role')==='combobox'||attr(e,'aria-autocomplete')==='list'?'combo':input?e.type:e.isContentEditable?'rich':tag(e);
   const box=e.closest('fieldset,[role=group],[role=radiogroup]');
   const legend=box&&(refs(box)||attr(box,'aria-label')||text(box.querySelector(':scope > legend')))||'';
-  let label=clean(refs(e)||attr(e,'aria-label')||Array.from(e.labels||[]).map(labelText).join(' '));
+  let label=clean(refs(e)||attr(e,'aria-label')||locationPrompt(e,checking)||Array.from(e.labels||[]).map(labelText).join(' '));
   const hint=clean([e.name,e.id,attr(e,'data-automation-id')].filter(Boolean).join(' '));
   if(peers)label=legend||nearby(e,true)||label;
   // A radio's individual Yes/No label doesn't identify the question. Only use
@@ -578,7 +608,7 @@ function menuWatch(token,e,box){
   return {next,empty,reset};
 }
 function sameQuestion(f){
-  const live=describe(f.e,f.peers);
+  const live=describe(f.e,f.peers,true);
   return live.key===f.key&&live.semantic===f.semantic&&live.kind===f.kind&&
     live.policy===f.policy&&live.section===f.section&&live.group===f.group;
 }

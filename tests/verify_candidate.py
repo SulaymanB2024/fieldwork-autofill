@@ -78,6 +78,24 @@ def verify(folder=EVIDENCE,*,archived=True):
     assert {x.name for x in folder.iterdir()}=={'lock.json',*lock['reports']}
     checks=reports['profile']['checks']
     windows=reports['windows']['checks']
+    city=reports['locations']['checks']
+    modes='normal new-owner other-person outside-instruction help-added specific-aria existing manual-edit focus-loss duplicate'.split()
+    assert set(city)=={s+'-'+m for s in ('ashby','lever') for m in modes}|{
+        'ashby-portal','ashby-portal-other','ashby-portal-removed','ashby-hidden-start'}
+    for item,case in city.items():
+        expected = int(item.endswith('-normal') or item=='ashby-portal')
+        observed,claim = case['observed'],case['receipt']
+        assert case['passed'] is True and observed['offline'] and not observed['submits']
+        assert not claim['errors'] and not claim['blocked']
+        assert claim['filled']==len(observed['chosen'])==expected
+        if expected:
+            assert observed['value']==observed['chosen'][0] and observed['value'].startswith('Boston, ')
+        elif item.endswith('-manual-edit'):
+            assert observed['value']=='Edited response'
+        elif item.endswith('-existing'):
+            assert observed['value']=='Existing response' and not observed['queries']
+        else:
+            assert not observed['value']
     assert set(windows)==set('delete-stable-identity concurrent-toggle concurrent-forget different-person-forget different-person-reset different-person-view current-forget'.split())
     assert all(passed is True for passed in windows.values())
     assert len(checks)==27 and all(passed is True for passed in checks.values())
