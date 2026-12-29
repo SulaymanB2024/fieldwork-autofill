@@ -25,7 +25,30 @@ def single(heading):
     return f'<section><h3>{heading}</h3><label>Company<input></label></section>'
 
 
+def ordinal_examples():
+    title='Penultimate employer'
+    for order in itertools.permutations(range(3)):
+        jobs=[HISTORY[i] for i in order]
+        yield 'ordinal-'+''.join(map(str,order)),single(title),jobs,['South'],''
+    yield 'ordinal-third',row('Antepenultimate job'),HISTORY[::-1],JOBS[2],''
+    yield 'ordinal-previous',row('Your penultimate position'),HISTORY[::-1],JOBS[1],''
+    yield 'ordinal-no-current',single(title),HISTORY[1:][::-1],['West'],''
+    yield 'ordinal-no-role',single(title),HISTORY[:1],[''],''
+    yield 'ordinal-no-dates',single(title),UNDATED,[''],''
+    yield 'ordinal-replaced',single(title),HISTORY,[''],'preview'
+    yield 'ordinal-refocused',single(title),HISTORY,[''],'focus'
+    yield 'ordinal-conflict',row(title,company='West'),HISTORY,['West','','',''],''
+    yield 'ordinal-overlap',single(title),[HISTORY[0],HISTORY[1]|dict(endDate='2026-01')],[''],''
+    yield 'ordinal-contact',single(title).replace('Company','Email'),HISTORY,[''],''
+    yield 'ordinal-before',single('Penultimate job before college'),HISTORY,[''],''
+    yield 'ordinal-unclear',single('Penultimate or current company'),HISTORY,[''],''
+    same=[HISTORY[0],HISTORY[1]|dict(company='North'),HISTORY[2]]
+    yield 'ordinal-repeat-employer',single(title),same,[''],''
+    yield 'ordinal-repeat-role',single('Penultimate role'),same,['North'],''
+
+
 def examples():
+    yield from ordinal_examples()
     for order in itertools.permutations(range(3)):
         jobs=[HISTORY[i] for i in order]
         prefix=''.join(map(str,order))

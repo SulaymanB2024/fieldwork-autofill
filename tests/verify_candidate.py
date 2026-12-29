@@ -89,7 +89,8 @@ def verify(folder=EVIDENCE,*,archived=True):
     dates=reports['calendar_cases']['checks']
     jobs=reports['chronology']['checks']
     responses={k:expected for k,_,_,expected,_ in chronology.examples()}
-    assert len(jobs)==85 and jobs.keys()==responses.keys()
+    assert len(jobs)==105 and jobs.keys()==responses.keys()
+    assert jobs['ordinal-012']['after']==['South'] and jobs['ordinal-repeat-employer']['after']==['']
     for name,case in jobs.items():
         assert case['passed'] is True and chronology.check(case,responses[name]),name
     assert jobs['012-third']['after']==['West'] and jobs['012-before']['after']==['South']
