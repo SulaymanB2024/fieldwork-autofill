@@ -8,10 +8,10 @@ const review = reason => ({key:'',policy:'manual',reason});
 const academic = (key,metadata = {}) => ({key,policy:'fact',academic:{key,...metadata}});
 const generic = 'Check the academic question and its scope';
 const supported = ['text','textarea','number','month','select','radio','toggle','combo','radiogroup'];
-const subject = /\b(grade point|gpa|cgpa|graduat\w*|grad date|degree|major|field of study|discipline|school|university|college|institution|student|enrollment|enrolled)\b/;
+const subject = /\b(grade point|gpa|cgpa|graduat\w*|grad date|degree|major|field of study|discipline|school|university|college|institution|student|enrollment|enrolled|complete your studies)\b/;
 const protectedContext = /\b(parent|guardian|family|spouse|partner|relative|referr?\w*|reference\w*|emergency|supervisor|manager|colleague|employee|friend|other person|consent|signature|attest\w*|certif\w*|eligib\w*|visa|sponsor\w*|authori[sz]\w*|passport|nationality|citizen\w*|tax|password|username|ssn|social security|veteran|disability|gender|ethnic\w*|demographic\w*|legal|permission|background check|criminal|scholarship|phd|ph d|doctoral|doctorate|advisor|dissertation|employer|work history|work experience)\b/;
 const genericContext = /^(?:your |current )?(?:education(?:al)?|education history|educational background|academic (?:information|history|background|details)|school|university|college|degree|education (?:information|details)|application questions|additional questions|personal (?:information|details)|candidate information|application|basic information|additional information|custom questions)(?: \d+)?$/;
-const majorName = /^(?:(?:current|primary|academic|college|university) )?(?:major(?: field of study)?|discipline|field of study(?: major)?|course of study|subject studied|academic discipline)(?: name)?$/;
+const majorName = /^(?:(?:current|primary|academic|college|university) )?(?:major(?: (?:or )?field of study)?|discipline|field of study(?: (?:or )?major)?|course of study|subject studied|academic discipline)(?: name)?$/;
 const schoolName = /^(?:(?:current|most recent|current or most recent) )?(?:school|university|college|(?:college|school) (?:or )?university|university (?:or )?(?:college|school)|institution|educational institution|educational establishment|alma mater)(?: name)?$/;
 const attending = /^(?:(?:what|which) (?:school|university|college|college university|university college) (?:do you (?:currently )?attend|are you (?:currently )?(?:attending|studying at)(?: (?:or )?(?:did you graduate from|have most recently graduated from))?)|please re confirm the (?:school|university|college) you currently attend)$/;
 const graduationName = /^(?:(?:anticipated|expected|estimated|projected|planned) )?(?:(?:graduation|grad) (?:date|year|month|month year|month and year|year and month)|(?:year|month|date|month and year) of graduation)$|^(?:anticipated|expected|projected) graduation$/;
@@ -32,6 +32,8 @@ function gradeQuestion(label) {
 
 function graduationQuestionInfo(q,label) {
   const text = q.replace(/^when do you expect to complete your current degree program please provide your /,'')
+    .replace(/^graduation month year or expected$/,'graduation month year')
+    .replace(/^when (?:are you expected to|do you expect to|will you) complete your studies$/,'expected graduation date')
     .replace(/\bdegree completion (date|month|year)\b/,'graduation $1');
   const unformatted = text.replace(/ (?:mm yyyy|yyyy mm)$/,'');
   const core = unformatted
@@ -70,7 +72,13 @@ function classify(input,base = baseline(input)) {
   const current = /\b(currently|current|pursuing|attend|attending|enrolled|studying)\b/.test(q) &&
     !/\b(most recent|graduate from|graduated from)\b/.test(q);
   let result;
-  if (/\b(grad|graduat\w*|degree completion)\b/.test(q)) result = graduationQuestionInfo(q,label);
+  if (/\b(grad|graduat\w*|degree completion|complete your studies)\b/.test(q)) {
+    // A single month identifies a date band only if the page actually
+    // supplies the bands. A free-text timeline may ask for an explanation.
+    const band = /^(?:when is your )?(?:(?:expected|anticipated|estimated) )?graduation (?:timeline|date range|date (?:please )?select (?:a |your )?graduation date range)$/.test(q);
+    const structured = ['combo','select','radio','radiogroup'].includes(kind);
+    result = graduationQuestionInfo(band && structured ? 'expected graduation date' : q,label);
+  }
   if (!result && /\b(gpa|cgpa|grade point average)\b/.test(q)) {
     const descriptor = gradeQuestion(label);
     if (descriptor) result = academic('gpa',descriptor);

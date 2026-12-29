@@ -224,6 +224,7 @@ function ghRow(e){
   return e.id.match(/^(?:school|degree|discipline|(?:end|start)-(?:year|month))--(\d+)$/);
 }
 function rowType(f){
+  if(f.key==='schoolEmail')return null;
   const t=norm(f.section+' '+f.e.name+' '+f.e.id);
   if((f.key==='endDate'&&/graduat/.test(f.semantic))||/\b(education|school|academic|university)\b/.test(t)||['school','degree','major','gpa'].includes(f.key))return 'education';
   if(/\b(experience|employment(?! application)|work history|work record|job \d|employer \d|work entry|(?:current|past|previous|former|prior) (?:job|role|employer))\b/.test(t)&&!['yearsExperience','email','phone','firstName','lastName','fullName'].includes(f.key))return 'experience';
