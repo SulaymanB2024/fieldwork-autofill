@@ -186,6 +186,10 @@ async function operate(mode,f=null,card=null){
   try{
     const result=await send(opts);
     if(run!==epoch)return;
+    if(result.blockedSubmission){
+      data=null;problem='A submit event was blocked during autofill. Check the form and scan again.';
+      notify(problem,7000);return;
+    }
     let message='';
     if(mode==='undo'||mode==='fill'){
       const demote=new Set(result.fields.filter(x=>x.learned&&(mode==='undo'||x.status==='review')).map(x=>x.memoryId));

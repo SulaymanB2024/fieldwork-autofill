@@ -99,6 +99,23 @@ async def main():
                 await ui.wait_for_function("()=>!document.querySelector('[data-action=cancel]')&&!document.querySelector('#rescan').disabled",timeout=20000)
                 name=await app.locator('#resume').evaluate('e=>e.files[0]?.name')
                 assert name=='test.pdf'
+                # No network is available. Test both mid-fill interception and cleanup.
+                await app.goto(url+'?run=guard')
+                await app.bring_to_front()
+                await app.evaluate('''()=>{
+                    window.submitEvents=0;
+                    const f=document.querySelector('form');
+                    f.addEventListener('submit',e=>{e.preventDefault();window.submitEvents++});
+                    document.querySelector('#name').addEventListener('input',()=>f.requestSubmit(),{once:true});
+                }''')
+                protected=await sw.evaluate('''async url=>{
+                    const t=(await chrome.tabs.query({active:true,currentWindow:true}))[0];
+                    return await globalThis.fieldworkRun(t.id,{firstName:'Morgan'},{mode:'fill',targetURL:url});
+                }''',app.url)
+                assert protected['cancelled'] and protected['blockedSubmission']
+                assert await app.evaluate('()=>window.submitEvents')==0
+                assert await app.evaluate("()=>{document.querySelector('form').requestSubmit();return window.submitEvents}") == 1
+                checks['submitEventBlockedDuringFillAndGuardRemovedAfterwards']=True
                 checks.update(storedPdfOnlyAttachedOnExplicitClick=True,offline=True,browser=ctx.browser.version)
             except Exception:
                 print('memory',await sw.evaluate("async ()=>(await chrome.storage.local.get('memory')).memory"),flush=True)

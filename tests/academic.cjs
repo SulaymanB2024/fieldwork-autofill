@@ -38,3 +38,18 @@ for(const label of [
   'City and state where you will work','City and state of your supervisor'
 ])assert.notEqual(classify({label,kind:'text'}).policy,'fact',label);
 console.log('PASS combined geography and mixed URL review');
+for(const [label,expected] of [
+  ['What course did you/are you currently studying at university?', 'major'],
+  ['What school are you currently attending / did you graduate from?', 'school'],
+  ['Prénom préféré','preferredName'],
+])assert.equal(classify({label,kind:'text'}).key,expected);
+for(const label of [
+  'How long have you been at your current address?',
+  'What is your full permanent address (including city, state, and zip code)?',
+  'Tell me about a side project you worked on recently. Please provide Github URL',
+  'Please rank the following roles in order of preference: Mobile Engineer',
+  'Mobile engineer or desktop engineer?',
+  'Phone interview preferences'
+])assert.notEqual(classify({label,kind:'textarea'}).policy,'fact',label);
+assert.notEqual(classify({label:'Degree',kind:'text',section:'Doctoral program'}).policy,'fact');
+console.log('PASS mixed, doctoral and narrative questions');

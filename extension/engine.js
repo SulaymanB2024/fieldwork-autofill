@@ -95,6 +95,12 @@ function describe(e,peers){
   let sec=section(e);
   ({label,section:sec,group}=FWWorkday.describe(e,{label,section:sec,group}));
   if(ghRow(e))sec='Education';
+  const entry=e.closest('.ashby-application-form-field-entry');
+  if(entry){
+    const prompt=entry.querySelector('.ashby-application-form-question-title,label');
+    const heading=prompt?labelText(prompt):'';
+    if(/\b(phd|ph d|doctoral|doctorate|postdoctoral|dissertation)\b/.test(norm(heading)))sec='Doctoral program';
+  }
   let q=classify({label,hint,group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)});
   if(e.form?.querySelector('input[type=password]')||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
   const semantic=norm(label||e.name||e.id||'');
@@ -485,6 +491,24 @@ function undo(){
 // these pickers. Country and state are earlier because they invalidate dependents.
 const rank=f=>(f.kind==='combo'||FWGeo.handles(f))&&['location','city'].includes(f.key)?20:({country:1,phoneCode:1,state:2,school:2,company:2,current:3,degree:4,major:5}[f.key]||10);
 async function run(p,o={}){
+  if(!['fill','apply','attach','undo'].includes(o.mode))return drive(p,o);
+  let blocked=false;
+  const prevent=event=>{
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    blocked=true;
+    if(active)active.cancelled=true;
+  };
+  // A page may request a form submission in response to a programmatic input.
+  // Only intercept submit events during this operation, never after manual handoff.
+  window.addEventListener('submit',prevent,true);
+  try{
+    const result=await drive(p,o);
+    if(blocked){result.blockedSubmission=true;result.cancelled=true}
+    return result;
+  }finally{window.removeEventListener('submit',prevent,true)}
+}
+async function drive(p,o={}){
   const mode=o.mode||'scan';
   if(mode==='cancel'){if(active)active.cancelled=true;return {fields:[],cancelled:true}}
   if(active)throw Error('The current form is already being processed.');
