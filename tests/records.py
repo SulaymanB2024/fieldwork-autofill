@@ -120,6 +120,13 @@ async def main():
                           '<label>Company<input></label><label>Job title<input></label>'*2+'</section>',BLANK)
                 await run('stale',row(),['South','','',''],between="document.querySelector('input').value='South'")
                 await run('no-history',row(),BLANK,profile={**PROFILE,'experience':[]})
+                location='<label>What is your current country of residence, including state/province/region and city?<input></label>'
+                await run('residence',location,['Boston, MA, United States'])
+                await run('missing-country',location,[''],profile={**PROFILE,'country':''})
+                await run('city-country','<label>What is your city and country of residence?<input></label>',['Boston, United States'])
+                await run('future-base','<label>Location (where you will be based while working)<input></label>',[''])
+                await run('home-page','<label>Home Page<input type="url"></label><label>Website / other link<input type="url"></label>',
+                          ['https://example.invalid',''],profile={**PROFILE,'website':'https://example.invalid'})
                 for i,title in enumerate(['Prior employer','Previous employment','Previous job','Former role','Past job']):
                     await run('prior-'+str(i),row(title),JOBS[1])
                 await run('no-prior',row('Previous job'),BLANK,profile={**PROFILE,'experience':PROFILE['experience'][:1]})

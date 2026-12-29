@@ -70,7 +70,7 @@ def verify(folder=EVIDENCE,*,archived=True):
     assert 'duplicate questions cannot share one association' in reports['suggestions']['passed']
     assert 'undo revokes the last explicit confirmation' in reports['suggestions']['passed']
     rec=reports['records']
-    unique(rec['checks'],28)
+    unique(rec['checks'],33)
     assert rec['attempts']==0 and {'stale','missing-unmatched','mixed-periods','menu-edited','radio-1'}<=set(rec['checks'])
     guided=reports['guided']
     unique(guided['checks'],16)

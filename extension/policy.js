@@ -77,6 +77,9 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
     return skip('Check the address or work site being requested');
   if(/\b(google scholar|other professional sites|research website|professional profiles)\b/.test(q))
     return skip('Choose the profile or link to share');
+  if(/\b(where you will|where you would|during (?:the|your) (?:internship|employment)|while working|when you start|following graduation)\b/.test(q)&&
+     /\b(locations?|city|state|country|based|reside|region|address)\b/.test(q))
+    return skip('Confirm where you will work');
   const history=[s,g].some(title=>/^(?:employment|experience|employer|company)$/.test(title)||
     /\b(work (?:experience|history|entry|record)|employment (?:history|record|details|experience)|experience \d+|job \d+|employer \d+|(?:current|prior|previous|former|past) (?:employer|job|role|employment))\b/.test(title));
   const contact=/\b(e ?mail|phones?|telephone|mobile|contact number|cell|fax|(?:first|last|family|middle|given|preferred|full) name|surname)\b/.test(q)||
@@ -101,7 +104,8 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/^(prénom préféré|prénom usuel|prénom d usage)$/.test(q))return result('preferredName');
   if(/^(your |personal )?portfolio (web ?site|site)( url| link)?( optional)?$/.test(q)&&['text','url'].includes(kind))return result('portfolio');
   if(/\b(availability|available dates|available to start)\b/.test(q)&&/\b(location|city|address|time zone)\b/.test(q))return skip('Multiple availability and geography questions');
-  if(/\b(website|web site|portfolio|github|linked ?in)\b/.test(q)&&/\b(other (relevant )?(links|urls|sites)|or other|and other)\b/.test(q))return skip('Choose which links to share');
+  if(/\b(website|web site|portfolio|github|linked ?in)\b/.test(q)&&/\b(other (relevant )?(links?|urls?|sites?)|or other|and other)\b/.test(q))return skip('Choose which links to share');
+  if(/^(?:(?:your|personal) )?home page(?: url| link)?$/.test(q)&&['text','url'].includes(kind))return result('website');
   // Decline combined questions rather than putting one partial fact in the field.
   if(/\b(gradua\w*|grad date)\b/.test(q)&&/\b(year of study|class standing|advisor|program and|department|major|citizenship|availability|grade point|gpa)\b/.test(q))return skip('Multiple academic facts');
   if([/\b(git ?hub|githuburl)\b/,/\blinked ?in\b/,/\b(portfolio|work samples)\b/,/\b(web ?site|personal site|other links|blog|project video)\b/].filter(r=>r.test(q)).length>1)return skip('Multiple link types');
@@ -135,6 +139,15 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/\b(location|country|city|state|province|address)\b/.test(q)&&/\b(prefer|preference|interested|open to|commute|office|available to|working from|payroll|job posting|applying|onsite|work site|willing|move to|prospective|preferred|look for|relocation|selection|start work|other)\b/.test(q))return skip('Job-specific location needs review');
   if(/\b(social (media )?(url|link|profile|account)s?|twitter|instagram)\b/.test(q)&&/\b(website|portfolio|github|linked ?in)\b/.test(q))return skip('Multiple link types');
   // Never reduce a multi-part geography prompt to a state, country or postcode.
+  if(kind==='text'){
+    const place=q.replace(/^(?:what is |please (?:list|enter|provide) )?(?:your )?/,'');
+    if(/^(?:current )?country of residence (?:including |with )?(?:state(?: province)?(?: region)?|province|region) (?:and )?(?:city|town)$/.test(place)||
+       /^current (?:city|town) (?:state|region|province) (?:and )?country(?: of residence)?$/.test(place))return result('residence');
+    if(/^(?:current )?(?:city|town) (?:and )?country of residence$/.test(place)||
+       /^current (?:city|town) (?:and )?country$/.test(place))return result('cityAndCountry');
+  }
+  if(/\b(country|country of residence)\b/.test(q)&&/\b(?:state|province|region|city|town|postal|zip)\b/.test(q)&&kind==='text'&&q!=='country region')
+    return skip('Check all parts of the address');
   if(/\b(city|town) (and )?(state|province|region)\b/.test(q)){
     if(kind==='text'&&/^(please )?(confirm |list |provide |enter |what is )?(your |the )?(current )?(city|town) (and )?(state|province|region)( province)?( of residence| (where|that) you (currently |are )?(live|reside|located)( in)?( today)?)?$/.test(q))return result('cityAndState');
     return skip('Check all parts of the location');

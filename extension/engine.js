@@ -358,6 +358,11 @@ function fact(f,p){
   }
   if(k==='middleInitial')v=p.middleName?.[0];
   if(k==='cityAndState')v=!f.record&&clean(p.city)&&clean(p.state)?[clean(p.city),clean(p.state)].join(', '):'';
+  if(k==='residence'||k==='cityAndCountry'){
+    const location=(k==='residence'?[p.city,p.state,p.country]:[p.city,p.country]).map(clean);
+    v=!f.record&&location.every(Boolean)?location.join(', '):'';
+    if(v){f.basis=k==='residence'?'Current city, region and country':'Current city and country';f.source='derived'}
+  }
   if(k==='location'&&!v&&!f.record)v=[p.city,p.state].filter(Boolean).join(', ');
   if(!f.record&&['company','jobTitle'].includes(k)&&!v)v=p.experience?.find(x=>x.current)?.[k];
   if(k==='phone'&&v){
@@ -734,6 +739,7 @@ async function write(f,token){
     if(f.reviewFeatures&&JSON.stringify(FWIntelligence.features(f))!==JSON.stringify(f.reviewFeatures))return false;
     if(kind==='select'){
       if(!sameQuestion(f)||signature(f)!==f.signature||e.options[match.e.index]!==match.e)return false;
+      if(f.decision&&!quickChoice(f))return false;
       setNative(e,'selectedIndex',match.e.index);
     }
     else setNative(e,'value',value);
@@ -747,6 +753,7 @@ function quickChoice(f){
      f.e.closest('a,nav,header,footer,[role=search]')||f.e.form?.querySelector('input[type=password]')||
      attr(f.e,'aria-describedby')||attr(f.e,'aria-description')||attr(f.e,'aria-invalid')==='true')return false;
   if(f.kind==='select'&&Array.from(f.e.options).some(o=>o.value&&o.matches(':disabled')))return false;
+  if(f.kind==='toggle'&&f.e.parentElement.querySelectorAll('button[data-option]').length!==2)return false;
   if(f.kind==='radio'&&(!f.e.name||f.e.getRootNode().querySelectorAll('input[type=radio][name="'+CSS.escape(f.e.name)+'"]').length!==2))return false;
   return f.options.every(x=>x.e.isConnected&&!x.e.matches(':disabled,[aria-disabled=true]')&&safeChoice(x.e));
 }
@@ -896,7 +903,7 @@ async function drive(p,o={}){
           throw Error('Check the choices on the page and scan again.');
         f.match=choose(f.options,o.value,'');
         if(!f.match)throw Error('Check the options on the page.');
-        f.value=f.match.label;f.source='confirmed';
+        f.value=f.match.label;f.source='confirmed';f.decision=true;
       }else{
         if(!['suggest','unknown'].includes(f.policy))throw Error('Please answer this item on the page.');
         if(o.reviewFeatures){

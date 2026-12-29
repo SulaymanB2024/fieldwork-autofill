@@ -18,6 +18,11 @@ for(const label of [
   'Email of your instructor','Adviser first name','Office email','Employer telephone',
   'Company contact number','Interviewer mobile','Your roommate’s email'
 ])manual({label});
+for(const label of [
+  'Location (where you will be based while working)','Address during your internship',
+  'Website/Other Link', 'Personal website and other relevant links',
+  'What is your city and country of citizenship?', 'State and country of birth'
+])manual({label,kind:'text'});
 for(const section of [
   'Work experience','Employment history','Experience','Prior employment','Past role',
   'Current employer','Work history','Professor','Parent','Next of kin'
