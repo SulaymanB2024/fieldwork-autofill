@@ -53,14 +53,16 @@ function nearby(e,group=false){
   return '';
 }
 function section(e){
+  let fallback='';
   for(let p=e.parentElement,i=0;p&&i<7&&p!==document.body;p=p.parentElement,i++){
     const t=text(p.querySelector(':scope > :is(legend,h2,h3,h4,h5,[role=heading],.section-title)'));
-    if(t&&t.length<95&&/experience|employment|work history|work record|education|reference|emergency|academic|demographic|previous job|supervisor|employment history|contact details|personal information|work entry|job \d|employer \d|school \d/.test(norm(t)))return t;
+    if(t&&t.length<95&&/experience|employment|work history|work record|education|reference|emergency|academic|demographic|(?:current|previous|prior|former|past) (?:job|role|employer)|supervisor|employment history|contact details|personal information|work entry|job \d|employer \d|school \d|professor|landlord|parent|guardian|mother|father|next of kin/.test(norm(t)))return t;
     const mark=norm([p.className,p.id,attr(p,'data-automation-id')].join(' '));
-    if(/\b(education|experience|employment|work history|reference|emergency)\b/.test(mark)&&p!==e.form)return mark;
+    if(/\b(reference|emergency|supervisor|professor|landlord|guardian)\b/.test(mark)&&p!==e.form)return mark;
+    if(!fallback&&/\b(education|experience|employment|work history)\b/.test(mark)&&p!==e.form)fallback=mark;
     if(p===e.form)break;
   }
-  return '';
+  return fallback;
 }
 // A visible, accessible single-document upload group can legitimately own a
 // visually hidden native input. Never surface a bare hidden input or traverse
@@ -137,7 +139,7 @@ function describe(e,peers){
   }
   const prompt={label,hint,group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)};
   const base=classify(prompt);
-  let q=FWStudent.inspect(prompt)||FWAcademic.classify(prompt,base)||base;
+  let q=base.differentOwner?base:FWStudent.inspect(prompt)||FWAcademic.classify(prompt,base)||base;
   if(kind==='file'&&(!pdfCompatible(e)||upload?.existing))q={key:'',policy:'manual',reason:upload?.existing?'Document already present':'Choose this document on the site'};
   if(e.form?.querySelector('input[type=password]')||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
   const semantic=norm(label||e.name||e.id||'');
@@ -179,12 +181,25 @@ function selectedText(e){
   const box=e.closest('[class*="__control"],[class*="value-container"],[class*="control--"]')||e.parentElement;
   return text(box?.querySelector('[class*="single-value"],[class*="singleValue"],[data-selected-value]'))||clean(attr(e,'aria-valuetext'));
 }
-const comboText=e=>selectedText(e)||clean(e.value||'');
+function comboText(e){
+  const stored=selectedText(e)||clean(e.value||'');
+  if(stored||e.matches('input,textarea'))return stored;
+  // Some closed menus render only a text node. Treat unknown display text
+  // as an answer, even if the widget has no value property or change events.
+  const shown=clean((e.innerText||'').replace(/[\u200B\uFEFF]/g,''));
+  if(!shown||shown===attr(e,'aria-placeholder'))return '';
+  const prompt=norm(shown);
+  if(/^(?:please )?(?:select|choose)(?: (?:an? )?(?:option|value|item|one|country|state|province|city|location|degree|school))?$/.test(prompt))return '';
+  return shown;
+}
 function read(f){
   const {e,kind}=f;
   if(FWWorkday.handles(f))return FWWorkday.read(f);
   if(kind==='toggle')return list(f).find(o=>attr(o.e,'aria-pressed')==='true')?.value||'';
-  if(f.peers)return f.peers.find(o=>o.checked)?.value??'';
+  if(f.peers){
+    const selected=f.peers.find(o=>o.checked);
+    return selected?(selected.value||'checked'):'';
+  }
   if(kind==='radiogroup')return list(f).find(o=>attr(o.e,'aria-checked')==='true')?.value||'';
   if(kind==='checkbox')return e.checked?'true':'';
   if(kind==='select')return e.selectedIndex===-1?'':e.value;
@@ -195,7 +210,8 @@ function read(f){
 }
 function signature(f,options){
   const doc=f.kind==='file'?[f.e.id,attr(f.e,'accept'),pdfCompatible(f.e),fileOwner(f.e)?.label,!!f.required]:null;
-  return JSON.stringify([doc,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,(options||list(f)).map(o=>[o.label,o.value])]);
+  return JSON.stringify([doc,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,
+    f.collection,f.row,f.recordGroup,(options||list(f)).map(o=>[o.label,o.value])]);
 }
 function scope(){
   const parts=location.pathname.split('/').filter(Boolean);
@@ -210,23 +226,61 @@ function ghRow(e){
 function rowType(f){
   const t=norm(f.section+' '+f.e.name+' '+f.e.id);
   if((f.key==='endDate'&&/graduat/.test(f.semantic))||/\b(education|school|academic|university)\b/.test(t)||['school','degree','major','gpa'].includes(f.key))return 'education';
-  if(/\b(experience|employment|work history|work record|job \d|employer \d|work entry)\b/.test(t)&&!['yearsExperience','email','phone','firstName','lastName','fullName'].includes(f.key))return 'experience';
+  if(/\b(experience|employment(?! application)|work history|work record|job \d|employer \d|work entry|(?:current|past|previous|former|prior) (?:job|role|employer))\b/.test(t)&&!['yearsExperience','email','phone','firstName','lastName','fullName'].includes(f.key))return 'experience';
   return null;
+}
+function rolePeriod(row){
+  const wording=norm(row.map(f=>f.section+' '+f.group).join(' '));
+  const past=/\b(previous|prior|former|past)\b/.test(wording);
+  const present=/\bcurrent (?:job|employer|role|position|employment)\b/.test(wording);
+  return past&&!present?'past':present&&!past?'current':'';
+}
+function inPeriod(record,period){
+  if(!period)return true;
+  const current=record.current===true||record.current==='Yes';
+  if(period==='current')return current&&!record.endDate;
+  return !current&&(record.current===false||record.current==='No'||!!record.endDate);
 }
 function assignRows(fields,p){
   const buckets={education:new Map(),experience:new Map()};
+  const memberships=[],shapes={education:new Map(),experience:new Map()};
   for(const f of fields){
     if(f.policy!=='fact')continue;
     const type=rowType(f);if(!type)continue;
     const workdayRow=FWWorkday.row(f.e);
-    const box=workdayRow||f.e.closest('fieldset,[data-row],[data-index],[role=group],.row,[class*="entry"],[class*="record"],[data-automation-id*="workExperience"],[data-automation-id*="education-"]');
     const numbered=ghRow(f.e)||norm(f.e.name+' '+f.e.id).match(/(?:education|experience|jobs|work|employment|school) (\d+)\b/);
-    if(type==='education'&&(numbered||workdayRow||box?.matches('[data-row],[data-index],[data-automation-id*="education-"]')))f.academicRow=true;
+    const explicit=workdayRow||f.e.closest('[data-row],[data-index]');
+    const parents=[];
+    // Field-level layout wrappers (including .row, .entry and role=group)
+    // are common. A record boundary needs more evidence than a CSS name.
+    if(!numbered&&!explicit){
+      for(let box=f.e.parentElement;box&&box!==document.body&&box!==f.e.form;box=box.parentElement){
+        if(!box.matches('fieldset,section,article,li,tr,[role=group],.row,[class*="entry" i],[class*="record" i],[class*="experience" i],[class*="education" i]'))continue;
+        parents.push(box);
+        if(!shapes[type].has(box))shapes[type].set(box,new Map());
+        const counts=shapes[type].get(box);
+        counts.set(f.key,(counts.get(f.key)||0)+1);
+      }
+    }
+    memberships.push({type,f,explicit,numbered,parents});
+  }
+  for(const {type,f,explicit,numbered,parents} of memberships){
+    let box=explicit;
+    for(const ancestor of parents){
+      const keys=shapes[type].get(ancestor);
+      // A section with multiple employers/schools spans more than one
+      // record. A two-column layout within one employer still binds once.
+      if(['company','jobTitle','school'].some(k=>keys.get(k)>1))break;
+      if(keys.size>1)box=ancestor;
+      if(box&&ancestor.matches('fieldset,article,li,tr'))break;
+    }
+    if(type==='education'&&(numbered||explicit))f.academicRow=true;
     // One school can also have a separate summary GPA or graduation prompt.
     const singular=type==='education'&&p.education?.length===1&&
       ['endDate','gpa','major','school','degree','degreeLevel'].includes(f.key)&&
       !numbered&&!box&&!/second|other|previous|prior|earlier|high school/.test(f.semantic);
     const key=singular?'summary':numbered?'n'+numbered[1]:box?id(box):f.section||'single';
+    f.recordGroup=key;
     const map=buckets[type];if(!map.has(key))map.set(key,[]);
     map.get(key).push(f);
   }
@@ -236,12 +290,14 @@ function assignRows(fields,p){
       map.get('n0').push(...map.get('summary'));map.delete('summary');
     }
     const rows=Array.from(map.values());
-    if(!records.length)continue;
+    if(!records.length&&type!=='experience')continue;
     const used=new Set();
-    const candidates=rows.map(row=>{
+    const periods=rows.map(row=>type==='experience'?rolePeriod(row):'');
+    const candidates=rows.map((row,idx)=>{
+      if(type==='experience'&&['company','jobTitle'].some(key=>row.filter(f=>f.key===key).length>1))return [];
       const observed=row.filter(f=>clean(read(f))&&['company','jobTitle','school','major','degree'].includes(f.key));
       if(!observed.length)return null;
-      return records.map((r,i)=>observed.every(f=>matches(f.kind==='select'?f.e.selectedOptions[0]?.label:read(f),r[f.key],f.key))?i:-1).filter(i=>i>=0);
+      return records.map((r,i)=>inPeriod(r,periods[idx])&&observed.every(f=>matches(f.kind==='select'?f.e.selectedOptions[0]?.label:read(f),r[f.key],f.key))?i:-1).filter(i=>i>=0);
     });
     const bind=(row,i)=>row.forEach(f=>{f.record=records[i]||{};f.row=i;f.collection=type;});
     // Resolve constrained records first. Never reuse a record or break a tie by score.
@@ -256,8 +312,13 @@ function assignRows(fields,p){
       for(const [j,i] of forced)if(i!=null){bind(rows[i],j);pending.delete(i);used.add(j);progress=true}
       if(!progress)break;
     }
-    const free=records.map((_,i)=>i).filter(i=>!used.has(i));
-    rows.forEach((row,i)=>{if(!row[0].record)bind(row,pending.size?-1:free.shift()??-1)});
+    // Explicitly dated sections have priority over generic work history.
+    // The editor asks for most recent first within each such section.
+    for(const constrained of [true,false])rows.forEach((row,i)=>{
+      if(row[0].record||Boolean(periods[i])!==constrained)return;
+      const j=pending.size?-1:records.findIndex((r,n)=>!used.has(n)&&inPeriod(r,periods[i]));
+      bind(row,j);if(j>=0)used.add(j);
+    });
   }
 }
 function fact(f,p){
@@ -328,7 +389,20 @@ function snapshot(p,memory=[],localSuggestions=false){
     if(f.kind==='combo'&&f.key==='country'&&f.e.id==='country'&&/greenhouse\.io$/.test(location.hostname))f.phoneMenu=true;
     f.options=list(f); f.signature=signature(f,f.options);
     f.source='profile'; f.value=fact(f,p);
-    if((f.kind==='combo'||FWGeo.handles(f))&&['location','city'].includes(f.key))f.geo={city:p.city,state:p.state,country:p.country};
+    if((f.kind==='combo'||FWGeo.handles(f))&&['location','city'].includes(f.key)){
+      // The home address is never a fallback for a school or workplace.
+      const owner=f.record||p;
+      const parts=f.key==='location'?clean(f.value).split(/\s*,\s*/):[];
+      const region={city:owner.city,state:owner.state,country:owner.country};
+      if(f.record&&!region.city&&parts.length>=2&&parts.length<=3){
+        [region.city,region.state,region.country]=parts;
+      }
+      if(f.value&&region.city&&region.state&&(norm(f.value)===norm(region.city)||FWGeo.exact(f.value,region)))
+        f.geo=region;
+      else if(FWGeo.handles(f)){
+        f.value='';f.reason='Check the city and region for this location';
+      }
+    }
     const memoryId=['unknown','suggest'].includes(f.policy)?JSON.stringify([here,f.semantic,f.group,f.kind,f.options.map(x=>[x.label,x.value])]):'';
     f.memoryId=memoryId;f.scope=here;
     if(f.policy==='suggest'){
@@ -583,10 +657,19 @@ function testValue(f){
       const got=f.e.closest('.select__control')?.querySelector('.select__single-value .iti__flag');
       return !!got?.classList.contains(f.flag);
     }
+    if(['location','city'].includes(f.key))
+      return matches(after,f.value,f.key)||!!f.geo&&FWGeo.exact(after,f.geo)&&norm(after)===norm(f.chosen);
     return matches(after,f.value,f.key)||norm(after)===norm(f.chosen);
   }
   if(f.kind==='file')return after===f.value;
-  if(f.match)return after===f.match.value&&list(f).filter(o=>o.value===after&&o.label===f.match.label).length===1;
+  if(f.match){
+    // Radios routinely share a default value of "on". Check the selected
+    // control itself, including after a framework has reconciled the group.
+    const selected=list(f).filter(o=>f.kind==='select'?o.e.selected:
+      f.kind==='radio'?o.e.checked:attr(o.e,f.kind==='toggle'?'aria-pressed':'aria-checked')==='true');
+    return selected.length===1&&selected[0].e===f.match.e&&selected[0].label===f.match.label&&
+      selected[0].value===f.match.value;
+  }
   if(f.key==='phone'){
     const digits=x=>String(x).replace(/\D/g,'');
     const a=digits(after),b=digits(f.value);
@@ -679,7 +762,8 @@ function remember(f,batch){
 function undo(){
   let reverted=0;const fields=[];
   for(const {f,after,index} of (tx.pop()||[]).reverse()){
-    if(!connected(f)||read(f)!==after||signature(f)!==f.signature||f.kind==='select'&&f.e.selectedIndex!==index){fields.push(info({...f,value:''},'preserved','Changed since fill'));continue}
+    if(!connected(f)||read(f)!==after||signature(f)!==f.signature||f.kind==='select'&&f.e.selectedIndex!==index||
+       f.kind==='radio'&&!f.match.e.checked){fields.push(info({...f,value:''},'preserved','Changed since fill'));continue}
     if(f.kind==='radio'){setNative(f.match.e,'checked',false);emit(f.match.e)}
     else if(f.kind==='checkbox'){setNative(f.e,'checked',false);emit(f.e)}
     else {

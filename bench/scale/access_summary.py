@@ -50,6 +50,15 @@ def build(panel, first, second, resolved, answers):
            'recheckBlockedSignals': {p: r['submitAttempts'] for p, r in second.items()
                                      if r.get('submitAttempts')},
            'resolvedExclusions': {p: r['status'] for p, r in resolved.items() if p not in answers}}
+    first_draw = {r['employer_id']: p for p, r in panel.items() if r['cohort'] == 'primary'}
+    pairs = [(first_draw[r['employer_id']], p) for p, r in panel.items() if r['cohort'] == 'repeat']
+    out['repeatPairAccess'] = {
+        'drawnPairs': len(pairs),
+        'bothAccessible': sum(a in answers and b in answers for a, b in pairs),
+        'primaryOnly': sum(a in answers and b not in answers for a, b in pairs),
+        'repeatOnly': sum(a not in answers and b in answers for a, b in pairs),
+        'neither': sum(a not in answers and b not in answers for a, b in pairs),
+    }
     for cohort in ('primary', 'repeat', 'pooled'):
         group = {p: r for p, r in panel.items() if cohort == 'pooled' or r['cohort'] == cohort}
         out[cohort] = {'all': summarize(list(group), first, second, resolved, answers)}

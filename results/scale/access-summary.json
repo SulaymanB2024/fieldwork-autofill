@@ -1,0 +1,913 @@
+{
+ "firstLoadBlockedSignals": {
+  "SL005": 1,
+  "SL011": 1,
+  "SL012": 1
+ },
+ "recheckBlockedSignals": {},
+ "resolvedExclusions": {
+  "SL005": "guard_failure",
+  "SA008": "http_error",
+  "SL011": "guard_failure",
+  "SL012": "guard_failure",
+  "SA019": "http_error",
+  "SA079": "http_error",
+  "SG097": "redirect",
+  "SA181": "http_error",
+  "SG202": "redirect",
+  "SG258": "redirect",
+  "SG294": "redirect"
+ },
+ "repeatPairAccess": {
+  "drawnPairs": 266,
+  "bothAccessible": 261,
+  "primaryOnly": 0,
+  "repeatOnly": 1,
+  "neither": 4
+ },
+ "primary": {
+  "all": {
+   "drawn": 318,
+   "first": {
+    "application": 310,
+    "guard_failure": 3,
+    "http_error": 3,
+    "unconfirmed": 1,
+    "redirect": 1
+   },
+   "rechecks": {
+    "application": 1
+   },
+   "resolved": {
+    "application": 311,
+    "guard_failure": 3,
+    "http_error": 3,
+    "redirect": 1
+   },
+   "submitLabels": {
+    "Submit application": 146,
+    "Submit Application": 150,
+    "SUBMIT APPLICATION": 14,
+    "Submit Your Application": 1
+   },
+   "key": {
+    "forms": 311,
+    "controls": 5539,
+    "categories": {
+     "known": 2454,
+     "file": 471,
+     "review": 2379,
+     "essay": 235
+    },
+    "required": {
+     "known": 1857,
+     "file": 312,
+     "review": 1141,
+     "essay": 174
+    },
+    "files": {
+     "resume": 310,
+     "coverLetter": 133,
+     "transcript": 9,
+     "other": 14,
+     "portfolio": 5
+    },
+    "requiredFiles": {
+     "resume": 283,
+     "coverLetter": 13,
+     "transcript": 9,
+     "other": 5,
+     "portfolio": 2
+    },
+    "requiredFilesWithManualOption": 136,
+    "formsWithRequiredFile": 284,
+    "formsWithOnlyKnownRequired": 10
+   },
+   "requiredEvidence": {
+    "aria+label": 2106,
+    "label": 146,
+    "native+class": 800,
+    "class": 280,
+    "class+label": 12,
+    "native+class+label": 96,
+    "native+fieldset+class+label": 43,
+    "native+aria+label": 1
+   },
+   "fileEvidence": {
+    "label": 145,
+    "native+class": 155,
+    "class+label": 11,
+    "native+class+label": 1
+   },
+   "optionalFiles": {
+    "coverLetter": 120,
+    "resume": 27,
+    "other": 9,
+    "portfolio": 3
+   },
+   "requiredManualAlternatives": {
+    "resume": 125,
+    "coverLetter": 11
+   },
+   "formsWithRequiredKnown": 311,
+   "formsWithRequiredResume": 283,
+   "formsWithRequiredFileNoManualObserved": 168,
+   "formsWithRequiredEssay": 98,
+   "formsWithRequiredReview": 247,
+   "formsWithRequiredReviewOrEssay": 264,
+   "formsWithOnlyKnownOrResumeRequired": 44
+  },
+  "Ashby": {
+   "drawn": 155,
+   "first": {
+    "application": 151,
+    "http_error": 3,
+    "unconfirmed": 1
+   },
+   "rechecks": {
+    "application": 1
+   },
+   "resolved": {
+    "application": 152,
+    "http_error": 3
+   },
+   "submitLabels": {
+    "Submit Application": 150,
+    "SUBMIT APPLICATION": 2
+   },
+   "key": {
+    "forms": 152,
+    "controls": 2062,
+    "categories": {
+     "known": 669,
+     "file": 179,
+     "essay": 157,
+     "review": 1057
+    },
+    "required": {
+     "known": 518,
+     "file": 155,
+     "essay": 112,
+     "review": 297
+    },
+    "files": {
+     "resume": 151,
+     "coverLetter": 14,
+     "other": 8,
+     "portfolio": 5,
+     "transcript": 1
+    },
+    "requiredFiles": {
+     "resume": 147,
+     "coverLetter": 1,
+     "other": 4,
+     "portfolio": 2,
+     "transcript": 1
+    },
+    "requiredFilesWithManualOption": 0,
+    "formsWithRequiredFile": 148,
+    "formsWithOnlyKnownRequired": 3
+   },
+   "requiredEvidence": {
+    "native+class": 800,
+    "class": 280,
+    "label": 1,
+    "class+label": 1
+   },
+   "fileEvidence": {
+    "native+class": 155
+   },
+   "optionalFiles": {
+    "other": 4,
+    "coverLetter": 13,
+    "portfolio": 3,
+    "resume": 4
+   },
+   "requiredManualAlternatives": {},
+   "formsWithRequiredKnown": 152,
+   "formsWithRequiredResume": 147,
+   "formsWithRequiredFileNoManualObserved": 148,
+   "formsWithRequiredEssay": 62,
+   "formsWithRequiredReview": 102,
+   "formsWithRequiredReviewOrEssay": 118,
+   "formsWithOnlyKnownOrResumeRequired": 31
+  },
+  "Greenhouse": {
+   "drawn": 148,
+   "first": {
+    "application": 147,
+    "redirect": 1
+   },
+   "rechecks": {},
+   "resolved": {
+    "application": 147,
+    "redirect": 1
+   },
+   "submitLabels": {
+    "Submit application": 146,
+    "Submit Your Application": 1
+   },
+   "key": {
+    "forms": 147,
+    "controls": 3268,
+    "categories": {
+     "known": 1683,
+     "file": 279,
+     "review": 1232,
+     "essay": 74
+    },
+    "required": {
+     "known": 1290,
+     "file": 145,
+     "review": 801,
+     "essay": 59
+    },
+    "files": {
+     "resume": 147,
+     "coverLetter": 118,
+     "transcript": 8,
+     "other": 6
+    },
+    "requiredFiles": {
+     "resume": 125,
+     "coverLetter": 11,
+     "transcript": 8,
+     "other": 1
+    },
+    "requiredFilesWithManualOption": 136,
+    "formsWithRequiredFile": 125,
+    "formsWithOnlyKnownRequired": 6
+   },
+   "requiredEvidence": {
+    "aria+label": 2106,
+    "label": 145,
+    "native+fieldset+class+label": 43,
+    "native+aria+label": 1
+   },
+   "fileEvidence": {
+    "label": 145
+   },
+   "optionalFiles": {
+    "coverLetter": 107,
+    "resume": 22,
+    "other": 5
+   },
+   "requiredManualAlternatives": {
+    "resume": 125,
+    "coverLetter": 11
+   },
+   "formsWithRequiredKnown": 147,
+   "formsWithRequiredResume": 125,
+   "formsWithRequiredFileNoManualObserved": 9,
+   "formsWithRequiredEssay": 33,
+   "formsWithRequiredReview": 136,
+   "formsWithRequiredReviewOrEssay": 136,
+   "formsWithOnlyKnownOrResumeRequired": 11
+  },
+  "Lever": {
+   "drawn": 15,
+   "first": {
+    "application": 12,
+    "guard_failure": 3
+   },
+   "rechecks": {},
+   "resolved": {
+    "application": 12,
+    "guard_failure": 3
+   },
+   "submitLabels": {
+    "SUBMIT APPLICATION": 12
+   },
+   "key": {
+    "forms": 12,
+    "controls": 209,
+    "categories": {
+     "file": 13,
+     "known": 102,
+     "review": 90,
+     "essay": 4
+    },
+    "required": {
+     "file": 12,
+     "known": 49,
+     "review": 43,
+     "essay": 3
+    },
+    "files": {
+     "resume": 12,
+     "coverLetter": 1
+    },
+    "requiredFiles": {
+     "resume": 11,
+     "coverLetter": 1
+    },
+    "requiredFilesWithManualOption": 0,
+    "formsWithRequiredFile": 11,
+    "formsWithOnlyKnownRequired": 1
+   },
+   "requiredEvidence": {
+    "class+label": 11,
+    "native+class+label": 96
+   },
+   "fileEvidence": {
+    "class+label": 11,
+    "native+class+label": 1
+   },
+   "optionalFiles": {
+    "resume": 1
+   },
+   "requiredManualAlternatives": {},
+   "formsWithRequiredKnown": 12,
+   "formsWithRequiredResume": 11,
+   "formsWithRequiredFileNoManualObserved": 11,
+   "formsWithRequiredEssay": 3,
+   "formsWithRequiredReview": 9,
+   "formsWithRequiredReviewOrEssay": 10,
+   "formsWithOnlyKnownOrResumeRequired": 2
+  }
+ },
+ "repeat": {
+  "all": {
+   "drawn": 266,
+   "first": {
+    "application": 262,
+    "http_error": 1,
+    "redirect": 3
+   },
+   "rechecks": {},
+   "resolved": {
+    "application": 262,
+    "http_error": 1,
+    "redirect": 3
+   },
+   "submitLabels": {
+    "Submit application": 150,
+    "Submit Application": 101,
+    "SUBMIT APPLICATION": 8,
+    "Submit Your Application": 3
+   },
+   "key": {
+    "forms": 262,
+    "controls": 5447,
+    "categories": {
+     "known": 2542,
+     "file": 421,
+     "review": 2313,
+     "essay": 171
+    },
+    "required": {
+     "known": 1957,
+     "review": 1178,
+     "file": 266,
+     "essay": 123
+    },
+    "files": {
+     "resume": 262,
+     "coverLetter": 126,
+     "transcript": 16,
+     "other": 9,
+     "portfolio": 8
+    },
+    "requiredFiles": {
+     "resume": 238,
+     "transcript": 16,
+     "other": 4,
+     "coverLetter": 5,
+     "portfolio": 3
+    },
+    "requiredFilesWithManualOption": 138,
+    "formsWithRequiredFile": 238,
+    "formsWithOnlyKnownRequired": 8
+   },
+   "requiredEvidence": {
+    "aria+label": 2439,
+    "native+class": 561,
+    "class": 248,
+    "label": 156,
+    "class+label": 7,
+    "native+class+label": 56,
+    "native+fieldset+class+label": 56,
+    "native+aria+label": 1
+   },
+   "fileEvidence": {
+    "native+class": 104,
+    "class+label": 7,
+    "label": 155
+   },
+   "optionalFiles": {
+    "resume": 24,
+    "coverLetter": 121,
+    "other": 5,
+    "portfolio": 5
+   },
+   "requiredManualAlternatives": {
+    "resume": 133,
+    "coverLetter": 5
+   },
+   "formsWithRequiredKnown": 262,
+   "formsWithRequiredResume": 238,
+   "formsWithRequiredFileNoManualObserved": 121,
+   "formsWithRequiredEssay": 69,
+   "formsWithRequiredReview": 230,
+   "formsWithRequiredReviewOrEssay": 234,
+   "formsWithOnlyKnownOrResumeRequired": 26
+  },
+  "Ashby": {
+   "drawn": 103,
+   "first": {
+    "application": 102,
+    "http_error": 1
+   },
+   "rechecks": {},
+   "resolved": {
+    "application": 102,
+    "http_error": 1
+   },
+   "submitLabels": {
+    "Submit Application": 101,
+    "SUBMIT APPLICATION": 1
+   },
+   "key": {
+    "forms": 102,
+    "controls": 1674,
+    "categories": {
+     "known": 553,
+     "file": 125,
+     "review": 891,
+     "essay": 105
+    },
+    "required": {
+     "known": 387,
+     "file": 104,
+     "essay": 66,
+     "review": 253
+    },
+    "files": {
+     "resume": 102,
+     "other": 6,
+     "coverLetter": 8,
+     "portfolio": 8,
+     "transcript": 1
+    },
+    "requiredFiles": {
+     "resume": 98,
+     "other": 2,
+     "portfolio": 3,
+     "transcript": 1
+    },
+    "requiredFilesWithManualOption": 0,
+    "formsWithRequiredFile": 98,
+    "formsWithOnlyKnownRequired": 3
+   },
+   "requiredEvidence": {
+    "native+class": 561,
+    "class": 248,
+    "label": 1
+   },
+   "fileEvidence": {
+    "native+class": 104
+   },
+   "optionalFiles": {
+    "other": 4,
+    "coverLetter": 8,
+    "portfolio": 5,
+    "resume": 4
+   },
+   "requiredManualAlternatives": {},
+   "formsWithRequiredKnown": 102,
+   "formsWithRequiredResume": 98,
+   "formsWithRequiredFileNoManualObserved": 98,
+   "formsWithRequiredEssay": 37,
+   "formsWithRequiredReview": 77,
+   "formsWithRequiredReviewOrEssay": 81,
+   "formsWithOnlyKnownOrResumeRequired": 19
+  },
+  "Greenhouse": {
+   "drawn": 156,
+   "first": {
+    "application": 153,
+    "redirect": 3
+   },
+   "rechecks": {},
+   "resolved": {
+    "application": 153,
+    "redirect": 3
+   },
+   "submitLabels": {
+    "Submit application": 150,
+    "Submit Your Application": 3
+   },
+   "key": {
+    "forms": 153,
+    "controls": 3651,
+    "categories": {
+     "known": 1928,
+     "file": 289,
+     "review": 1371,
+     "essay": 63
+    },
+    "required": {
+     "known": 1539,
+     "review": 903,
+     "file": 155,
+     "essay": 54
+    },
+    "files": {
+     "resume": 153,
+     "coverLetter": 118,
+     "transcript": 15,
+     "other": 3
+    },
+    "requiredFiles": {
+     "resume": 133,
+     "transcript": 15,
+     "coverLetter": 5,
+     "other": 2
+    },
+    "requiredFilesWithManualOption": 138,
+    "formsWithRequiredFile": 133,
+    "formsWithOnlyKnownRequired": 5
+   },
+   "requiredEvidence": {
+    "aria+label": 2439,
+    "label": 155,
+    "native+fieldset+class+label": 56,
+    "native+aria+label": 1
+   },
+   "fileEvidence": {
+    "label": 155
+   },
+   "optionalFiles": {
+    "resume": 20,
+    "coverLetter": 113,
+    "other": 1
+   },
+   "requiredManualAlternatives": {
+    "resume": 133,
+    "coverLetter": 5
+   },
+   "formsWithRequiredKnown": 153,
+   "formsWithRequiredResume": 133,
+   "formsWithRequiredFileNoManualObserved": 16,
+   "formsWithRequiredEssay": 29,
+   "formsWithRequiredReview": 146,
+   "formsWithRequiredReviewOrEssay": 146,
+   "formsWithOnlyKnownOrResumeRequired": 7
+  },
+  "Lever": {
+   "drawn": 7,
+   "first": {
+    "application": 7
+   },
+   "rechecks": {},
+   "resolved": {
+    "application": 7
+   },
+   "submitLabels": {
+    "SUBMIT APPLICATION": 7
+   },
+   "key": {
+    "forms": 7,
+    "controls": 122,
+    "categories": {
+     "review": 51,
+     "file": 7,
+     "known": 61,
+     "essay": 3
+    },
+    "required": {
+     "file": 7,
+     "known": 31,
+     "review": 22,
+     "essay": 3
+    },
+    "files": {
+     "resume": 7
+    },
+    "requiredFiles": {
+     "resume": 7
+    },
+    "requiredFilesWithManualOption": 0,
+    "formsWithRequiredFile": 7,
+    "formsWithOnlyKnownRequired": 0
+   },
+   "requiredEvidence": {
+    "class+label": 7,
+    "native+class+label": 56
+   },
+   "fileEvidence": {
+    "class+label": 7
+   },
+   "optionalFiles": {},
+   "requiredManualAlternatives": {},
+   "formsWithRequiredKnown": 7,
+   "formsWithRequiredResume": 7,
+   "formsWithRequiredFileNoManualObserved": 7,
+   "formsWithRequiredEssay": 3,
+   "formsWithRequiredReview": 7,
+   "formsWithRequiredReviewOrEssay": 7,
+   "formsWithOnlyKnownOrResumeRequired": 0
+  }
+ },
+ "pooled": {
+  "all": {
+   "drawn": 584,
+   "first": {
+    "application": 572,
+    "guard_failure": 3,
+    "http_error": 4,
+    "unconfirmed": 1,
+    "redirect": 4
+   },
+   "rechecks": {
+    "application": 1
+   },
+   "resolved": {
+    "application": 573,
+    "guard_failure": 3,
+    "http_error": 4,
+    "redirect": 4
+   },
+   "submitLabels": {
+    "Submit application": 296,
+    "Submit Application": 251,
+    "SUBMIT APPLICATION": 22,
+    "Submit Your Application": 4
+   },
+   "key": {
+    "forms": 573,
+    "controls": 10986,
+    "categories": {
+     "known": 4996,
+     "file": 892,
+     "review": 4692,
+     "essay": 406
+    },
+    "required": {
+     "known": 3814,
+     "file": 578,
+     "review": 2319,
+     "essay": 297
+    },
+    "files": {
+     "resume": 572,
+     "coverLetter": 259,
+     "transcript": 25,
+     "other": 23,
+     "portfolio": 13
+    },
+    "requiredFiles": {
+     "resume": 521,
+     "coverLetter": 18,
+     "transcript": 25,
+     "other": 9,
+     "portfolio": 5
+    },
+    "requiredFilesWithManualOption": 274,
+    "formsWithRequiredFile": 522,
+    "formsWithOnlyKnownRequired": 18
+   },
+   "requiredEvidence": {
+    "aria+label": 4545,
+    "label": 302,
+    "native+class": 1361,
+    "class": 528,
+    "class+label": 19,
+    "native+class+label": 152,
+    "native+fieldset+class+label": 99,
+    "native+aria+label": 2
+   },
+   "fileEvidence": {
+    "label": 300,
+    "native+class": 259,
+    "class+label": 18,
+    "native+class+label": 1
+   },
+   "optionalFiles": {
+    "coverLetter": 241,
+    "resume": 51,
+    "other": 14,
+    "portfolio": 8
+   },
+   "requiredManualAlternatives": {
+    "resume": 258,
+    "coverLetter": 16
+   },
+   "formsWithRequiredKnown": 573,
+   "formsWithRequiredResume": 521,
+   "formsWithRequiredFileNoManualObserved": 289,
+   "formsWithRequiredEssay": 167,
+   "formsWithRequiredReview": 477,
+   "formsWithRequiredReviewOrEssay": 498,
+   "formsWithOnlyKnownOrResumeRequired": 70
+  },
+  "Ashby": {
+   "drawn": 258,
+   "first": {
+    "application": 253,
+    "http_error": 4,
+    "unconfirmed": 1
+   },
+   "rechecks": {
+    "application": 1
+   },
+   "resolved": {
+    "application": 254,
+    "http_error": 4
+   },
+   "submitLabels": {
+    "Submit Application": 251,
+    "SUBMIT APPLICATION": 3
+   },
+   "key": {
+    "forms": 254,
+    "controls": 3736,
+    "categories": {
+     "known": 1222,
+     "file": 304,
+     "essay": 262,
+     "review": 1948
+    },
+    "required": {
+     "known": 905,
+     "file": 259,
+     "essay": 178,
+     "review": 550
+    },
+    "files": {
+     "resume": 253,
+     "coverLetter": 22,
+     "other": 14,
+     "portfolio": 13,
+     "transcript": 2
+    },
+    "requiredFiles": {
+     "resume": 245,
+     "coverLetter": 1,
+     "other": 6,
+     "portfolio": 5,
+     "transcript": 2
+    },
+    "requiredFilesWithManualOption": 0,
+    "formsWithRequiredFile": 246,
+    "formsWithOnlyKnownRequired": 6
+   },
+   "requiredEvidence": {
+    "native+class": 1361,
+    "class": 528,
+    "label": 2,
+    "class+label": 1
+   },
+   "fileEvidence": {
+    "native+class": 259
+   },
+   "optionalFiles": {
+    "other": 8,
+    "coverLetter": 21,
+    "portfolio": 8,
+    "resume": 8
+   },
+   "requiredManualAlternatives": {},
+   "formsWithRequiredKnown": 254,
+   "formsWithRequiredResume": 245,
+   "formsWithRequiredFileNoManualObserved": 246,
+   "formsWithRequiredEssay": 99,
+   "formsWithRequiredReview": 179,
+   "formsWithRequiredReviewOrEssay": 199,
+   "formsWithOnlyKnownOrResumeRequired": 50
+  },
+  "Greenhouse": {
+   "drawn": 304,
+   "first": {
+    "application": 300,
+    "redirect": 4
+   },
+   "rechecks": {},
+   "resolved": {
+    "application": 300,
+    "redirect": 4
+   },
+   "submitLabels": {
+    "Submit application": 296,
+    "Submit Your Application": 4
+   },
+   "key": {
+    "forms": 300,
+    "controls": 6919,
+    "categories": {
+     "known": 3611,
+     "file": 568,
+     "review": 2603,
+     "essay": 137
+    },
+    "required": {
+     "known": 2829,
+     "file": 300,
+     "review": 1704,
+     "essay": 113
+    },
+    "files": {
+     "resume": 300,
+     "coverLetter": 236,
+     "transcript": 23,
+     "other": 9
+    },
+    "requiredFiles": {
+     "resume": 258,
+     "coverLetter": 16,
+     "transcript": 23,
+     "other": 3
+    },
+    "requiredFilesWithManualOption": 274,
+    "formsWithRequiredFile": 258,
+    "formsWithOnlyKnownRequired": 11
+   },
+   "requiredEvidence": {
+    "aria+label": 4545,
+    "label": 300,
+    "native+fieldset+class+label": 99,
+    "native+aria+label": 2
+   },
+   "fileEvidence": {
+    "label": 300
+   },
+   "optionalFiles": {
+    "coverLetter": 220,
+    "resume": 42,
+    "other": 6
+   },
+   "requiredManualAlternatives": {
+    "resume": 258,
+    "coverLetter": 16
+   },
+   "formsWithRequiredKnown": 300,
+   "formsWithRequiredResume": 258,
+   "formsWithRequiredFileNoManualObserved": 25,
+   "formsWithRequiredEssay": 62,
+   "formsWithRequiredReview": 282,
+   "formsWithRequiredReviewOrEssay": 282,
+   "formsWithOnlyKnownOrResumeRequired": 18
+  },
+  "Lever": {
+   "drawn": 22,
+   "first": {
+    "application": 19,
+    "guard_failure": 3
+   },
+   "rechecks": {},
+   "resolved": {
+    "application": 19,
+    "guard_failure": 3
+   },
+   "submitLabels": {
+    "SUBMIT APPLICATION": 19
+   },
+   "key": {
+    "forms": 19,
+    "controls": 331,
+    "categories": {
+     "file": 20,
+     "known": 163,
+     "review": 141,
+     "essay": 7
+    },
+    "required": {
+     "file": 19,
+     "known": 80,
+     "review": 65,
+     "essay": 6
+    },
+    "files": {
+     "resume": 19,
+     "coverLetter": 1
+    },
+    "requiredFiles": {
+     "resume": 18,
+     "coverLetter": 1
+    },
+    "requiredFilesWithManualOption": 0,
+    "formsWithRequiredFile": 18,
+    "formsWithOnlyKnownRequired": 1
+   },
+   "requiredEvidence": {
+    "class+label": 18,
+    "native+class+label": 152
+   },
+   "fileEvidence": {
+    "class+label": 18,
+    "native+class+label": 1
+   },
+   "optionalFiles": {
+    "resume": 1
+   },
+   "requiredManualAlternatives": {},
+   "formsWithRequiredKnown": 19,
+   "formsWithRequiredResume": 18,
+   "formsWithRequiredFileNoManualObserved": 18,
+   "formsWithRequiredEssay": 6,
+   "formsWithRequiredReview": 16,
+   "formsWithRequiredReviewOrEssay": 17,
+   "formsWithOnlyKnownOrResumeRequired": 2
+  }
+ }
+}
