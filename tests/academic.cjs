@@ -53,3 +53,10 @@ for(const label of [
 ])assert.notEqual(classify({label,kind:'textarea'}).policy,'fact',label);
 assert.notEqual(classify({label:'Degree',kind:'text',section:'Doctoral program'}).policy,'fact');
 console.log('PASS mixed, doctoral and narrative questions');
+for(const kind of ['text','url']){
+  assert.equal(classify({label:'Portfolio website',kind}).key,'portfolio');
+  for(const label of ['Availability and location','Personal Website or Other Relevant Links','Portfolio website or GitHub']){
+    assert.notEqual(classify({label,kind}).policy,'fact',label);
+  }
+}
+console.log('PASS single portfolio field and mixed intent');

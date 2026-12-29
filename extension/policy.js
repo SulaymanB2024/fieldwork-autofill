@@ -67,6 +67,9 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/^(what|which) (course|subject) (are you|did you are you) (currently )?studying (at|in) (college|university)$/.test(q))return result('major');
   if(/^(what|which) (school|university|college) are you (currently )?attending (or )?did you graduate from$/.test(q))return result('school');
   if(/^(prénom préféré|prénom usuel|prénom d usage)$/.test(q))return result('preferredName');
+  if(/^(your |personal )?portfolio (web ?site|site)( url| link)?( optional)?$/.test(q)&&['text','url'].includes(kind))return result('portfolio');
+  if(/\b(availability|available dates|available to start)\b/.test(q)&&/\b(location|city|address|time zone)\b/.test(q))return skip('Multiple availability and geography questions');
+  if(/\b(website|web site|portfolio|github|linked ?in)\b/.test(q)&&/\b(other (relevant )?(links|urls|sites)|or other|and other)\b/.test(q))return skip('Choose which links to share');
   // Decline combined questions rather than putting one partial fact in the field.
   if(/\b(gradua\w*|grad date)\b/.test(q)&&/\b(year of study|class standing|advisor|program and|department|major|citizenship|availability|grade point|gpa)\b/.test(q))return skip('Multiple academic facts');
   if([/\b(git ?hub|githuburl)\b/,/\blinked ?in\b/,/\b(portfolio|work samples)\b/,/\b(web ?site|personal site|other links|blog|project video)\b/].filter(r=>r.test(q)).length>1)return skip('Multiple link types');
