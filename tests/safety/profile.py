@@ -179,6 +179,56 @@ async def suite(source):
                 await app.wait_for_timeout(550)
                 saved = await sw.evaluate('async()=>(await chrome.storage.local.get("profile")).profile')
                 await audit('stale-save', saved == NEW)
+
+                # The usual onboarding order is PDF first, then typing a name.
+                # We should never require a second selection just to add a blank fact.
+                state = 'async()=>chrome.storage.local.get(["profile","resume","resumeName","resumeRevision"])'
+                async def choose_pdf(initial):
+                    await ui.goto('about:blank')
+                    await sw.evaluate('async s=>{await chrome.storage.local.clear();await chrome.storage.local.set(s)}',
+                                      dict(profile=initial))
+                    await app.bring_to_front()
+                    await ui.goto(endpoint)
+                    await idle()
+                    await ui.locator('#profileTab').click()
+                    await ui.locator('#pdf').set_input_files(FILE)
+                    await expect(ui.locator('#resumeName')).to_contain_text(FILE.name, timeout=20000)
+
+                await choose_pdf({})
+                start = await sw.evaluate(state)
+                await audit('selection-local-only', start == dict(profile={}))
+                await ui.locator('[data-prop="firstName"]').first.fill('Morgan')
+                await ui.locator('[data-prop="lastName"]').first.fill('Testwell')
+                shown = await ui.locator('#resumeName').inner_text()
+                await click('save')
+                await expect(ui.locator('[data-action=fill]')).to_be_visible()
+                stored = await sw.evaluate(state)
+                owner = stored.get('profile',{})
+                await audit('selection-add-blank', owner.get('firstName') == 'Morgan'
+                            and owner.get('lastName') == 'Testwell' and owner.get('email')
+                            and stored.get('resumeRevision') and stored.get('resumeName') == FILE.name
+                            and stored.get('resume') == RESET['resume'])
+                await audit('selection-shows-owner', 'Morgan Testwell' in shown and
+                            bool(owner.get('email')) and owner['email'] in shown)
+                for key, value in (('firstName','New'), ('email','new@example.invalid')):
+                    await choose_pdf(OLD)
+                    await ui.locator(f'[data-prop="{key}"]').first.fill(value)
+                    await click('save')
+                    await expect(ui.locator('#notification')).to_contain_text('Identity changed')
+                    await audit('selection-switch-'+key, await sw.evaluate(state) == dict(profile=OLD))
+                await ui.locator('#removeResume').click()
+                await click('save')
+                await expect(ui.locator('[data-action=fill]')).to_be_visible()
+                stored = await sw.evaluate(state)
+                await audit('selection-discard', not any(stored.get(k) for k in ('resume','resumeName','resumeRevision')) and
+                            stored['profile']['email']=='new@example.invalid')
+                await choose_pdf(OLD)
+                await sw.evaluate('s=>chrome.storage.local.set(s)', RESET)
+                await click('save')
+                await expect(ui.locator('#notification')).to_contain_text('Another panel')
+                same = await sw.evaluate(state)
+                await audit('selection-stale-file', same.get('resumeRevision') == RESET['resumeRevision']
+                            and same.get('profile') == OLD)
                 return dict(version=version, sources=sources, offline=True, browser=ctx.browser.version, checks=results)
             finally:
                 await ctx.close()

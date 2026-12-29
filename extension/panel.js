@@ -22,7 +22,11 @@ let editingBase='',pendingPdf=null,readingPdf=false,pdfSequence=0,ownSave='',sav
 const snapshot=value=>JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
   ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 const identityFields=['email','firstName','lastName','fullName','schoolEmail'];
-const sameOwner=(a,b)=>identityFields.every(k=>String(a[k]||'').trim().toLowerCase()===String(b[k]||'').trim().toLowerCase());
+const identityPart=(p,k)=>String(p[k]||'').trim().toLowerCase();
+const sameOwner=(a,b)=>identityFields.every(k=>identityPart(a,k)===identityPart(b,k));
+// A fresh selection belongs to a draft. Blank fields can be completed before
+// Save. Existing identifying facts, including extracted ones, must stay put.
+const acceptsDraft=(owner,next)=>identityFields.every(k=>!identityPart(owner,k)||identityPart(owner,k)===identityPart(next,k));
 const noDocument={resume:null,resumeName:null,resumeRevision:null};
 const lockedEdit=fn=>navigator.locks.request('fieldwork-profile-edit',fn);
 const labels={
@@ -99,7 +103,7 @@ async function saveProfile(){
     if(!e.checkValidity()){e.closest('details').open=true;e.focus();e.reportValidity();return}
   }
   const next=collect();if(!Object.keys(next).length)return notify('Add a name or another fact before saving.');
-  if(pendingPdf&&!sameOwner(next,pendingPdf.owner))return notify('Identity changed. Choose the PDF again or remove it before saving.',7000);
+  if(pendingPdf&&!acceptsDraft(pendingPdf.owner,next))return notify('Identity changed. Choose the PDF again or discard the selection before saving.',7000);
   const pending=pendingPdf;
   saving=true;
   try{
@@ -420,7 +424,10 @@ function handle(fn){return (...xs)=>Promise.resolve().then(()=>fn(...xs)).catch(
 document.addEventListener('click',handle(e=>{
   const el=e.target.closest('[data-action]');if(el)return act(el.dataset.action,el);
 }));
-$('#editor').addEventListener('input',()=>{dirty=true});
+$('#editor').addEventListener('input',e=>{
+  dirty=true;
+  if(pendingPdf&&identityFields.includes(e.target.dataset.prop))showResume();
+});
 $('#editor').addEventListener('submit',handle(e=>{e.preventDefault();return saveProfile()}));
 $('#settings').onclick=()=>navigate(route==='manage'?'app':'manage');
 $('#profileTab').onclick=()=>navigate('profile');
@@ -496,7 +503,16 @@ handle(async()=>{
 })();
 
 function showResume(){
- $('#resumeName').textContent=pendingPdf?pendingPdf.file.name+' · Save profile to use':resumeName||'No PDF stored';
+ let caption=resumeName||'No PDF stored';
+ if(pendingPdf){
+   const person=Object.fromEntries(identityFields.map(k=>[k,$('#editor [data-prop="'+k+'"]').value.trim()]));
+   const name=person.fullName||[person.firstName,person.lastName].filter(Boolean).join(' ');
+   const target=[name,person.email,person.schoolEmail].filter(Boolean).join(' · ');
+   caption=pendingPdf.file.name+' · '+(acceptsDraft(pendingPdf.owner,person)
+     ?(target?'Save profile to use with '+target:'Review details, then save your profile')
+     :'Identity changed. Choose the PDF again or discard the selection.');
+ }
+ $('#resumeName').textContent=caption;
  $('#removeResume').hidden=!(pendingPdf||resumeName);
  $('#removeResume').textContent=pendingPdf?'Discard selection':'Remove';
 }
@@ -521,13 +537,16 @@ $('#pdf').onchange=handle(async()=>{
    const before=collect(),resume=await FWResume.pack(file);
    const facts=await FWResume.extract(file).catch(()=>({}));
    if(sequence!==pdfSequence)return;
-   if(!sameOwner(before,collect()))throw Error('Identity changed during import. Choose the PDF again.');
+   if(!acceptsDraft(before,collect()))throw Error('Identity changed during import. Choose the PDF again.');
    let count=0;
    for(const [key,val] of Object.entries(facts)){
      const e=$('#editor [data-prop="'+key+'"]');
-     if(e&&!e.value.trim()){e.value=val;e.closest('details').open=true;dirty=true;count++}
+     if(e&&!e.value.trim()){
+       e.value=val;e.closest('details').open=true;dirty=true;count++;
+       if(identityFields.includes(key))before[key]=val;
+     }
    }
-   pendingPdf={file:resume,revision:crypto.randomUUID(),owner:collect()};dirty=true;
+   pendingPdf={file:resume,revision:crypto.randomUUID(),owner:before};dirty=true;
    notify(count?count+' blank fields populated. Review and save your profile.':'PDF selected. Review and save your profile.');
  }finally{if(sequence===pdfSequence){readingPdf=false;showResume()}}
 });

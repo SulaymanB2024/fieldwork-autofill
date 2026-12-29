@@ -77,7 +77,8 @@ def verify(folder=EVIDENCE,*,archived=True):
     assert set(lock['reports'])=={name+'.json' for name in reports}
     assert {x.name for x in folder.iterdir()}=={'lock.json',*lock['reports']}
     checks=reports['profile']['checks']
-    assert len(checks)>=20 and all(passed is True for passed in checks.values())
+    assert len(checks)==27 and all(passed is True for passed in checks.values())
+    assert set('selection-local-only selection-add-blank selection-shows-owner selection-switch-firstName selection-switch-email selection-discard selection-stale-file'.split())<=checks.keys()
     assert set('save-firstName save-lastName save-email save-fullName stale-save stale-reset stale-changed late hiddenAttachment existingNative removeText clean'.split())<=checks.keys()
     p=reports['power']
     assert p['pdfContactExtractionWithoutOverwrite'] and p['storedPdfOnlyAttachedOnExplicitClick']
