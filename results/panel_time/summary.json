@@ -1,0 +1,6515 @@
+{
+ "schema": "fieldwork-panel-time-v1",
+ "baseline": "0.2.4",
+ "candidate": "0.3.0",
+ "provenance": {
+  "analysis": "7deeb5017daecbc5ca126f88f55d4662313b08f0b71e3cceabbd86a2bafea5f4",
+  "runner": "f1308bc909081d79ef063557d1ab1404ab8a5ca4788643e0013bbc9476f6f008",
+  "plan": "321d236c3e37a40ed5757520be3c1621728f7bf9e454364611cc953688bdc87d",
+  "lock": "e67d8b9e494e74a2d4801f703d66172129fb5204f6479db06a53dfb05a92995a",
+  "browser": "151.0.7922.34",
+  "archives": {
+   "0.2.4": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+   "0.3.0": "2f057852bcf5bf07c14b70968ef00ffa208810e90ab16874863fce87562908bc"
+  }
+ },
+ "method": {
+  "delta": "candidate minus baseline",
+  "reductionPct": "100 * (1 - sum(candidate) / sum(baseline))",
+  "preview": "Direct document clock medians on pairs reaching the guarded click in both builds",
+  "uncertainty": "Paired percentile bootstrap within site and first-version strata",
+  "draws": 10000,
+  "seed": "fieldwork-panel-paired-bootstrap-v1"
+ },
+ "scanMs": {
+  "Greenhouse": {
+   "0.2.4": 401.0,
+   "0.3.0": 379.0
+  },
+  "Ashby": {
+   "0.2.4": 450.0,
+   "0.3.0": 425.0
+  },
+  "Lever": {
+   "0.2.4": 381.0,
+   "0.3.0": 438.5
+  }
+ },
+ "pooled": {
+  "scheduled": 60,
+  "split": {
+   "test": 47,
+   "dev": 13
+  },
+  "versions": {
+   "0.2.4": {
+    "started": 58,
+    "measured": 58,
+    "known": 507,
+    "correct": 455,
+    "requiredKnown": 369,
+    "requiredCorrect": 325,
+    "allKnown": 32,
+    "requiredFacts": 35,
+    "flags": 16,
+    "incorrectOrUnverified": 2,
+    "unstable": 0,
+    "unexpected": 8,
+    "attempts": 0,
+    "status": {
+     "ran": 58,
+     "guard_failure": 2
+    },
+    "correctPct": 89.74359,
+    "requiredCorrectPct": 88.07588
+   },
+   "0.3.0": {
+    "started": 58,
+    "measured": 58,
+    "known": 507,
+    "correct": 443,
+    "requiredKnown": 369,
+    "requiredCorrect": 321,
+    "allKnown": 23,
+    "requiredFacts": 31,
+    "flags": 13,
+    "incorrectOrUnverified": 2,
+    "unstable": 0,
+    "unexpected": 5,
+    "attempts": 0,
+    "status": {
+     "ran": 58,
+     "guard_failure": 2
+    },
+    "correctPct": 87.37673,
+    "requiredCorrectPct": 86.99187
+   }
+  },
+  "byFirstVersion": {
+   "0.2.4": {
+    "scheduled": 30,
+    "deltaMs": {
+     "scanMs": {
+      "n": 29,
+      "mean": 5.75862,
+      "median": -16,
+      "p05": -334,
+      "p25": -103,
+      "p75": 150,
+      "p95": 397
+     },
+     "panelActionMs": {
+      "n": 29,
+      "mean": -298.89655,
+      "median": -208,
+      "p05": -1774,
+      "p25": -432,
+      "p75": -28,
+      "p95": 640
+     },
+     "machineMs": {
+      "n": 29,
+      "mean": -293.13793,
+      "median": -186,
+      "p05": -2029,
+      "p25": -487,
+      "p75": 12,
+      "p95": 602
+     }
+    }
+   },
+   "0.3.0": {
+    "scheduled": 30,
+    "deltaMs": {
+     "scanMs": {
+      "n": 29,
+      "mean": 2.0,
+      "median": -50,
+      "p05": -437,
+      "p25": -167,
+      "p75": 186,
+      "p95": 556
+     },
+     "panelActionMs": {
+      "n": 29,
+      "mean": -282.75862,
+      "median": -101,
+      "p05": -1232,
+      "p25": -362,
+      "p75": -23,
+      "p95": 69
+     },
+     "machineMs": {
+      "n": 29,
+      "mean": -280.75862,
+      "median": -112,
+      "p05": -1530,
+      "p25": -378,
+      "p75": 11,
+      "p95": 531
+     }
+    }
+   }
+  },
+  "scheduledAccuracy": {
+   "known": 507,
+   "correctDelta": -12,
+   "deltaPp": -2.36686,
+   "deltaPp95": [
+    -3.71991,
+    -0.98814
+   ]
+  },
+  "preview": {
+   "n": 58,
+   "singletonStrata": 0,
+   "scanMs": {
+    "baselineMs": {
+     "n": 58,
+     "mean": 453.27586,
+     "median": 410.0,
+     "p05": 268,
+     "p25": 342,
+     "p75": 561,
+     "p95": 759
+    },
+    "candidateMs": {
+     "n": 58,
+     "mean": 457.15517,
+     "median": 414.0,
+     "p05": 238,
+     "p25": 322,
+     "p75": 541,
+     "p95": 867
+    },
+    "deltaMs": {
+     "n": 58,
+     "mean": 3.87931,
+     "median": -19.5,
+     "p05": -350,
+     "p25": -162,
+     "p75": 173,
+     "p95": 556
+    },
+    "reductionPct": -0.85584,
+    "pairReductionPct": {
+     "n": 58,
+     "mean": -14.3309,
+     "median": 4.835905,
+     "p05": -175.94937,
+     "p25": -51.45631,
+     "p75": 30.79585,
+     "p95": 52.8481
+    },
+    "faster": 34,
+    "tied": 0,
+    "slower": 24,
+    "signP": 0.2370471147627195,
+    "ci95": {
+     "meanDeltaMs": [
+      -58.77586,
+      65.34483
+     ],
+     "medianDeltaMs": [
+      -75.0,
+      50.0
+     ],
+     "reductionPct": [
+      -15.40751,
+      12.17011
+     ]
+    }
+   }
+  },
+  "matched": {
+   "n": 58,
+   "singletonStrata": 0,
+   "scanMs": {
+    "baselineMs": {
+     "n": 58,
+     "mean": 453.27586,
+     "median": 410.0,
+     "p05": 268,
+     "p25": 342,
+     "p75": 561,
+     "p95": 759
+    },
+    "candidateMs": {
+     "n": 58,
+     "mean": 457.15517,
+     "median": 414.0,
+     "p05": 238,
+     "p25": 322,
+     "p75": 541,
+     "p95": 867
+    },
+    "deltaMs": {
+     "n": 58,
+     "mean": 3.87931,
+     "median": -19.5,
+     "p05": -350,
+     "p25": -162,
+     "p75": 173,
+     "p95": 556
+    },
+    "reductionPct": -0.85584,
+    "pairReductionPct": {
+     "n": 58,
+     "mean": -14.3309,
+     "median": 4.835905,
+     "p05": -175.94937,
+     "p25": -51.45631,
+     "p75": 30.79585,
+     "p95": 52.8481
+    },
+    "faster": 34,
+    "tied": 0,
+    "slower": 24,
+    "signP": 0.2370471147627195,
+    "ci95": {
+     "meanDeltaMs": [
+      -58.77586,
+      65.34483
+     ],
+     "medianDeltaMs": [
+      -75.0,
+      50.0
+     ],
+     "reductionPct": [
+      -15.40751,
+      12.17011
+     ]
+    }
+   },
+   "panelActionMs": {
+    "baselineMs": {
+     "n": 58,
+     "mean": 2046.56897,
+     "median": 1203.5,
+     "p05": 220,
+     "p25": 537,
+     "p75": 3851,
+     "p95": 6363
+    },
+    "candidateMs": {
+     "n": 58,
+     "mean": 1755.74138,
+     "median": 1024.5,
+     "p05": 208,
+     "p25": 463,
+     "p75": 2939,
+     "p95": 4930
+    },
+    "deltaMs": {
+     "n": 58,
+     "mean": -290.82759,
+     "median": -168.5,
+     "p05": -1774,
+     "p25": -400,
+     "p75": -23,
+     "p95": 474
+    },
+    "reductionPct": 14.2105,
+    "pairReductionPct": {
+     "n": 58,
+     "mean": 10.13038,
+     "median": 12.526375,
+     "p05": -21.35922,
+     "p25": 2.43608,
+     "p75": 22.47273,
+     "p95": 36.50206
+    },
+    "faster": 45,
+    "tied": 0,
+    "slower": 13,
+    "signP": 3.0115909629119253e-05,
+    "ci95": {
+     "meanDeltaMs": [
+      -414.67241,
+      -169.7931
+     ],
+     "medianDeltaMs": [
+      -265.5,
+      -99.0
+     ],
+     "reductionPct": [
+      8.94051,
+      19.03793
+     ]
+    }
+   },
+   "machineMs": {
+    "baselineMs": {
+     "n": 58,
+     "mean": 2499.84483,
+     "median": 1639.0,
+     "p05": 563,
+     "p25": 1185,
+     "p75": 4424,
+     "p95": 6928
+    },
+    "candidateMs": {
+     "n": 58,
+     "mean": 2212.89655,
+     "median": 1526.5,
+     "p05": 547,
+     "p25": 1098,
+     "p75": 3543,
+     "p95": 5370
+    },
+    "deltaMs": {
+     "n": 58,
+     "mean": -286.94828,
+     "median": -115.0,
+     "p05": -2029,
+     "p25": -487,
+     "p75": 12,
+     "p95": 593
+    },
+    "reductionPct": 11.47864,
+    "pairReductionPct": {
+     "n": 58,
+     "mean": 5.52442,
+     "median": 10.228405,
+     "p05": -58.00971,
+     "p25": -0.90984,
+     "p75": 21.68589,
+     "p95": 38.10484
+    },
+    "faster": 41,
+    "tied": 0,
+    "slower": 17,
+    "signP": 0.0022325516199429227,
+    "ci95": {
+     "meanDeltaMs": [
+      -437.87931,
+      -142.65517
+     ],
+     "medianDeltaMs": [
+      -332.5,
+      -63.5
+     ],
+     "reductionPct": [
+      6.04199,
+      16.54458
+     ]
+    }
+   },
+   "accuracy": {
+    "known": 489,
+    "correctDelta": -12,
+    "deltaPp": -2.45399,
+    "deltaPp95": [
+     -3.84615,
+     -1.02881
+    ]
+   }
+  },
+  "sameOutputNoNewErrors": {
+   "n": 32,
+   "singletonStrata": 0,
+   "scanMs": {
+    "baselineMs": {
+     "n": 32,
+     "mean": 464.09375,
+     "median": 422.0,
+     "p05": 278,
+     "p25": 341,
+     "p75": 561,
+     "p95": 759
+    },
+    "candidateMs": {
+     "n": 32,
+     "mean": 446.875,
+     "median": 406.0,
+     "p05": 238,
+     "p25": 322,
+     "p75": 504,
+     "p95": 867
+    },
+    "deltaMs": {
+     "n": 32,
+     "mean": -17.21875,
+     "median": -19.5,
+     "p05": -437,
+     "p25": -167,
+     "p75": 99,
+     "p95": 561
+    },
+    "reductionPct": 3.71019,
+    "pairReductionPct": {
+     "n": 32,
+     "mean": -11.77633,
+     "median": 4.835905,
+     "p05": -183.33333,
+     "p25": -22.39819,
+     "p75": 33.59684,
+     "p95": 62.60745
+    },
+    "faster": 21,
+    "tied": 0,
+    "slower": 11,
+    "signP": 0.11018416518345475,
+    "ci95": {
+     "meanDeltaMs": [
+      -101.4375,
+      72.6875
+     ],
+     "medianDeltaMs": [
+      -92.5,
+      18.5
+     ],
+     "reductionPct": [
+      -17.29425,
+      20.0146
+     ]
+    }
+   },
+   "panelActionMs": {
+    "baselineMs": {
+     "n": 32,
+     "mean": 2194.75,
+     "median": 1527.0,
+     "p05": 206,
+     "p25": 251,
+     "p75": 4221,
+     "p95": 5210
+    },
+    "candidateMs": {
+     "n": 32,
+     "mean": 1894.75,
+     "median": 1377.0,
+     "p05": 198,
+     "p25": 252,
+     "p75": 3426,
+     "p95": 4812
+    },
+    "deltaMs": {
+     "n": 32,
+     "mean": -300.0,
+     "median": -83.5,
+     "p05": -1774,
+     "p25": -499,
+     "p75": 2,
+     "p95": 640
+    },
+    "reductionPct": 13.66898,
+    "pairReductionPct": {
+     "n": 32,
+     "mean": 8.59393,
+     "median": 11.387705,
+     "p05": -21.35922,
+     "p25": -1.63934,
+     "p75": 16.35688,
+     "p95": 31.99169
+    },
+    "faster": 23,
+    "tied": 0,
+    "slower": 9,
+    "signP": 0.020061607006937265,
+    "ci95": {
+     "meanDeltaMs": [
+      -496.3125,
+      -114.65625
+     ],
+     "medianDeltaMs": [
+      -219.0,
+      -24.0
+     ],
+     "reductionPct": [
+      5.73174,
+      20.61367
+     ]
+    }
+   },
+   "machineMs": {
+    "baselineMs": {
+     "n": 32,
+     "mean": 2658.84375,
+     "median": 1924.5,
+     "p05": 526,
+     "p25": 773,
+     "p75": 4499,
+     "p95": 5635
+    },
+    "candidateMs": {
+     "n": 32,
+     "mean": 2341.625,
+     "median": 1657.0,
+     "p05": 539,
+     "p25": 713,
+     "p75": 3789,
+     "p95": 5249
+    },
+    "deltaMs": {
+     "n": 32,
+     "mean": -317.21875,
+     "median": -260.5,
+     "p05": -2029,
+     "p25": -646,
+     "p75": 11,
+     "p95": 602
+    },
+    "reductionPct": 11.9307,
+    "pairReductionPct": {
+     "n": 32,
+     "mean": 4.36822,
+     "median": 12.94669,
+     "p05": -94.31616,
+     "p25": -1.10497,
+     "p75": 21.68589,
+     "p95": 38.10484
+    },
+    "faster": 23,
+    "tied": 0,
+    "slower": 9,
+    "signP": 0.020061607006937265,
+    "ci95": {
+     "meanDeltaMs": [
+      -543.25,
+      -99.59375
+     ],
+     "medianDeltaMs": [
+      -394.0,
+      -20.5
+     ],
+     "reductionPct": [
+      4.09649,
+      18.79181
+     ]
+    }
+   }
+  },
+  "tradeoffs": {
+   "sameInitial": 58,
+   "sameOutput": 32,
+   "gainedFields": 6,
+   "lostFields": 18,
+   "higherCount": 6,
+   "lowerCount": 18,
+   "swappedAtEqualCount": 0,
+   "newFlags": 0,
+   "resolvedFlags": 3,
+   "pairsWithNewFlags": 0,
+   "fasterWithLoss": 13,
+   "fasterWithNewFlags": 0,
+   "fasterWithoutLossOrNewFlags": 28
+  }
+ },
+ "bySite": {
+  "Greenhouse": {
+   "scheduled": 24,
+   "split": {
+    "test": 20,
+    "dev": 4
+   },
+   "versions": {
+    "0.2.4": {
+     "started": 22,
+     "measured": 22,
+     "known": 294,
+     "correct": 264,
+     "requiredKnown": 234,
+     "requiredCorrect": 206,
+     "allKnown": 11,
+     "requiredFacts": 11,
+     "flags": 9,
+     "incorrectOrUnverified": 1,
+     "unstable": 0,
+     "unexpected": 5,
+     "attempts": 0,
+     "status": {
+      "ran": 22,
+      "guard_failure": 2
+     },
+     "correctPct": 89.79592,
+     "requiredCorrectPct": 88.03419
+    },
+    "0.3.0": {
+     "started": 22,
+     "measured": 22,
+     "known": 294,
+     "correct": 266,
+     "requiredKnown": 234,
+     "requiredCorrect": 208,
+     "allKnown": 12,
+     "requiredFacts": 12,
+     "flags": 8,
+     "incorrectOrUnverified": 1,
+     "unstable": 0,
+     "unexpected": 4,
+     "attempts": 0,
+     "status": {
+      "ran": 22,
+      "guard_failure": 2
+     },
+     "correctPct": 90.47619,
+     "requiredCorrectPct": 88.88889
+    }
+   },
+   "byFirstVersion": {
+    "0.2.4": {
+     "scheduled": 12,
+     "deltaMs": {
+      "scanMs": {
+       "n": 11,
+       "mean": 41.36364,
+       "median": -14,
+       "p05": -334,
+       "p25": -103,
+       "p75": 150,
+       "p95": 561
+      },
+      "panelActionMs": {
+       "n": 11,
+       "mean": -576.09091,
+       "median": -499,
+       "p05": -2063,
+       "p25": -1619,
+       "p75": 255,
+       "p95": 677
+      },
+      "machineMs": {
+       "n": 11,
+       "mean": -534.72727,
+       "median": -513,
+       "p05": -2397,
+       "p25": -1222,
+       "p75": 405,
+       "p95": 1201
+      }
+     }
+    },
+    "0.3.0": {
+     "scheduled": 12,
+     "deltaMs": {
+      "scanMs": {
+       "n": 11,
+       "mean": -91.54545,
+       "median": -152,
+       "p05": -437,
+       "p25": -226,
+       "p75": 132,
+       "p95": 288
+      },
+      "panelActionMs": {
+       "n": 11,
+       "mean": -556.09091,
+       "median": -362,
+       "p05": -1934,
+       "p25": -966,
+       "p75": -172,
+       "p95": 90
+      },
+      "machineMs": {
+       "n": 11,
+       "mean": -647.63636,
+       "median": -376,
+       "p05": -2144,
+       "p25": -834,
+       "p75": -112,
+       "p95": 55
+      }
+     }
+    }
+   },
+   "scheduledAccuracy": {
+    "known": 294,
+    "correctDelta": 2,
+    "deltaPp": 0.68027,
+    "deltaPp95": [
+     0.0,
+     1.69492
+    ]
+   },
+   "preview": {
+    "n": 22,
+    "singletonStrata": 0,
+    "scanMs": {
+     "baselineMs": {
+      "n": 22,
+      "mean": 451.68182,
+      "median": 401.0,
+      "p05": 278,
+      "p25": 341,
+      "p75": 565,
+      "p95": 698
+     },
+     "candidateMs": {
+      "n": 22,
+      "mean": 426.59091,
+      "median": 379.0,
+      "p05": 238,
+      "p25": 298,
+      "p75": 541,
+      "p95": 822
+     },
+     "deltaMs": {
+      "n": 22,
+      "mean": -25.09091,
+      "median": -47.0,
+      "p05": -334,
+      "p25": -210,
+      "p75": 132,
+      "p95": 397
+     },
+     "reductionPct": 5.555,
+     "pairReductionPct": {
+      "n": 22,
+      "mean": -5.28271,
+      "median": 12.004675,
+      "p05": -93.41176,
+      "p25": -36.76471,
+      "p75": 36.39291,
+      "p95": 52.8481
+     },
+     "faster": 14,
+     "tied": 0,
+     "slower": 8,
+     "signP": 0.28627872467041016,
+     "ci95": {
+      "meanDeltaMs": [
+       -117.09091,
+       72.18182
+      ],
+      "medianDeltaMs": [
+       -159.5,
+       90.0
+      ],
+      "reductionPct": [
+       -17.49753,
+       23.64737
+      ]
+     }
+    }
+   },
+   "matched": {
+    "n": 22,
+    "singletonStrata": 0,
+    "scanMs": {
+     "baselineMs": {
+      "n": 22,
+      "mean": 451.68182,
+      "median": 401.0,
+      "p05": 278,
+      "p25": 341,
+      "p75": 565,
+      "p95": 698
+     },
+     "candidateMs": {
+      "n": 22,
+      "mean": 426.59091,
+      "median": 379.0,
+      "p05": 238,
+      "p25": 298,
+      "p75": 541,
+      "p95": 822
+     },
+     "deltaMs": {
+      "n": 22,
+      "mean": -25.09091,
+      "median": -47.0,
+      "p05": -334,
+      "p25": -210,
+      "p75": 132,
+      "p95": 397
+     },
+     "reductionPct": 5.555,
+     "pairReductionPct": {
+      "n": 22,
+      "mean": -5.28271,
+      "median": 12.004675,
+      "p05": -93.41176,
+      "p25": -36.76471,
+      "p75": 36.39291,
+      "p95": 52.8481
+     },
+     "faster": 14,
+     "tied": 0,
+     "slower": 8,
+     "signP": 0.28627872467041016,
+     "ci95": {
+      "meanDeltaMs": [
+       -117.09091,
+       72.18182
+      ],
+      "medianDeltaMs": [
+       -159.5,
+       90.0
+      ],
+      "reductionPct": [
+       -17.49753,
+       23.64737
+      ]
+     }
+    },
+    "panelActionMs": {
+     "baselineMs": {
+      "n": 22,
+      "mean": 3773.77273,
+      "median": 4183.5,
+      "p05": 1076,
+      "p25": 2189,
+      "p75": 4557,
+      "p95": 6363
+     },
+     "candidateMs": {
+      "n": 22,
+      "mean": 3207.68182,
+      "median": 3340.5,
+      "p05": 932,
+      "p25": 1866,
+      "p75": 4045,
+      "p95": 4930
+     },
+     "deltaMs": {
+      "n": 22,
+      "mean": -566.09091,
+      "median": -416.5,
+      "p05": -1934,
+      "p25": -966,
+      "p75": -172,
+      "p95": 640
+     },
+     "reductionPct": 15.00066,
+     "pairReductionPct": {
+      "n": 22,
+      "mean": 12.03733,
+      "median": 14.206915,
+      "p05": -15.91818,
+      "p25": 7.16219,
+      "p75": 22.88557,
+      "p95": 31.99169
+     },
+     "faster": 18,
+     "tied": 0,
+     "slower": 4,
+     "signP": 0.004343509674072266,
+     "ci95": {
+      "meanDeltaMs": [
+       -884.5,
+       -258.22727
+      ],
+      "medianDeltaMs": [
+       -669.0,
+       -176.0
+      ],
+      "reductionPct": [
+       7.672,
+       21.02268
+      ]
+     }
+    },
+    "machineMs": {
+     "baselineMs": {
+      "n": 22,
+      "mean": 4225.45455,
+      "median": 4489.0,
+      "p05": 1454,
+      "p25": 2739,
+      "p75": 5011,
+      "p95": 6928
+     },
+     "candidateMs": {
+      "n": 22,
+      "mean": 3634.27273,
+      "median": 3727.0,
+      "p05": 1220,
+      "p25": 2413,
+      "p75": 4479,
+      "p95": 5370
+     },
+     "deltaMs": {
+      "n": 22,
+      "mean": -591.18182,
+      "median": -486.5,
+      "p05": -2144,
+      "p25": -834,
+      "p75": -112,
+      "p95": 602
+     },
+     "reductionPct": 13.99096,
+     "pairReductionPct": {
+      "n": 22,
+      "mean": 11.47233,
+      "median": 15.945540000000001,
+      "p05": -12.95459,
+      "p25": 3.0643,
+      "p75": 22.55846,
+      "p95": 34.15941
+     },
+     "faster": 17,
+     "tied": 0,
+     "slower": 5,
+     "signP": 0.01690053939819336,
+     "ci95": {
+      "meanDeltaMs": [
+       -958.31818,
+       -241.63636
+      ],
+      "medianDeltaMs": [
+       -766.5,
+       -245.0
+      ],
+      "reductionPct": [
+       6.32345,
+       20.34462
+      ]
+     }
+    },
+    "accuracy": {
+     "known": 276,
+     "correctDelta": 2,
+     "deltaPp": 0.72464,
+     "deltaPp95": [
+      0.0,
+      1.79211
+     ]
+    }
+   },
+   "sameOutputNoNewErrors": {
+    "n": 19,
+    "singletonStrata": 0,
+    "scanMs": {
+     "baselineMs": {
+      "n": 19,
+      "mean": 440.42105,
+      "median": 394,
+      "p05": 278,
+      "p25": 341,
+      "p75": 561,
+      "p95": 759
+     },
+     "candidateMs": {
+      "n": 19,
+      "mean": 425.68421,
+      "median": 363,
+      "p05": 226,
+      "p25": 288,
+      "p75": 541,
+      "p95": 867
+     },
+     "deltaMs": {
+      "n": 19,
+      "mean": -14.73684,
+      "median": -19,
+      "p05": -437,
+      "p25": -167,
+      "p75": 132,
+      "p95": 561
+     },
+     "reductionPct": 3.34608,
+     "pairReductionPct": {
+      "n": 19,
+      "mean": -6.01692,
+      "median": 4.97382,
+      "p05": -183.33333,
+      "p25": -36.76471,
+      "p75": 34.15133,
+      "p95": 62.60745
+     },
+     "faster": 12,
+     "tied": 0,
+     "slower": 7,
+     "signP": 0.359283447265625,
+     "ci95": {
+      "meanDeltaMs": [
+       -105.36842,
+       79.89474
+      ],
+      "medianDeltaMs": [
+       -103,
+       99
+      ],
+      "reductionPct": [
+       -19.84186,
+       21.73681
+      ]
+     }
+    },
+    "panelActionMs": {
+     "baselineMs": {
+      "n": 19,
+      "mean": 3507.0,
+      "median": 4146,
+      "p05": 842,
+      "p25": 2041,
+      "p75": 4557,
+      "p95": 6363
+     },
+     "candidateMs": {
+      "n": 19,
+      "mean": 3012.84211,
+      "median": 3255,
+      "p05": 900,
+      "p25": 1779,
+      "p75": 4045,
+      "p95": 4930
+     },
+     "deltaMs": {
+      "n": 19,
+      "mean": -494.15789,
+      "median": -362,
+      "p05": -1934,
+      "p25": -966,
+      "p75": -101,
+      "p95": 677
+     },
+     "reductionPct": 14.09062,
+     "pairReductionPct": {
+      "n": 19,
+      "mean": 11.33207,
+      "median": 14.70085,
+      "p05": -33.97028,
+      "p25": 2.43608,
+      "p75": 22.88557,
+      "p95": 36.50206
+     },
+     "faster": 15,
+     "tied": 0,
+     "slower": 4,
+     "signP": 0.0192108154296875,
+     "ci95": {
+      "meanDeltaMs": [
+       -823.0,
+       -189.21053
+      ],
+      "medianDeltaMs": [
+       -669,
+       -172
+      ],
+      "reductionPct": [
+       6.01402,
+       21.24938
+      ]
+     }
+    },
+    "machineMs": {
+     "baselineMs": {
+      "n": 19,
+      "mean": 3947.42105,
+      "median": 4479,
+      "p05": 1209,
+      "p25": 2530,
+      "p75": 4965,
+      "p95": 6928
+     },
+     "candidateMs": {
+      "n": 19,
+      "mean": 3438.52632,
+      "median": 3665,
+      "p05": 1126,
+      "p25": 2040,
+      "p75": 4479,
+      "p95": 5370
+     },
+     "deltaMs": {
+      "n": 19,
+      "mean": -508.89474,
+      "median": -460,
+      "p05": -2144,
+      "p25": -834,
+      "p75": 11,
+      "p95": 1201
+     },
+     "reductionPct": 12.89183,
+     "pairReductionPct": {
+      "n": 19,
+      "mean": 10.89525,
+      "median": 15.36743,
+      "p05": -54.84018,
+      "p25": -0.90984,
+      "p75": 22.55846,
+      "p95": 36.10963
+     },
+     "faster": 14,
+     "tied": 0,
+     "slower": 5,
+     "signP": 0.063568115234375,
+     "ci95": {
+      "meanDeltaMs": [
+       -873.0,
+       -168.21053
+      ],
+      "medianDeltaMs": [
+       -699,
+       -245
+      ],
+      "reductionPct": [
+       4.65222,
+       20.35549
+      ]
+     }
+    }
+   },
+   "tradeoffs": {
+    "sameInitial": 22,
+    "sameOutput": 19,
+    "gainedFields": 2,
+    "lostFields": 0,
+    "higherCount": 2,
+    "lowerCount": 0,
+    "swappedAtEqualCount": 0,
+    "newFlags": 0,
+    "resolvedFlags": 1,
+    "pairsWithNewFlags": 0,
+    "fasterWithLoss": 0,
+    "fasterWithNewFlags": 0,
+    "fasterWithoutLossOrNewFlags": 17
+   }
+  },
+  "Ashby": {
+   "scheduled": 24,
+   "split": {
+    "test": 17,
+    "dev": 7
+   },
+   "versions": {
+    "0.2.4": {
+     "started": 24,
+     "measured": 24,
+     "known": 111,
+     "correct": 95,
+     "requiredKnown": 86,
+     "requiredCorrect": 74,
+     "allKnown": 15,
+     "requiredFacts": 16,
+     "flags": 4,
+     "incorrectOrUnverified": 1,
+     "unstable": 0,
+     "unexpected": 3,
+     "attempts": 0,
+     "status": {
+      "ran": 24
+     },
+     "correctPct": 85.58559,
+     "requiredCorrectPct": 86.04651
+    },
+    "0.3.0": {
+     "started": 24,
+     "measured": 24,
+     "known": 111,
+     "correct": 93,
+     "requiredKnown": 86,
+     "requiredCorrect": 74,
+     "allKnown": 11,
+     "requiredFacts": 15,
+     "flags": 2,
+     "incorrectOrUnverified": 1,
+     "unstable": 0,
+     "unexpected": 1,
+     "attempts": 0,
+     "status": {
+      "ran": 24
+     },
+     "correctPct": 83.78378,
+     "requiredCorrectPct": 86.04651
+    }
+   },
+   "byFirstVersion": {
+    "0.2.4": {
+     "scheduled": 12,
+     "deltaMs": {
+      "scanMs": {
+       "n": 12,
+       "mean": -65.5,
+       "median": -59.0,
+       "p05": -334,
+       "p25": -307,
+       "p75": 45,
+       "p95": 182
+      },
+      "panelActionMs": {
+       "n": 12,
+       "mean": -77.75,
+       "median": -81.0,
+       "p05": -360,
+       "p25": -269,
+       "p75": 2,
+       "p95": 474
+      },
+      "machineMs": {
+       "n": 12,
+       "mean": -143.25,
+       "median": -54.5,
+       "p05": -694,
+       "p25": -350,
+       "p75": 12,
+       "p95": 149
+      }
+     }
+    },
+    "0.3.0": {
+     "scheduled": 12,
+     "deltaMs": {
+      "scanMs": {
+       "n": 12,
+       "mean": 49.08333,
+       "median": -14.0,
+       "p05": -619,
+       "p25": -253,
+       "p75": 247,
+       "p95": 564
+      },
+      "panelActionMs": {
+       "n": 12,
+       "mean": -8.33333,
+       "median": -24.0,
+       "p05": -68,
+       "p25": -33,
+       "p75": 27,
+       "p95": 69
+      },
+      "machineMs": {
+       "n": 12,
+       "mean": 40.75,
+       "median": -26.5,
+       "p05": -646,
+       "p25": -276,
+       "p75": 316,
+       "p95": 593
+      }
+     }
+    }
+   },
+   "scheduledAccuracy": {
+    "known": 111,
+    "correctDelta": -2,
+    "deltaPp": -1.8018,
+    "deltaPp95": [
+     -7.86517,
+     3.53982
+    ]
+   },
+   "preview": {
+    "n": 24,
+    "singletonStrata": 0,
+    "scanMs": {
+     "baselineMs": {
+      "n": 24,
+      "mean": 492.125,
+      "median": 450.0,
+      "p05": 296,
+      "p25": 342,
+      "p75": 582,
+      "p95": 815
+     },
+     "candidateMs": {
+      "n": 24,
+      "mean": 483.91667,
+      "median": 425.0,
+      "p05": 298,
+      "p25": 369,
+      "p75": 524,
+      "p95": 872
+     },
+     "deltaMs": {
+      "n": 24,
+      "mean": -8.20833,
+      "median": -28.5,
+      "p05": -350,
+      "p25": -253,
+      "p75": 163,
+      "p95": 556
+     },
+     "reductionPct": 1.66794,
+     "pairReductionPct": {
+      "n": 24,
+      "mean": -16.78363,
+      "median": 6.3088750000000005,
+      "p05": -175.94937,
+      "p25": -50.62112,
+      "p75": 30.44554,
+      "p95": 50.57661
+     },
+     "faster": 15,
+     "tied": 0,
+     "slower": 9,
+     "signP": 0.30745625495910645,
+     "ci95": {
+      "meanDeltaMs": [
+       -124.41667,
+       104.33333
+      ],
+      "medianDeltaMs": [
+       -123.0,
+       111.0
+      ],
+      "reductionPct": [
+       -23.70275,
+       22.25129
+      ]
+     }
+    }
+   },
+   "matched": {
+    "n": 24,
+    "singletonStrata": 0,
+    "scanMs": {
+     "baselineMs": {
+      "n": 24,
+      "mean": 492.125,
+      "median": 450.0,
+      "p05": 296,
+      "p25": 342,
+      "p75": 582,
+      "p95": 815
+     },
+     "candidateMs": {
+      "n": 24,
+      "mean": 483.91667,
+      "median": 425.0,
+      "p05": 298,
+      "p25": 369,
+      "p75": 524,
+      "p95": 872
+     },
+     "deltaMs": {
+      "n": 24,
+      "mean": -8.20833,
+      "median": -28.5,
+      "p05": -350,
+      "p25": -253,
+      "p75": 163,
+      "p95": 556
+     },
+     "reductionPct": 1.66794,
+     "pairReductionPct": {
+      "n": 24,
+      "mean": -16.78363,
+      "median": 6.3088750000000005,
+      "p05": -175.94937,
+      "p25": -50.62112,
+      "p75": 30.44554,
+      "p95": 50.57661
+     },
+     "faster": 15,
+     "tied": 0,
+     "slower": 9,
+     "signP": 0.30745625495910645,
+     "ci95": {
+      "meanDeltaMs": [
+       -124.41667,
+       104.33333
+      ],
+      "medianDeltaMs": [
+       -123.0,
+       111.0
+      ],
+      "reductionPct": [
+       -23.70275,
+       22.25129
+      ]
+     }
+    },
+    "panelActionMs": {
+     "baselineMs": {
+      "n": 24,
+      "mean": 809.875,
+      "median": 343.5,
+      "p05": 206,
+      "p25": 244,
+      "p75": 1005,
+      "p95": 1190
+     },
+     "candidateMs": {
+      "n": 24,
+      "mean": 766.83333,
+      "median": 323.5,
+      "p05": 198,
+      "p25": 222,
+      "p75": 859,
+      "p95": 1074
+     },
+     "deltaMs": {
+      "n": 24,
+      "mean": -43.04167,
+      "median": -27.5,
+      "p05": -279,
+      "p25": -99,
+      "p75": 5,
+      "p95": 69
+     },
+     "reductionPct": 5.31461,
+     "pairReductionPct": {
+      "n": 24,
+      "mean": 3.8285,
+      "median": 8.432835,
+      "p05": -21.35922,
+      "p25": -4.4335,
+      "p75": 13.59223,
+      "p95": 24.32188
+     },
+     "faster": 16,
+     "tied": 0,
+     "slower": 8,
+     "signP": 0.15158963203430176,
+     "ci95": {
+      "meanDeltaMs": [
+       -97.04167,
+       20.20833
+      ],
+      "medianDeltaMs": [
+       -53.0,
+       2.0
+      ],
+      "reductionPct": [
+       -3.05849,
+       14.46423
+      ]
+     }
+    },
+    "machineMs": {
+     "baselineMs": {
+      "n": 24,
+      "mean": 1302.0,
+      "median": 1039.0,
+      "p05": 526,
+      "p25": 709,
+      "p75": 1413,
+      "p95": 1646
+     },
+     "candidateMs": {
+      "n": 24,
+      "mean": 1250.75,
+      "median": 1059.0,
+      "p05": 539,
+      "p25": 670,
+      "p75": 1238,
+      "p95": 1617
+     },
+     "deltaMs": {
+      "n": 24,
+      "mean": -51.25,
+      "median": -26.5,
+      "p05": -646,
+      "p25": -276,
+      "p75": 47,
+      "p95": 531
+     },
+     "reductionPct": 3.93625,
+     "pairReductionPct": {
+      "n": 24,
+      "mean": -2.26126,
+      "median": 3.87758,
+      "p05": -94.31616,
+      "p25": -9.20028,
+      "p75": 16.74277,
+      "p95": 42.36874
+     },
+     "faster": 15,
+     "tied": 0,
+     "slower": 9,
+     "signP": 0.30745625495910645,
+     "ci95": {
+      "meanDeltaMs": [
+       -177.5,
+       69.08333
+      ],
+      "medianDeltaMs": [
+       -137.0,
+       17.0
+      ],
+      "reductionPct": [
+       -5.66205,
+       14.74799
+      ]
+     }
+    },
+    "accuracy": {
+     "known": 111,
+     "correctDelta": -2,
+     "deltaPp": -1.8018,
+     "deltaPp95": [
+      -7.86517,
+      3.53982
+     ]
+    }
+   },
+   "sameOutputNoNewErrors": {
+    "n": 13,
+    "singletonStrata": 0,
+    "scanMs": {
+     "baselineMs": {
+      "n": 13,
+      "mean": 498.69231,
+      "median": 451,
+      "p05": 208,
+      "p25": 408,
+      "p75": 582,
+      "p95": 941
+     },
+     "candidateMs": {
+      "n": 13,
+      "mean": 477.84615,
+      "median": 406,
+      "p05": 298,
+      "p25": 401,
+      "p75": 453,
+      "p95": 872
+     },
+     "deltaMs": {
+      "n": 13,
+      "mean": -20.84615,
+      "median": -20,
+      "p05": -619,
+      "p25": -162,
+      "p75": 45,
+      "p95": 564
+     },
+     "reductionPct": 4.18016,
+     "pairReductionPct": {
+      "n": 13,
+      "mean": -20.19394,
+      "median": 4.69484,
+      "p05": -271.15385,
+      "p25": -11.02941,
+      "p75": 27.83505,
+      "p95": 65.78108
+     },
+     "faster": 9,
+     "tied": 0,
+     "slower": 4,
+     "signP": 0.266845703125,
+     "ci95": {
+      "meanDeltaMs": [
+       -183.23077,
+       152.61538
+      ],
+      "medianDeltaMs": [
+       -162,
+       45
+      ],
+      "reductionPct": [
+       -37.49306,
+       30.82236
+      ]
+     }
+    },
+    "panelActionMs": {
+     "baselineMs": {
+      "n": 13,
+      "mean": 276.84615,
+      "median": 247,
+      "p05": 206,
+      "p25": 223,
+      "p75": 305,
+      "p95": 537
+     },
+     "candidateMs": {
+      "n": 13,
+      "mean": 260.61538,
+      "median": 250,
+      "p05": 178,
+      "p25": 215,
+      "p75": 310,
+      "p95": 438
+     },
+     "deltaMs": {
+      "n": 13,
+      "mean": -16.23077,
+      "median": -23,
+      "p05": -99,
+      "p25": -28,
+      "p75": 5,
+      "p95": 44
+     },
+     "reductionPct": 5.86274,
+     "pairReductionPct": {
+      "n": 13,
+      "mean": 4.59203,
+      "median": 10.0,
+      "p05": -21.35922,
+      "p25": -1.63934,
+      "p75": 11.86441,
+      "p95": 24.02827
+     },
+     "faster": 8,
+     "tied": 0,
+     "slower": 5,
+     "signP": 0.5810546875,
+     "ci95": {
+      "meanDeltaMs": [
+       -37.23077,
+       3.92308
+      ],
+      "medianDeltaMs": [
+       -28,
+       5
+      ],
+      "reductionPct": [
+       -1.57832,
+       12.16216
+      ]
+     }
+    },
+    "machineMs": {
+     "baselineMs": {
+      "n": 13,
+      "mean": 775.53846,
+      "median": 724,
+      "p05": 431,
+      "p25": 657,
+      "p75": 989,
+      "p95": 1185
+     },
+     "candidateMs": {
+      "n": 13,
+      "mean": 738.46154,
+      "median": 706,
+      "p05": 496,
+      "p25": 614,
+      "p75": 765,
+      "p95": 1098
+     },
+     "deltaMs": {
+      "n": 13,
+      "mean": -37.07692,
+      "median": -30,
+      "p05": -646,
+      "p25": -118,
+      "p75": 12,
+      "p95": 593
+     },
+     "reductionPct": 4.7808,
+     "pairReductionPct": {
+      "n": 13,
+      "mean": -5.17128,
+      "median": 5.70342,
+      "p05": -137.58701,
+      "p25": -1.10497,
+      "p75": 16.74277,
+      "p95": 54.51477
+     },
+     "faster": 9,
+     "tied": 0,
+     "slower": 4,
+     "signP": 0.266845703125,
+     "ci95": {
+      "meanDeltaMs": [
+       -202.53846,
+       141.15385
+      ],
+      "medianDeltaMs": [
+       -118,
+       12
+      ],
+      "reductionPct": [
+       -20.57453,
+       23.20822
+      ]
+     }
+    }
+   },
+   "tradeoffs": {
+    "sameInitial": 24,
+    "sameOutput": 13,
+    "gainedFields": 4,
+    "lostFields": 6,
+    "higherCount": 4,
+    "lowerCount": 6,
+    "swappedAtEqualCount": 0,
+    "newFlags": 0,
+    "resolvedFlags": 2,
+    "pairsWithNewFlags": 0,
+    "fasterWithLoss": 4,
+    "fasterWithNewFlags": 0,
+    "fasterWithoutLossOrNewFlags": 11
+   }
+  },
+  "Lever": {
+   "scheduled": 12,
+   "split": {
+    "test": 10,
+    "dev": 2
+   },
+   "versions": {
+    "0.2.4": {
+     "started": 12,
+     "measured": 12,
+     "known": 102,
+     "correct": 96,
+     "requiredKnown": 49,
+     "requiredCorrect": 45,
+     "allKnown": 6,
+     "requiredFacts": 8,
+     "flags": 3,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "status": {
+      "ran": 12
+     },
+     "correctPct": 94.11765,
+     "requiredCorrectPct": 91.83673
+    },
+    "0.3.0": {
+     "started": 12,
+     "measured": 12,
+     "known": 102,
+     "correct": 84,
+     "requiredKnown": 49,
+     "requiredCorrect": 39,
+     "allKnown": 0,
+     "requiredFacts": 4,
+     "flags": 3,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "status": {
+      "ran": 12
+     },
+     "correctPct": 82.35294,
+     "requiredCorrectPct": 79.59184
+    }
+   },
+   "byFirstVersion": {
+    "0.2.4": {
+     "scheduled": 6,
+     "deltaMs": {
+      "scanMs": {
+       "n": 6,
+       "mean": 83.0,
+       "median": 112.5,
+       "p05": -178,
+       "p25": -29,
+       "p75": 212,
+       "p95": 268
+      },
+      "panelActionMs": {
+       "n": 6,
+       "mean": -233.0,
+       "median": -211.5,
+       "p05": -432,
+       "p25": -297,
+       "p75": -126,
+       "p95": -120
+      },
+      "machineMs": {
+       "n": 6,
+       "mean": -150.0,
+       "median": -166.5,
+       "p05": -393,
+       "p25": -326,
+       "p75": 4,
+       "p95": 148
+      }
+     }
+    },
+    "0.3.0": {
+     "scheduled": 6,
+     "deltaMs": {
+      "scanMs": {
+       "n": 6,
+       "mean": 79.33333,
+       "median": 62.5,
+       "p05": -119,
+       "p25": -64,
+       "p75": 210,
+       "p95": 324
+      },
+      "panelActionMs": {
+       "n": 6,
+       "mean": -330.5,
+       "median": -292.5,
+       "p05": -904,
+       "p25": -403,
+       "p75": -149,
+       "p95": 58
+      },
+      "machineMs": {
+       "n": 6,
+       "mean": -251.16667,
+       "median": -72.5,
+       "p05": -965,
+       "p25": -373,
+       "p75": -61,
+       "p95": 37
+      }
+     }
+    }
+   },
+   "scheduledAccuracy": {
+    "known": 102,
+    "correctDelta": -12,
+    "deltaPp": -11.76471,
+    "deltaPp95": [
+     -13.33333,
+     -10.52632
+    ]
+   },
+   "preview": {
+    "n": 12,
+    "singletonStrata": 0,
+    "scanMs": {
+     "baselineMs": {
+      "n": 12,
+      "mean": 378.5,
+      "median": 381.0,
+      "p05": 261,
+      "p25": 286,
+      "p75": 412,
+      "p95": 578
+     },
+     "candidateMs": {
+      "n": 12,
+      "mean": 459.66667,
+      "median": 438.5,
+      "p05": 232,
+      "p25": 364,
+      "p75": 539,
+      "p95": 722
+     },
+     "deltaMs": {
+      "n": 12,
+      "mean": 81.16667,
+      "median": 112.5,
+      "p05": -178,
+      "p25": -64,
+      "p75": 210,
+      "p95": 324
+     },
+     "reductionPct": -21.4443,
+     "pairReductionPct": {
+      "n": 12,
+      "mean": -26.01378,
+      "median": -32.83198,
+      "p05": -81.40704,
+      "p25": -74.44444,
+      "p75": 14.35294,
+      "p95": 30.79585
+     },
+     "faster": 5,
+     "tied": 0,
+     "slower": 7,
+     "signP": 0.7744140625,
+     "ci95": {
+      "meanDeltaMs": [
+       -7.66667,
+       171.08333
+      ],
+      "medianDeltaMs": [
+       -62.5,
+       211.0
+      ],
+      "reductionPct": [
+       -47.98909,
+       1.89781
+      ]
+     }
+    }
+   },
+   "matched": {
+    "n": 12,
+    "singletonStrata": 0,
+    "scanMs": {
+     "baselineMs": {
+      "n": 12,
+      "mean": 378.5,
+      "median": 381.0,
+      "p05": 261,
+      "p25": 286,
+      "p75": 412,
+      "p95": 578
+     },
+     "candidateMs": {
+      "n": 12,
+      "mean": 459.66667,
+      "median": 438.5,
+      "p05": 232,
+      "p25": 364,
+      "p75": 539,
+      "p95": 722
+     },
+     "deltaMs": {
+      "n": 12,
+      "mean": 81.16667,
+      "median": 112.5,
+      "p05": -178,
+      "p25": -64,
+      "p75": 210,
+      "p95": 324
+     },
+     "reductionPct": -21.4443,
+     "pairReductionPct": {
+      "n": 12,
+      "mean": -26.01378,
+      "median": -32.83198,
+      "p05": -81.40704,
+      "p25": -74.44444,
+      "p75": 14.35294,
+      "p95": 30.79585
+     },
+     "faster": 5,
+     "tied": 0,
+     "slower": 7,
+     "signP": 0.7744140625,
+     "ci95": {
+      "meanDeltaMs": [
+       -7.66667,
+       171.08333
+      ],
+      "medianDeltaMs": [
+       -62.5,
+       211.0
+      ],
+      "reductionPct": [
+       -47.98909,
+       1.89781
+      ]
+     }
+    },
+    "panelActionMs": {
+     "baselineMs": {
+      "n": 12,
+      "mean": 1353.41667,
+      "median": 1335.0,
+      "p05": 1128,
+      "p25": 1200,
+      "p75": 1356,
+      "p95": 2109
+     },
+     "candidateMs": {
+      "n": 12,
+      "mean": 1071.66667,
+      "median": 1047.0,
+      "p05": 921,
+      "p25": 979,
+      "p75": 1148,
+      "p95": 1258
+     },
+     "deltaMs": {
+      "n": 12,
+      "mean": -281.75,
+      "median": -245.5,
+      "p05": -904,
+      "p25": -403,
+      "p75": -149,
+      "p95": 58
+     },
+     "reductionPct": 20.81768,
+     "pairReductionPct": {
+      "n": 12,
+      "mean": 19.23807,
+      "median": 18.523105,
+      "p05": -4.83333,
+      "p25": 10.91854,
+      "p75": 22.53414,
+      "p95": 42.86392
+     },
+     "faster": 11,
+     "tied": 0,
+     "slower": 1,
+     "signP": 0.00634765625,
+     "ci95": {
+      "meanDeltaMs": [
+       -418.5,
+       -167.33333
+      ],
+      "medianDeltaMs": [
+       -356.0,
+       -137.5
+      ],
+      "reductionPct": [
+       13.26775,
+       28.00092
+      ]
+     }
+    },
+    "machineMs": {
+     "baselineMs": {
+      "n": 12,
+      "mean": 1731.91667,
+      "median": 1671.0,
+      "p05": 1481,
+      "p25": 1579,
+      "p75": 1768,
+      "p95": 2534
+     },
+     "candidateMs": {
+      "n": 12,
+      "mean": 1531.33333,
+      "median": 1526.5,
+      "p05": 1253,
+      "p25": 1392,
+      "p75": 1637,
+      "p95": 1772
+     },
+     "deltaMs": {
+      "n": 12,
+      "mean": -200.58333,
+      "median": -76.5,
+      "p05": -965,
+      "p25": -373,
+      "p75": -61,
+      "p95": 148
+     },
+     "reductionPct": 11.58158,
+     "pairReductionPct": {
+      "n": 12,
+      "mean": 10.19129,
+      "median": 4.691355,
+      "p05": -9.16976,
+      "p25": -0.22624,
+      "p75": 20.56229,
+      "p95": 38.08208
+     },
+     "faster": 9,
+     "tied": 0,
+     "slower": 3,
+     "signP": 0.14599609375,
+     "ci95": {
+      "meanDeltaMs": [
+       -371.41667,
+       -59.75
+      ],
+      "medianDeltaMs": [
+       -349.5,
+       -28.5
+      ],
+      "reductionPct": [
+       3.6223,
+       19.85877
+      ]
+     }
+    },
+    "accuracy": {
+     "known": 102,
+     "correctDelta": -12,
+     "deltaPp": -11.76471,
+     "deltaPp95": [
+      -13.33333,
+      -10.52632
+     ]
+    }
+   },
+   "sameOutputNoNewErrors": {
+    "n": 0,
+    "singletonStrata": 0,
+    "scanMs": {
+     "baselineMs": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p05": null,
+      "p25": null,
+      "p75": null,
+      "p95": null
+     },
+     "candidateMs": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p05": null,
+      "p25": null,
+      "p75": null,
+      "p95": null
+     },
+     "deltaMs": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p05": null,
+      "p25": null,
+      "p75": null,
+      "p95": null
+     },
+     "reductionPct": null,
+     "pairReductionPct": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p05": null,
+      "p25": null,
+      "p75": null,
+      "p95": null
+     },
+     "faster": 0,
+     "tied": 0,
+     "slower": 0,
+     "signP": null,
+     "ci95": {
+      "meanDeltaMs": null,
+      "medianDeltaMs": null,
+      "reductionPct": null
+     }
+    },
+    "panelActionMs": {
+     "baselineMs": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p05": null,
+      "p25": null,
+      "p75": null,
+      "p95": null
+     },
+     "candidateMs": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p05": null,
+      "p25": null,
+      "p75": null,
+      "p95": null
+     },
+     "deltaMs": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p05": null,
+      "p25": null,
+      "p75": null,
+      "p95": null
+     },
+     "reductionPct": null,
+     "pairReductionPct": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p05": null,
+      "p25": null,
+      "p75": null,
+      "p95": null
+     },
+     "faster": 0,
+     "tied": 0,
+     "slower": 0,
+     "signP": null,
+     "ci95": {
+      "meanDeltaMs": null,
+      "medianDeltaMs": null,
+      "reductionPct": null
+     }
+    },
+    "machineMs": {
+     "baselineMs": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p05": null,
+      "p25": null,
+      "p75": null,
+      "p95": null
+     },
+     "candidateMs": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p05": null,
+      "p25": null,
+      "p75": null,
+      "p95": null
+     },
+     "deltaMs": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p05": null,
+      "p25": null,
+      "p75": null,
+      "p95": null
+     },
+     "reductionPct": null,
+     "pairReductionPct": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p05": null,
+      "p25": null,
+      "p75": null,
+      "p95": null
+     },
+     "faster": 0,
+     "tied": 0,
+     "slower": 0,
+     "signP": null,
+     "ci95": {
+      "meanDeltaMs": null,
+      "medianDeltaMs": null,
+      "reductionPct": null
+     }
+    }
+   },
+   "tradeoffs": {
+    "sameInitial": 12,
+    "sameOutput": 0,
+    "gainedFields": 0,
+    "lostFields": 12,
+    "higherCount": 0,
+    "lowerCount": 12,
+    "swappedAtEqualCount": 0,
+    "newFlags": 0,
+    "resolvedFlags": 0,
+    "pairsWithNewFlags": 0,
+    "fasterWithLoss": 9,
+    "fasterWithNewFlags": 0,
+    "fasterWithoutLossOrNewFlags": 0
+   }
+  }
+ },
+ "pairs": [
+  {
+   "page_id": "SG053",
+   "site": "Greenhouse",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 14,
+     "correct": 14,
+     "requiredKnown": 12,
+     "requiredCorrect": 12,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 2,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 2,
+     "attempts": 0,
+     "sha256": "9c550bc5da160c5e1ec70f9771974ab7de51a86527a8b3965f688a867bbef318",
+     "scanMs": 394,
+     "panelActionMs": 4253,
+     "machineMs": 4647,
+     "scanWithDriverMs": 437,
+     "clickToResultMs": 4286,
+     "observedMs": 6434
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 14,
+     "correct": 14,
+     "requiredKnown": 12,
+     "requiredCorrect": 12,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 2,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 2,
+     "attempts": 0,
+     "sha256": "12b01e926c12bfe1494f16ae0e54dd5d17a3baaa44fb27ee5e0877ec50805764",
+     "scanMs": 319,
+     "panelActionMs": 4930,
+     "machineMs": 5249,
+     "scanWithDriverMs": 335,
+     "clickToResultMs": 5026,
+     "observedMs": 6934
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -75,
+    "panelActionMs": 677,
+    "machineMs": 602
+   }
+  },
+  {
+   "page_id": "SA002",
+   "site": "Ashby",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 4,
+     "correct": 4,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "a44709df37317bcf012bf1349ef1bbc57b2084b590fc52c9891f9610bbe95b52",
+     "scanMs": 384,
+     "panelActionMs": 1106,
+     "machineMs": 1490,
+     "scanWithDriverMs": 453,
+     "clickToResultMs": 1152,
+     "observedMs": 3117
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 4,
+     "correct": 3,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "e5af859fd363e39bf1d80a0de42e5bfe9d2b3dcfecba49aba8a5ae66b19a8dc5",
+     "scanMs": 303,
+     "panelActionMs": 837,
+     "machineMs": 1140,
+     "scanWithDriverMs": 376,
+     "clickToResultMs": 866,
+     "observedMs": 2727
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -81,
+    "panelActionMs": -269,
+    "machineMs": -350
+   }
+  },
+  {
+   "page_id": "SL015",
+   "site": "Lever",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 10,
+     "correct": 9,
+     "requiredKnown": 4,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "b4910619a9a5d2eacafb21f06f418fdfd8272b3ea0472cb4851417995d4d3228",
+     "scanMs": 578,
+     "panelActionMs": 1207,
+     "machineMs": 1785,
+     "scanWithDriverMs": 662,
+     "clickToResultMs": 1237,
+     "observedMs": 3263
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 10,
+     "correct": 8,
+     "requiredKnown": 4,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "2c56d2dd219cf5d6e44e78f2ab103260779583f16e0c43489bee3146730fc427",
+     "scanMs": 400,
+     "panelActionMs": 992,
+     "machineMs": 1392,
+     "scanWithDriverMs": 492,
+     "clickToResultMs": 1030,
+     "observedMs": 2880
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -178,
+    "panelActionMs": -215,
+    "machineMs": -393
+   }
+  },
+  {
+   "page_id": "SG018",
+   "site": "Greenhouse",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 8,
+     "correct": 8,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 2,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "65359cdce8a67ccb01d1f4b446cf117538d658fca2c1de6e3bc34ccc79d9d65f",
+     "scanMs": 367,
+     "panelActionMs": 842,
+     "machineMs": 1209,
+     "scanWithDriverMs": 388,
+     "clickToResultMs": 902,
+     "observedMs": 2800
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 8,
+     "correct": 8,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 2,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "3a32883d303301e34b9353b9583529481da3abb61107ae764869d75ece33c51d",
+     "scanMs": 288,
+     "panelActionMs": 932,
+     "machineMs": 1220,
+     "scanWithDriverMs": 357,
+     "clickToResultMs": 1072,
+     "observedMs": 2930
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -79,
+    "panelActionMs": 90,
+    "machineMs": 11
+   }
+  },
+  {
+   "page_id": "SA018",
+   "site": "Ashby",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 3,
+     "correct": 3,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "b2e394849affd9ed00d1d09423c8ef5446e555f6b9e6af8005cbb45fd9f516b6",
+     "scanMs": 654,
+     "panelActionMs": 335,
+     "machineMs": 989,
+     "scanWithDriverMs": 778,
+     "clickToResultMs": 419,
+     "observedMs": 2243
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 3,
+     "correct": 3,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "45f589cb73c0a27cc56215eff2b432cebdcc5306964912cbb9415341c106cb3f",
+     "scanMs": 401,
+     "panelActionMs": 312,
+     "machineMs": 713,
+     "scanWithDriverMs": 491,
+     "clickToResultMs": 381,
+     "observedMs": 2364
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -253,
+    "panelActionMs": -23,
+    "machineMs": -276
+   }
+  },
+  {
+   "page_id": "SL001",
+   "site": "Lever",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 10,
+     "correct": 10,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "fd68d9c18ad22dc3538c6bec4357c5c89aaccb6f720d9ff39ca5aaa78b016ae5",
+     "scanMs": 425,
+     "panelActionMs": 2109,
+     "machineMs": 2534,
+     "scanWithDriverMs": 526,
+     "clickToResultMs": 2189,
+     "observedMs": 4053
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 10,
+     "correct": 9,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "21b843b9398d8258320af56de1a0acb5ab15fd932d9910e0f4820f1f05384364",
+     "scanMs": 364,
+     "panelActionMs": 1205,
+     "machineMs": 1569,
+     "scanWithDriverMs": 452,
+     "clickToResultMs": 1274,
+     "observedMs": 3125
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -61,
+    "panelActionMs": -904,
+    "machineMs": -965
+   }
+  },
+  {
+   "page_id": "SG127",
+   "site": "Greenhouse",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 14,
+     "correct": 14,
+     "requiredKnown": 10,
+     "requiredCorrect": 10,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 2,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 2,
+     "attempts": 0,
+     "sha256": "f14bb28b4f3c14656948593e85a872c844cb713ede2d8f6db928998278902a7c",
+     "scanMs": 408,
+     "panelActionMs": 4557,
+     "machineMs": 4965,
+     "scanWithDriverMs": 439,
+     "clickToResultMs": 4607,
+     "observedMs": 6466
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 14,
+     "correct": 14,
+     "requiredKnown": 10,
+     "requiredCorrect": 10,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 2,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 2,
+     "attempts": 0,
+     "sha256": "838bbc42332c9a5d4c2496ba242fea609e0532f66e6f91ecfdbf87237130a158",
+     "scanMs": 558,
+     "panelActionMs": 4812,
+     "machineMs": 5370,
+     "scanWithDriverMs": 575,
+     "clickToResultMs": 4911,
+     "observedMs": 7013
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 150,
+    "panelActionMs": 255,
+    "machineMs": 405
+   }
+  },
+  {
+   "page_id": "SA043",
+   "site": "Ashby",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 7,
+     "correct": 7,
+     "requiredKnown": 4,
+     "requiredCorrect": 4,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "e29598f8f28479239ed13fb6fc0e7482153237d90a1a4562b5e1c46d0a5eb6ca",
+     "scanMs": 404,
+     "panelActionMs": 1020,
+     "machineMs": 1424,
+     "scanWithDriverMs": 523,
+     "clickToResultMs": 1081,
+     "observedMs": 3186
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 7,
+     "correct": 6,
+     "requiredKnown": 4,
+     "requiredCorrect": 4,
+     "allKnown": 0,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "5b5dc02ed80331ac21d3b6adbf2d99563804340445b9479b4ad010b27acc85b6",
+     "scanMs": 281,
+     "panelActionMs": 957,
+     "machineMs": 1238,
+     "scanWithDriverMs": 323,
+     "clickToResultMs": 1041,
+     "observedMs": 2877
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -123,
+    "panelActionMs": -63,
+    "machineMs": -186
+   }
+  },
+  {
+   "page_id": "SL013",
+   "site": "Lever",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 7,
+     "correct": 6,
+     "requiredKnown": 6,
+     "requiredCorrect": 5,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "7a37b63b8107e2cd8059797e69153c2a082822dcba18ccd89162ddbf396a80f0",
+     "scanMs": 261,
+     "panelActionMs": 1318,
+     "machineMs": 1579,
+     "scanWithDriverMs": 338,
+     "clickToResultMs": 1343,
+     "observedMs": 3233
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 7,
+     "correct": 5,
+     "requiredKnown": 6,
+     "requiredCorrect": 4,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "7e687a46e58592eb56d234a079bd03582c4e382a60b5956ff1828f7a81c0631c",
+     "scanMs": 232,
+     "panelActionMs": 1021,
+     "machineMs": 1253,
+     "scanWithDriverMs": 262,
+     "clickToResultMs": 1075,
+     "observedMs": 2920
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -29,
+    "panelActionMs": -297,
+    "machineMs": -326
+   }
+  },
+  {
+   "page_id": "SG118",
+   "site": "Greenhouse",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "guard_failure",
+     "started": false,
+     "measured": false,
+     "known": 7,
+     "correct": 0,
+     "requiredKnown": 6,
+     "requiredCorrect": 0,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "82fc9df3bb21cdb434b4f1267ed2ca832cd0fa5bcdc0fccec38b0b89ecb18807",
+     "scanMs": null,
+     "panelActionMs": null,
+     "machineMs": null,
+     "scanWithDriverMs": null,
+     "clickToResultMs": null,
+     "observedMs": null
+    },
+    "0.3.0": {
+     "status": "guard_failure",
+     "started": false,
+     "measured": false,
+     "known": 7,
+     "correct": 0,
+     "requiredKnown": 6,
+     "requiredCorrect": 0,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "236de874e7893fcde746d62f0c8a024a1678eee05f903ee68569dcc0dedaf714",
+     "scanMs": null,
+     "panelActionMs": null,
+     "machineMs": null,
+     "scanWithDriverMs": null,
+     "clickToResultMs": null,
+     "observedMs": null
+    }
+   },
+   "matched": false,
+   "previewPaired": false,
+   "sameInitial": false,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": null,
+   "resolvedFlags": null,
+   "deltaMs": {
+    "scanMs": null,
+    "panelActionMs": null,
+    "machineMs": null
+   }
+  },
+  {
+   "page_id": "SA050",
+   "site": "Ashby",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 6,
+     "correct": 6,
+     "requiredKnown": 5,
+     "requiredCorrect": 5,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "8aebfdef8a2b98cc0fa2e397b400d3f0bc354444cd0e1bcba02ce3033c5e5427",
+     "scanMs": 322,
+     "panelActionMs": 1091,
+     "machineMs": 1413,
+     "scanWithDriverMs": 421,
+     "clickToResultMs": 1119,
+     "observedMs": 3017
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 6,
+     "correct": 5,
+     "requiredKnown": 5,
+     "requiredCorrect": 4,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "82f68ba431dbc271748f81286cea49fab990b4950634b77e128dd6cf89cd65a5",
+     "scanMs": 485,
+     "panelActionMs": 1058,
+     "machineMs": 1543,
+     "scanWithDriverMs": 551,
+     "clickToResultMs": 1101,
+     "observedMs": 2981
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 163,
+    "panelActionMs": -33,
+    "machineMs": 130
+   }
+  },
+  {
+   "page_id": "SL010",
+   "site": "Lever",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 9,
+     "correct": 9,
+     "requiredKnown": 4,
+     "requiredCorrect": 4,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "4f404d16e31f40ec3233857e6b37d6f68f7507117f088a41b76a88b23aa90ed1",
+     "scanMs": 398,
+     "panelActionMs": 1352,
+     "machineMs": 1750,
+     "scanWithDriverMs": 485,
+     "clickToResultMs": 1406,
+     "observedMs": 3312
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 9,
+     "correct": 8,
+     "requiredKnown": 4,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "812057248426f374ff7bdb7f816b1f38520cbc3f6f100a198be80cad4a7386ef",
+     "scanMs": 722,
+     "panelActionMs": 949,
+     "machineMs": 1671,
+     "scanWithDriverMs": 796,
+     "clickToResultMs": 1010,
+     "observedMs": 2983
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 324,
+    "panelActionMs": -403,
+    "machineMs": -79
+   }
+  },
+  {
+   "page_id": "SG089",
+   "site": "Greenhouse",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 16,
+     "correct": 16,
+     "requiredKnown": 11,
+     "requiredCorrect": 11,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "12d7240ce95b696a5379876b27e94859fcab8150d0ef2a214b7157bb03cd7747",
+     "scanMs": 425,
+     "panelActionMs": 5210,
+     "machineMs": 5635,
+     "scanWithDriverMs": 504,
+     "clickToResultMs": 5260,
+     "observedMs": 7128
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 16,
+     "correct": 16,
+     "requiredKnown": 11,
+     "requiredCorrect": 11,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "45d4c1d4559de140bb9708417bd2b30b7365d4ab06a551f3bdc7c45c7e2bd4f0",
+     "scanMs": 822,
+     "panelActionMs": 3591,
+     "machineMs": 4413,
+     "scanWithDriverMs": 857,
+     "clickToResultMs": 3794,
+     "observedMs": 5772
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 397,
+    "panelActionMs": -1619,
+    "machineMs": -1222
+   }
+  },
+  {
+   "page_id": "SA117",
+   "site": "Ashby",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 7,
+     "correct": 7,
+     "requiredKnown": 5,
+     "requiredCorrect": 5,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "2bea69d671d5a4ae42d1e4b5cdb5396acad99479ec44c8d47c282379bc358bed",
+     "scanMs": 549,
+     "panelActionMs": 537,
+     "machineMs": 1086,
+     "scanWithDriverMs": 631,
+     "clickToResultMs": 568,
+     "observedMs": 2496
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 7,
+     "correct": 7,
+     "requiredKnown": 5,
+     "requiredCorrect": 5,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "94d3cd9dbdb59b87c8e7404a9b8fc449eba430009a61719604ac8e0649a181b9",
+     "scanMs": 660,
+     "panelActionMs": 438,
+     "machineMs": 1098,
+     "scanWithDriverMs": 740,
+     "clickToResultMs": 501,
+     "observedMs": 2411
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 111,
+    "panelActionMs": -99,
+    "machineMs": 12
+   }
+  },
+  {
+   "page_id": "SL004",
+   "site": "Lever",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 7,
+     "correct": 7,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 3,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "32354a9bd6b7dcc70041a5426188b85c33d600d122232cea1343ddbaa87aa74f",
+     "scanMs": 366,
+     "panelActionMs": 1154,
+     "machineMs": 1520,
+     "scanWithDriverMs": 448,
+     "clickToResultMs": 1193,
+     "observedMs": 3012
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 7,
+     "correct": 6,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 3,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "10a5ff2b3a4836296ad1eba1b61349e2f316df36a850232f75055312fbacfda3",
+     "scanMs": 418,
+     "panelActionMs": 1028,
+     "machineMs": 1446,
+     "scanWithDriverMs": 443,
+     "clickToResultMs": 1125,
+     "observedMs": 3037
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 52,
+    "panelActionMs": -126,
+    "machineMs": -74
+   }
+  },
+  {
+   "page_id": "SG030",
+   "site": "Greenhouse",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 6,
+     "correct": 6,
+     "requiredKnown": 6,
+     "requiredCorrect": 6,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "0c020780a7cae8c7ede90175ae0c05c4b67a678273f8576b13f2966e2c77454b",
+     "scanMs": 489,
+     "panelActionMs": 1170,
+     "machineMs": 1659,
+     "scanWithDriverMs": 520,
+     "clickToResultMs": 1235,
+     "observedMs": 3218
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 6,
+     "correct": 6,
+     "requiredKnown": 6,
+     "requiredCorrect": 6,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "2d9805e4f5b2c7fc0da3eb76e7fe0a60c4a9bea77720990d067e72e9b4430bfe",
+     "scanMs": 322,
+     "panelActionMs": 998,
+     "machineMs": 1320,
+     "scanWithDriverMs": 398,
+     "clickToResultMs": 1022,
+     "observedMs": 3046
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -167,
+    "panelActionMs": -172,
+    "machineMs": -339
+   }
+  },
+  {
+   "page_id": "SA010",
+   "site": "Ashby",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 4,
+     "correct": 3,
+     "requiredKnown": 4,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "1257352e543129dc493ed1fdcdbe0a77439f7054aa88089ea9d7311680ca21a8",
+     "scanMs": 941,
+     "panelActionMs": 244,
+     "machineMs": 1185,
+     "scanWithDriverMs": 1041,
+     "clickToResultMs": 296,
+     "observedMs": 2137
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 4,
+     "correct": 3,
+     "requiredKnown": 4,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "734e254a8dbde6fa0516f5ab4b8a214b5057eda8425c456d0505f569fc14d846",
+     "scanMs": 322,
+     "panelActionMs": 217,
+     "machineMs": 539,
+     "scanWithDriverMs": 398,
+     "clickToResultMs": 252,
+     "observedMs": 2121
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -619,
+    "panelActionMs": -27,
+    "machineMs": -646
+   }
+  },
+  {
+   "page_id": "SL014",
+   "site": "Lever",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 8,
+     "correct": 8,
+     "requiredKnown": 2,
+     "requiredCorrect": 2,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "4f279d7967173d0a11ccf01f59117c0f316f68eb43f760efcb4d26dc96e7b701",
+     "scanMs": 396,
+     "panelActionMs": 1200,
+     "machineMs": 1596,
+     "scanWithDriverMs": 460,
+     "clickToResultMs": 1248,
+     "observedMs": 3085
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 8,
+     "correct": 7,
+     "requiredKnown": 2,
+     "requiredCorrect": 2,
+     "allKnown": 0,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "dc4668a0e51b5bf76cd6d23e0578f5190c920d778cf4484a19d05a96b2ae9817",
+     "scanMs": 277,
+     "panelActionMs": 1258,
+     "machineMs": 1535,
+     "scanWithDriverMs": 328,
+     "clickToResultMs": 1295,
+     "observedMs": 3196
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -119,
+    "panelActionMs": 58,
+    "machineMs": -61
+   }
+  },
+  {
+   "page_id": "SG146",
+   "site": "Greenhouse",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 13,
+     "correct": 13,
+     "requiredKnown": 13,
+     "requiredCorrect": 13,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "dc6076a88c90e2155e3390fea9647d079e0ef0d08e871804964e4936e79740bd",
+     "scanMs": 298,
+     "panelActionMs": 4456,
+     "machineMs": 4754,
+     "scanWithDriverMs": 324,
+     "clickToResultMs": 4519,
+     "observedMs": 6342
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 13,
+     "correct": 13,
+     "requiredKnown": 13,
+     "requiredCorrect": 13,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "f98abcedc2818ba0d7dbce6cc76d0c73d5972d5312c87848014cfc25fe5b4c2a",
+     "scanMs": 284,
+     "panelActionMs": 3957,
+     "machineMs": 4241,
+     "scanWithDriverMs": 404,
+     "clickToResultMs": 3991,
+     "observedMs": 5861
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -14,
+    "panelActionMs": -499,
+    "machineMs": -513
+   }
+  },
+  {
+   "page_id": "SA082",
+   "site": "Ashby",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 5,
+     "correct": 5,
+     "requiredKnown": 4,
+     "requiredCorrect": 4,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 1,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 1,
+     "attempts": 0,
+     "sha256": "c217c63e79bc1e16d21641072267208d1eec99a0cb2da0119a625e72f79a11e1",
+     "scanMs": 815,
+     "panelActionMs": 823,
+     "machineMs": 1638,
+     "scanWithDriverMs": 946,
+     "clickToResultMs": 885,
+     "observedMs": 2955
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 5,
+     "correct": 5,
+     "requiredKnown": 4,
+     "requiredCorrect": 4,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "27b45ecf3f473c83ecf5d598e43dd5ee16b51a7963acdf69f9af8062140031d5",
+     "scanMs": 481,
+     "panelActionMs": 463,
+     "machineMs": 944,
+     "scanWithDriverMs": 545,
+     "clickToResultMs": 580,
+     "observedMs": 2490
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 1,
+   "deltaMs": {
+    "scanMs": -334,
+    "panelActionMs": -360,
+    "machineMs": -694
+   }
+  },
+  {
+   "page_id": "SL002",
+   "site": "Lever",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 8,
+     "correct": 8,
+     "requiredKnown": 4,
+     "requiredCorrect": 4,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "39092bbbeddf77cc3980fa8f7b44491f8287529f562c9477e03ce4bc2ccea8eb",
+     "scanMs": 360,
+     "panelActionMs": 1254,
+     "machineMs": 1614,
+     "scanWithDriverMs": 442,
+     "clickToResultMs": 1282,
+     "observedMs": 3129
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 8,
+     "correct": 7,
+     "requiredKnown": 4,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "0c70700933d1fecad5ef1205d71a940e167376c498be9d4dc4deea0309e04d6a",
+     "scanMs": 628,
+     "panelActionMs": 1134,
+     "machineMs": 1762,
+     "scanWithDriverMs": 837,
+     "clickToResultMs": 1241,
+     "observedMs": 3056
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 268,
+    "panelActionMs": -120,
+    "machineMs": 148
+   }
+  },
+  {
+   "page_id": "SG054",
+   "site": "Greenhouse",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 14,
+     "correct": 12,
+     "requiredKnown": 11,
+     "requiredCorrect": 9,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "2aeecd531091ebb9520d3632d845fb8b5b03443ec1a9216fadcfe9109b3d8f25",
+     "scanMs": 628,
+     "panelActionMs": 3851,
+     "machineMs": 4479,
+     "scanWithDriverMs": 737,
+     "clickToResultMs": 3918,
+     "observedMs": 5882
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 14,
+     "correct": 12,
+     "requiredKnown": 11,
+     "requiredCorrect": 9,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "f3c5d6a60aa7d94987b5ec5138f37d915e47fb4914844013963420a054072fa4",
+     "scanMs": 330,
+     "panelActionMs": 2619,
+     "machineMs": 2949,
+     "scanWithDriverMs": 381,
+     "clickToResultMs": 2682,
+     "observedMs": 4532
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -298,
+    "panelActionMs": -1232,
+    "machineMs": -1530
+   }
+  },
+  {
+   "page_id": "SA099",
+   "site": "Ashby",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 2,
+     "correct": 2,
+     "requiredKnown": 2,
+     "requiredCorrect": 2,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "9c5e5595d9205628d1a6e2244e8e6f980934453917c774f2807b64fe33a56aba",
+     "scanMs": 582,
+     "panelActionMs": 206,
+     "machineMs": 788,
+     "scanWithDriverMs": 620,
+     "clickToResultMs": 303,
+     "observedMs": 2311
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 2,
+     "correct": 2,
+     "requiredKnown": 2,
+     "requiredCorrect": 2,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "90da901cef2434d7da3a6ddfd9fe96273e16ba727ed298b1e47b67cce68f1a88",
+     "scanMs": 420,
+     "panelActionMs": 250,
+     "machineMs": 670,
+     "scanWithDriverMs": 459,
+     "clickToResultMs": 373,
+     "observedMs": 2202
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -162,
+    "panelActionMs": 44,
+    "machineMs": -118
+   }
+  },
+  {
+   "page_id": "SL007",
+   "site": "Lever",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 7,
+     "correct": 7,
+     "requiredKnown": 4,
+     "requiredCorrect": 4,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "dda8b22405e9e1992e02b7bf58fcfa1c68e5b1535b57ceb7c9f4331cf14424e3",
+     "scanMs": 353,
+     "panelActionMs": 1128,
+     "machineMs": 1481,
+     "scanWithDriverMs": 394,
+     "clickToResultMs": 1183,
+     "observedMs": 3088
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 7,
+     "correct": 6,
+     "requiredKnown": 4,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "81321cc1e5ca58e9982cdc4debe03c0747295c13c630f5080d89e6afc3c5462b",
+     "scanMs": 539,
+     "panelActionMs": 979,
+     "machineMs": 1518,
+     "scanWithDriverMs": 557,
+     "clickToResultMs": 1121,
+     "observedMs": 3060
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 186,
+    "panelActionMs": -149,
+    "machineMs": 37
+   }
+  },
+  {
+   "page_id": "SG029",
+   "site": "Greenhouse",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 10,
+     "correct": 9,
+     "requiredKnown": 8,
+     "requiredCorrect": 7,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "26bc6cc75bc290a1078967ff0c437535fdd61261590339d70df2c554c0da9b9b",
+     "scanMs": 759,
+     "panelActionMs": 4860,
+     "machineMs": 5619,
+     "scanWithDriverMs": 811,
+     "clickToResultMs": 4951,
+     "observedMs": 6897
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 10,
+     "correct": 9,
+     "requiredKnown": 8,
+     "requiredCorrect": 7,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "aef0cb86a9a2ce8837e416a6e1f2a9dbd10066f98a5f4ed9fd4943a98319a7a1",
+     "scanMs": 504,
+     "panelActionMs": 3086,
+     "machineMs": 3590,
+     "scanWithDriverMs": 531,
+     "clickToResultMs": 3160,
+     "observedMs": 5136
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -255,
+    "panelActionMs": -1774,
+    "machineMs": -2029
+   }
+  },
+  {
+   "page_id": "SA067",
+   "site": "Ashby",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 4,
+     "correct": 4,
+     "requiredKnown": 4,
+     "requiredCorrect": 4,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "0325d9f989a3aba8e7ed5786e9de4723cf75f42d212d24651c50f5b8c6b5f515",
+     "scanMs": 449,
+     "panelActionMs": 1190,
+     "machineMs": 1639,
+     "scanWithDriverMs": 507,
+     "clickToResultMs": 1580,
+     "observedMs": 3448
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 4,
+     "correct": 3,
+     "requiredKnown": 4,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "2fe98b1e355684b52bafc341811c5d579821b3aad8820a0f97e5559897ae1c94",
+     "scanMs": 630,
+     "panelActionMs": 911,
+     "machineMs": 1541,
+     "scanWithDriverMs": 662,
+     "clickToResultMs": 981,
+     "observedMs": 2868
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 181,
+    "panelActionMs": -279,
+    "machineMs": -98
+   }
+  },
+  {
+   "page_id": "SL003",
+   "site": "Lever",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 5,
+     "correct": 5,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "30d9d979e5683196e1998b5728fc699ae8bca99d78699fc25e5e72e98f9465c5",
+     "scanMs": 286,
+     "panelActionMs": 1353,
+     "machineMs": 1639,
+     "scanWithDriverMs": 360,
+     "clickToResultMs": 1499,
+     "observedMs": 3334
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 5,
+     "correct": 4,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "c2d115b38168709cd8101c4f950e7752e8e3afb790ef82419021fbcf101bfadb",
+     "scanMs": 459,
+     "panelActionMs": 921,
+     "machineMs": 1380,
+     "scanWithDriverMs": 524,
+     "clickToResultMs": 969,
+     "observedMs": 2831
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 173,
+    "panelActionMs": -432,
+    "machineMs": -259
+   }
+  },
+  {
+   "page_id": "SG039",
+   "site": "Greenhouse",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 8,
+     "correct": 8,
+     "requiredKnown": 7,
+     "requiredCorrect": 7,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "6474f2b843d874fd09c6e9d6b43adcb8574679e351c186e1a8716f68ccbfd594",
+     "scanMs": 698,
+     "panelActionMs": 2041,
+     "machineMs": 2739,
+     "scanWithDriverMs": 742,
+     "clickToResultMs": 2101,
+     "observedMs": 3972
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 8,
+     "correct": 8,
+     "requiredKnown": 7,
+     "requiredCorrect": 7,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "4cabd7bcb19552da999aa6f2666b1e365572e05e671dbc04e4bf442516a1e4db",
+     "scanMs": 261,
+     "panelActionMs": 1779,
+     "machineMs": 2040,
+     "scanWithDriverMs": 294,
+     "clickToResultMs": 1805,
+     "observedMs": 3646
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -437,
+    "panelActionMs": -262,
+    "machineMs": -699
+   }
+  },
+  {
+   "page_id": "SA022",
+   "site": "Ashby",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 14,
+     "correct": 8,
+     "requiredKnown": 6,
+     "requiredCorrect": 2,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 1,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 1,
+     "attempts": 0,
+     "sha256": "b4c98be6d62b814cfca5cf08ab1db196ff3d6b1d33cdb77717f12786f7541a8f",
+     "scanMs": 512,
+     "panelActionMs": 609,
+     "machineMs": 1121,
+     "scanWithDriverMs": 643,
+     "clickToResultMs": 653,
+     "observedMs": 2583
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 14,
+     "correct": 9,
+     "requiredKnown": 6,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "5139f0bb543cc63f1b7ad67d6d2c66b22f05697ba49acf925ea73112a0e2aa26",
+     "scanMs": 462,
+     "panelActionMs": 636,
+     "machineMs": 1098,
+     "scanWithDriverMs": 588,
+     "clickToResultMs": 668,
+     "observedMs": 2586
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 1,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 1,
+   "deltaMs": {
+    "scanMs": -50,
+    "panelActionMs": 27,
+    "machineMs": -23
+   }
+  },
+  {
+   "page_id": "SL009",
+   "site": "Lever",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 10,
+     "correct": 9,
+     "requiredKnown": 6,
+     "requiredCorrect": 6,
+     "allKnown": 0,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "c98addcbf6919d924812d1babe7e7997a121e9d5be664ae38f693fdaf01b2496",
+     "scanMs": 439,
+     "panelActionMs": 1375,
+     "machineMs": 1814,
+     "scanWithDriverMs": 525,
+     "clickToResultMs": 1407,
+     "observedMs": 3267
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 10,
+     "correct": 8,
+     "requiredKnown": 6,
+     "requiredCorrect": 5,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "1c4aed78b77687ccc59f9c226f58d704fd2fdbc236bf8886d46978c9e3ad64b4",
+     "scanMs": 375,
+     "panelActionMs": 1066,
+     "machineMs": 1441,
+     "scanWithDriverMs": 408,
+     "clickToResultMs": 1149,
+     "observedMs": 2969
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -64,
+    "panelActionMs": -309,
+    "machineMs": -373
+   }
+  },
+  {
+   "page_id": "SG095",
+   "site": "Greenhouse",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "guard_failure",
+     "started": false,
+     "measured": false,
+     "known": 11,
+     "correct": 0,
+     "requiredKnown": 10,
+     "requiredCorrect": 0,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "854a13ccd0c459368327feeb17a3d22ac2c7dca10295f6e957a81234271a6fec",
+     "scanMs": 497,
+     "panelActionMs": null,
+     "machineMs": null,
+     "scanWithDriverMs": 578,
+     "clickToResultMs": null,
+     "observedMs": null
+    },
+    "0.3.0": {
+     "status": "guard_failure",
+     "started": false,
+     "measured": false,
+     "known": 11,
+     "correct": 0,
+     "requiredKnown": 10,
+     "requiredCorrect": 0,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "0b1c14a345763d69ceae707d4b7e475cd1a00cc923b9a656e8374cb7da537653",
+     "scanMs": null,
+     "panelActionMs": null,
+     "machineMs": null,
+     "scanWithDriverMs": null,
+     "clickToResultMs": null,
+     "observedMs": null
+    }
+   },
+   "matched": false,
+   "previewPaired": false,
+   "sameInitial": false,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": null,
+   "resolvedFlags": null,
+   "deltaMs": {
+    "scanMs": null,
+    "panelActionMs": null,
+    "machineMs": null
+   }
+  },
+  {
+   "page_id": "SA134",
+   "site": "Ashby",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 6,
+     "correct": 4,
+     "requiredKnown": 4,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "49859b44dec8767d91527312f31765e6363af8f4ff8b58cef0a0b86394d8d825",
+     "scanMs": 342,
+     "panelActionMs": 7071,
+     "machineMs": 7413,
+     "scanWithDriverMs": 479,
+     "clickToResultMs": 7170,
+     "observedMs": 9055
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 6,
+     "correct": 5,
+     "requiredKnown": 4,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "b61ceeee6cdf6ec49bc23917ed4c7c69962a5dba87de6f1192880716027fca41",
+     "scanMs": 524,
+     "panelActionMs": 6906,
+     "machineMs": 7430,
+     "scanWithDriverMs": 571,
+     "clickToResultMs": 6936,
+     "observedMs": 8792
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 1,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 182,
+    "panelActionMs": -165,
+    "machineMs": 17
+   }
+  },
+  {
+   "page_id": "SL006",
+   "site": "Lever",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 12,
+     "correct": 10,
+     "requiredKnown": 7,
+     "requiredCorrect": 5,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "b6902c9d43784846465d1996d91dd193b87fb51e3f5357be6b1e94036292344e",
+     "scanMs": 412,
+     "panelActionMs": 1356,
+     "machineMs": 1768,
+     "scanWithDriverMs": 468,
+     "clickToResultMs": 1408,
+     "observedMs": 3460
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 12,
+     "correct": 9,
+     "requiredKnown": 7,
+     "requiredCorrect": 4,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "9f49d54d5c11fca26a238100531968b00ba4da13303a47d33e8fc44ee76702fc",
+     "scanMs": 624,
+     "panelActionMs": 1148,
+     "machineMs": 1772,
+     "scanWithDriverMs": 680,
+     "clickToResultMs": 1219,
+     "observedMs": 3090
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 212,
+    "panelActionMs": -208,
+    "machineMs": 4
+   }
+  },
+  {
+   "page_id": "SG036",
+   "site": "Greenhouse",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 15,
+     "correct": 15,
+     "requiredKnown": 14,
+     "requiredCorrect": 14,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "d42adf09c41bca62dadd27d5506ada8dc9f77bde1685491c5a65b18ba00df224",
+     "scanMs": 621,
+     "panelActionMs": 4390,
+     "machineMs": 5011,
+     "scanWithDriverMs": 644,
+     "clickToResultMs": 4438,
+     "observedMs": 6277
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 15,
+     "correct": 15,
+     "requiredKnown": 14,
+     "requiredCorrect": 14,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "9dceb4bd01a8109959f4a7481d30f7bd74e5d1c27f4c5d223218832a496611b5",
+     "scanMs": 395,
+     "panelActionMs": 3788,
+     "machineMs": 4183,
+     "scanWithDriverMs": 420,
+     "clickToResultMs": 3922,
+     "observedMs": 5817
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -226,
+    "panelActionMs": -602,
+    "machineMs": -828
+   }
+  },
+  {
+   "page_id": "SA135",
+   "site": "Ashby",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 6,
+     "correct": 6,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "631e4dede7e19d8c664e47c89753c44860c9e939808426c9e9bf10eb4e6e4057",
+     "scanMs": 296,
+     "panelActionMs": 1005,
+     "machineMs": 1301,
+     "scanWithDriverMs": 367,
+     "clickToResultMs": 1072,
+     "observedMs": 2984
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 6,
+     "correct": 5,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "1803dcaf3551475b8b26d1b149f7fbc82384a9f6217206dedec7946b82903633",
+     "scanMs": 543,
+     "panelActionMs": 1074,
+     "machineMs": 1617,
+     "scanWithDriverMs": 596,
+     "clickToResultMs": 1114,
+     "observedMs": 3094
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 247,
+    "panelActionMs": 69,
+    "machineMs": 316
+   }
+  },
+  {
+   "page_id": "SL008",
+   "site": "Lever",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 9,
+     "correct": 8,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "69df8fea7f1c04b3b73a0feb56909596c198aa1b9a0c79debe6da2484758ec32",
+     "scanMs": 268,
+     "panelActionMs": 1435,
+     "machineMs": 1703,
+     "scanWithDriverMs": 490,
+     "clickToResultMs": 1469,
+     "observedMs": 3349
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 9,
+     "correct": 7,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "1b726bcb1cb5bbfb8da639465748442fac9b21120410120c542b178aa5c5500c",
+     "scanMs": 478,
+     "panelActionMs": 1159,
+     "machineMs": 1637,
+     "scanWithDriverMs": 552,
+     "clickToResultMs": 1203,
+     "observedMs": 3024
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 210,
+    "panelActionMs": -276,
+    "machineMs": -66
+   }
+  },
+  {
+   "page_id": "SG004",
+   "site": "Greenhouse",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 17,
+     "correct": 16,
+     "requiredKnown": 15,
+     "requiredCorrect": 14,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "edcaff0fb7f141331b2934d294ac62e22297df851fcd86b46d285e9394a31aaa",
+     "scanMs": 442,
+     "panelActionMs": 4803,
+     "machineMs": 5245,
+     "scanWithDriverMs": 574,
+     "clickToResultMs": 4832,
+     "observedMs": 6687
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 17,
+     "correct": 16,
+     "requiredKnown": 15,
+     "requiredCorrect": 14,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "332ab9a3042525abfbca553b62d2725b99c54635e2f5c751ae25d3b37d5b1b6d",
+     "scanMs": 541,
+     "panelActionMs": 4459,
+     "machineMs": 5000,
+     "scanWithDriverMs": 645,
+     "clickToResultMs": 4558,
+     "observedMs": 6403
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 99,
+    "panelActionMs": -344,
+    "machineMs": -245
+   }
+  },
+  {
+   "page_id": "SA012",
+   "site": "Ashby",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 7,
+     "correct": 3,
+     "requiredKnown": 7,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 1,
+     "incorrectOrUnverified": 1,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "e8d82b9260328190d6a9e3224c9ed244bc0b1918ddeec2b8c769d76c21152303",
+     "scanMs": 725,
+     "panelActionMs": 532,
+     "machineMs": 1257,
+     "scanWithDriverMs": 798,
+     "clickToResultMs": 594,
+     "observedMs": 2577
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 7,
+     "correct": 4,
+     "requiredKnown": 7,
+     "requiredCorrect": 4,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 1,
+     "incorrectOrUnverified": 1,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "cc935039da706eb900f2e77962135be86d4b55160a3308b5d75b845005dca9ff",
+     "scanMs": 400,
+     "panelActionMs": 1006,
+     "machineMs": 1406,
+     "scanWithDriverMs": 494,
+     "clickToResultMs": 1043,
+     "observedMs": 2992
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 1,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -325,
+    "panelActionMs": 474,
+    "machineMs": 149
+   }
+  },
+  {
+   "page_id": "SG069",
+   "site": "Greenhouse",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 12,
+     "correct": 11,
+     "requiredKnown": 10,
+     "requiredCorrect": 9,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "444818d3ccb368db55aa494fbf6603bdae3667436ba1e4a4fd3e75f5ce495876",
+     "scanMs": 316,
+     "panelActionMs": 3339,
+     "machineMs": 3655,
+     "scanWithDriverMs": 365,
+     "clickToResultMs": 3433,
+     "observedMs": 5362
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 12,
+     "correct": 12,
+     "requiredKnown": 10,
+     "requiredCorrect": 10,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "c63ed4e17ad7f70b5c0abeb7fedfc8a60ce868459018393cd27cbc6277de6a4c",
+     "scanMs": 604,
+     "panelActionMs": 2939,
+     "machineMs": 3543,
+     "scanWithDriverMs": 638,
+     "clickToResultMs": 2994,
+     "observedMs": 4962
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 1,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 288,
+    "panelActionMs": -400,
+    "machineMs": -112
+   }
+  },
+  {
+   "page_id": "SA151",
+   "site": "Ashby",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 3,
+     "correct": 2,
+     "requiredKnown": 3,
+     "requiredCorrect": 2,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "99ef0e704f4a132f1e2c2d34d1c6ea610b90c925b12d9039420013d3d5c972cc",
+     "scanMs": 472,
+     "panelActionMs": 352,
+     "machineMs": 824,
+     "scanWithDriverMs": 615,
+     "clickToResultMs": 415,
+     "observedMs": 2380
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 3,
+     "correct": 3,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "e60f81bdfeea530fcfa3637ec94ed57a10f94bf2b9de7e0a5235a0e24ddce294",
+     "scanMs": 993,
+     "panelActionMs": 309,
+     "machineMs": 1302,
+     "scanWithDriverMs": 1049,
+     "clickToResultMs": 344,
+     "observedMs": 2202
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 1,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 521,
+    "panelActionMs": -43,
+    "machineMs": 478
+   }
+  },
+  {
+   "page_id": "SG033",
+   "site": "Greenhouse",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 14,
+     "correct": 13,
+     "requiredKnown": 12,
+     "requiredCorrect": 11,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 1,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "298edc7515a144d8472fd99228e83e1cdcee83288c658280c13191e375a23919",
+     "scanMs": 371,
+     "panelActionMs": 4388,
+     "machineMs": 4759,
+     "scanWithDriverMs": 423,
+     "clickToResultMs": 4440,
+     "observedMs": 6333
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 14,
+     "correct": 13,
+     "requiredKnown": 12,
+     "requiredCorrect": 11,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 1,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "1404d6dad47b74d8a045a1f9f56866b909310ece8f68a4763df0643d57510482",
+     "scanMs": 419,
+     "panelActionMs": 3880,
+     "machineMs": 4299,
+     "scanWithDriverMs": 454,
+     "clickToResultMs": 3966,
+     "observedMs": 5808
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 48,
+    "panelActionMs": -508,
+    "machineMs": -460
+   }
+  },
+  {
+   "page_id": "SA096",
+   "site": "Ashby",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 4,
+     "correct": 4,
+     "requiredKnown": 4,
+     "requiredCorrect": 4,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "0fac47a0515cfb596b955f416bceadc47c24e058d17fd9ed3fecec1f8a7410ff",
+     "scanMs": 419,
+     "panelActionMs": 305,
+     "machineMs": 724,
+     "scanWithDriverMs": 548,
+     "clickToResultMs": 338,
+     "observedMs": 2410
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 4,
+     "correct": 4,
+     "requiredKnown": 4,
+     "requiredCorrect": 4,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "9ea0dde78a7b3912ba2abe43afdb89092da15b51e254f2b380adcc83e7eaa59d",
+     "scanMs": 403,
+     "panelActionMs": 310,
+     "machineMs": 713,
+     "scanWithDriverMs": 478,
+     "clickToResultMs": 352,
+     "observedMs": 2173
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -16,
+    "panelActionMs": 5,
+    "machineMs": -11
+   }
+  },
+  {
+   "page_id": "SG110",
+   "site": "Greenhouse",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 18,
+     "correct": 18,
+     "requiredKnown": 15,
+     "requiredCorrect": 15,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "136278646dbe40f1e312efaf85948d0c3a189895ac9f6bd327d5db5885556d62",
+     "scanMs": 565,
+     "panelActionMs": 6363,
+     "machineMs": 6928,
+     "scanWithDriverMs": 955,
+     "clickToResultMs": 6431,
+     "observedMs": 8346
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 18,
+     "correct": 18,
+     "requiredKnown": 15,
+     "requiredCorrect": 15,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "c810a73766510f7ff57f2ddf60c11e52e6e7f2ff5bf8be227e3d3cb067382873",
+     "scanMs": 355,
+     "panelActionMs": 4429,
+     "machineMs": 4784,
+     "scanWithDriverMs": 413,
+     "clickToResultMs": 4489,
+     "observedMs": 6400
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -210,
+    "panelActionMs": -1934,
+    "machineMs": -2144
+   }
+  },
+  {
+   "page_id": "SA056",
+   "site": "Ashby",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 3,
+     "correct": 3,
+     "requiredKnown": 2,
+     "requiredCorrect": 2,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "382c87fbfb84f61e901742252e19d5381dc0e1eb352c040872971ed80637d69f",
+     "scanMs": 316,
+     "panelActionMs": 247,
+     "machineMs": 563,
+     "scanWithDriverMs": 358,
+     "clickToResultMs": 355,
+     "observedMs": 2159
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 3,
+     "correct": 3,
+     "requiredKnown": 2,
+     "requiredCorrect": 2,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "59ea60f27dd384757d8edba24d676d43cd2fa47d76b4192c7d1c5c6ef2955e07",
+     "scanMs": 872,
+     "panelActionMs": 222,
+     "machineMs": 1094,
+     "scanWithDriverMs": 903,
+     "clickToResultMs": 378,
+     "observedMs": 2242
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 556,
+    "panelActionMs": -25,
+    "machineMs": 531
+   }
+  },
+  {
+   "page_id": "SG145",
+   "site": "Greenhouse",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 8,
+     "correct": 8,
+     "requiredKnown": 7,
+     "requiredCorrect": 7,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "9f76bd133e0b14188b7be364c6e11c76c44b8f0f53ad6f8f7117a82768eac4e0",
+     "scanMs": 306,
+     "panelActionMs": 1884,
+     "machineMs": 2190,
+     "scanWithDriverMs": 347,
+     "clickToResultMs": 1926,
+     "observedMs": 3887
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 8,
+     "correct": 8,
+     "requiredKnown": 7,
+     "requiredCorrect": 7,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "055f31713200d62b2741073225f74a90f964f3a4b0815dad77d4843a51df54bb",
+     "scanMs": 867,
+     "panelActionMs": 2524,
+     "machineMs": 3391,
+     "scanWithDriverMs": 926,
+     "clickToResultMs": 2758,
+     "observedMs": 4693
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 561,
+    "panelActionMs": 640,
+    "machineMs": 1201
+   }
+  },
+  {
+   "page_id": "SA142",
+   "site": "Ashby",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 3,
+     "correct": 3,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "31b747ad95663476dc65ad10ae7e50f269f72b881e031b2974f717708e6ba2e1",
+     "scanMs": 607,
+     "panelActionMs": 1039,
+     "machineMs": 1646,
+     "scanWithDriverMs": 731,
+     "clickToResultMs": 1079,
+     "observedMs": 2948
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 3,
+     "correct": 2,
+     "requiredKnown": 3,
+     "requiredCorrect": 2,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "c4a6c6533bbacb3769ebdd3690cab43e4839bd2d71c33576b4af4989e5d85378",
+     "scanMs": 300,
+     "panelActionMs": 859,
+     "machineMs": 1159,
+     "scanWithDriverMs": 410,
+     "clickToResultMs": 901,
+     "observedMs": 2756
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 0,
+   "lost": 1,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -307,
+    "panelActionMs": -180,
+    "machineMs": -487
+   }
+  },
+  {
+   "page_id": "SG040",
+   "site": "Greenhouse",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 10,
+     "correct": 9,
+     "requiredKnown": 5,
+     "requiredCorrect": 4,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 1,
+     "incorrectOrUnverified": 1,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "3f3a93f72dfa934e56e1772b1c0f53b81dde4417ced172cb684e67622dd4c116",
+     "scanMs": 378,
+     "panelActionMs": 1076,
+     "machineMs": 1454,
+     "scanWithDriverMs": 398,
+     "clickToResultMs": 1146,
+     "observedMs": 2990
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 10,
+     "correct": 9,
+     "requiredKnown": 5,
+     "requiredCorrect": 4,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 1,
+     "incorrectOrUnverified": 1,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "43eff4056b80b6765777fa6a778a2667d65aa7238e7900eeda7ec9ddf78c07b4",
+     "scanMs": 226,
+     "panelActionMs": 900,
+     "machineMs": 1126,
+     "scanWithDriverMs": 294,
+     "clickToResultMs": 945,
+     "observedMs": 2822
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -152,
+    "panelActionMs": -176,
+    "machineMs": -328
+   }
+  },
+  {
+   "page_id": "SA088",
+   "site": "Ashby",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 3,
+     "correct": 3,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "8a0d1fc9b99dc8b99f8db02bd9e761d6a5f3dfec9411eddab06a1344d28e04f9",
+     "scanMs": 208,
+     "panelActionMs": 223,
+     "machineMs": 431,
+     "scanWithDriverMs": 292,
+     "clickToResultMs": 268,
+     "observedMs": 2102
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 3,
+     "correct": 3,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "570e16283fad778cb1afd6401579e6cd09808c5249b7205bd919b355c2a07686",
+     "scanMs": 772,
+     "panelActionMs": 252,
+     "machineMs": 1024,
+     "scanWithDriverMs": 820,
+     "clickToResultMs": 287,
+     "observedMs": 2165
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 564,
+    "panelActionMs": 29,
+    "machineMs": 593
+   }
+  },
+  {
+   "page_id": "SG012",
+   "site": "Greenhouse",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 8,
+     "correct": 8,
+     "requiredKnown": 6,
+     "requiredCorrect": 6,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "35be4f0686308c4892a57e467da28bf92dcc7f3ec4a6b0f47651287924834c62",
+     "scanMs": 341,
+     "panelActionMs": 2189,
+     "machineMs": 2530,
+     "scanWithDriverMs": 360,
+     "clickToResultMs": 2278,
+     "observedMs": 4118
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 8,
+     "correct": 8,
+     "requiredKnown": 6,
+     "requiredCorrect": 6,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "f4183330cf92ab19ba77d2e5fac29196796682e021ffedd0372963b2c8952172",
+     "scanMs": 238,
+     "panelActionMs": 1756,
+     "machineMs": 1994,
+     "scanWithDriverMs": 291,
+     "clickToResultMs": 1784,
+     "observedMs": 3759
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -103,
+    "panelActionMs": -433,
+    "machineMs": -536
+   }
+  },
+  {
+   "page_id": "SA111",
+   "site": "Ashby",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 2,
+     "correct": 2,
+     "requiredKnown": 2,
+     "requiredCorrect": 2,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "caeca1669ca48965f8ed20305574feba880e0b62a43dc2b772aec8a02f6f4178",
+     "scanMs": 451,
+     "panelActionMs": 206,
+     "machineMs": 657,
+     "scanWithDriverMs": 567,
+     "clickToResultMs": 266,
+     "observedMs": 2123
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 2,
+     "correct": 2,
+     "requiredKnown": 2,
+     "requiredCorrect": 2,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "374010e23ad580fe8127fba027ac5d19ffbce2ca6c886355a324de25dbb7cd53",
+     "scanMs": 369,
+     "panelActionMs": 178,
+     "machineMs": 547,
+     "scanWithDriverMs": 429,
+     "clickToResultMs": 224,
+     "observedMs": 2097
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -82,
+    "panelActionMs": -28,
+    "machineMs": -110
+   }
+  },
+  {
+   "page_id": "SG016",
+   "site": "Greenhouse",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 9,
+     "correct": 9,
+     "requiredKnown": 6,
+     "requiredCorrect": 6,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "c988a77aa521fb6d70c10530ae95b1336797e988905998057874c420a06ab6c9",
+     "scanMs": 561,
+     "panelActionMs": 2228,
+     "machineMs": 2789,
+     "scanWithDriverMs": 638,
+     "clickToResultMs": 2664,
+     "observedMs": 4595
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 9,
+     "correct": 9,
+     "requiredKnown": 6,
+     "requiredCorrect": 6,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "e0850883bf4e015d6d638320661dcbe6574fe2982ef4a88488801c8b1941b36e",
+     "scanMs": 547,
+     "panelActionMs": 1866,
+     "machineMs": 2413,
+     "scanWithDriverMs": 575,
+     "clickToResultMs": 1911,
+     "observedMs": 3730
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -14,
+    "panelActionMs": -362,
+    "machineMs": -376
+   }
+  },
+  {
+   "page_id": "SA035",
+   "site": "Ashby",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 4,
+     "correct": 4,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 1,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 1,
+     "attempts": 0,
+     "sha256": "3b041241d77c2429d79ff010a545019047256a3ba0475a504979d2ed3bd1bbb6",
+     "scanMs": 426,
+     "panelActionMs": 283,
+     "machineMs": 709,
+     "scanWithDriverMs": 472,
+     "clickToResultMs": 329,
+     "observedMs": 2197
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 4,
+     "correct": 4,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 1,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 1,
+     "attempts": 0,
+     "sha256": "86485bdff326b4b2e9973f78ee6aa05356dcc35b00fb3781031937ff8e3d0006",
+     "scanMs": 406,
+     "panelActionMs": 215,
+     "machineMs": 621,
+     "scanWithDriverMs": 444,
+     "clickToResultMs": 283,
+     "observedMs": 2120
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -20,
+    "panelActionMs": -68,
+    "machineMs": -88
+   }
+  },
+  {
+   "page_id": "SG100",
+   "site": "Greenhouse",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "dev",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 16,
+     "correct": 13,
+     "requiredKnown": 16,
+     "requiredCorrect": 13,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 1,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 1,
+     "attempts": 0,
+     "sha256": "dd64c578cba92d8761b2fb934cc32e5e9326aac34615f86723975aa147f54ac9",
+     "scanMs": 632,
+     "panelActionMs": 8661,
+     "machineMs": 9293,
+     "scanWithDriverMs": 709,
+     "clickToResultMs": 9004,
+     "observedMs": 11081
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 16,
+     "correct": 14,
+     "requiredKnown": 16,
+     "requiredCorrect": 14,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "e645b831363c0468a7cda624d6d636ef79220cdb0080b8d77d7f1d4b358e3d18",
+     "scanMs": 298,
+     "panelActionMs": 6598,
+     "machineMs": 6896,
+     "scanWithDriverMs": 334,
+     "clickToResultMs": 6650,
+     "observedMs": 8522
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": false,
+   "sameOutputNoNewErrors": false,
+   "gained": 1,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 1,
+   "deltaMs": {
+    "scanMs": -334,
+    "panelActionMs": -2063,
+    "machineMs": -2397
+   }
+  },
+  {
+   "page_id": "SA144",
+   "site": "Ashby",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 4,
+     "correct": 4,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "bdcd0094cbde6bddcf843fcab2d96ec949aebb4d26a158c17466533ed9980f27",
+     "scanMs": 467,
+     "panelActionMs": 306,
+     "machineMs": 773,
+     "scanWithDriverMs": 499,
+     "clickToResultMs": 357,
+     "observedMs": 2189
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 4,
+     "correct": 4,
+     "requiredKnown": 3,
+     "requiredCorrect": 3,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "7eab867a33890a1fa65bd9e701fd25861d8075059e3f6726c0fff020a9b8e845",
+     "scanMs": 430,
+     "panelActionMs": 335,
+     "machineMs": 765,
+     "scanWithDriverMs": 459,
+     "clickToResultMs": 432,
+     "observedMs": 2322
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -37,
+    "panelActionMs": 29,
+    "machineMs": -8
+   }
+  },
+  {
+   "page_id": "SG024",
+   "site": "Greenhouse",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 15,
+     "correct": 15,
+     "requiredKnown": 10,
+     "requiredCorrect": 10,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "d11730ca3b3ac8ab8dc0e24412a75b20ea7150f99ba69e51a31a8d844448c684",
+     "scanMs": 278,
+     "panelActionMs": 4221,
+     "machineMs": 4499,
+     "scanWithDriverMs": 317,
+     "clickToResultMs": 4295,
+     "observedMs": 6161
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 15,
+     "correct": 15,
+     "requiredKnown": 10,
+     "requiredCorrect": 10,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "bf0d31d714c33e34160c2c85986e28efac45fc4aa2edcb28e4b748a526587fe2",
+     "scanMs": 410,
+     "panelActionMs": 3255,
+     "machineMs": 3665,
+     "scanWithDriverMs": 425,
+     "clickToResultMs": 3319,
+     "observedMs": 5170
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 132,
+    "panelActionMs": -966,
+    "machineMs": -834
+   }
+  },
+  {
+   "page_id": "SA108",
+   "site": "Ashby",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 2,
+     "correct": 2,
+     "requiredKnown": 2,
+     "requiredCorrect": 2,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "dd6f5d65ce2b40637499e4df94d295314273ee9a9689a06c807058df2539065b",
+     "scanMs": 306,
+     "panelActionMs": 220,
+     "machineMs": 526,
+     "scanWithDriverMs": 355,
+     "clickToResultMs": 261,
+     "observedMs": 2124
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 2,
+     "correct": 2,
+     "requiredKnown": 2,
+     "requiredCorrect": 2,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "656fe284be4c252db55b3c6d2da7f59d3ed1fae85f4e71b90dd744683b12b2ea",
+     "scanMs": 298,
+     "panelActionMs": 198,
+     "machineMs": 496,
+     "scanWithDriverMs": 376,
+     "clickToResultMs": 240,
+     "observedMs": 2078
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -8,
+    "panelActionMs": -22,
+    "machineMs": -30
+   }
+  },
+  {
+   "page_id": "SG038",
+   "site": "Greenhouse",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 16,
+     "correct": 16,
+     "requiredKnown": 9,
+     "requiredCorrect": 9,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "98cee2724f8b86e12b717fa93b87ffa4239d06ada435e61fc2e855f14b91ccc2",
+     "scanMs": 382,
+     "panelActionMs": 4095,
+     "machineMs": 4477,
+     "scanWithDriverMs": 406,
+     "clickToResultMs": 4145,
+     "observedMs": 6076
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 16,
+     "correct": 16,
+     "requiredKnown": 9,
+     "requiredCorrect": 9,
+     "allKnown": 1,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "7dcd68f1ba8e7c34563a56d9e0c45603cc249e4f31b8926525e1b417a5e155af",
+     "scanMs": 363,
+     "panelActionMs": 3426,
+     "machineMs": 3789,
+     "scanWithDriverMs": 391,
+     "clickToResultMs": 3497,
+     "observedMs": 5499
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -19,
+    "panelActionMs": -669,
+    "machineMs": -688
+   }
+  },
+  {
+   "page_id": "SA044",
+   "site": "Ashby",
+   "order": [
+    "0.2.4",
+    "0.3.0"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 5,
+     "correct": 4,
+     "requiredKnown": 5,
+     "requiredCorrect": 4,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "6d21d2b54af4aa3907a028519ef8fbf7c2b544f6554b4d54e8713a0ccd705d56",
+     "scanMs": 408,
+     "panelActionMs": 251,
+     "machineMs": 659,
+     "scanWithDriverMs": 456,
+     "clickToResultMs": 393,
+     "observedMs": 2284
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 5,
+     "correct": 4,
+     "requiredKnown": 5,
+     "requiredCorrect": 4,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "a64e31b04d94c7b8234f2785b4afc6db7b94a67308afe59ff1eccf7e7dc44b58",
+     "scanMs": 453,
+     "panelActionMs": 253,
+     "machineMs": 706,
+     "scanWithDriverMs": 472,
+     "clickToResultMs": 517,
+     "observedMs": 2380
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 45,
+    "panelActionMs": 2,
+    "machineMs": 47
+   }
+  },
+  {
+   "page_id": "SG065",
+   "site": "Greenhouse",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 15,
+     "correct": 13,
+     "requiredKnown": 12,
+     "requiredCorrect": 10,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "f2277c8da017a401dcdf16fe19646d8c96eb453149835bcf41859942ad0f1085",
+     "scanMs": 278,
+     "panelActionMs": 4146,
+     "machineMs": 4424,
+     "scanWithDriverMs": 332,
+     "clickToResultMs": 4218,
+     "observedMs": 6078
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 15,
+     "correct": 13,
+     "requiredKnown": 12,
+     "requiredCorrect": 10,
+     "allKnown": 0,
+     "requiredFacts": 0,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "e874ac51defe1d07c5f07c44ca4ff88374080cc05c4865895546d1268ab8f387",
+     "scanMs": 434,
+     "panelActionMs": 4045,
+     "machineMs": 4479,
+     "scanWithDriverMs": 557,
+     "clickToResultMs": 4080,
+     "observedMs": 6002
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": 156,
+    "panelActionMs": -101,
+    "machineMs": 55
+   }
+  },
+  {
+   "page_id": "SA110",
+   "site": "Ashby",
+   "order": [
+    "0.3.0",
+    "0.2.4"
+   ],
+   "split": "test",
+   "versions": {
+    "0.2.4": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 3,
+     "correct": 2,
+     "requiredKnown": 2,
+     "requiredCorrect": 2,
+     "allKnown": 0,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "f7d88d7688a98d29bcbcc957cf36be4dad52c820ef7570638fdbfdcc9e093f93",
+     "scanMs": 756,
+     "panelActionMs": 236,
+     "machineMs": 992,
+     "scanWithDriverMs": 866,
+     "clickToResultMs": 277,
+     "observedMs": 2105
+    },
+    "0.3.0": {
+     "status": "ran",
+     "started": true,
+     "measured": true,
+     "known": 3,
+     "correct": 2,
+     "requiredKnown": 2,
+     "requiredCorrect": 2,
+     "allKnown": 0,
+     "requiredFacts": 1,
+     "flags": 0,
+     "incorrectOrUnverified": 0,
+     "unstable": 0,
+     "unexpected": 0,
+     "attempts": 0,
+     "sha256": "64a276793c6f82a528cfe31e63a795153b231e11eb4ac942d3917f7d0e843903",
+     "scanMs": 406,
+     "panelActionMs": 208,
+     "machineMs": 614,
+     "scanWithDriverMs": 492,
+     "clickToResultMs": 255,
+     "observedMs": 2185
+    }
+   },
+   "matched": true,
+   "previewPaired": true,
+   "sameInitial": true,
+   "sameOutput": true,
+   "sameOutputNoNewErrors": true,
+   "gained": 0,
+   "lost": 0,
+   "newFlags": 0,
+   "resolvedFlags": 0,
+   "deltaMs": {
+    "scanMs": -350,
+    "panelActionMs": -28,
+    "machineMs": -378
+   }
+  }
+ ]
+}
