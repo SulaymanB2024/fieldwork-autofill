@@ -303,6 +303,10 @@ async function operate(mode,f=null,card=null,decision=''){
       data=null;problem='A submit event was blocked during autofill. Check the form and scan again.';
       notify(problem,7000);return;
     }
+    if(result.interrupted){
+      data=null;problem='Paused for your edits. Finish typing, then scan again.';
+      notify(problem,5000);return;
+    }
     let message='';
     if(mode==='undo'||mode==='fill'){
       const demote=new Set(result.fields.filter(x=>mode==='undo'?(x.learned||x.explicitLink):(x.learned&&x.status==='review')).map(x=>x.memoryId));

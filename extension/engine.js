@@ -13,10 +13,18 @@ const selector='input:not([type=hidden],[type=button],[type=submit],[type=reset]
 const ids=new WeakMap(), changed=new WeakSet(), rootsSeen=new WeakSet(), tx=[], signatures=new Map();
 const verifiedWrites=new WeakMap();
 let writeNumber=0;
-let uid=1, active=null;
+let uid=1, active=null, lastEditingAt=-Infinity;
+const editable='input:not([type=hidden]),textarea,select,[contenteditable]:not([contenteditable=false])';
+function userKey(event){
+  return event.isTrusted&&!['Shift','Control','Alt','Meta','CapsLock'].includes(event.key);
+}
 function id(e){if(!ids.has(e))ids.set(e,String(uid++));return ids.get(e)}
 function watch(root){
   if(rootsSeen.has(root))return;rootsSeen.add(root);
+  // Track only the time of an edit gesture. Never retain keystrokes or text.
+  root.addEventListener('keydown',event=>{
+    if(userKey(event)&&event.target.closest?.(editable))lastEditingAt=performance.now();
+  },true);
   for(const type of ['input','change','beforeinput'])root.addEventListener(type,e=>{
     if(e.isTrusted&&e.target!==active?.own)changed.add(e.target)
   },true);
@@ -682,7 +690,10 @@ async function combo(f,token){
       await watch.next(Math.min(now<searchAt?searchAt-now:150,end-now));
     }
   } finally {
-    if(typed&&!picked&&connected(f)&&e.value===f.value&&location.href===token.url){
+    // A reorder between mousedown and click can leave the menu open and the
+    // search query in the input. Only remove our own still-uncommitted query.
+    if(picked&&typed&&f.filterOnly&&attr(e,'aria-expanded')==='true'&&!selectedText(e))picked=false;
+    if(typed&&!picked&&connected(f)&&e.value===f.value&&location.href===token.url&&sameQuestion(f)){
       setNative(e,'value','');e.dispatchEvent(new Event('input',{bubbles:true}));
     }
     if(!picked&&e.isConnected&&!changed.has(e)&&attr(e,'aria-expanded')==='true'){
@@ -871,7 +882,21 @@ function undo(){
 const rank=f=>(f.kind==='combo'||FWGeo.handles(f))&&['location','city'].includes(f.key)?20:({country:1,phoneCode:1,state:2,school:2,company:2,current:3,degree:4,major:5}[f.key]||10);
 async function run(p,o={}){
   if(!['fill','apply','attach','decide','focus','undo'].includes(o.mode))return drive(p,o);
-  let blocked=false;
+  const previous=document.activeElement;
+  if(o.mode==='fill'&&performance.now()-lastEditingAt<450&&previous?.closest?.(editable))
+    return {fields:[],cancelled:true,interrupted:true};
+  let blocked=false,interrupted=false;
+  function pauseForPerson(event){
+    if(!event.isTrusted||event.type==='keydown'&&!userKey(event))return;
+    if(event.type==='visibilitychange'&&!document.hidden)return;
+    const first=!interrupted;
+    interrupted=true;
+    if(active){active.cancelled=true;active.wake?.()}
+    // A trusted pointer event chooses a new target. A continuing keystroke
+    // belongs with the editor that had focus before our programmatic visit.
+    if(first&&event.type==='keydown'&&previous?.isConnected&&previous.matches(editable)&&
+       document.activeElement!==previous&&visible(previous))previous.focus({preventScroll:true});
+  }
   const prevent=event=>{
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -881,11 +906,17 @@ async function run(p,o={}){
   // A page may request a form submission in response to a programmatic input.
   // Only intercept submit events during this operation, never after manual handoff.
   window.addEventListener('submit',prevent,true);
+  const pauses=['pointerdown','keydown','compositionstart','paste','visibilitychange'];
+  for(const name of pauses)window.addEventListener(name,pauseForPerson,true);
   try{
     const result=await drive(p,o);
     if(blocked){result.blockedSubmission=true;result.cancelled=true}
+    if(interrupted){result.interrupted=true;result.cancelled=true}
     return result;
-  }finally{window.removeEventListener('submit',prevent,true)}
+  }finally{
+    window.removeEventListener('submit',prevent,true);
+    for(const name of pauses)window.removeEventListener(name,pauseForPerson,true);
+  }
 }
 // Count the settling interval from the last write. A final inventory is
 // required even if the site updated values by property assignment alone.

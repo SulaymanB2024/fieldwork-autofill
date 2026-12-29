@@ -160,7 +160,9 @@ async function write(f,token,connected){
   if(!safe()||read(f)!=='')return false;
   const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;
   if(e.getAttribute('role')==='spinbutton'){
-    // Let a controlled widget handle digits. Never use Backspace across a segment boundary.
+    // Treat the digits in one segment as a single event-loop task, the same
+    // boundary as a native date input. Stop cannot strand a two-digit year.
+    // Still check for synchronous remounts, page changes and cancellations.
     let prefix='';
     for(const digit of f.value){
       if(!safe())return false;
@@ -174,7 +176,6 @@ async function write(f,token,connected){
         e.dispatchEvent(new InputEvent('input',{data:digit,inputType:'insertText',bubbles:true,composed:true}));
       }
       e.dispatchEvent(new KeyboardEvent('keyup',key));
-      await new Promise(done=>setTimeout(done,12));
     }
   }else{
     set.call(e,f.value);
