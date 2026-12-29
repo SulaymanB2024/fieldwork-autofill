@@ -9,12 +9,16 @@ def load(f):return json.loads((ROOT/'results'/(f+'.json')).read_text())
 def write(f,s):(OUTPUT/f).write_text(s)
 live,repeat=[load('live/'+f+'-scores') for f in ('release','regression')]
 attempts,again=load('live/release'),load('live/regression')
-manifest=json.loads((ROOT/'extension/manifest.json').read_text())
+# This historical report is permanently tied to the archived 0.1.1 build.
+from zipfile import ZipFile
+with ZipFile(ROOT/'versions/0.1.1.zip') as archive:
+ manifest=json.loads(archive.read('extension/manifest.json'))
+ source={Path(n).name:hashlib.sha256(archive.read(n)).hexdigest() for n in archive.namelist() if not n.endswith('/')}
 control={name:load('controlled/'+name)['summary'] for name in ('dev','holdout','negative','dev-final','holdout-final')}
 pre=load('live/preflight')
 pages={r['page_id']:r for r in pre}
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
-source={p.name:digest(p) for p in (ROOT/'extension').iterdir() if p.is_file()}
+
 for name in ('dev-final','holdout-final'):assert load('controlled/'+name)['source_sha256']==source
 assert load('panel/panel')['source_hashes']==source
 for k,v in again['extension'].items():assert source[Path(k).name]==v

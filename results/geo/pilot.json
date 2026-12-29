@@ -1,0 +1,95 @@
+{
+  "scope": "Public pre-existing development forms, city only, isolated picker test, not a full extension run",
+  "utc": "2026-12-29 18:06:12 UTC",
+  "sha256": {
+    "extension/geo.js": "09b1e6b447f84d0bb085d77eaa74c8a822579edf6ef15c302b437a0a20c18231",
+    "extension/policy.js": "adfc08201b59c6a1403be2e7f3dc97f11795ab1e257e2ff93cb077e8ef04f5fc",
+    "bench/fresh/geo_gate.py": "17d26c56b2acded069596afd56fac4a6b0d18ef615a948b832e0522fd8cf18dd",
+    "tests/geo_online.py": "9bdf182f46657e13b8b324ad9375a3082125121977183b12f5777701350df696"
+  },
+  "checks": [
+    {
+      "id": "A07",
+      "site": "Ashby",
+      "lookupResponses": [
+        200
+      ],
+      "expected": "Boston, Massachusetts, United States",
+      "otherRoutesDenied": 2,
+      "picked": true,
+      "pickerMs": 1084,
+      "verified": true,
+      "early": {
+        "label": "Boston, Massachusetts, United States",
+        "closed": true,
+        "valid": true
+      },
+      "late": {
+        "label": "Boston, Massachusetts, United States",
+        "closed": true,
+        "valid": true
+      },
+      "choices": [
+        [
+          "mousedown",
+          "Boston, Massachusetts, United States"
+        ],
+        [
+          "click",
+          "Boston, Massachusetts, United States"
+        ]
+      ],
+      "submitAttempts": 0,
+      "allowedLookups": 1,
+      "passed": true
+    },
+    {
+      "id": "L01",
+      "site": "Lever",
+      "lookupResponses": [],
+      "expected": "Boston, MA, USA",
+      "otherRoutesDenied": 11,
+      "picked": false,
+      "pickerMs": 4613,
+      "verified": false,
+      "early": {
+        "label": "",
+        "closed": true,
+        "valid": false
+      },
+      "late": {
+        "label": "",
+        "closed": true,
+        "valid": false
+      },
+      "choices": [],
+      "submitAttempts": 0,
+      "allowedLookups": 0,
+      "passed": false
+    },
+    {
+      "id": "G01",
+      "site": "Greenhouse",
+      "lookupResponses": [],
+      "expected": "Boston, Massachusetts, United States",
+      "otherRoutesDenied": 2,
+      "picked": false,
+      "pickerMs": 444,
+      "verified": false,
+      "early": {
+        "label": "",
+        "closed": true,
+        "valid": true
+      },
+      "late": {
+        "label": "",
+        "closed": true,
+        "valid": true
+      },
+      "choices": [],
+      "submitAttempts": 0,
+      "allowedLookups": 0,
+      "passed": false
+    }
+  ]
+}

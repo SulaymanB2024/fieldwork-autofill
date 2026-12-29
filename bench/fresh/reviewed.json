@@ -1,0 +1,236 @@
+{
+  "FA009": {
+    "text|Any other information you'd like to share with us?": "essay",
+    "text|Your Research Interests": "essay"
+  },
+  "FA010": {
+    "text|Are you applying to work on something specific at Exa? (1 sentence, leave blank if you're open to anything)": "essay",
+    "textarea|What's something you worked on that you were proud of?": "essay"
+  },
+  "FL004": {
+    "textarea|Are you currently enrolled in a college or university? If yes, please provide the name of the institution and your field of study.": "enrollmentAndField"
+  },
+  "FL009": {
+    "radio|Are you presently a registered student?": "student",
+    "select-one|Which school are you currently attending?": "school"
+  },
+  "FL001": {
+    "textarea|Is there anything else you’d like our hiring team to know? Feel free to share any additional information that may be helpful, such as where you heard about Kitware or this role, a career fai": "essay"
+  },
+  "FG003": {
+    "text|Please enter the ZIP code of your primary residence in the United States.": "postalCode",
+    "text|To be eligible for this position, your primary residence must be located in the United States. Please indicate the state in which you currently reside.": "state"
+  },
+  "FL006": {
+    "textarea|Please share your previous internship, co-curricular, research and/or hands-on engineering experience:": "essay"
+  },
+  "FL005": {
+    "textarea|When do you expect to complete your current degree program? Please provide your expected graduation month and year (MM/YYYY).": "expectedGraduation"
+  },
+  "FL010": {
+    "text|Where can we find samples of your code? URL": "github"
+  },
+  "FL011": {
+    "textarea|What is your preferred name?": "preferredName",
+    "select-one|Level of education completed once you’ve graduated?": "degreeLevel"
+  },
+  "FL017": {
+    "select-one|Are you a current student enrolled in a 4-year college or university?": "student"
+  },
+  "FG012": {
+    "text|Are you currently enrolled in a Bachelors or Masters program?": "student",
+    "text|Please confirm your City and State": "location"
+  },
+  "FG011": {
+    "text|Are you pursuing a Bachelor's or Master's degree in Architecture, Engineering, Construction Management, Computer Science, or a related field?": "student",
+    "text|What is your cumulative GPA?": "gpa"
+  },
+  "FL018": {
+    "textarea|If applicable, please describe your thesis, research area, or primary technical focus.": "essay",
+    "radio|What is your degree level?": "degreeLevel",
+    "text|When are you graduating? Please list the full month and year (e.g. December 2027).": "expectedGraduation"
+  },
+  "FG015": {
+    "text|Please confirm which country you currently reside in": "country"
+  },
+  "FA013": {
+    "textarea|Tell me about a side project you worked on recently. Please provide Github URL": "essay"
+  },
+  "FL016": {
+    "text|What course did you/are you currently studying at university?": "major"
+  },
+  "FA012": {
+    "textarea|What is the most exceptional thing you have ever built?": "essay"
+  },
+  "FA011": {
+    "text|What is your current location (city, state and country)?": "location"
+  },
+  "FA014": {
+    "textarea|What's a substantive objection you have to a Redwood blog post or paper (only including papers since Jan 2023) or to our strategy overall — a point you think we missed or an empirical fact y": "essay"
+  },
+  "FG014": {
+    "text|What school are you currently attending / did you graduate from?": "school"
+  },
+  "FG013": {
+    "text|What university are you currently studying at or have most recently graduated from?": "school",
+    "text|What year did you graduate or are expected to graduate?": "graduationYear"
+  },
+  "FA017": {
+    "textarea|What is the most difficult thing you've worked on, or done? Why?": "essay"
+  },
+  "FA019": {
+    "text|Preferred Name (if applicable)": "preferredName"
+  },
+  "FA021": {
+    "url|Personal websites": "website"
+  },
+  "FA022": {
+    "textarea|What would you most like to work on?": "essay",
+    "textarea|What're some examples of your extraordinary accomplishments?": "essay"
+  },
+  "FA025": {
+    "text|LinkedIn Profle": "linkedin"
+  },
+  "FA026": {
+    "text|What is your current/most recent employer?": "company",
+    "text|Please list the city and state/province that you are located in today.": "location",
+    "text|Please select your current or most recent university.": "school"
+  },
+  "FG021": {
+    "textarea|Please provide a summary highlighting your top two exceptional academic and/or professional accomplishments. Ideally, the examples you share will be a reflection of your most highly technica": "essay",
+    "text|Please select your enrollment status:": "student",
+    "text|GPA (Undergraduate)": "gpa"
+  },
+  "FG023": {
+    "text|What school do you currently attend?": "school"
+  },
+  "FG024": {
+    "text|What is your LinkedIn profile URL? If applicable, please share the link.": "linkedin",
+    "text|What is your full legal name?": "fullName"
+  },
+  "FG026": {
+    "text|Please list your current city and state of residence": "location",
+    "text|Do you have experience using technical tools (such as Microsoft Excel, SQL, databases, AI, programming) to organize, manage, or analyze data? Please briefly describe your experience.": "essay",
+    "textarea|Can you apply your technical knowledge to analyze information, identify practical solutions, and work with others to improve tools or processes with minimal technical guidance? Please provid": "essay"
+  },
+  "FG027": {
+    "text|Any exciting projects that you have worked on": "essay"
+  },
+  "FG028": {
+    "textarea|Why Planet?": "essay"
+  },
+  "FG031": {
+    "text|What is your current zip code?": "postalCode"
+  },
+  "FL021": {
+    "text|Preferred Email Address": "email",
+    "text|Home Street Address 1": "address",
+    "text|Home City": "city",
+    "select-one|Home State (US Only)": "state",
+    "text|Home Zip": "postalCode",
+    "select-one|Home Country": "country",
+    "select-one|Expected Graduation Year": "expectedGraduation",
+    "select-one|University/School": "school",
+    "text|Full Name": "review",
+    "text|Email": "review",
+    "text|Full Name#2": "review",
+    "text|Email#2": "review",
+    "textarea|Tell us about a specific dataset you worked on where you discovered a mistake, inconsistency, or unexpected result. How did you discover it, what did you do about it, and how did you communi": "essay",
+    "textarea|Chicago CRED's data represents real participants' lives and their progress toward lasting change. How would you balance accuracy and efficiency with dignity and privacy when working with thi": "essay"
+  },
+  "FL023": {
+    "select-one|What is your location? Select... Afghanistan Albania Algeria American Samoa Andorra Angola Anguilla Antarctica Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahama": "country"
+  },
+  "FL025": {
+    "textarea|Feel free to let us know if there's a particular aspect of Waabi you're most interested in exploring.": "essay"
+  },
+  "FL026": {
+    "select-one|What is your current overall GPA?": "gpa"
+  },
+  "FA028": {
+    "textarea|In your opinion, what is the most interesting topic in AI research right now?": "essay",
+    "textarea|What do you want to work on during your internship at Pangram? Please, no AI text.": "essay",
+    "textarea|Anything else you'd like to tell us? Please, no AI text.": "essay"
+  },
+  "FL027": {
+    "textarea|What do you hope to gain from this internship experience?": "essay",
+    "textarea|Which of our 5 Focus Areas resonates with you and why?": "essay"
+  },
+  "FA032": {
+    "textarea|Share one project that best demonstrates a nontrivial agent or multi-step automation system. What did you personally implement?": "essay",
+    "textarea|How did that system manage state, tools or retrieval, failures, and evaluation?": "essay"
+  },
+  "FG033": {
+    "text|What year do you graduate?": "graduationYear",
+    "text|What city do you currently reside in?": "city"
+  },
+  "FG034": {
+    "checkbox|Undergrad Discipline(s)": "major",
+    "text|Please re-confirm the university you currently attend": "school",
+    "text|What country do you currently reside in?": "country",
+    "text|If applicable, which US state do you reside in?": "state"
+  },
+  "FL032": {
+    "select-one|What is your location? Select... Afghanistan Albania Algeria American Samoa Andorra Angola Anguilla Antarctica Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahama": "country"
+  },
+  "FL033": {
+    "select-one|Please select your field of study:": "major"
+  },
+  "FL034": {
+    "text|Nick Name": "preferredName",
+    "select-one|When do you expect to graduate?": "expectedGraduation",
+    "select-one|What degree are you pursuing?": "degreeLevel",
+    "select-one|What is your location? Select... Afghanistan Albania Algeria American Samoa Andorra Angola Anguilla Antarctica Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahama": "country"
+  },
+  "FL035": {
+    "radio|Degree Type": "degreeLevel",
+    "textarea|What type of problems are you most passionate to tackle?": "essay"
+  },
+  "FG041": {
+    "text|What college/university are you currently attending?": "school",
+    "text|In which country are you currently located?": "country",
+    "textarea|What did you contribute to it?": "essay",
+    "textarea|If you had more time, resources, technology, how would you improve upon it?": "essay",
+    "textarea|Anything you would like to clarify above?": "essay"
+  },
+  "FA036": {
+    "textarea|Why World Mechanics Fellows?": "essay",
+    "textarea|Show us a piece of your work.": "essay",
+    "textarea|What would you investigate?": "essay",
+    "textarea|What can you currently do independently?": "essay"
+  },
+  "FA037": {
+    "text|Education History": "school",
+    "text|Education History#2": "degree",
+    "text|Education History#3": "major",
+    "select-one|Education History": "studyStartMonth",
+    "select-one|Education History#2": "studyStartYear",
+    "checkbox|Education History": "student",
+    "textarea|Share links to benchmark work, papers, codebases, or other relevant work. What did you personally contribute?": "essay"
+  },
+  "FA039": {
+    "text|What school do you attend?": "school",
+    "text|When do you expect to graduate? Month and year": "expectedGraduation",
+    "textarea|What's the most impressive thing you've built? Tell us what it does, your role, and what was hard about it.": "essay"
+  },
+  "FA042": {
+    "text|Where are you currently based?": "location"
+  },
+  "FG040": {
+    "text|What is your cumulative GPA?": "gpa"
+  },
+  "FA043": {
+    "textarea|Anything you're a fan of?": "essay"
+  },
+  "FA044": {
+    "toggle|Are you currently enrolled in an academic institution?": "student"
+  },
+  "FG043": {
+    "text|When do you graduate?": "expectedGraduation"
+  },
+  "FG044": {
+    "text|Please indicate your overall GPA.": "gpa",
+    "text|Please indicate the employer or organization of your most recent working experience.": "company",
+    "text|Indicate the title of your most recent work experience, if applicable.": "jobTitle"
+  }
+}

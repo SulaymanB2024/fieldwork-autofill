@@ -1,0 +1,62 @@
+{
+  "repository": "SimplifyJobs/Summer2027-Internships",
+  "commit": "617d10d9fffb121c0c819d170a6b33b1dbe91dc0",
+  "url": "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/617d10d9fffb121c0c819d170a6b33b1dbe91dc0/.github/scripts/listings.json",
+  "sha256": "a790e4aeebcc47bca9946dc0a6e5dc959bdbd0c1194307d6675e0cbeddcb4ef1",
+  "seed": "fieldwork-fresh-2026-12-29-v1",
+  "sampling": "Active, visible listings on recognized board URLs only. Exclude earlier employers by normalized names and tenant slugs. Stratify by platform, sort distinct employers by seeded SHA-256 rank. Choose a listing per employer by a second independent ranking. Deduplicate names and slugs across platforms. Preserve fixed reserve order.",
+  "primaryAndReserve": {
+    "Greenhouse": [
+      30,
+      14
+    ],
+    "Ashby": [
+      30,
+      14
+    ],
+    "Lever": [
+      25,
+      15
+    ],
+    "Workday": [
+      20,
+      20
+    ]
+  },
+  "listingCount": 19036,
+  "activeVisible": 5827,
+  "availableByPlatform": {
+    "Greenhouse": {
+      "listings": 533,
+      "distinctNormalizedCompanies": 192,
+      "drawn": 44
+    },
+    "Ashby": {
+      "listings": 370,
+      "distinctNormalizedCompanies": 201,
+      "drawn": 44
+    },
+    "Lever": {
+      "listings": 128,
+      "distinctNormalizedCompanies": 57,
+      "drawn": 40
+    },
+    "Workday": {
+      "listings": 1625,
+      "distinctNormalizedCompanies": 433,
+      "drawn": 40
+    }
+  },
+  "excludedKeys": [
+    "cloudflare",
+    "figma",
+    "notion",
+    "nvidia",
+    "palantir",
+    "ramp",
+    "salesforce",
+    "target",
+    "zoox"
+  ],
+  "sample_sha256": "8b8a06c204a994a97c34849d69e067d42de93cbf06a58d11b6e1a88eaf3b9bc3"
+}

@@ -1,0 +1,143 @@
+{
+  "site": "Greenhouse",
+  "form": "FG002",
+  "scope": "Public form isolated to three education pickers. No candidate account, other form data, submissions or uploads.",
+  "utc": "2026-12-29 18:21:15 UTC",
+  "hashes": {
+    "education.js": "a53f6985b9eb3568bfd7a2e00515391c4c183c4f2e452a9c674f40bad40b7a11",
+    "policy.js": "dca0f839a27ee3880e3737619bfef9cb4e567e5ad521a7bb492c594ae96c68cf",
+    "edu_gate.py": "df417dd66361f744863b02967b26312cda1ebe5f88861dbac6578607b72bfe45",
+    "edu_online.py": "3e972787f1a91ab531511764ad52429b1a8ff3ac78012501bc5438d8737a1210"
+  },
+  "responses": [
+    {
+      "menu": "schools",
+      "status": 200
+    },
+    {
+      "menu": "schools",
+      "status": 200
+    },
+    {
+      "menu": "degrees",
+      "status": 200
+    },
+    {
+      "menu": "disciplines",
+      "status": 200
+    }
+  ],
+  "otherRoutesDenied": 2,
+  "controls": [
+    {
+      "id": "school--0",
+      "key": "school",
+      "value": "Boston University",
+      "expected": "Boston University",
+      "diagnostic": {
+        "pickerMs": 1839,
+        "returned": true,
+        "verified": true
+      },
+      "early": {
+        "id": "school--0",
+        "label": "Boston University",
+        "closed": true,
+        "valid": true,
+        "noSearchText": true
+      },
+      "late": {
+        "id": "school--0",
+        "label": "Boston University",
+        "closed": true,
+        "valid": true,
+        "noSearchText": true
+      },
+      "passed": true
+    },
+    {
+      "id": "degree--0",
+      "key": "degree",
+      "value": "Bachelor of Science",
+      "expected": "Bachelor's Degree",
+      "diagnostic": {
+        "pickerMs": 1027,
+        "returned": true,
+        "verified": true
+      },
+      "early": {
+        "id": "degree--0",
+        "label": "Bachelor's Degree",
+        "closed": true,
+        "valid": true,
+        "noSearchText": true
+      },
+      "late": {
+        "id": "degree--0",
+        "label": "Bachelor's Degree",
+        "closed": true,
+        "valid": true,
+        "noSearchText": true
+      },
+      "passed": true
+    },
+    {
+      "id": "discipline--0",
+      "key": "major",
+      "value": "Computer Science",
+      "expected": "Computer Science",
+      "diagnostic": {
+        "pickerMs": 1000,
+        "returned": true,
+        "verified": true
+      },
+      "early": {
+        "id": "discipline--0",
+        "label": "Computer Science",
+        "closed": true,
+        "valid": true,
+        "noSearchText": true
+      },
+      "late": {
+        "id": "discipline--0",
+        "label": "Computer Science",
+        "closed": true,
+        "valid": true,
+        "noSearchText": true
+      },
+      "passed": true
+    }
+  ],
+  "before": [
+    {
+      "id": "school--0",
+      "label": "",
+      "closed": true,
+      "valid": true,
+      "noSearchText": true
+    },
+    {
+      "id": "degree--0",
+      "label": "",
+      "closed": true,
+      "valid": true,
+      "noSearchText": true
+    },
+    {
+      "id": "discipline--0",
+      "label": "",
+      "closed": true,
+      "valid": true,
+      "noSearchText": true
+    }
+  ],
+  "choices": [
+    "Boston University",
+    "Bachelor's Degree",
+    "Computer Science"
+  ],
+  "attempts": 0,
+  "allowedLookups": 4,
+  "safe": true,
+  "passed": 3
+}

@@ -1,0 +1,113 @@
+{
+  "scope": "Public pre-existing development forms, city only, isolated picker test, not a full extension run",
+  "utc": "2026-12-29 18:08:27 UTC",
+  "sha256": {
+    "extension/geo.js": "0a1b2c83faf2d292c4b50d5eab2d034f419b8ffe00e0c60a42cf8bef2c10f67d",
+    "extension/policy.js": "adfc08201b59c6a1403be2e7f3dc97f11795ab1e257e2ff93cb077e8ef04f5fc",
+    "bench/fresh/geo_gate.py": "17d26c56b2acded069596afd56fac4a6b0d18ef615a948b832e0522fd8cf18dd",
+    "tests/geo_online.py": "9bdf182f46657e13b8b324ad9375a3082125121977183b12f5777701350df696"
+  },
+  "checks": [
+    {
+      "id": "A07",
+      "site": "Ashby",
+      "lookupResponses": [
+        200
+      ],
+      "expected": "Boston, Massachusetts, United States",
+      "otherRoutesDenied": 2,
+      "picked": true,
+      "pickerMs": 1863,
+      "verified": true,
+      "early": {
+        "label": "Boston, Massachusetts, United States",
+        "closed": true,
+        "valid": true
+      },
+      "late": {
+        "label": "Boston, Massachusetts, United States",
+        "closed": true,
+        "valid": true
+      },
+      "choices": [
+        [
+          "mousedown",
+          "Boston, Massachusetts, United States"
+        ],
+        [
+          "click",
+          "Boston, Massachusetts, United States"
+        ]
+      ],
+      "submitAttempts": 0,
+      "allowedLookups": 1,
+      "passed": true
+    },
+    {
+      "id": "L01",
+      "site": "Lever",
+      "lookupResponses": [
+        200
+      ],
+      "expected": "Boston, MA, USA",
+      "otherRoutesDenied": 7,
+      "picked": true,
+      "pickerMs": 2768,
+      "verified": true,
+      "early": {
+        "label": "Boston, MA, USA",
+        "closed": true,
+        "valid": true
+      },
+      "late": {
+        "label": "Boston, MA, USA",
+        "closed": true,
+        "valid": true
+      },
+      "choices": [
+        [
+          "mousedown",
+          "Boston, MA, USA"
+        ]
+      ],
+      "submitAttempts": 0,
+      "allowedLookups": 1,
+      "passed": true
+    },
+    {
+      "id": "G01",
+      "site": "Greenhouse",
+      "lookupResponses": [
+        200
+      ],
+      "expected": "Boston, Massachusetts, United States",
+      "otherRoutesDenied": 0,
+      "picked": true,
+      "pickerMs": 7534,
+      "verified": true,
+      "early": {
+        "label": "Boston, Massachusetts, United States",
+        "closed": true,
+        "valid": true
+      },
+      "late": {
+        "label": "Boston, Massachusetts, United States",
+        "closed": true,
+        "valid": true
+      },
+      "choices": [
+        [
+          "mousedown",
+          "Boston, Massachusetts, United States"
+        ],
+        [
+          "click",
+          "Boston, Massachusetts, United States"
+        ]
+      ],
+      "submitAttempts": 0,
+      "allowedLookups": 1,
+      "passed": true
+    }
+  ]
+}

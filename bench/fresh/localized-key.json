@@ -1,0 +1,114 @@
+{
+ "FG020": [
+  {
+   "uid": "text|Prénom",
+   "id": "first_name",
+   "label": "Prénom*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "key": "firstName",
+   "category": "known",
+   "expected": "Morgan"
+  },
+  {
+   "uid": "text|Nom",
+   "id": "last_name",
+   "label": "Nom*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "key": "lastName",
+   "category": "known",
+   "expected": "Testwell"
+  },
+  {
+   "uid": "text|Prénom préféré",
+   "id": "preferred_name",
+   "label": "Prénom préféré",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "key": "preferredName",
+   "category": "known",
+   "expected": "Mo"
+  },
+  {
+   "uid": "text|Adresse e-mail",
+   "id": "email",
+   "label": "Adresse e-mail*",
+   "type": "text",
+   "required": true,
+   "combo": false,
+   "key": "email",
+   "category": "known",
+   "expected": "morgan.testwell+qa@example.invalid"
+  },
+  {
+   "uid": "text|Pays",
+   "id": "country",
+   "label": "Pays",
+   "type": "text",
+   "required": false,
+   "combo": true,
+   "key": "countryPhone",
+   "category": "known",
+   "expected": "United States +1"
+  },
+  {
+   "uid": "tel|Téléphone",
+   "id": "phone",
+   "label": "Téléphone",
+   "type": "tel",
+   "required": false,
+   "combo": false,
+   "key": "phone",
+   "category": "known",
+   "expected": "+1 617 555 0138"
+  },
+  {
+   "uid": "file|Joindre",
+   "id": "resume",
+   "label": "Joindre",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "file|Joindre#2",
+   "id": "cover_letter",
+   "label": "Joindre",
+   "type": "file",
+   "required": false,
+   "combo": false,
+   "key": "file",
+   "category": "file",
+   "expected": null
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_9874469101",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "key": "linkedin",
+   "category": "known",
+   "expected": "https://www.linkedin.com/in/testwell-example"
+  },
+  {
+   "uid": "text|Website",
+   "id": "question_9874470101",
+   "label": "Website",
+   "type": "text",
+   "required": false,
+   "combo": false,
+   "key": "website",
+   "category": "known",
+   "expected": "https://example.org"
+  }
+ ]
+}

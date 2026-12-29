@@ -1,0 +1,1321 @@
+{
+ "asOf": "2026-12-29",
+ "queriesExecutedInEarlierStudy": 53,
+ "projects": [
+  {
+   "repo": "nusyislam/application-autofill",
+   "sha": "8c22a6459c667d376bfcf4134072803acfe6632b",
+   "date": "2026-12-29",
+   "dateKind": "commit",
+   "stars": 1,
+   "license": "MIT",
+   "language": "JavaScript",
+   "focus": "Reconcile existing Workday rows",
+   "summary": "Scores possible matches between profile records and existing rows. On a current-role toggle it rescans the row, then verifies date segments individually.",
+   "limit": "Equal scores can fall back to profile order. A greedy pairing can claim the only valid destination of another record.",
+   "lessons": [
+    {
+     "stage": "resolve",
+     "file": "adapters/workday.js",
+     "start": 1164,
+     "end": 1193,
+     "observation": "The matcher ranks eligible row and record pairs by strong signals, total score and profile index. It assigns each row and each record at most once.",
+     "lesson": "Compare all candidate assignments for a section. Ask for clarification when two plausible assignments disagree on the destination.",
+     "sha256": "baf0ffe9f04a6281f2f94cc951800bc807864dece6a14e00cf6a2c77c28b9337",
+     "url": "https://github.com/nusyislam/application-autofill/blob/8c22a6459c667d376bfcf4134072803acfe6632b/adapters/workday.js#L1164-L1193"
+    },
+    {
+     "stage": "recover",
+     "file": "adapters/workday.js",
+     "start": 1257,
+     "end": 1271,
+     "observation": "When a current-role checkbox changes, the adapter waits up to 1.2 seconds for a different field list, rescans the panel and rebuilds the unfinished queue.",
+     "lesson": "Invalidate affected children on a parent change. Remove hidden end dates from the live queue while retaining their history.",
+     "sha256": "baf0ffe9f04a6281f2f94cc951800bc807864dece6a14e00cf6a2c77c28b9337",
+     "url": "https://github.com/nusyislam/application-autofill/blob/8c22a6459c667d376bfcf4134072803acfe6632b/adapters/workday.js#L1257-L1271"
+    },
+    {
+     "stage": "verify",
+     "file": "adapters/workday.js",
+     "start": 762,
+     "end": 795,
+     "observation": "The date writer checks numeric equality per segment, commits the last changed segment, waits 150 ms and retries only mismatches once.",
+     "lesson": "Keep separate month, day and year outcomes. Require every applicable segment to remain correct after the widget settles.",
+     "sha256": "baf0ffe9f04a6281f2f94cc951800bc807864dece6a14e00cf6a2c77c28b9337",
+     "url": "https://github.com/nusyislam/application-autofill/blob/8c22a6459c667d376bfcf4134072803acfe6632b/adapters/workday.js#L762-L795"
+    },
+    {
+     "stage": "write",
+     "file": "adapters/workday.js",
+     "start": 1719,
+     "end": 1745,
+     "observation": "The upload path walks at most 14 ancestors to distinguish a résumé from a cover letter or transcript. A mixed section can still fall through to a generic input.",
+     "lesson": "Require both a unique document role and target. Explicitly confirm any replacement of a pre-existing upload.",
+     "sha256": "baf0ffe9f04a6281f2f94cc951800bc807864dece6a14e00cf6a2c77c28b9337",
+     "url": "https://github.com/nusyislam/application-autofill/blob/8c22a6459c667d376bfcf4134072803acfe6632b/adapters/workday.js#L1719-L1745"
+    }
+   ],
+   "track": "ats"
+  },
+  {
+   "repo": "vesaias/JobNavigator",
+   "sha": "2754a8572f6ac991580a1a237645566d1b1bf085",
+   "date": "2026-12-27",
+   "dateKind": "commit",
+   "stars": 228,
+   "license": "MIT",
+   "language": "Python",
+   "focus": "Combobox ownership",
+   "summary": "The browser helper follows accessible relationships from the input to an option list, including menus rendered elsewhere on the page.",
+   "limit": "The helper can report a fill when a menu closes without checking that the selected entity matches the request.",
+   "lessons": [
+    {
+     "stage": "detect",
+     "file": "extension/lib/ats_combobox.js",
+     "start": 94,
+     "end": 109,
+     "observation": "The resolver follows aria-controls and aria-owns, then searches the associated list for visible ARIA, Workday or Oracle options.",
+     "lesson": "Locate the menu owned by the field before matching text. Keep two open menus in the test set.",
+     "sha256": "efe4f33813b85ebda46159c8431a59d5ef25f748d3c821394222ff627444b02b",
+     "url": "https://github.com/vesaias/JobNavigator/blob/2754a8572f6ac991580a1a237645566d1b1bf085/extension/lib/ats_combobox.js#L94-L109"
+    },
+    {
+     "stage": "write",
+     "file": "extension/lib/ats_combobox.js",
+     "start": 166,
+     "end": 180,
+     "observation": "The writer waits for opening and new options, with distinct outcomes for a missing menu and a missing match. It can fall back to loosely associated options.",
+     "lesson": "Keep these failure categories. Require evidence of menu ownership even on a fallback.",
+     "sha256": "efe4f33813b85ebda46159c8431a59d5ef25f748d3c821394222ff627444b02b",
+     "url": "https://github.com/vesaias/JobNavigator/blob/2754a8572f6ac991580a1a237645566d1b1bf085/extension/lib/ats_combobox.js#L166-L180"
+    },
+    {
+     "stage": "verify",
+     "file": "extension/lib/ats_combobox.js",
+     "start": 181,
+     "end": 189,
+     "observation": "The final failure condition requires both an open menu and no displayed values. A closed menu can therefore reach the filled branch.",
+     "lesson": "Check the selected option ID against the proposed entity after the component settles.",
+     "sha256": "efe4f33813b85ebda46159c8431a59d5ef25f748d3c821394222ff627444b02b",
+     "url": "https://github.com/vesaias/JobNavigator/blob/2754a8572f6ac991580a1a237645566d1b1bf085/extension/lib/ats_combobox.js#L181-L189"
+    }
+   ],
+   "track": "lab"
+  },
+  {
+   "repo": "rockbenben/form-pilot",
+   "sha": "6fee0e5b24178c166eaf0adcc138b1894f310ca6",
+   "date": "2026-12-26",
+   "dateKind": "commit",
+   "stars": 8,
+   "license": "MIT",
+   "language": "TypeScript",
+   "focus": "Undo that respects later edits",
+   "summary": "Form Pilot tracks the state before and after a write. Its repair path checks whether an approved answer still belongs to the live control.",
+   "limit": "The saved widget path excludes nonempty starting values and widgets with backing controls. Some actions cannot be safely reversed after navigation.",
+   "lessons": [
+    {
+     "stage": "recover",
+     "file": "lib/engine/fill-undo.ts",
+     "start": 121,
+     "end": 147,
+     "observation": "Native snapshots retain the original value over consecutive matching writes. A changed form or field identity prevents creation of that native undo entry.",
+     "lesson": "Undo a sequence of automatic changes as one action while preserving a human edit in the middle.",
+     "sha256": "d73e646f55f67eff98fda224b3f87901f83aceffdb9482632061fe2db1029d4f",
+     "url": "https://github.com/rockbenben/form-pilot/blob/6fee0e5b24178c166eaf0adcc138b1894f310ca6/lib/engine/fill-undo.ts#L121-L147"
+    },
+    {
+     "stage": "recover",
+     "file": "lib/engine/fill-undo.ts",
+     "start": 222,
+     "end": 239,
+     "observation": "Saved widget recovery requires an empty original value and no backing controls. Native records require matching control shape and kind.",
+     "lesson": "Tell the reviewer which actions can be restored in the current page and which can survive a reload.",
+     "sha256": "d73e646f55f67eff98fda224b3f87901f83aceffdb9482632061fe2db1029d4f",
+     "url": "https://github.com/rockbenben/form-pilot/blob/6fee0e5b24178c166eaf0adcc138b1894f310ca6/lib/engine/fill-undo.ts#L222-L239"
+    },
+    {
+     "stage": "verify",
+     "file": "lib/engine/retry-fields.ts",
+     "start": 138,
+     "end": 157,
+     "observation": "Each repair compares the new scan with the stored target, form owner, choices, label, source and current writable state immediately before acting.",
+     "lesson": "Invalidate an approved repair if the previous repair changed its destination.",
+     "sha256": "3b8faa87aa6321b9415320578409be8e3b04f40de751738d5b76b74665f7623f",
+     "url": "https://github.com/rockbenben/form-pilot/blob/6fee0e5b24178c166eaf0adcc138b1894f310ca6/lib/engine/retry-fields.ts#L138-L157"
+    },
+    {
+     "stage": "measure",
+     "file": "tests/lib/engine/fill-undo.test.ts",
+     "start": 18,
+     "end": 42,
+     "observation": "One test makes the first undo change a second control through an input handler. The second control must retain the new default. Another test covers manual clearing and detachment.",
+     "lesson": "Test side effects between neighboring fields, including an undo that invalidates the next undo.",
+     "sha256": "9588790e5f0b45f67356ab7d18f13b62af8b69d239553a9d4d477b45c4efc59d",
+     "url": "https://github.com/rockbenben/form-pilot/blob/6fee0e5b24178c166eaf0adcc138b1894f310ca6/tests/lib/engine/fill-undo.test.ts#L18-L42"
+    }
+   ],
+   "track": "flows"
+  },
+  {
+   "repo": "kledawson/job-autofill",
+   "sha": "fcb514f4a4b65f70797bcfc975c8b4f1f1180d2e",
+   "date": "2026-12-25",
+   "dateKind": "commit",
+   "stars": 0,
+   "license": null,
+   "language": "TypeScript",
+   "focus": "Scoped memory with abstention",
+   "summary": "The extension indexes approved answers by wording and meaning. It ranks them by where the user approved reuse and separately offers weak matches for confirmation.",
+   "limit": "The meaning parser recognizes a finite vocabulary. Its country list is narrow, and other geography may collapse into an unspecified qualifier.",
+   "lessons": [
+    {
+     "stage": "resolve",
+     "file": "apps/extension/lib/answer-semantics.ts",
+     "start": 29,
+     "end": 46,
+     "observation": "The question parser distinguishes current and future sponsorship, any-employer authorization and named degree levels. It rejects multiple recognized countries and declines to infer prior employment.",
+     "lesson": "Version the meaning of saved questions. Separate time horizon, jurisdiction and subject before comparing wording.",
+     "sha256": "630d730e9a5367e78b8c199410d82b3303e5305a0b53d17cc7a0da39f0cd543a",
+     "url": "https://github.com/kledawson/job-autofill/blob/fcb514f4a4b65f70797bcfc975c8b4f1f1180d2e/apps/extension/lib/answer-semantics.ts#L29-L46"
+    },
+    {
+     "stage": "resolve",
+     "file": "apps/extension/lib/remembered-mappings.ts",
+     "start": 159,
+     "end": 189,
+     "observation": "The index filters out incompatible scopes. The rank descends from one application to company, site origin, hiring platform and global reuse.",
+     "lesson": "Store only the narrowest user-approved scope by default and invalidate entries when profile facts change.",
+     "sha256": "b868eeffc63974c23404099d4d4997fab6346475ee185489036573517ccb3064",
+     "url": "https://github.com/kledawson/job-autofill/blob/fcb514f4a4b65f70797bcfc975c8b4f1f1180d2e/apps/extension/lib/remembered-mappings.ts#L159-L189"
+    },
+    {
+     "stage": "recover",
+     "file": "apps/extension/lib/remembered-mappings.ts",
+     "start": 196,
+     "end": 222,
+     "observation": "Tied top-scope mappings return a conflict. A wording score of at least 0.45 with no runner-up or a lead of at least 0.15 yields a suggestion ID without a mapping.",
+     "lesson": "Send plausible matches to review. Measure avoided incorrect suggestions and accepted suggestions separately before changing thresholds.",
+     "sha256": "b868eeffc63974c23404099d4d4997fab6346475ee185489036573517ccb3064",
+     "url": "https://github.com/kledawson/job-autofill/blob/fcb514f4a4b65f70797bcfc975c8b4f1f1180d2e/apps/extension/lib/remembered-mappings.ts#L196-L222"
+    },
+    {
+     "stage": "resolve",
+     "file": "apps/extension/lib/answer-semantics.ts",
+     "start": 85,
+     "end": 119,
+     "observation": "The option matcher rejects multiple literal matches and can invert a boolean for recognized opposite wording. For degrees it rejects an unsupported specialization.",
+     "lesson": "Test reversed question polarity and duplicate option text. Refuse to infer a specific degree from its general level.",
+     "sha256": "630d730e9a5367e78b8c199410d82b3303e5305a0b53d17cc7a0da39f0cd543a",
+     "url": "https://github.com/kledawson/job-autofill/blob/fcb514f4a4b65f70797bcfc975c8b4f1f1180d2e/apps/extension/lib/answer-semantics.ts#L85-L119"
+    }
+   ],
+   "track": "models"
+  },
+  {
+   "repo": "aprameyak/applyfill",
+   "sha": "1ca5bc49146ae517d9d9942a8e364f019f333a65",
+   "date": "2026-12-25",
+   "dateKind": "commit",
+   "stars": 2,
+   "license": "MIT",
+   "language": "TypeScript",
+   "focus": "Correction policy and regression tests",
+   "summary": "The project filters which edits may become reusable answers and exercises controlled widgets and repeat rows in browser tests.",
+   "limit": "A test that watches one form event has a narrower scope than a guarantee that no employer data left the browser.",
+   "lessons": [
+    {
+     "stage": "recover",
+     "file": "src/content/corrections.ts",
+     "start": 8,
+     "end": 25,
+     "observation": "The memory filter excludes files, checkboxes, sensitive labels and recognized work or education groups. It compares normalized human text against profile candidates.",
+     "lesson": "Offer to remember only a correction that changes meaning. Keep unclassified fields local to the current form until reviewed.",
+     "sha256": "ae7c615204b4d360e696e1fc2a9d9f897f1dac9e6acd4f0ea02b989563286b16",
+     "url": "https://github.com/aprameyak/applyfill/blob/1ca5bc49146ae517d9d9942a8e364f019f333a65/src/content/corrections.ts#L8-L25"
+    },
+    {
+     "stage": "measure",
+     "file": "tests/e2e/fill.spec.ts",
+     "start": 70,
+     "end": 86,
+     "observation": "A browser fixture checks specific target values in more than one record, plus a control that must stay blank.",
+     "lesson": "Include both positive assertions and protected fields in each scenario.",
+     "sha256": "ef904a308ffe67b1f41e9d82bad795279fcff6a43b54aa3c834e365b553ae7dc",
+     "url": "https://github.com/aprameyak/applyfill/blob/1ca5bc49146ae517d9d9942a8e364f019f333a65/tests/e2e/fill.spec.ts#L70-L86"
+    },
+    {
+     "stage": "measure",
+     "file": "tests/e2e/fill.spec.ts",
+     "start": 109,
+     "end": 119,
+     "observation": "The basic form fixture subscribes to submit, triggers fill and asserts that the first name appears without that event firing.",
+     "lesson": "Check for unintended submission separately from correctness. Add independent checks for autosave and early uploads in a controlled environment.",
+     "sha256": "ef904a308ffe67b1f41e9d82bad795279fcff6a43b54aa3c834e365b553ae7dc",
+     "url": "https://github.com/aprameyak/applyfill/blob/1ca5bc49146ae517d9d9942a8e364f019f333a65/tests/e2e/fill.spec.ts#L109-L119"
+    }
+   ],
+   "track": "lab"
+  },
+  {
+   "repo": "aridawoodi/job-apply-assistant",
+   "sha": "ac17cdfa2bdf0b72b3b8e58263bc69d36566b1d8",
+   "date": "2026-12-23",
+   "dateKind": "commit",
+   "stars": 2,
+   "license": "MIT",
+   "language": "JavaScript",
+   "focus": "Selective draft repair",
+   "summary": "The answer pipeline checks generated prose, requests another draft only for flagged questions and tracks which claims changed. Its answer bank filters unchanged AI suggestions.",
+   "limit": "An exception in the answer guard returns the original result. That path cannot guarantee that every draft received a successful check.",
+   "lessons": [
+    {
+     "stage": "verify",
+     "file": "background.js",
+     "start": 377,
+     "end": 396,
+     "observation": "The wrapper returns the raw answer result if its guard throws. The guard handles nonempty strings for free-text questions using profile and answer-bank context.",
+     "lesson": "Represent a failed check as an explicit unverified draft. A review exception should prevent automatic entry.",
+     "sha256": "25d4bf1c7b80382a147a95ab65dcdb887726b584e4f894c48f24fe833caf802c",
+     "url": "https://github.com/aridawoodi/job-apply-assistant/blob/ac17cdfa2bdf0b72b3b8e58263bc69d36566b1d8/background.js#L377-L396"
+    },
+    {
+     "stage": "recover",
+     "file": "background.js",
+     "start": 397,
+     "end": 413,
+     "observation": "The retry includes only flagged questions and combines their flagged terms. It bypasses the cache and checks the second pass again, retaining removed, flagged, fixed and source metadata.",
+     "lesson": "Retry only the unresolved questions and attach the changed claims to the review interface. Limit retry count and recheck human edits.",
+     "sha256": "25d4bf1c7b80382a147a95ab65dcdb887726b584e4f894c48f24fe833caf802c",
+     "url": "https://github.com/aridawoodi/job-apply-assistant/blob/ac17cdfa2bdf0b72b3b8e58263bc69d36566b1d8/background.js#L397-L413"
+    },
+    {
+     "stage": "recover",
+     "file": "content/learn.js",
+     "start": 28,
+     "end": 51,
+     "observation": "The learning path rejects files, standalone checkboxes, voluntary self-identification and unchanged AI or saved answers. It can replace the employer name in both the question and response with a placeholder.",
+     "lesson": "Retain the distinction between user-authored and generated content. Require approval before reusing any employer-specific detail.",
+     "sha256": "9beae4ee0fef6ce91edc7e3ab6dccaa1b4534187277fda0b0f37ec2f684dba26",
+     "url": "https://github.com/aridawoodi/job-apply-assistant/blob/ac17cdfa2bdf0b72b3b8e58263bc69d36566b1d8/content/learn.js#L28-L51"
+    },
+    {
+     "stage": "recover",
+     "file": "content/learn.js",
+     "start": 73,
+     "end": 103,
+     "observation": "Candidate changes are collected after a 1.2-second debounce. Trusted clicks and changes trigger the timer, while a focus-out event also qualifies when the document has focus.",
+     "lesson": "Do not infer permanent approval from losing focus. Preserve short-lived corrections separately from reusable answers.",
+     "sha256": "9beae4ee0fef6ce91edc7e3ab6dccaa1b4534187277fda0b0f37ec2f684dba26",
+     "url": "https://github.com/aridawoodi/job-apply-assistant/blob/ac17cdfa2bdf0b72b3b8e58263bc69d36566b1d8/content/learn.js#L73-L103"
+    }
+   ],
+   "track": "models"
+  },
+  {
+   "repo": "superfill-ai/superfill.ai",
+   "sha": "def9048750594606574ad418a9464f670a730950",
+   "date": "2026-12-22",
+   "dateKind": "commit",
+   "stars": 40,
+   "license": "NOASSERTION",
+   "language": "TypeScript",
+   "focus": "Typed write verification",
+   "summary": "This general-purpose form filler separates text, native choice and checkable control paths and returns a structured result.",
+   "limit": "This is an adjacent general form extension. Its select test accepts matching display text, which may be shared by several options.",
+   "lessons": [
+    {
+     "stage": "write",
+     "file": "src/entrypoints/content/lib/dom-fill-verification.ts",
+     "start": 37,
+     "end": 68,
+     "observation": "A combobox path attempts a React selection. Other text controls have a typing path with setter fallback and a subsequent comparison.",
+     "lesson": "Give each widget its own write strategy and define what evidence it must return.",
+     "sha256": "8a8dec693a137d5a542b78f11a06eee405918b4113689cd6ce8ecc46232959ca",
+     "url": "https://github.com/superfill-ai/superfill.ai/blob/def9048750594606574ad418a9464f670a730950/src/entrypoints/content/lib/dom-fill-verification.ts#L37-L68"
+    },
+    {
+     "stage": "verify",
+     "file": "src/entrypoints/content/lib/dom-fill-verification.ts",
+     "start": 96,
+     "end": 117,
+     "observation": "Select validation compares the normalized requested value with either the live value or selected display text. A mismatch returns the actual value alongside failure.",
+     "lesson": "When the source is a unique option ID, require an ID match. Text alone is useful for diagnostics.",
+     "sha256": "8a8dec693a137d5a542b78f11a06eee405918b4113689cd6ce8ecc46232959ca",
+     "url": "https://github.com/superfill-ai/superfill.ai/blob/def9048750594606574ad418a9464f670a730950/src/entrypoints/content/lib/dom-fill-verification.ts#L96-L117"
+    },
+    {
+     "stage": "verify",
+     "file": "src/entrypoints/content/lib/dom-fill-verification.ts",
+     "start": 131,
+     "end": 166,
+     "observation": "The dispatcher routes checkable inputs separately and retains the observed value on caught exceptions.",
+     "lesson": "Keep attempted and verified flags distinct, including when a handler throws. Do not log personal values.",
+     "sha256": "8a8dec693a137d5a542b78f11a06eee405918b4113689cd6ce8ecc46232959ca",
+     "url": "https://github.com/superfill-ai/superfill.ai/blob/def9048750594606574ad418a9464f670a730950/src/entrypoints/content/lib/dom-fill-verification.ts#L131-L166"
+    }
+   ],
+   "track": "lab"
+  },
+  {
+   "repo": "hejazi-zarkawi/universal-job-autofill",
+   "sha": "d3aa8590edd533aea836daa1e638c51536e3111a",
+   "date": "2026-12-08",
+   "dateKind": "commit",
+   "stars": 0,
+   "license": "MIT",
+   "language": "JavaScript",
+   "focus": "Prove a repeated row was added",
+   "summary": "The engine rechecks form and group identity, verifies exactly one new row and rejects mismatched records. Its tests compare values held by a fixture with external expectations.",
+   "limit": "The row check requires an unchanged prefix of previous keys. A legitimate insertion at the top or a rerender with regenerated keys needs reconciliation.",
+   "lessons": [
+    {
+     "stage": "detect",
+     "file": "extension/autofill/engine.mjs",
+     "start": 222,
+     "end": 244,
+     "observation": "The engine refreshes the form and checks its key, document and a unique matching group before delegating row growth. It records the result and number added.",
+     "lesson": "Carry document, section and row identity across every asynchronous operation. Reject controls that now belong to another group.",
+     "sha256": "e4f5c6920c63d2b32041f15ad57d2ab6da0458b726a3536e73c091680303872c",
+     "url": "https://github.com/hejazi-zarkawi/universal-job-autofill/blob/d3aa8590edd533aea836daa1e638c51536e3111a/extension/autofill/engine.mjs#L222-L244"
+    },
+    {
+     "stage": "verify",
+     "file": "extension/autofill/repeated.mjs",
+     "start": 49,
+     "end": 79,
+     "observation": "After clicking Add, verification requires the same document and group, one extra row, unchanged earlier keys and a stable key list for at least 95 ms. An unconfirmed addition returns failure.",
+     "lesson": "Lock each insertion until confirmation. Reconcile a late result before allowing another add to avoid duplicates.",
+     "sha256": "b2456c40aa029d1114ddbc5559b06c26f2b9035c07781cbdc610582318ff0c5a",
+     "url": "https://github.com/hejazi-zarkawi/universal-job-autofill/blob/d3aa8590edd533aea836daa1e638c51536e3111a/extension/autofill/repeated.mjs#L49-L79"
+    },
+    {
+     "stage": "recover",
+     "file": "extension/autofill/engine.mjs",
+     "start": 275,
+     "end": 306,
+     "observation": "A failed record check diverts the field to review. If the element detaches, the writer can resolve a replacement from a fresh scan while the document guard permits it.",
+     "lesson": "Recheck record identity after every remount and protect values entered during the wait.",
+     "sha256": "e4f5c6920c63d2b32041f15ad57d2ab6da0458b726a3536e73c091680303872c",
+     "url": "https://github.com/hejazi-zarkawi/universal-job-autofill/blob/d3aa8590edd533aea836daa1e638c51536e3111a/extension/autofill/engine.mjs#L275-L306"
+    },
+    {
+     "stage": "measure",
+     "file": "tests/ats-workflows.test.mjs",
+     "start": 115,
+     "end": 135,
+     "observation": "Synthetic tests compare the form model with expected values, check protected fields and unrelated attachments, and assert zero submissions. A 95% coverage assertion is a test threshold.",
+     "lesson": "Score the external form model independently of writer counters. Keep protected mutations as a separate failure condition and report fixture results separately from live tests.",
+     "sha256": "8e787936dcb1e205777c1a524f2c05b27745e8b4c1e42945abe59d9d7c1b2ed1",
+     "url": "https://github.com/hejazi-zarkawi/universal-job-autofill/blob/d3aa8590edd533aea836daa1e638c51536e3111a/tests/ats-workflows.test.mjs#L115-L135"
+    }
+   ],
+   "track": "ats"
+  },
+  {
+   "repo": "AhmadHassan-BTed/FormFilla",
+   "sha": "c70156a0c52d619d01206978d8a7c19df9b70c4a",
+   "date": "2026-12-07",
+   "dateKind": "commit",
+   "stars": 4609,
+   "license": "MIT",
+   "language": "TypeScript",
+   "focus": "Global field assignment",
+   "summary": "Competing fields bid for profile keys in a single matching problem. The scorer also recognizes a narrow case where two controls legitimately need the same email.",
+   "limit": "The assignment enforces uniqueness for normal keys. Other legitimate duplicates need explicit relationships. A high score can still admit critical fields unless the profile opts out.",
+   "lessons": [
+    {
+     "stage": "resolve",
+     "file": "src/content/matching/scorer.ts",
+     "start": 56,
+     "end": 110,
+     "observation": "Autocomplete adds 45 points. Exact phrases, regex matches and fuzzy agreement contribute to a weighted score. A negative pattern subtracts 40. Only the best source score is retained before bonuses.",
+     "lesson": "Compare each source independently so duplicated labels and placeholders cannot repeatedly increase confidence. Treat a wrong-person match as a veto.",
+     "sha256": "7f5395f99d815372afbaa6919b235f2acdc7d00dbce5f01c4d255226898a1a35",
+     "url": "https://github.com/AhmadHassan-BTed/FormFilla/blob/c70156a0c52d619d01206978d8a7c19df9b70c4a/src/content/matching/scorer.ts#L56-L110"
+    },
+    {
+     "stage": "resolve",
+     "file": "src/content/matching/scorer.ts",
+     "start": 160,
+     "end": 194,
+     "observation": "Adapter overrides reserve fields and keys. For remaining candidates, the repeated block index turns a generic array path into a concrete key before maximum-weight matching.",
+     "lesson": "Match the whole section after binding each row to its intended record. Reserve high-certainty bindings first.",
+     "sha256": "7f5395f99d815372afbaa6919b235f2acdc7d00dbce5f01c4d255226898a1a35",
+     "url": "https://github.com/AhmadHassan-BTed/FormFilla/blob/c70156a0c52d619d01206978d8a7c19df9b70c4a/src/content/matching/scorer.ts#L160-L194"
+    },
+    {
+     "stage": "resolve",
+     "file": "src/content/matching/assignment.ts",
+     "start": 147,
+     "end": 181,
+     "observation": "A padded cost matrix feeds a Hungarian solver. Padding and nonexistent candidates are discarded, with explicit checks against assigning a field or key twice.",
+     "lesson": "Compare global assignment to greedy matching on conflicting first-name, surname and full-name inputs. Require a separate minimum quality gate.",
+     "sha256": "051a3cf3904ebcb968d33670756bdd01f63dc3a86112113779af806d9fc5ac1d",
+     "url": "https://github.com/AhmadHassan-BTed/FormFilla/blob/c70156a0c52d619d01206978d8a7c19df9b70c4a/src/content/matching/assignment.ts#L147-L181"
+    },
+    {
+     "stage": "verify",
+     "file": "src/content/matching/scorer.ts",
+     "start": 203,
+     "end": 248,
+     "observation": "Critical answers become confirmation-only when autoFillCritical is explicitly false. A confident email can populate a second unassigned field recognized as an email confirmation.",
+     "lesson": "Make sensitive facts opt-in. Model confirmation fields as explicit links to a primary value after validating subject and section.",
+     "sha256": "7f5395f99d815372afbaa6919b235f2acdc7d00dbce5f01c4d255226898a1a35",
+     "url": "https://github.com/AhmadHassan-BTed/FormFilla/blob/c70156a0c52d619d01206978d8a7c19df9b70c4a/src/content/matching/scorer.ts#L203-L248"
+    }
+   ],
+   "track": "models"
+  },
+  {
+   "repo": "manju1807/job-autofill-india",
+   "sha": "e2e7ab416aac32e57a3e02d9e931fe63b87e5877",
+   "date": "2026-12-05",
+   "dateKind": "commit",
+   "stars": 0,
+   "license": "MIT",
+   "language": "TypeScript",
+   "focus": "Frame-aware progress and consent",
+   "summary": "A top-level panel aggregates work from embedded forms. Unknown third-party frames can request approval before reading profile data.",
+   "limit": "The panel can carry prior results forward in label order within a frame. Reordered jobs with identical labels can make that display ambiguous.",
+   "lessons": [
+    {
+     "stage": "detect",
+     "file": "src/content/engine/run.ts",
+     "start": 168,
+     "end": 186,
+     "observation": "The frame runner returns early for tiny frames. When approval is needed, it reports a gate row if fields exist and returns before loading the profile or answer bank.",
+     "lesson": "Show the embedded origin and require confirmation before exposing facts to an unfamiliar form.",
+     "sha256": "762c99cfaf3de69700638f8aea3aa7098a36613405cdbe33bbff14e38eaa43a8",
+     "url": "https://github.com/manju1807/job-autofill-india/blob/e2e7ab416aac32e57a3e02d9e931fe63b87e5877/src/content/engine/run.ts#L168-L186"
+    },
+    {
+     "stage": "write",
+     "file": "src/content/engine/run.ts",
+     "start": 221,
+     "end": 229,
+     "observation": "Answers entered through the panel join a per-frame promise chain so two open dropdowns cannot compete. The tail absorbs an error and leaves the individual promise intact.",
+     "lesson": "Serialize interactions sharing a menu while allowing independent lookup tasks to run concurrently.",
+     "sha256": "762c99cfaf3de69700638f8aea3aa7098a36613405cdbe33bbff14e38eaa43a8",
+     "url": "https://github.com/manju1807/job-autofill-india/blob/e2e7ab416aac32e57a3e02d9e931fe63b87e5877/src/content/engine/run.ts#L221-L229"
+    },
+    {
+     "stage": "recover",
+     "file": "src/content/top.ts",
+     "start": 92,
+     "end": 120,
+     "observation": "The panel keeps prior rows by frame and label, shifts prior entries for already-filled rows and clears a stuck busy state with a session-checked timer.",
+     "lesson": "Key retained progress by record identity. Treat a missing frame completion message as unresolved.",
+     "sha256": "afb6905e301ac7a89f76dbffb8a7656d1c9f1811a5bf3530d67112a28f6dcf07",
+     "url": "https://github.com/manju1807/job-autofill-india/blob/e2e7ab416aac32e57a3e02d9e931fe63b87e5877/src/content/top.ts#L92-L120"
+    },
+    {
+     "stage": "measure",
+     "file": "tests/e2e/e2e.cjs",
+     "start": 287,
+     "end": 305,
+     "observation": "The test expects an embedded application to report results, a separate widget to stay empty until approved and the main form to remain unsubmitted.",
+     "lesson": "Verify the actual value inside each frame independently of the top-level status display.",
+     "sha256": "b97a85e32dc2007f1bfd0e7328827645a3dafc6a39418767f525be2e6b2dd107",
+     "url": "https://github.com/manju1807/job-autofill-india/blob/e2e7ab416aac32e57a3e02d9e931fe63b87e5877/tests/e2e/e2e.cjs#L287-L305"
+    }
+   ],
+   "track": "flows"
+  },
+  {
+   "repo": "ShahaanK/workday-autopilot",
+   "sha": "f35ea3caf3c58963acd6e69e380f2b906bd1c571",
+   "date": "2026-12-04",
+   "dateKind": "commit",
+   "stars": 0,
+   "license": "MIT",
+   "language": "TypeScript",
+   "focus": "Wait for a changing choice list",
+   "summary": "Greenhouse menu selection separates identifying the list, waiting for options to settle and clicking. The shared step report exposes reasons to pause for review.",
+   "limit": "The post-click check accepts any nonempty displayed selection. A prior choice can remain visible without the requested change taking effect.",
+   "lessons": [
+    {
+     "stage": "detect",
+     "file": "extension/src/adapters/greenhouse/select.ts",
+     "start": 44,
+     "end": 51,
+     "observation": "Menu discovery tries the input’s aria-controls connection, then a nearby list, then a document-level menu. It filters disabled and blank options.",
+     "lesson": "Require an unambiguous owner before reading a detached menu, especially with multiple open controls.",
+     "sha256": "c35c2ddd792570a688c4c15cbe56a5a287acc9b24ce2900d5c5d067c788d4e9e",
+     "url": "https://github.com/ShahaanK/workday-autopilot/blob/f35ea3caf3c58963acd6e69e380f2b906bd1c571/extension/src/adapters/greenhouse/select.ts#L44-L51"
+    },
+    {
+     "stage": "write",
+     "file": "extension/src/adapters/greenhouse/select.ts",
+     "start": 119,
+     "end": 131,
+     "observation": "After typing, the helper waits up to 3.5 seconds for the search term and compares option text snapshots at 80 ms intervals for up to four iterations.",
+     "lesson": "Track both query revision and list revision. Repeated text alone cannot establish that the latest results arrived.",
+     "sha256": "c35c2ddd792570a688c4c15cbe56a5a287acc9b24ce2900d5c5d067c788d4e9e",
+     "url": "https://github.com/ShahaanK/workday-autopilot/blob/f35ea3caf3c58963acd6e69e380f2b906bd1c571/extension/src/adapters/greenhouse/select.ts#L119-L131"
+    },
+    {
+     "stage": "verify",
+     "file": "extension/src/adapters/greenhouse/select.ts",
+     "start": 159,
+     "end": 176,
+     "observation": "After an option click the helper waits up to 600 ms for a nonempty selection display, then returns the clicked text on success.",
+     "lesson": "Compare the selected entity with the target after blur. Test an old chip remaining visible after a rejected selection.",
+     "sha256": "c35c2ddd792570a688c4c15cbe56a5a287acc9b24ce2900d5c5d067c788d4e9e",
+     "url": "https://github.com/ShahaanK/workday-autopilot/blob/f35ea3caf3c58963acd6e69e380f2b906bd1c571/extension/src/adapters/greenhouse/select.ts#L159-L176"
+    },
+    {
+     "stage": "measure",
+     "file": "extension/src/adapters/shared/report.ts",
+     "start": 4,
+     "end": 13,
+     "observation": "A step requests user input when field reports contain drafts, missing required answers or errors. The summary counts these categories separately.",
+     "lesson": "Separate required decisions from technical repairs. Keep each reason attached to the original question occurrence.",
+     "sha256": "2ee21d62cd9e790719023ac3c77851275f07c9ced9d2ed40ccad9f46a22a2218",
+     "url": "https://github.com/ShahaanK/workday-autopilot/blob/f35ea3caf3c58963acd6e69e380f2b906bd1c571/extension/src/adapters/shared/report.ts#L4-L13"
+    }
+   ],
+   "track": "ats"
+  },
+  {
+   "repo": "regi-lpf/job-form-autofill-assistant",
+   "sha": "739474cf1bbebc2fcc65493627bbee1ebf944d00",
+   "date": "2026-11-27",
+   "dateKind": "commit",
+   "stars": 0,
+   "license": null,
+   "language": "JavaScript",
+   "focus": "Reviewable drafts with cancellation",
+   "summary": "Deterministic matches use the saved profile. Unresolved eligible questions receive a separate drafting control whose streaming request can be canceled.",
+   "limit": "The first-stage counter increments after dispatching the mutator without checking its result in the loop. This count alone cannot establish correctness.",
+   "lessons": [
+    {
+     "stage": "resolve",
+     "file": "src/application/autofill-use-case.js",
+     "start": 41,
+     "end": 69,
+     "observation": "Matched values go through an existing-value check and a direct writer. Other eligible fields receive generate, refine, insert and copy callbacks. The two paths have separate counts.",
+     "lesson": "Measure local matches, drafts requested, suggestions accepted and verified writes as distinct outcomes.",
+     "sha256": "1012db78feecbd66190b95e5423253c8fed28655c446169420f83adf0de8010d",
+     "url": "https://github.com/regi-lpf/job-form-autofill-assistant/blob/739474cf1bbebc2fcc65493627bbee1ebf944d00/src/application/autofill-use-case.js#L41-L69"
+    },
+    {
+     "stage": "recover",
+     "file": "src/infrastructure/dom/ui-injector.js",
+     "start": 329,
+     "end": 345,
+     "observation": "Closing the panel or changing its target saves the current draft by element and aborts the active stream.",
+     "lesson": "Keep drafts scoped to a question and revision, then discard late chunks after focus moves.",
+     "sha256": "f8b82814530cbe75ba61c17e4795636701bc9ba7534020413a67dc08ede39d29",
+     "url": "https://github.com/regi-lpf/job-form-autofill-assistant/blob/739474cf1bbebc2fcc65493627bbee1ebf944d00/src/infrastructure/dom/ui-injector.js#L329-L345"
+    },
+    {
+     "stage": "recover",
+     "file": "src/background/service-worker.js",
+     "start": 206,
+     "end": 220,
+     "observation": "The worker cancels its active controller when the port disconnects and replaces that controller when another request arrives.",
+     "lesson": "Propagate cancellation beyond the UI so superseded work can stop downstream.",
+     "sha256": "3805314b4ed19fd7f19f402cc8763cc94c08cc15f91aeb72a8f1f96b5b7b1778",
+     "url": "https://github.com/regi-lpf/job-form-autofill-assistant/blob/739474cf1bbebc2fcc65493627bbee1ebf944d00/src/background/service-worker.js#L206-L220"
+    },
+    {
+     "stage": "write",
+     "file": "src/infrastructure/dom/ui-injector.js",
+     "start": 378,
+     "end": 392,
+     "observation": "The insert action invokes a writer for the current target. A blocked direct insertion can fall back to copying the proposed text.",
+     "lesson": "Treat a copy as a manual handoff and wait for an independent readback before giving fill credit.",
+     "sha256": "f8b82814530cbe75ba61c17e4795636701bc9ba7534020413a67dc08ede39d29",
+     "url": "https://github.com/regi-lpf/job-form-autofill-assistant/blob/739474cf1bbebc2fcc65493627bbee1ebf944d00/src/infrastructure/dom/ui-injector.js#L378-L392"
+    }
+   ],
+   "track": "flows"
+  },
+  {
+   "repo": "ritsth/job-autofill-extension",
+   "sha": "9abc9c7385e2a77f3da6d45b752b857ccb5747b3",
+   "date": "2026-11-25",
+   "dateKind": "commit",
+   "stars": 16,
+   "license": "MIT",
+   "language": "TypeScript",
+   "focus": "Separate prompts from matching evidence",
+   "summary": "The shared adapter builds two label representations. It filters disguised dropdowns out of standard field filling and open-ended drafting.",
+   "limit": "The standard fill counter increments immediately after a writer call. Its total includes only recognized controls with a usable profile value.",
+   "lessons": [
+    {
+     "stage": "detect",
+     "file": "src/content/adapters/shared.ts",
+     "start": 51,
+     "end": 100,
+     "observation": "The visible question combines direct labels, wrapping labels and accessibility references. The matching label also includes placeholders, names, IDs and humanized platform attributes.",
+     "lesson": "Use machine identifiers as mapping evidence. Keep opaque IDs out of natural-language questions sent to the resolver.",
+     "sha256": "c3cad7be7648843b7753a0f4304e8440f28b701522f1db2c2d4d717952522a74",
+     "url": "https://github.com/ritsth/job-autofill-extension/blob/9abc9c7385e2a77f3da6d45b752b857ccb5747b3/src/content/adapters/shared.ts#L51-L100"
+    },
+    {
+     "stage": "detect",
+     "file": "src/content/adapters/shared.ts",
+     "start": 391,
+     "end": 413,
+     "observation": "The combobox check tests wrapper roles across shadow roots and resolves ownership or active-descendant references to see whether they identify actual list or option elements.",
+     "lesson": "Detect the interaction contract before treating a text-looking input as free text. Test wrappers that render their menus outside the field container.",
+     "sha256": "c3cad7be7648843b7753a0f4304e8440f28b701522f1db2c2d4d717952522a74",
+     "url": "https://github.com/ritsth/job-autofill-extension/blob/9abc9c7385e2a77f3da6d45b752b857ccb5747b3/src/content/adapters/shared.ts#L391-L413"
+    },
+    {
+     "stage": "resolve",
+     "file": "src/content/adapters/shared.ts",
+     "start": 443,
+     "end": 469,
+     "observation": "The drafting candidate list excludes non-prose inputs, dropdowns, and standard rule matches before testing whether an input reads like a question.",
+     "lesson": "Reserve drafting for eligible free text. Never substitute a sentence for a constrained answer.",
+     "sha256": "c3cad7be7648843b7753a0f4304e8440f28b701522f1db2c2d4d717952522a74",
+     "url": "https://github.com/ritsth/job-autofill-extension/blob/9abc9c7385e2a77f3da6d45b752b857ccb5747b3/src/content/adapters/shared.ts#L443-L469"
+    },
+    {
+     "stage": "measure",
+     "file": "src/content/adapters/shared.ts",
+     "start": 268,
+     "end": 294,
+     "observation": "The standard pass skips unrecognized fields and missing profile values before counting total, records nonempty values separately and increments filled after fillInput.",
+     "lesson": "Measure comprehensiveness against an independently enumerated form. Separate a preserved field, an issued write and a retained correct value.",
+     "sha256": "c3cad7be7648843b7753a0f4304e8440f28b701522f1db2c2d4d717952522a74",
+     "url": "https://github.com/ritsth/job-autofill-extension/blob/9abc9c7385e2a77f3da6d45b752b857ccb5747b3/src/content/adapters/shared.ts#L268-L294"
+    }
+   ],
+   "track": "ats"
+  },
+  {
+   "repo": "arnavpodichetty/getmeajobpls",
+   "sha": "33a645cee0f3105075a472c89d3bf8fcb6a806be",
+   "date": "2026-11-24",
+   "dateKind": "commit",
+   "stars": 1,
+   "license": null,
+   "language": "TypeScript",
+   "focus": "Serialize writes around Ashby saves",
+   "summary": "The Ashby adapter supplies a per-field wait to the shared writer. The wait monitors pending save operations and falls back to a fixed delay if the counter is absent.",
+   "limit": "The pending counter falls on both success and failure. A timeout also returns without a separate verdict, so the wait cannot establish persistence.",
+   "lessons": [
+    {
+     "stage": "write",
+     "file": "src/adapters/ashby.ts",
+     "start": 28,
+     "end": 50,
+     "observation": "Ashby provides profile overrides for full name, email, formatted phone and location. It passes a save-wait function to the shared fill loop.",
+     "lesson": "Let adapters declare how to project local facts and when the next mutation may start. Keep shared scheduling outside the selector table.",
+     "sha256": "3df898ea3c596a4d796a9b3c2c5ee8413dd031be72d7936595c2dc4a05bb6535",
+     "url": "https://github.com/arnavpodichetty/getmeajobpls/blob/33a645cee0f3105075a472c89d3bf8fcb6a806be/src/adapters/ashby.ts#L28-L50"
+    },
+    {
+     "stage": "measure",
+     "file": "src/lib/engine/fill.ts",
+     "start": 585,
+     "end": 600,
+     "observation": "The engine records a review or filled result before calling the post-field wait on successful operations. It can also flag text that grew beyond the proposed answer.",
+     "lesson": "Treat writer success as provisional. Store the subsequent persistence check independently so it can revoke credit.",
+     "sha256": "bb3944b4951b78f454a54c360dd55e7075bf65723da327e4959f6f1a65212f27",
+     "url": "https://github.com/arnavpodichetty/getmeajobpls/blob/33a645cee0f3105075a472c89d3bf8fcb6a806be/src/lib/engine/fill.ts#L585-L600"
+    },
+    {
+     "stage": "verify",
+     "file": "src/lib/ashbySaves.ts",
+     "start": 9,
+     "end": 45,
+     "observation": "The wait includes a 60 ms start delay, a 400 ms fallback or a polling window up to six seconds. The pending count decreases for either fulfilled or rejected saves.",
+     "lesson": "Use an idle signal for pacing only. Confirm saved values separately and distinguish a timeout from an observed rejection.",
+     "sha256": "b9c8e903c6977ea98a4fc3f41c77c90a724d5fcb6c98fef72dc27460b80cb7ae",
+     "url": "https://github.com/arnavpodichetty/getmeajobpls/blob/33a645cee0f3105075a472c89d3bf8fcb6a806be/src/lib/ashbySaves.ts#L9-L45"
+    },
+    {
+     "stage": "recover",
+     "file": "src/lib/workdayGate.ts",
+     "start": 79,
+     "end": 94,
+     "observation": "The optional Workday guard rechecks required blanks when the person tries to continue. It marks missing fields and scrolls the first into view.",
+     "lesson": "Offer a named repair queue before advancing. Keep the applicant in control of navigation and declarations.",
+     "sha256": "9371c8dd451a102b8368c89e5f290155bbc9a16ff1638972378c2baf87b5f0d1",
+     "url": "https://github.com/arnavpodichetty/getmeajobpls/blob/33a645cee0f3105075a472c89d3bf8fcb6a806be/src/lib/workdayGate.ts#L79-L94"
+    }
+   ],
+   "track": "ats"
+  },
+  {
+   "repo": "jaypakdevkr/job-autofill",
+   "sha": "104a24268aa3394fc0a6a0cdb0538036812932a1",
+   "date": "2026-11-20",
+   "dateKind": "commit",
+   "stars": 0,
+   "license": "GPL-3.0",
+   "language": "JavaScript",
+   "focus": "Localize names and education records",
+   "summary": "A Korean and English matcher separates legal-name prompts from preferred-name prompts. Greenhouse education keys map indexed controls to profile records.",
+   "limit": "The location picker accepts the first matching city prefix and checks only a text prefix after the click. Same-named cities can collide.",
+   "lessons": [
+    {
+     "stage": "resolve",
+     "file": "fill.js",
+     "start": 296,
+     "end": 316,
+     "observation": "The matcher checks Korean legal-name wording before ordinary English full name and preferred-name cases, routing to separate profile keys.",
+     "lesson": "Store verified name components by script and purpose. Avoid guessing legal names from transliterations or preferred names.",
+     "sha256": "744adcd029feccf90ed1e8957a4f9c1bc4e9d0282a2d4d3f55cfc755f59878d8",
+     "url": "https://github.com/jaypakdevkr/job-autofill/blob/104a24268aa3394fc0a6a0cdb0538036812932a1/fill.js#L296-L316"
+    },
+    {
+     "stage": "resolve",
+     "file": "fill.js",
+     "start": 1081,
+     "end": 1095,
+     "observation": "The Greenhouse helper reads an education index from the control ID and orders records by end or start strings. It derives years and English month names separately.",
+     "lesson": "Use an explicit locale and parsed dates. Validate row identity before filling a previously populated education section.",
+     "sha256": "744adcd029feccf90ed1e8957a4f9c1bc4e9d0282a2d4d3f55cfc755f59878d8",
+     "url": "https://github.com/jaypakdevkr/job-autofill/blob/104a24268aa3394fc0a6a0cdb0538036812932a1/fill.js#L1081-L1095"
+    },
+    {
+     "stage": "verify",
+     "file": "fill.js",
+     "start": 900,
+     "end": 915,
+     "observation": "The location helper polls the input’s associated menu up to 20 times, prefers exact text, otherwise takes the first city-plus-comma prefix and checks a prefix after selection.",
+     "lesson": "Test two locations sharing the same city in reverse order. Ask for the missing jurisdiction instead of letting list order pick the answer.",
+     "sha256": "744adcd029feccf90ed1e8957a4f9c1bc4e9d0282a2d4d3f55cfc755f59878d8",
+     "url": "https://github.com/jaypakdevkr/job-autofill/blob/104a24268aa3394fc0a6a0cdb0538036812932a1/fill.js#L900-L915"
+    }
+   ],
+   "track": "ats"
+  },
+  {
+   "repo": "saif-siddiqui06/job-application-autofill",
+   "sha": "b1c19b1e1f810f9599ed65b45f5208e2080bff1b",
+   "date": "2026-11-04",
+   "dateKind": "commit",
+   "stars": 0,
+   "license": null,
+   "language": "JavaScript",
+   "focus": "Key-only model classification",
+   "summary": "For ambiguous labels, a model can choose a profile key. The matcher still enforces type and subject rules, while saved prose can reduce separate drafting calls.",
+   "limit": "The mapping cache indexes by normalized question alone. An identical label on a reference and applicant record may need different treatment. The mapping prompt also truncates its option sample.",
+   "lessons": [
+    {
+     "stage": "resolve",
+     "file": "services/ai-service.js",
+     "start": 87,
+     "end": 122,
+     "observation": "The mapping prompt lists profile key descriptions and question metadata with up to twelve option labels. The response parser accepts only requested question IDs and known keys.",
+     "lesson": "Send a minimal schema for classification and apply profile values locally. Flag incomplete option lists and review questions that already contain personal text.",
+     "sha256": "124d61cfa4681bb6fd5425dbed3ed761a17b81154a1dcd53807b1902e1f6ad29",
+     "url": "https://github.com/saif-siddiqui06/job-application-autofill/blob/b1c19b1e1f810f9599ed65b45f5208e2080bff1b/services/ai-service.js#L87-L122"
+    },
+    {
+     "stage": "resolve",
+     "file": "services/ai-service.js",
+     "start": 141,
+     "end": 164,
+     "observation": "Normalized question text indexes the mapping cache. Only uncached items up to a per-request limit are sent. Missing model responses remain uncached.",
+     "lesson": "Include section, subject, control kind, option revision and vocabulary version in a cache key. Distinguish no match from no response.",
+     "sha256": "124d61cfa4681bb6fd5425dbed3ed761a17b81154a1dcd53807b1902e1f6ad29",
+     "url": "https://github.com/saif-siddiqui06/job-application-autofill/blob/b1c19b1e1f810f9599ed65b45f5208e2080bff1b/services/ai-service.js#L141-L164"
+    },
+    {
+     "stage": "resolve",
+     "file": "matcher/field-matcher.js",
+     "start": 138,
+     "end": 160,
+     "observation": "A consent checkbox is set aside for manual handling. AI hints enter as scored candidates at 87 points and pass through eligibility checks, context penalties and ambiguity handling.",
+     "lesson": "Treat a model suggestion as one candidate, then apply the same hard rules as local mappings. Keep consent manual.",
+     "sha256": "a08c688816f3028e7f339be494a911cd8ac140896e14835143ef9a8de55ae8d8",
+     "url": "https://github.com/saif-siddiqui06/job-application-autofill/blob/b1c19b1e1f810f9599ed65b45f5208e2080bff1b/matcher/field-matcher.js#L138-L160"
+    },
+    {
+     "stage": "recover",
+     "file": "services/fill-session.js",
+     "start": 229,
+     "end": 259,
+     "observation": "Saved memory is checked for open questions. An AI-enabled loop considers at most twelve eligible text controls, uses fillable memory first and stops further draft requests on an error.",
+     "lesson": "Separate reused answers from new drafts in cost accounting. Expose skipped questions when a provider fails.",
+     "sha256": "731e9ff167099461a4241f1a721bc6422456d1cb84b7000bc85d2da305529364",
+     "url": "https://github.com/saif-siddiqui06/job-application-autofill/blob/b1c19b1e1f810f9599ed65b45f5208e2080bff1b/services/fill-session.js#L229-L259"
+    }
+   ],
+   "track": "models"
+  },
+  {
+   "repo": "Nitin-cyperpunk/Job-Autofill-Extension",
+   "sha": "4e731926cc70c004a1e8e8fb13bb6aa8b316d342",
+   "date": "2026-10-09",
+   "dateKind": "commit",
+   "stars": 5,
+   "license": null,
+   "language": "TypeScript",
+   "focus": "Bounded multistep continuation",
+   "summary": "A subscription watches for new descriptors, coalesces events and limits successive passes.",
+   "limit": "All fields present after the run can be marked handled. A control inserted mid-pass could lose its chance to be processed.",
+   "lessons": [
+    {
+     "stage": "detect",
+     "file": "apps/extension/src/autofill/continue-session.ts",
+     "start": 46,
+     "end": 64,
+     "observation": "A continuation session seeds a handled set and subscribes to changes. The fresh set excludes previously seen descriptor IDs.",
+     "lesson": "Compare a stable question identity with a separate live binding revision when the same ID reappears.",
+     "sha256": "abaee948a77eacf2316d0ff3be6f6c8c06ee3d6dff945ca7f4fe0272816bec9a",
+     "url": "https://github.com/Nitin-cyperpunk/Job-Autofill-Extension/blob/4e731926cc70c004a1e8e8fb13bb6aa8b316d342/apps/extension/src/autofill/continue-session.ts#L46-L64"
+    },
+    {
+     "stage": "recover",
+     "file": "apps/extension/src/autofill/continue-session.ts",
+     "start": 66,
+     "end": 86,
+     "observation": "Defaults include a 600 ms debounce, 1.5 s minimum interval and a 25-run ceiling. Concurrent notifications set a follow-up flag.",
+     "lesson": "Combine a quiet window with a wall-clock deadline and a cap on attempts. Tune them on measured forms.",
+     "sha256": "abaee948a77eacf2316d0ff3be6f6c8c06ee3d6dff945ca7f4fe0272816bec9a",
+     "url": "https://github.com/Nitin-cyperpunk/Job-Autofill-Extension/blob/4e731926cc70c004a1e8e8fb13bb6aa8b316d342/apps/extension/src/autofill/continue-session.ts#L66-L86"
+    },
+    {
+     "stage": "measure",
+     "file": "apps/extension/src/autofill/continue-session.ts",
+     "start": 87,
+     "end": 103,
+     "observation": "On return it adds all currently visible descriptors and reported outcome IDs to handled, then reschedules if flagged.",
+     "lesson": "Record the exact input set when a pass starts. Reconcile only those inputs at completion and inspect newly appeared controls.",
+     "sha256": "abaee948a77eacf2316d0ff3be6f6c8c06ee3d6dff945ca7f4fe0272816bec9a",
+     "url": "https://github.com/Nitin-cyperpunk/Job-Autofill-Extension/blob/4e731926cc70c004a1e8e8fb13bb6aa8b316d342/apps/extension/src/autofill/continue-session.ts#L87-L103"
+    }
+   ],
+   "track": "lab"
+  },
+  {
+   "repo": "erdayi/auto-fill-resume",
+   "sha": "754bf57a96cab9f80bc31d346fce8fdcb05f4e3a",
+   "date": "2026-09-25",
+   "dateKind": "commit",
+   "stars": 9,
+   "license": null,
+   "language": "JavaScript",
+   "focus": "Correction and abstention tests",
+   "summary": "The evaluation runner checks expected results against form snapshots, including cases where the correct behavior is to leave a control blank.",
+   "limit": "This is a fixture harness. Its 1.8-second wait and optional simulated model replies cannot establish completion rates or latency on employer pages.",
+   "lessons": [
+    {
+     "stage": "measure",
+     "file": "test/eval-runner.js",
+     "start": 109,
+     "end": 121,
+     "observation": "An optional model stub supplies deterministic mappings for selected Chinese labels and a fixed draft for an open response.",
+     "lesson": "Hold model outputs constant when evaluating the browser writer, then benchmark model quality separately.",
+     "sha256": "8f60a151196f7275dd2c27fe8e5371fb7239ac66894e3d55f9368b7f50c96fe8",
+     "url": "https://github.com/erdayi/auto-fill-resume/blob/754bf57a96cab9f80bc31d346fce8fdcb05f4e3a/test/eval-runner.js#L109-L121"
+    },
+    {
+     "stage": "measure",
+     "file": "test/eval-runner.js",
+     "start": 131,
+     "end": 163,
+     "observation": "The runner calls each instrumented frame, waits 1.8 seconds and checks adapter detection, child counts, hidden elements and the first attached filename.",
+     "lesson": "Test structural changes and attachment acceptance separately. A filename alone cannot prove acceptance.",
+     "sha256": "8f60a151196f7275dd2c27fe8e5371fb7239ac66894e3d55f9368b7f50c96fe8",
+     "url": "https://github.com/erdayi/auto-fill-resume/blob/754bf57a96cab9f80bc31d346fce8fdcb05f4e3a/test/eval-runner.js#L131-L163"
+    },
+    {
+     "stage": "verify",
+     "file": "test/eval-runner.js",
+     "start": 166,
+     "end": 183,
+     "observation": "The assertions distinguish missing controls, intentionally empty targets, checked choices, shadow-root text and exact or partial readback.",
+     "lesson": "Include explicit abstention cases and preserve a separate result for a missing control.",
+     "sha256": "8f60a151196f7275dd2c27fe8e5371fb7239ac66894e3d55f9368b7f50c96fe8",
+     "url": "https://github.com/erdayi/auto-fill-resume/blob/754bf57a96cab9f80bc31d346fce8fdcb05f4e3a/test/eval-runner.js#L166-L183"
+    },
+    {
+     "stage": "recover",
+     "file": "test/eval-runner.js",
+     "start": 186,
+     "end": 205,
+     "observation": "Correction fixtures edit the value, dispatch a change, clear the field, run the same profile again and compare against the expected answer after refill.",
+     "lesson": "Add a second test with an unrelated employer or record to prove the correction stays in scope.",
+     "sha256": "8f60a151196f7275dd2c27fe8e5371fb7239ac66894e3d55f9368b7f50c96fe8",
+     "url": "https://github.com/erdayi/auto-fill-resume/blob/754bf57a96cab9f80bc31d346fce8fdcb05f4e3a/test/eval-runner.js#L186-L205"
+    }
+   ],
+   "track": "flows"
+  },
+  {
+   "repo": "1lck/AI-Resume-Form-Filling-Assistant",
+   "sha": "76c052d254da0b668ea1af9a1a2eb247dd3e62f8",
+   "date": "2026-09-05",
+   "dateKind": "commit",
+   "stars": 241,
+   "license": "GPL-3.0",
+   "language": "JavaScript",
+   "focus": "Select a region and fill blanks",
+   "summary": "The extension can limit a pass to fields intersecting a user-selected region. Its incremental mode checks the live target before deriving the new value.",
+   "limit": "A date helper turns a year alone into January on a month-precision path. The profile may not support that extra precision.",
+   "lessons": [
+    {
+     "stage": "detect",
+     "file": "content.js",
+     "start": 1171,
+     "end": 1184,
+     "observation": "The scanner builds an allowlist of field IDs matching the selection and filters both serialized field descriptions and live element references through it.",
+     "lesson": "Use one approved target set for model requests and writes. Reconfirm membership if the page rearranges the section.",
+     "sha256": "192f2d08c98b1b72393de8481db176bfd30aaefb16d7650905cd648af0ba02d6",
+     "url": "https://github.com/1lck/AI-Resume-Form-Filling-Assistant/blob/76c052d254da0b668ea1af9a1a2eb247dd3e62f8/content.js#L1171-L1184"
+    },
+    {
+     "stage": "write",
+     "file": "content.js",
+     "start": 324,
+     "end": 340,
+     "observation": "In incremental mode the loop skips an occupied target before looking up the underlying résumé path.",
+     "lesson": "Make filling blanks the ordinary action and require separate approval for replacing existing values.",
+     "sha256": "192f2d08c98b1b72393de8481db176bfd30aaefb16d7650905cd648af0ba02d6",
+     "url": "https://github.com/1lck/AI-Resume-Form-Filling-Assistant/blob/76c052d254da0b668ea1af9a1a2eb247dd3e62f8/content.js#L324-L340"
+    },
+    {
+     "stage": "verify",
+     "file": "content.js",
+     "start": 1633,
+     "end": 1655,
+     "observation": "Occupancy uses checked group members, a select value or positive selected index, editable text, file count or a trimmed value depending on control type.",
+     "lesson": "Track occupied, correct and intentionally cleared separately. A nonempty default may still be a placeholder.",
+     "sha256": "192f2d08c98b1b72393de8481db176bfd30aaefb16d7650905cd648af0ba02d6",
+     "url": "https://github.com/1lck/AI-Resume-Form-Filling-Assistant/blob/76c052d254da0b668ea1af9a1a2eb247dd3e62f8/content.js#L1633-L1655"
+    },
+    {
+     "stage": "resolve",
+     "file": "shared/fill-runtime.js",
+     "start": 44,
+     "end": 76,
+     "observation": "For certain read-only date fields the helper adapts a full date to year and month, appends January to a bare year and allows a matching month prefix on readback.",
+     "lesson": "Carry source precision in the fact model. Request a missing month instead of inventing one.",
+     "sha256": "58a0bcc05b30c2ed793d40b525f527ab93c1feed9b73fb904cbdf315bf713963",
+     "url": "https://github.com/1lck/AI-Resume-Form-Filling-Assistant/blob/76c052d254da0b668ea1af9a1a2eb247dd3e62f8/shared/fill-runtime.js#L44-L76"
+    }
+   ],
+   "track": "flows"
+  },
+  {
+   "repo": "averatec0773/offeros",
+   "sha": "c52984f5bcfd24f35de39c6f9bdfafc5b9ab9e94",
+   "date": "2026-08-13",
+   "dateKind": "commit",
+   "stars": 41,
+   "license": "Apache-2.0",
+   "language": "TypeScript",
+   "focus": "Replayable decisions and coverage",
+   "summary": "The planner selects answers from typed history and evidence. A replay function calls the same explanation path used by planning and compares decisions by field ID.",
+   "limit": "Its coverage helper counts planned values and existing answers. It cannot establish whether an automatic write succeeded or the answer was correct.",
+   "lessons": [
+    {
+     "stage": "resolve",
+     "file": "packages/autofill/src/fill-plan.ts",
+     "start": 172,
+     "end": 190,
+     "observation": "A history row is resolved by field ID and row index before the ordinary classifier. The planned result retains row kind, index and field.",
+     "lesson": "Resolve record ownership before individual values. Reconcile rows by identity before trusting a positional index.",
+     "sha256": "ed69ffca3ce16f9142b8ed0bcecf66b22ac32c80f19abef79016429fb24e10b4",
+     "url": "https://github.com/averatec0773/offeros/blob/c52984f5bcfd24f35de39c6f9bdfafc5b9ab9e94/packages/autofill/src/fill-plan.ts#L172-L190"
+    },
+    {
+     "stage": "resolve",
+     "file": "packages/autofill/src/evidence-match.ts",
+     "start": 46,
+     "end": 73,
+     "observation": "Evidence scoring gives ten points per technology match and caps shared prose at ten. The selector discards zero scores and keeps up to three projects by default.",
+     "lesson": "Rank a small evidence set before generating. Require independent proof that a selected project supports the question.",
+     "sha256": "57e0b33bbbd6541e2ef38d4921441b0efa9fbc3b2368a584d7a0c3a887826930",
+     "url": "https://github.com/averatec0773/offeros/blob/c52984f5bcfd24f35de39c6f9bdfafc5b9ab9e94/packages/autofill/src/evidence-match.ts#L46-L73"
+    },
+    {
+     "stage": "measure",
+     "file": "packages/autofill/src/replay.ts",
+     "start": 32,
+     "end": 89,
+     "observation": "Replay calls explainFillPlan. The comparison joins traces by field ID and checks missing entries, decision status, chosen value and question key.",
+     "lesson": "Run saved synthetic forms through the production planner after changes. Use distinct test profiles and audit value provenance separately.",
+     "sha256": "8164410ad957e36d96021e7497c67b3fce0317566c98cc10c4fa9fe7a9f42209",
+     "url": "https://github.com/averatec0773/offeros/blob/c52984f5bcfd24f35de39c6f9bdfafc5b9ab9e94/packages/autofill/src/replay.ts#L32-L89"
+    },
+    {
+     "stage": "measure",
+     "file": "packages/autofill/src/fill-plan.ts",
+     "start": 486,
+     "end": 495,
+     "observation": "Coverage counts fillable or already satisfied IDs, preferring required fields and falling back to all fields. An empty plan returns 100 percent.",
+     "lesson": "Report proposed, pre-existing and verified correct separately. An empty denominator should be unscored.",
+     "sha256": "ed69ffca3ce16f9142b8ed0bcecf66b22ac32c80f19abef79016429fb24e10b4",
+     "url": "https://github.com/averatec0773/offeros/blob/c52984f5bcfd24f35de39c6f9bdfafc5b9ab9e94/packages/autofill/src/fill-plan.ts#L486-L495"
+    }
+   ],
+   "track": "models"
+  },
+  {
+   "repo": "duanyiyao/application-assistant",
+   "sha": "e795a42bfe058c65f1530bbf68c9a1f09dea7f1d",
+   "date": "2026-08-06",
+   "dateKind": "commit",
+   "stars": 2,
+   "license": "MIT",
+   "language": "TypeScript",
+   "focus": "Evidence checks for generated answers",
+   "summary": "Structured generation is constrained by a profile schema, option membership and résumé evidence. A separate classifier limits which answers are eligible for future reuse.",
+   "limit": "Checking whether a quotation or number appears somewhere in a résumé cannot prove it supports a particular sentence. Option normalization can also collapse distinct choices.",
+   "lessons": [
+    {
+     "stage": "resolve",
+     "file": "utils/ai-validation.ts",
+     "start": 213,
+     "end": 234,
+     "observation": "Planner actions are restricted to map, ask_user and skip. The parser retains a source path only for a recognized profile path, clamps confidence and drops actions with no control ID.",
+     "lesson": "Validate model output as a plan. Require every mapping to have a source path and a unique, still-active control before execution.",
+     "sha256": "26acaa080a7d021a87b82bd71bffe25f06c563b1bb9ba92415205a3f2eae5d06",
+     "url": "https://github.com/duanyiyao/application-assistant/blob/e795a42bfe058c65f1530bbf68c9a1f09dea7f1d/utils/ai-validation.ts#L213-L234"
+    },
+    {
+     "stage": "verify",
+     "file": "utils/ai-validation.ts",
+     "start": 252,
+     "end": 271,
+     "observation": "A proposed option must match a supplied label after Unicode and punctuation normalization. The first normalized match wins. An absent match receives no selection and zero confidence.",
+     "lesson": "Keep punctuation for skills such as C++ and C#. Detect collisions across all candidates before committing a normalized match.",
+     "sha256": "26acaa080a7d021a87b82bd71bffe25f06c563b1bb9ba92415205a3f2eae5d06",
+     "url": "https://github.com/duanyiyao/application-assistant/blob/e795a42bfe058c65f1530bbf68c9a1f09dea7f1d/utils/ai-validation.ts#L252-L271"
+    },
+    {
+     "stage": "verify",
+     "file": "utils/ai-validation.ts",
+     "start": 345,
+     "end": 368,
+     "observation": "The answer validator checks up to twelve supplied quotations against normalized résumé text. A missing quote or an unsupported numeric string requires confirmation.",
+     "lesson": "Connect each generated claim to approved evidence for the same role and date. Reject a changed metric even if its number appears elsewhere.",
+     "sha256": "26acaa080a7d021a87b82bd71bffe25f06c563b1bb9ba92415205a3f2eae5d06",
+     "url": "https://github.com/duanyiyao/application-assistant/blob/e795a42bfe058c65f1530bbf68c9a1f09dea7f1d/utils/ai-validation.ts#L345-L368"
+    },
+    {
+     "stage": "recover",
+     "file": "utils/application-answer-memory.ts",
+     "start": 16,
+     "end": 48,
+     "observation": "The reusable-answer filter checks an explicit sensitive flag or classifies the combined section heading and labels, covering older entries without the flag.",
+     "lesson": "Re-evaluate older saved answers when the sensitivity policy changes and test migration of unlabeled records.",
+     "sha256": "a37d728b891b0b1f8863b926e83effa581699e50d89d80929430ad4e8927abb1",
+     "url": "https://github.com/duanyiyao/application-assistant/blob/e795a42bfe058c65f1530bbf68c9a1f09dea7f1d/utils/application-answer-memory.ts#L16-L48"
+    }
+   ],
+   "track": "models"
+  },
+  {
+   "repo": "Shakhzod-d/auto-apply-jobs-extension",
+   "sha": "b24a537f0673dcbbb7a7cebd88a5e481537123a5",
+   "date": "2026-07-19",
+   "dateKind": "commit",
+   "stars": 0,
+   "license": null,
+   "language": "TypeScript",
+   "focus": "Stop and recover across steps",
+   "summary": "The Easy Apply handler reacquires the current modal for each step, separates unanswered required fields from ordinary progress and pauses for review on a dedicated branch.",
+   "limit": "The modal lookup can fall back to the original reference. The readiness of that old node after a page replacement still needs verification.",
+   "lessons": [
+    {
+     "stage": "detect",
+     "file": "src/content/linkedin.ts",
+     "start": 281,
+     "end": 292,
+     "observation": "The loop asks for the visible modal, falls back to the initial one, extracts the current step and isolates required fields among unmatched results. The unattended branch can return blocked.",
+     "lesson": "Reacquire the active form at every step and reject an obsolete fallback before issuing any writes.",
+     "sha256": "ab236f568ce1759d106d7ef6dae1f0050fae6f9f59981ffe21a2275150312ad3",
+     "url": "https://github.com/Shakhzod-d/auto-apply-jobs-extension/blob/b24a537f0673dcbbb7a7cebd88a5e481537123a5/src/content/linkedin.ts#L281-L292"
+    },
+    {
+     "stage": "resolve",
+     "file": "src/content/linkedin.ts",
+     "start": 295,
+     "end": 304,
+     "observation": "The interactive path reports each unresolved required field and waits for an answer by label. A timeout has a separate error path.",
+     "lesson": "Route unresolved questions to a review queue using an occurrence ID so identical labels do not share an answer.",
+     "sha256": "ab236f568ce1759d106d7ef6dae1f0050fae6f9f59981ffe21a2275150312ad3",
+     "url": "https://github.com/Shakhzod-d/auto-apply-jobs-extension/blob/b24a537f0673dcbbb7a7cebd88a5e481537123a5/src/content/linkedin.ts#L295-L304"
+    },
+    {
+     "stage": "measure",
+     "file": "src/content/linkedin.ts",
+     "start": 611,
+     "end": 622,
+     "observation": "The result updates a processed count and separately records pending review, blocked and failed outcomes with an activity time.",
+     "lesson": "Preserve one terminal reason per attempted form and report ready-for-review independently of processing volume.",
+     "sha256": "ab236f568ce1759d106d7ef6dae1f0050fae6f9f59981ffe21a2275150312ad3",
+     "url": "https://github.com/Shakhzod-d/auto-apply-jobs-extension/blob/b24a537f0673dcbbb7a7cebd88a5e481537123a5/src/content/linkedin.ts#L611-L622"
+    },
+    {
+     "stage": "recover",
+     "file": "src/content/linkedin.ts",
+     "start": 631,
+     "end": 650,
+     "observation": "Consecutive failures can stop the loop. An Easy Apply result awaiting review also stops work in the current tab.",
+     "lesson": "Stop a failing adapter after repeated errors and protect an open review session from subsequent navigation.",
+     "sha256": "ab236f568ce1759d106d7ef6dae1f0050fae6f9f59981ffe21a2275150312ad3",
+     "url": "https://github.com/Shakhzod-d/auto-apply-jobs-extension/blob/b24a537f0673dcbbb7a7cebd88a5e481537123a5/src/content/linkedin.ts#L631-L650"
+    }
+   ],
+   "track": "flows"
+  },
+  {
+   "repo": "Br1an67/OpenJobAutofill",
+   "sha": "005eda98841b3671ead615ebfde5922f0dfd7c36",
+   "date": "2026-05-13",
+   "dateKind": "commit",
+   "stars": 134,
+   "license": "MIT",
+   "language": "JavaScript",
+   "focus": "Existing-value safeguards",
+   "summary": "The scoring helper changes the threshold for fields with a current value and for certain family-related questions.",
+   "limit": "Higher scores can still permit overwriting a nonempty field. A relevance score does not confer permission to edit.",
+   "lessons": [
+    {
+     "stage": "resolve",
+     "file": "src/content.js",
+     "start": 4834,
+     "end": 4849,
+     "observation": "The normal threshold rises from 55 to 84 for an existing value. With the family relation gate it changes from 62 to 90.",
+     "lesson": "Partition answers by person first. Preserve conflicting existing values pending an explicit decision.",
+     "sha256": "14a24cb3d22575fb6cf9ee849121fc4d362cb52d75bc2811dc90f97c81b12fd1",
+     "url": "https://github.com/Br1an67/OpenJobAutofill/blob/005eda98841b3671ead615ebfde5922f0dfd7c36/src/content.js#L4834-L4849"
+    },
+    {
+     "stage": "recover",
+     "file": "src/content.js",
+     "start": 4932,
+     "end": 4953,
+     "observation": "A warning builder distinguishes unsupported controls, existing content, date formatting, low confidence and missing data.",
+     "lesson": "Use distinct review reasons so each warning tells the applicant what to check.",
+     "sha256": "14a24cb3d22575fb6cf9ee849121fc4d362cb52d75bc2811dc90f97c81b12fd1",
+     "url": "https://github.com/Br1an67/OpenJobAutofill/blob/005eda98841b3671ead615ebfde5922f0dfd7c36/src/content.js#L4932-L4953"
+    }
+   ],
+   "track": "lab"
+  },
+  {
+   "repo": "offlyn-ai/offlyn-apply",
+   "sha": "6179317448bcaf8c04dbdf50905771b98d7af93a",
+   "date": "2026-05-04",
+   "dateKind": "commit",
+   "stars": 13,
+   "license": "MIT",
+   "language": "TypeScript",
+   "focus": "Ranked answer memory",
+   "summary": "The Chrome implementation separates evidence tiers from secondary ranking inside each tier.",
+   "limit": "When secondary score and confidence are equal, the later candidate wins. An ambiguous pair would benefit from an explicit review outcome.",
+   "lessons": [
+    {
+     "stage": "resolve",
+     "file": "apps/extension-chrome/src/shared/graph/scoring.ts",
+     "start": 32,
+     "end": 54,
+     "observation": "The within-tier heuristic combines exponentially decaying recency, a platform bonus, capped log usage and a similarity bonus.",
+     "lesson": "Bound frequency so repeated reuse cannot overwhelm the semantic match. Validate recency decay on confirmed edits.",
+     "sha256": "d07d71c00eb97956bf5c6719010a2700c7cffb58065b5a26ff220ec2bcae9f80",
+     "url": "https://github.com/offlyn-ai/offlyn-apply/blob/6179317448bcaf8c04dbdf50905771b98d7af93a/apps/extension-chrome/src/shared/graph/scoring.ts#L32-L54"
+    },
+    {
+     "stage": "resolve",
+     "file": "apps/extension-chrome/src/shared/graph/scoring.ts",
+     "start": 93,
+     "end": 111,
+     "observation": "The comparator orders by match class, secondary score and then confidence. Full ties choose the current candidate.",
+     "lesson": "Use evidence class before similarity. Reject unresolved ties and check whether reversing the order changes the result.",
+     "sha256": "d07d71c00eb97956bf5c6719010a2700c7cffb58065b5a26ff220ec2bcae9f80",
+     "url": "https://github.com/offlyn-ai/offlyn-apply/blob/6179317448bcaf8c04dbdf50905771b98d7af93a/apps/extension-chrome/src/shared/graph/scoring.ts#L93-L111"
+    }
+   ],
+   "track": "lab"
+  },
+  {
+   "repo": "tcpsyn/CareerPulse",
+   "sha": "629aa992f3e3c3d05575686f350a7173e8b5e108",
+   "date": "2026-04-14",
+   "dateKind": "commit",
+   "stars": 24,
+   "license": "NOASSERTION",
+   "language": "JavaScript",
+   "focus": "Embedded form handoff",
+   "summary": "The queue flow routes embedded applicant forms away from the parent page and associates review actions with the current item.",
+   "limit": "The parent can stand down based on an embed signal alone. The target frame may still be unavailable.",
+   "lessons": [
+    {
+     "stage": "detect",
+     "file": "extension/content.js",
+     "start": 2828,
+     "end": 2842,
+     "observation": "The parent branch returns when an ATS frame, container or URL hint is detected. The receiving flow builds per-item queue context.",
+     "lesson": "Require the child to acknowledge ownership before the parent stops looking.",
+     "sha256": "36b3f320e22557b399f9f739415886838397d14e7b4f3427c7d7a4e0618c2d81",
+     "url": "https://github.com/tcpsyn/CareerPulse/blob/629aa992f3e3c3d05575686f350a7173e8b5e108/extension/content.js#L2828-L2842"
+    },
+    {
+     "stage": "recover",
+     "file": "extension/content.js",
+     "start": 2815,
+     "end": 2826,
+     "observation": "A user action is sent with its queue item ID, then the banner and local queue context are cleared.",
+     "lesson": "Wait for a durable receipt before clearing pending review. Treat a reported action separately from form acceptance.",
+     "sha256": "36b3f320e22557b399f9f739415886838397d14e7b4f3427c7d7a4e0618c2d81",
+     "url": "https://github.com/tcpsyn/CareerPulse/blob/629aa992f3e3c3d05575686f350a7173e8b5e108/extension/content.js#L2815-L2826"
+    }
+   ],
+   "track": "lab"
+  }
+ ],
+ "observations": [
+  {
+   "id": "J19",
+   "product": "Jobright",
+   "version": "1.29.1",
+   "method": "static",
+   "file": "helper-app.41ea2652.js",
+   "file_sha256": "2f86bf8176eb2400018dde5d6e18c790c93d667e4f2780211e6954ccc3a378f3",
+   "byte_start": 7131353,
+   "byte_end": 7131400,
+   "stage": "binding",
+   "observed": "After setting country, Workday re-extracts rules and conditionally requests new answers."
+  },
+  {
+   "id": "J74",
+   "product": "Jobright",
+   "version": "1.29.1",
+   "method": "static",
+   "file": "helper-app.41ea2652.js",
+   "file_sha256": "2f86bf8176eb2400018dde5d6e18c790c93d667e4f2780211e6954ccc3a378f3",
+   "byte_start": 3409836,
+   "byte_end": 3409872,
+   "stage": "binding",
+   "observed": "Raw answer entries survive. Conflicting values for a repeated exact name invalidate the simple regular lookup."
+  },
+  {
+   "id": "S24",
+   "product": "Simplify",
+   "version": "3.1.20",
+   "method": "static",
+   "file": "contentScriptMain.js",
+   "file_sha256": "b98a3acee694a0ce3f123bb4ed978189c75dae51a486d40d5c43050652eb5da9",
+   "byte_start": 1325913,
+   "byte_end": 1325928,
+   "stage": "verification",
+   "observed": "Late-answer check compares edit state, filled state, context and the ordered option list."
+  },
+  {
+   "id": "S28",
+   "product": "Simplify",
+   "version": "3.1.20",
+   "method": "static",
+   "file": "pageScript.js",
+   "file_sha256": "e2a311cddcee35ff45f716bf73e7c5017643b51c0e823d0cea7b368c542e3735",
+   "byte_start": 107970,
+   "byte_end": 108015,
+   "stage": "groups",
+   "observed": "A pending insertion blocks a second dispatch and gaps block out-of-order additions."
+  }
+ ]
+}

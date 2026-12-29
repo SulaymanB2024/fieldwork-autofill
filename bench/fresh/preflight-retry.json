@@ -1,0 +1,9 @@
+{
+ "selection": "Exactly one extra preflight for every first attempt with zero captured questions and status error or unconfirmed. Exclude HTTP errors, rate limits, nonempty inventories, closed, gated and redirected forms. A successful complete second surface supplies the grading key. Preserve both attempts and statuses.",
+ "concurrency": 1,
+ "navigation_timeout_ms": 60000,
+ "text_control_timeout_ms": 45000,
+ "settle_ms": 2200,
+ "sample_sha256": "8b8a06c204a994a97c34849d69e067d42de93cbf06a58d11b6e1a88eaf3b9bc3",
+ "preregistered_at": "2026-12-29T18:12:36.786982+00:00"
+}

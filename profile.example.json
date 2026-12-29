@@ -1,10 +1,46 @@
 {
-  "firstName":"Jordan","lastName":"Rivera","preferredName":"Jordy","middleName":"Alex",
-  "email":"jordan.rivera+demo@example.com","phone":"+1 202 555 0147","phoneCode":"+1",
-  "city":"Boston","state":"Massachusetts","country":"United States","postalCode":"02110",
-  "address":"100 Example Street","location":"Boston, MA",
-  "linkedin":"https://www.linkedin.com/in/jordan-example-000","github":"https://github.com/example-profile","website":"https://example.com","portfolio":"https://example.com/work",
-  "company":"Example Labs","jobTitle":"Software Engineer","yearsExperience":6,
-  "experience":[{"company":"Example Labs","jobTitle":"Software Engineer","startDate":"2023-01","endDate":"","current":true,"location":"Boston, MA","description":"Maintained the testing framework."}],
-  "education":[{"school":"Example University","degree":"Bachelor of Science","major":"Computer Science","startDate":"2016-09","endDate":"2020-06","gpa":"3.8"}]
+  "firstName": "Jordan",
+  "lastName": "Rivera",
+  "preferredName": "Jordy",
+  "middleName": "Alex",
+  "email": "jordan.rivera+demo@example.com",
+  "phone": "+1 202 555 0147",
+  "phoneCode": "+1",
+  "city": "Boston",
+  "state": "Massachusetts",
+  "country": "United States",
+  "postalCode": "02110",
+  "address": "100 Example Street",
+  "location": "Boston, MA",
+  "linkedin": "https://www.linkedin.com/in/jordan-example-000",
+  "github": "https://github.com/example-profile",
+  "website": "https://example.com",
+  "portfolio": "https://example.com/work",
+  "company": "Example Labs",
+  "jobTitle": "Software Engineer",
+  "yearsExperience": 6,
+  "experience": [
+    {
+      "company": "Example Labs",
+      "jobTitle": "Software Engineer",
+      "startDate": "2023-01",
+      "endDate": "",
+      "current": true,
+      "location": "Boston, MA",
+      "description": "Maintained the testing framework."
+    }
+  ],
+  "education": [
+    {
+      "school": "Example University",
+      "degree": "Bachelor of Science",
+      "major": "Computer Science",
+      "startDate": "2016-09",
+      "endDate": "2020-06",
+      "gpa": "3.8"
+    }
+  ],
+  "student": false,
+  "degreeLevel": "Bachelor's",
+  "expectedGraduation": "2020-06"
 }
