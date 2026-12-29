@@ -1,0 +1,461 @@
+{
+  "baseline": {
+    "answers": {
+      "ordinal-012": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-021": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-102": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-120": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-201": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-210": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-before": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-conflict": {
+        "expected": [
+          "West",
+          "",
+          "",
+          ""
+        ],
+        "observed": [
+          "West",
+          "Developer",
+          "",
+          "Boston, MA"
+        ],
+        "passed": false,
+        "unexpectedWrites": 2
+      },
+      "ordinal-contact": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          "test@example.invalid"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-no-current": {
+        "expected": [
+          "West"
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": false,
+        "unexpectedWrites": 0
+      },
+      "ordinal-no-dates": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-no-role": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-overlap": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-previous": {
+        "expected": [
+          "South",
+          "Designer",
+          "2024-08",
+          "Denver, CO"
+        ],
+        "observed": [
+          "North",
+          "Developer",
+          "",
+          "Boston, MA"
+        ],
+        "passed": false,
+        "unexpectedWrites": 3
+      },
+      "ordinal-refocused": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-repeat-employer": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-repeat-role": {
+        "expected": [
+          "North"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-replaced": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-third": {
+        "expected": [
+          "West",
+          "Assistant",
+          "2023-08",
+          "Phoenix, AZ"
+        ],
+        "observed": [
+          "North",
+          "Developer",
+          "",
+          "Boston, MA"
+        ],
+        "passed": false,
+        "unexpectedWrites": 3
+      },
+      "ordinal-unclear": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      }
+    },
+    "archive": "77010dc82e1e849b7ae1cdde1cfcb92a8b87c666a4d57f9160b05ba703c1d8b7",
+    "cases": 20,
+    "eventsToIncorrectValues": 20,
+    "passed": 4
+  },
+  "candidate": {
+    "answers": {
+      "ordinal-012": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "South"
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-021": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "South"
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-102": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "South"
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-120": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "South"
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-201": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "South"
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-210": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "South"
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-before": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-conflict": {
+        "expected": [
+          "West",
+          "",
+          "",
+          ""
+        ],
+        "observed": [
+          "West",
+          "",
+          "",
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-contact": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-no-current": {
+        "expected": [
+          "West"
+        ],
+        "observed": [
+          "West"
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-no-dates": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-no-role": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-overlap": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-previous": {
+        "expected": [
+          "South",
+          "Designer",
+          "2024-08",
+          "Denver, CO"
+        ],
+        "observed": [
+          "South",
+          "Designer",
+          "2024-08",
+          "Denver, CO"
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-refocused": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-repeat-employer": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-repeat-role": {
+        "expected": [
+          "North"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-replaced": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-third": {
+        "expected": [
+          "West",
+          "Assistant",
+          "2023-08",
+          "Phoenix, AZ"
+        ],
+        "observed": [
+          "West",
+          "Assistant",
+          "2023-08",
+          "Phoenix, AZ"
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-unclear": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      }
+    },
+    "archive": "c8796a9a2f5f3bb2961b0888fd3fdf6b02ffd0f2c5ee970cf37df49f1e1bbdf8",
+    "cases": 20,
+    "eventsToIncorrectValues": 0,
+    "passed": 20
+  },
+  "fixtures": {
+    "bench/ranked_jobs/replay.py": "2e27de15627971e9e8fec26dbabf39fc580686d54d1101a8b36335237171d643",
+    "tests/calendar_cases.py": "4373e7dac91b96ec7abdbd8e046a78bf5d934015f324ed6ba48748c0fa6f7406",
+    "tests/chronology.py": "998b3af2be08801ade638996d1dc0dd15bc7fcd1c5d1c708e03b9f54e30203a2",
+    "tests/records.py": "8622f2226cfec924a65357bd573b2a2b7b5ca47ced0a0ef1ecc3fe0162682bd8"
+  },
+  "method": "Same 20 authored cases, offline Chromium. Logged input events count even when later corrected."
+}
