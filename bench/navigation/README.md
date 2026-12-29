@@ -27,3 +27,11 @@ Before collecting any paired times, the protocol was tightened to require the ex
 - Use `python -B scripts/reap.py python -B bench/navigation/race.py --out .tmp/navigation-tabs.json` followed by `--verify` on the same path. This switches to a real second browser tab while a worker lookup is paused and again between requests to different frames. The first case requires zero dispatches. The second permits only the first dispatch over answered controls. Both require cancellation scoped to that request, an empty profile, no focus, no edits and no old preview on the new tab. These delays belong only to the separate tab tests.
 
 This navigation test targets student review after filling. It cannot earn credit for an additional filled question or change the sealed public benchmark.
+
+### Additional review before timing
+
+The first prototype passed 21 Chrome frame checks, two tab changes and the initial 25 Node groups. A separate source review added a further 15 Node groups. Fourteen exposed problems, including a focus callback that redirects in a later task, an input moved into another form, a false all-clear after a required prefilled answer was erased, and an unfinished search mistaken for a menu selection.
+
+The expanded browser suite exercises 34 scenarios in two documents. It checks cleared automatic answers, visible menu picks versus a query, missing and inconsistent response metadata, changes of form and name, delayed redirection, and required ARIA radio groups. The radio work is exclusive to the focus command. It cannot grant write access or select a choice. An element receiving a focus event alone cannot establish success. The active element and the page context must also survive a subsequent task. Redirection after the observation window remains possible.
+
+The preview can be stale. Next required revisits every required question in that preview, including answers the student or browser may have cleared. It does not add newly mounted questions. Rescan after changing a dependent question. A nonempty field with no visible validity error can still contain the wrong answer. No result here establishes readiness to submit.
