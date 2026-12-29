@@ -1,0 +1,11 @@
+{
+  "name": "fieldwork-relay",
+  "account_id": "07f3f4f04038ce2d02f4910d708ad1bd",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "durable_objects": {"bindings": [{"name": "ROOM", "class_name": "Room"}]},
+  "exports": {"Room": {"type": "durable-object", "storage": "sqlite"}}
+}
