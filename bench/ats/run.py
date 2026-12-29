@@ -3,14 +3,15 @@
 python -B bench/ats/run.py            run, print the table, compare outcomes with results/ats
 python -B bench/ats/run.py --record   also rewrite results/ats/results.json and table.md
 
-Two extensions: released 0.2.4 (versions/0.2.4.zip) and this checkout's extension/.
+Two extensions: released 0.2.4 (versions/0.2.4.zip) and extension/ at the PINNED commit.
+Set FIELDWORK_EXTENSION=<folder> to try another build in the second column.
 The only change is a localhost host permission in a temporary copy, as tests/power.py does.
 Scan, then fill with that scan as the preview, which is what the panel does.
 Outcomes: right, wrong, missed (should have been filled, was not), left (rightly untouched).
 Each field's ms is from the fill call to its last input event (median of three runs).
 """
 from pathlib import Path
-import asyncio, hashlib, json, re, shutil, statistics, sys, tempfile, zipfile
+import asyncio, hashlib, io, json, os, re, shutil, statistics, subprocess, sys, tarfile, tempfile, zipfile
 from playwright.async_api import async_playwright
 
 HERE = Path(__file__).resolve().parent
@@ -20,6 +21,7 @@ EXPECTED = json.loads((HERE / 'expected.json').read_text())
 PROFILE = json.loads((HERE.parent / 'fresh' / 'profile.json').read_text())
 COUNTS = json.loads((OUT / 'counts.json').read_text())
 REPEATS = 3
+PINNED = '5e8d3c4'  # last extension/ change in engineering/0.3.0 at 635a792
 PAGES = [  # page, system, how much of it was seen
     ('successfactors_entry', 'SAP SuccessFactors', 'create account (seen)'),
     ('successfactors_application', 'SAP SuccessFactors', 'application (assumed)'),
@@ -35,7 +37,7 @@ PAGES = [  # page, system, how much of it was seen
 # Every document: note when each marked control was last written.
 RECORD = """window.__w={};for(const t of ['input','change','click'])addEventListener(t,e=>{
  const n=e.composedPath().find(x=>x.dataset&&x.dataset.k);if(n)window.__w[n.dataset.k]=Date.now()},true);"""
-# One change each, to show the cause of a miss. Run on this checkout's extension only.
+# One change each, to show the cause of a miss. Run on the second extension only.
 VARIANTS = [  # page, old markup, new markup, what changed
     ('successfactors_entry', 'type="password"', 'type="hidden"', 'password inputs removed'),
     ('oracle_application', 'school-20', 'school', 'trailing number removed from the school id'),
@@ -145,6 +147,15 @@ async def bench(playwright, source, temporary, variants=()):
         await context.close()
 
 
+def pinned(temporary):
+    if os.environ.get('FIELDWORK_EXTENSION'):
+        return Path(os.environ['FIELDWORK_EXTENSION']).resolve()
+    archive = subprocess.run(['git', '-C', str(ROOT), 'archive', PINNED, 'extension'], check=True, capture_output=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        tar.extractall(Path(temporary) / 'pinned', filter='data')
+    return Path(temporary) / 'pinned' / 'extension'
+
+
 def tally(fields):
     return [sum(f['outcome'] == o for f in fields.values()) for o in ('right', 'wrong', 'missed', 'left')]
 
@@ -179,7 +190,7 @@ async def main():
     with tempfile.TemporaryDirectory() as temporary:
         with zipfile.ZipFile(ROOT / 'versions' / '0.2.4.zip') as archive:
             archive.extractall(Path(temporary) / 'released')
-        sources = [Path(temporary) / 'released' / 'extension', ROOT / 'extension']
+        sources = [Path(temporary) / 'released' / 'extension', pinned(temporary)]
         async with async_playwright() as playwright:
             runs = [await bench(playwright, source, Path(temporary) / str(i), VARIANTS if i else ()) for i, source in enumerate(sources)]
     text = table(runs)
