@@ -1,0 +1,1380 @@
+{
+  "by_topic": {
+    "authorization": {
+      "controls": 57,
+      "exact": {
+        "forms": 55,
+        "patterns": 39,
+        "recurring_forms": 17,
+        "recurring_patterns": 1,
+        "recurring_rows": 17,
+        "recurring_topics": {
+          "authorization": 17
+        },
+        "rows": 57
+      },
+      "kinds": {
+        "checkbox": 3,
+        "combo": 30,
+        "radio": 9,
+        "select-one": 4,
+        "toggle": 11
+      },
+      "n": 55,
+      "random_order": {
+        "100": {
+          "after_two": 41.307,
+          "mean": 43.307,
+          "p3": 1.0
+        },
+        "20": {
+          "after_two": 6.661,
+          "mean": 8.661,
+          "p3": 0.9993
+        },
+        "50": {
+          "after_two": 19.654,
+          "mean": 21.654,
+          "p3": 1.0
+        },
+        "8": {
+          "after_two": 1.543,
+          "mean": 3.465,
+          "p3": 0.7575
+        }
+      }
+    },
+    "discovery_source": {
+      "controls": 31,
+      "exact": {
+        "forms": 28,
+        "patterns": 22,
+        "recurring_forms": 8,
+        "recurring_patterns": 2,
+        "recurring_rows": 8,
+        "recurring_topics": {
+          "discovery_source": 8
+        },
+        "rows": 31
+      },
+      "kinds": {
+        "checkbox": 3,
+        "combo": 15,
+        "select-one": 5,
+        "text": 6,
+        "textarea": 2
+      },
+      "n": 28,
+      "random_order": {
+        "100": {
+          "after_two": 20.047,
+          "mean": 22.047,
+          "p3": 1.0
+        },
+        "20": {
+          "after_two": 2.448,
+          "mean": 4.409,
+          "p3": 0.8719
+        },
+        "50": {
+          "after_two": 9.024,
+          "mean": 11.024,
+          "p3": 1.0
+        },
+        "8": {
+          "after_two": 0.33,
+          "mean": 1.764,
+          "p3": 0.2453
+        }
+      }
+    },
+    "education_eligibility": {
+      "controls": 24,
+      "exact": {
+        "forms": 20,
+        "patterns": 24,
+        "recurring_forms": 0,
+        "recurring_patterns": 0,
+        "recurring_rows": 0,
+        "recurring_topics": {},
+        "rows": 24
+      },
+      "kinds": {
+        "combo": 11,
+        "radio": 6,
+        "select-one": 3,
+        "toggle": 4
+      },
+      "n": 20,
+      "random_order": {
+        "100": {
+          "after_two": 13.748,
+          "mean": 15.748,
+          "p3": 1.0
+        },
+        "20": {
+          "after_two": 1.305,
+          "mean": 3.15,
+          "p3": 0.6502
+        },
+        "50": {
+          "after_two": 5.874,
+          "mean": 7.874,
+          "p3": 0.9977
+        },
+        "8": {
+          "after_two": 0.135,
+          "mean": 1.26,
+          "p3": 0.1115
+        }
+      }
+    },
+    "family_employment": {
+      "controls": 3,
+      "exact": {
+        "forms": 2,
+        "patterns": 2,
+        "recurring_forms": 0,
+        "recurring_patterns": 0,
+        "recurring_rows": 0,
+        "recurring_topics": {},
+        "rows": 3
+      },
+      "kinds": {
+        "combo": 1,
+        "radio": 2
+      },
+      "n": 2,
+      "random_order": {
+        "100": {
+          "after_two": 0.0,
+          "mean": 1.575,
+          "p3": 0
+        },
+        "20": {
+          "after_two": 0.0,
+          "mean": 0.315,
+          "p3": 0
+        },
+        "50": {
+          "after_two": 0.0,
+          "mean": 0.787,
+          "p3": 0
+        },
+        "8": {
+          "after_two": 0.0,
+          "mean": 0.126,
+          "p3": 0
+        }
+      }
+    },
+    "linkedin": {
+      "controls": 93,
+      "exact": {
+        "forms": 93,
+        "patterns": 6,
+        "recurring_forms": 91,
+        "recurring_patterns": 4,
+        "recurring_rows": 91,
+        "recurring_topics": {
+          "linkedin": 91
+        },
+        "rows": 93
+      },
+      "kinds": {
+        "text": 82,
+        "textarea": 1,
+        "url": 10
+      },
+      "n": 93,
+      "random_order": {
+        "100": {
+          "after_two": 71.228,
+          "mean": 73.228,
+          "p3": 1.0
+        },
+        "20": {
+          "after_two": 12.646,
+          "mean": 14.646,
+          "p3": 1.0
+        },
+        "50": {
+          "after_two": 34.614,
+          "mean": 36.614,
+          "p3": 1.0
+        },
+        "8": {
+          "after_two": 3.859,
+          "mean": 5.858,
+          "p3": 0.9953
+        }
+      }
+    },
+    "location_or_timing": {
+      "controls": 111,
+      "exact": {
+        "forms": 71,
+        "patterns": 110,
+        "recurring_forms": 0,
+        "recurring_patterns": 0,
+        "recurring_rows": 0,
+        "recurring_topics": {},
+        "rows": 111
+      },
+      "kinds": {
+        "checkbox": 9,
+        "combo": 33,
+        "number": 1,
+        "radio": 16,
+        "select-one": 4,
+        "text": 25,
+        "textarea": 5,
+        "toggle": 18
+      },
+      "n": 71,
+      "random_order": {
+        "100": {
+          "after_two": 53.906,
+          "mean": 55.906,
+          "p3": 1.0
+        },
+        "20": {
+          "after_two": 9.181,
+          "mean": 11.181,
+          "p3": 1.0
+        },
+        "50": {
+          "after_two": 25.953,
+          "mean": 27.953,
+          "p3": 1.0
+        },
+        "8": {
+          "after_two": 2.487,
+          "mean": 4.472,
+          "p3": 0.9265
+        }
+      }
+    },
+    "objective": {
+      "controls": 11,
+      "exact": {
+        "forms": 10,
+        "patterns": 11,
+        "recurring_forms": 0,
+        "recurring_patterns": 0,
+        "recurring_rows": 0,
+        "recurring_topics": {},
+        "rows": 11
+      },
+      "kinds": {
+        "combo": 5,
+        "radio": 1,
+        "select-one": 2,
+        "text": 3
+      },
+      "n": 10,
+      "random_order": {
+        "100": {
+          "after_two": 5.874,
+          "mean": 7.874,
+          "p3": 0.9999
+        },
+        "20": {
+          "after_two": 0.254,
+          "mean": 1.575,
+          "p3": 0.1929
+        },
+        "50": {
+          "after_two": 1.986,
+          "mean": 3.937,
+          "p3": 0.8329
+        },
+        "8": {
+          "after_two": 0.017,
+          "mean": 0.63,
+          "p3": 0.0162
+        }
+      }
+    },
+    "plain_source": {
+      "controls": 5,
+      "exact": {
+        "forms": 5,
+        "patterns": 5,
+        "recurring_forms": 0,
+        "recurring_patterns": 0,
+        "recurring_rows": 0,
+        "recurring_topics": {},
+        "rows": 5
+      },
+      "kinds": {
+        "text": 3,
+        "textarea": 2
+      },
+      "n": 5,
+      "random_order": {
+        "100": {
+          "after_two": 1.945,
+          "mean": 3.937,
+          "p3": 0.9358
+        },
+        "20": {
+          "after_two": 0.03,
+          "mean": 0.787,
+          "p3": 0.0275
+        },
+        "50": {
+          "after_two": 0.39,
+          "mean": 1.969,
+          "p3": 0.3037
+        },
+        "8": {
+          "after_two": 0.002,
+          "mean": 0.315,
+          "p3": 0.0016
+        }
+      }
+    },
+    "plain_start": {
+      "controls": 11,
+      "exact": {
+        "forms": 11,
+        "patterns": 11,
+        "recurring_forms": 0,
+        "recurring_patterns": 0,
+        "recurring_rows": 0,
+        "recurring_topics": {},
+        "rows": 11
+      },
+      "kinds": {
+        "text": 11
+      },
+      "n": 11,
+      "random_order": {
+        "100": {
+          "after_two": 6.661,
+          "mean": 8.661,
+          "p3": 1.0
+        },
+        "20": {
+          "after_two": 0.327,
+          "mean": 1.732,
+          "p3": 0.2385
+        },
+        "50": {
+          "after_two": 2.361,
+          "mean": 4.331,
+          "p3": 0.8835
+        },
+        "8": {
+          "after_two": 0.024,
+          "mean": 0.693,
+          "p3": 0.0216
+        }
+      }
+    },
+    "portfolio": {
+      "controls": 27,
+      "exact": {
+        "forms": 27,
+        "patterns": 3,
+        "recurring_forms": 26,
+        "recurring_patterns": 2,
+        "recurring_rows": 26,
+        "recurring_topics": {
+          "portfolio": 26
+        },
+        "rows": 27
+      },
+      "kinds": {
+        "text": 26,
+        "url": 1
+      },
+      "n": 27,
+      "random_order": {
+        "100": {
+          "after_two": 19.26,
+          "mean": 21.26,
+          "p3": 1.0
+        },
+        "20": {
+          "after_two": 2.298,
+          "mean": 4.252,
+          "p3": 0.8527
+        },
+        "50": {
+          "after_two": 8.63,
+          "mean": 10.63,
+          "p3": 0.9999
+        },
+        "8": {
+          "after_two": 0.301,
+          "mean": 1.701,
+          "p3": 0.2265
+        }
+      }
+    },
+    "skills": {
+      "controls": 22,
+      "exact": {
+        "forms": 10,
+        "patterns": 22,
+        "recurring_forms": 0,
+        "recurring_patterns": 0,
+        "recurring_rows": 0,
+        "recurring_topics": {},
+        "rows": 22
+      },
+      "kinds": {
+        "checkbox": 3,
+        "combo": 11,
+        "radio": 2,
+        "textarea": 1,
+        "toggle": 5
+      },
+      "n": 10,
+      "random_order": {
+        "100": {
+          "after_two": 5.874,
+          "mean": 7.874,
+          "p3": 0.9999
+        },
+        "20": {
+          "after_two": 0.254,
+          "mean": 1.575,
+          "p3": 0.1929
+        },
+        "50": {
+          "after_two": 1.986,
+          "mean": 3.937,
+          "p3": 0.8329
+        },
+        "8": {
+          "after_two": 0.017,
+          "mean": 0.63,
+          "p3": 0.0162
+        }
+      }
+    },
+    "sponsorship": {
+      "controls": 68,
+      "exact": {
+        "forms": 63,
+        "patterns": 63,
+        "recurring_forms": 4,
+        "recurring_patterns": 1,
+        "recurring_rows": 4,
+        "recurring_topics": {
+          "sponsorship": 4
+        },
+        "rows": 68
+      },
+      "kinds": {
+        "checkbox": 2,
+        "combo": 32,
+        "radio": 10,
+        "select-one": 5,
+        "text": 1,
+        "textarea": 2,
+        "toggle": 16
+      },
+      "n": 63,
+      "random_order": {
+        "100": {
+          "after_two": 47.606,
+          "mean": 49.606,
+          "p3": 1.0
+        },
+        "20": {
+          "after_two": 7.921,
+          "mean": 9.921,
+          "p3": 0.9999
+        },
+        "50": {
+          "after_two": 22.803,
+          "mean": 24.803,
+          "p3": 1.0
+        },
+        "8": {
+          "after_two": 2.004,
+          "mean": 3.969,
+          "p3": 0.8583
+        }
+      }
+    },
+    "start_date": {
+      "controls": 22,
+      "exact": {
+        "forms": 22,
+        "patterns": 22,
+        "recurring_forms": 0,
+        "recurring_patterns": 0,
+        "recurring_rows": 0,
+        "recurring_topics": {},
+        "rows": 22
+      },
+      "kinds": {
+        "combo": 1,
+        "select-one": 1,
+        "text": 19,
+        "textarea": 1
+      },
+      "n": 22,
+      "random_order": {
+        "100": {
+          "after_two": 15.323,
+          "mean": 17.323,
+          "p3": 1.0
+        },
+        "20": {
+          "after_two": 1.576,
+          "mean": 3.465,
+          "p3": 0.7211
+        },
+        "50": {
+          "after_two": 6.662,
+          "mean": 8.661,
+          "p3": 0.9992
+        },
+        "8": {
+          "after_two": 0.175,
+          "mean": 1.386,
+          "p3": 0.141
+        }
+      }
+    },
+    "study_experiment": {
+      "controls": 12,
+      "exact": {
+        "forms": 11,
+        "patterns": 12,
+        "recurring_forms": 0,
+        "recurring_patterns": 0,
+        "recurring_rows": 0,
+        "recurring_topics": {},
+        "rows": 12
+      },
+      "kinds": {
+        "combo": 6,
+        "radio": 1,
+        "select-one": 2,
+        "text": 1,
+        "textarea": 1,
+        "toggle": 1
+      },
+      "n": 11,
+      "random_order": {
+        "100": {
+          "after_two": 6.661,
+          "mean": 8.661,
+          "p3": 1.0
+        },
+        "20": {
+          "after_two": 0.327,
+          "mean": 1.732,
+          "p3": 0.2385
+        },
+        "50": {
+          "after_two": 2.361,
+          "mean": 4.331,
+          "p3": 0.8835
+        },
+        "8": {
+          "after_two": 0.024,
+          "mean": 0.693,
+          "p3": 0.0216
+        }
+      }
+    },
+    "work_location": {
+      "controls": 32,
+      "exact": {
+        "forms": 28,
+        "patterns": 32,
+        "recurring_forms": 0,
+        "recurring_patterns": 0,
+        "recurring_rows": 0,
+        "recurring_topics": {},
+        "rows": 32
+      },
+      "kinds": {
+        "checkbox": 3,
+        "combo": 13,
+        "radio": 6,
+        "select-one": 2,
+        "textarea": 2,
+        "toggle": 6
+      },
+      "n": 28,
+      "random_order": {
+        "100": {
+          "after_two": 20.047,
+          "mean": 22.047,
+          "p3": 1.0
+        },
+        "20": {
+          "after_two": 2.448,
+          "mean": 4.409,
+          "p3": 0.8719
+        },
+        "50": {
+          "after_two": 9.024,
+          "mean": 11.024,
+          "p3": 1.0
+        },
+        "8": {
+          "after_two": 0.33,
+          "mean": 1.764,
+          "p3": 0.2453
+        }
+      }
+    },
+    "work_permission": {
+      "controls": 136,
+      "exact": {
+        "forms": 78,
+        "patterns": 113,
+        "recurring_forms": 20,
+        "recurring_patterns": 2,
+        "recurring_rows": 21,
+        "recurring_topics": {
+          "authorization": 17,
+          "sponsorship": 4
+        },
+        "rows": 136
+      },
+      "kinds": {
+        "checkbox": 6,
+        "combo": 64,
+        "radio": 21,
+        "select-one": 11,
+        "text": 2,
+        "textarea": 2,
+        "toggle": 30
+      },
+      "n": 78,
+      "random_order": {
+        "100": {
+          "after_two": 59.417,
+          "mean": 61.417,
+          "p3": 1.0
+        },
+        "20": {
+          "after_two": 10.283,
+          "mean": 12.283,
+          "p3": 1.0
+        },
+        "50": {
+          "after_two": 28.709,
+          "mean": 30.709,
+          "p3": 1.0
+        },
+        "8": {
+          "after_two": 2.919,
+          "mean": 4.913,
+          "p3": 0.9633
+        }
+      }
+    }
+  },
+  "known": {
+    "norm kind platform2": {
+      "forms": 127,
+      "patterns": 178,
+      "recurring_forms": 127,
+      "recurring_patterns": 46,
+      "recurring_rows": 877,
+      "recurring_topics": {
+        "city": 25,
+        "company": 40,
+        "country": 4,
+        "countryPhone": 43,
+        "degreeLevel": 22,
+        "email": 127,
+        "firstName": 43,
+        "fullName": 83,
+        "github": 22,
+        "graduationMonth": 11,
+        "graduationYear": 18,
+        "lastName": 43,
+        "linkedin": 88,
+        "location": 55,
+        "major": 20,
+        "phone": 97,
+        "portfolio": 25,
+        "preferredName": 29,
+        "school": 24,
+        "studyStartMonth": 9,
+        "studyStartYear": 12,
+        "website": 37
+      },
+      "rows": 1011
+    },
+    "norm kind platform3": {
+      "forms": 127,
+      "patterns": 178,
+      "recurring_forms": 127,
+      "recurring_patterns": 37,
+      "recurring_rows": 859,
+      "recurring_topics": {
+        "city": 25,
+        "company": 40,
+        "country": 4,
+        "countryPhone": 43,
+        "degreeLevel": 22,
+        "email": 127,
+        "firstName": 43,
+        "fullName": 81,
+        "github": 22,
+        "graduationMonth": 11,
+        "graduationYear": 18,
+        "lastName": 43,
+        "linkedin": 82,
+        "location": 53,
+        "major": 20,
+        "phone": 95,
+        "portfolio": 23,
+        "preferredName": 27,
+        "school": 24,
+        "studyStartMonth": 9,
+        "studyStartYear": 12,
+        "website": 35
+      },
+      "rows": 1011
+    },
+    "norm kind2": {
+      "forms": 127,
+      "patterns": 164,
+      "recurring_forms": 127,
+      "recurring_patterns": 41,
+      "recurring_rows": 886,
+      "recurring_topics": {
+        "city": 25,
+        "company": 40,
+        "country": 4,
+        "countryPhone": 43,
+        "degreeLevel": 22,
+        "email": 127,
+        "firstName": 43,
+        "fullName": 83,
+        "github": 22,
+        "graduationMonth": 11,
+        "graduationYear": 18,
+        "lastName": 43,
+        "linkedin": 90,
+        "location": 56,
+        "major": 22,
+        "phone": 97,
+        "portfolio": 26,
+        "preferredName": 32,
+        "school": 24,
+        "studyStartMonth": 9,
+        "studyStartYear": 12,
+        "website": 37
+      },
+      "rows": 1011
+    },
+    "norm kind3": {
+      "forms": 127,
+      "patterns": 164,
+      "recurring_forms": 127,
+      "recurring_patterns": 32,
+      "recurring_rows": 868,
+      "recurring_topics": {
+        "city": 25,
+        "company": 40,
+        "country": 4,
+        "countryPhone": 43,
+        "degreeLevel": 22,
+        "email": 127,
+        "firstName": 43,
+        "fullName": 81,
+        "github": 22,
+        "graduationMonth": 11,
+        "graduationYear": 18,
+        "lastName": 43,
+        "linkedin": 82,
+        "location": 54,
+        "major": 20,
+        "phone": 95,
+        "portfolio": 26,
+        "preferredName": 30,
+        "school": 24,
+        "studyStartMonth": 9,
+        "studyStartYear": 12,
+        "website": 37
+      },
+      "rows": 1011
+    },
+    "norm2": {
+      "forms": 127,
+      "patterns": 141,
+      "recurring_forms": 127,
+      "recurring_patterns": 42,
+      "recurring_rows": 907,
+      "recurring_topics": {
+        "address": 2,
+        "city": 25,
+        "company": 40,
+        "country": 4,
+        "countryPhone": 43,
+        "degreeLevel": 22,
+        "email": 127,
+        "expectedGraduation": 6,
+        "firstName": 43,
+        "fullName": 85,
+        "github": 22,
+        "gpa": 6,
+        "graduationMonth": 11,
+        "graduationYear": 20,
+        "lastName": 43,
+        "linkedin": 91,
+        "location": 58,
+        "major": 22,
+        "phone": 97,
+        "portfolio": 26,
+        "preferredName": 32,
+        "school": 24,
+        "studyStartMonth": 9,
+        "studyStartYear": 12,
+        "website": 37
+      },
+      "rows": 1011
+    },
+    "norm3": {
+      "forms": 127,
+      "patterns": 141,
+      "recurring_forms": 127,
+      "recurring_patterns": 33,
+      "recurring_rows": 889,
+      "recurring_topics": {
+        "city": 25,
+        "company": 40,
+        "country": 4,
+        "countryPhone": 43,
+        "degreeLevel": 22,
+        "email": 127,
+        "expectedGraduation": 6,
+        "firstName": 43,
+        "fullName": 81,
+        "github": 22,
+        "graduationMonth": 11,
+        "graduationYear": 18,
+        "lastName": 43,
+        "linkedin": 91,
+        "location": 58,
+        "major": 20,
+        "phone": 97,
+        "portfolio": 26,
+        "preferredName": 30,
+        "school": 24,
+        "studyStartMonth": 9,
+        "studyStartYear": 12,
+        "website": 37
+      },
+      "rows": 1011
+    }
+  },
+  "repeated": [
+    {
+      "employers": 17,
+      "kinds": {
+        "checkbox": 1,
+        "combo": 11,
+        "select-one": 1,
+        "toggle": 4
+      },
+      "label": "Are you legally authorized to work in the United States?",
+      "rows": 17,
+      "topic": "authorization"
+    },
+    {
+      "employers": 4,
+      "kinds": {
+        "combo": 3,
+        "textarea": 1
+      },
+      "label": "How did you hear about us?",
+      "rows": 4,
+      "topic": "discovery_source"
+    },
+    {
+      "employers": 4,
+      "kinds": {
+        "combo": 3,
+        "toggle": 1
+      },
+      "label": "Will you now or in the future require sponsorship for employment visa status?",
+      "rows": 4,
+      "topic": "sponsorship"
+    },
+    {
+      "employers": 4,
+      "kinds": {
+        "combo": 4
+      },
+      "label": "How did you hear about this job?*",
+      "rows": 4,
+      "topic": "discovery_source"
+    },
+    {
+      "employers": 3,
+      "kinds": {
+        "file": 3
+      },
+      "label": "Cover Letter*",
+      "rows": 3,
+      "topic": "nonresume_document"
+    },
+    {
+      "employers": 2,
+      "kinds": {
+        "text": 2
+      },
+      "label": "Availability",
+      "rows": 2,
+      "topic": "availability"
+    },
+    {
+      "employers": 2,
+      "kinds": {
+        "radio": 1,
+        "toggle": 1
+      },
+      "label": "Are you legally authorized to work in the country where this position is located?",
+      "rows": 2,
+      "topic": "authorization"
+    },
+    {
+      "employers": 2,
+      "kinds": {
+        "combo": 2
+      },
+      "label": "Are you at least 18 years of age? *",
+      "rows": 2,
+      "topic": "age"
+    },
+    {
+      "employers": 2,
+      "kinds": {
+        "combo": 1,
+        "text": 1
+      },
+      "label": "How did you hear about this role?*",
+      "rows": 2,
+      "topic": "discovery_source"
+    },
+    {
+      "employers": 2,
+      "kinds": {
+        "checkbox": 1,
+        "select-one": 1,
+        "text": 1
+      },
+      "label": "How did you hear about this opportunity? *",
+      "rows": 3,
+      "topic": "discovery_source"
+    },
+    {
+      "employers": 2,
+      "kinds": {
+        "combo": 2
+      },
+      "label": "Will you now, or in the future, require sponsorship (i.e. H-1B visa, etc.) to legally work in the U.S.?*",
+      "rows": 2,
+      "topic": "sponsorship"
+    },
+    {
+      "employers": 2,
+      "kinds": {
+        "combo": 2
+      },
+      "label": "Veteran status*",
+      "rows": 2,
+      "topic": "demographics"
+    },
+    {
+      "employers": 2,
+      "kinds": {
+        "combo": 1,
+        "radio": 1
+      },
+      "label": "Are you authorized to work in the United States?*",
+      "rows": 2,
+      "topic": "authorization"
+    },
+    {
+      "employers": 2,
+      "kinds": {
+        "select-one": 2
+      },
+      "label": "Are you 18 years of age or older? ✱",
+      "rows": 2,
+      "topic": "age"
+    }
+  ],
+  "required_known": {
+    "norm kind platform2": {
+      "forms": 127,
+      "patterns": 140,
+      "recurring_forms": 127,
+      "recurring_patterns": 34,
+      "recurring_rows": 589,
+      "recurring_topics": {
+        "city": 24,
+        "company": 8,
+        "country": 1,
+        "countryPhone": 39,
+        "degreeLevel": 19,
+        "email": 127,
+        "firstName": 43,
+        "fullName": 83,
+        "graduationMonth": 7,
+        "graduationYear": 15,
+        "lastName": 43,
+        "linkedin": 20,
+        "location": 32,
+        "major": 14,
+        "phone": 75,
+        "preferredName": 4,
+        "school": 20,
+        "studyStartMonth": 6,
+        "studyStartYear": 9
+      },
+      "rows": 697
+    },
+    "norm kind platform3": {
+      "forms": 127,
+      "patterns": 140,
+      "recurring_forms": 127,
+      "recurring_patterns": 29,
+      "recurring_rows": 579,
+      "recurring_topics": {
+        "city": 24,
+        "company": 8,
+        "country": 1,
+        "countryPhone": 39,
+        "degreeLevel": 19,
+        "email": 127,
+        "firstName": 43,
+        "fullName": 81,
+        "graduationMonth": 7,
+        "graduationYear": 15,
+        "lastName": 43,
+        "linkedin": 14,
+        "location": 30,
+        "major": 14,
+        "phone": 75,
+        "preferredName": 4,
+        "school": 20,
+        "studyStartMonth": 6,
+        "studyStartYear": 9
+      },
+      "rows": 697
+    },
+    "norm kind2": {
+      "forms": 127,
+      "patterns": 132,
+      "recurring_forms": 127,
+      "recurring_patterns": 31,
+      "recurring_rows": 594,
+      "recurring_topics": {
+        "city": 24,
+        "company": 8,
+        "country": 1,
+        "countryPhone": 39,
+        "degreeLevel": 19,
+        "email": 127,
+        "firstName": 43,
+        "fullName": 83,
+        "graduationMonth": 7,
+        "graduationYear": 15,
+        "lastName": 43,
+        "linkedin": 23,
+        "location": 33,
+        "major": 14,
+        "phone": 75,
+        "preferredName": 5,
+        "school": 20,
+        "studyStartMonth": 6,
+        "studyStartYear": 9
+      },
+      "rows": 697
+    },
+    "norm kind3": {
+      "forms": 127,
+      "patterns": 132,
+      "recurring_forms": 127,
+      "recurring_patterns": 25,
+      "recurring_rows": 582,
+      "recurring_topics": {
+        "city": 24,
+        "company": 8,
+        "country": 1,
+        "countryPhone": 39,
+        "degreeLevel": 19,
+        "email": 127,
+        "firstName": 43,
+        "fullName": 81,
+        "graduationMonth": 7,
+        "graduationYear": 15,
+        "lastName": 43,
+        "linkedin": 15,
+        "location": 31,
+        "major": 14,
+        "phone": 75,
+        "preferredName": 5,
+        "school": 20,
+        "studyStartMonth": 6,
+        "studyStartYear": 9
+      },
+      "rows": 697
+    },
+    "norm2": {
+      "forms": 127,
+      "patterns": 111,
+      "recurring_forms": 127,
+      "recurring_patterns": 34,
+      "recurring_rows": 615,
+      "recurring_topics": {
+        "address": 2,
+        "city": 24,
+        "company": 8,
+        "country": 1,
+        "countryPhone": 39,
+        "degreeLevel": 19,
+        "email": 127,
+        "expectedGraduation": 5,
+        "firstName": 43,
+        "fullName": 85,
+        "gpa": 6,
+        "graduationMonth": 7,
+        "graduationYear": 17,
+        "lastName": 43,
+        "linkedin": 24,
+        "location": 35,
+        "major": 14,
+        "phone": 76,
+        "preferredName": 5,
+        "school": 20,
+        "studyStartMonth": 6,
+        "studyStartYear": 9
+      },
+      "rows": 697
+    },
+    "norm3": {
+      "forms": 127,
+      "patterns": 111,
+      "recurring_forms": 127,
+      "recurring_patterns": 26,
+      "recurring_rows": 599,
+      "recurring_topics": {
+        "city": 24,
+        "company": 8,
+        "country": 1,
+        "countryPhone": 39,
+        "degreeLevel": 19,
+        "email": 127,
+        "expectedGraduation": 3,
+        "firstName": 43,
+        "fullName": 81,
+        "graduationMonth": 7,
+        "graduationYear": 15,
+        "lastName": 43,
+        "linkedin": 24,
+        "location": 35,
+        "major": 14,
+        "phone": 76,
+        "preferredName": 5,
+        "school": 20,
+        "studyStartMonth": 6,
+        "studyStartYear": 9
+      },
+      "rows": 697
+    }
+  },
+  "required_review": {
+    "norm kind platform2": {
+      "forms": 107,
+      "patterns": 508,
+      "recurring_forms": 28,
+      "recurring_patterns": 10,
+      "recurring_rows": 35,
+      "recurring_topics": {
+        "age": 4,
+        "authorization": 15,
+        "availability": 2,
+        "demographics": 2,
+        "discovery_source": 7,
+        "sponsorship": 5
+      },
+      "rows": 546
+    },
+    "norm kind platform3": {
+      "forms": 107,
+      "patterns": 508,
+      "recurring_forms": 20,
+      "recurring_patterns": 5,
+      "recurring_rows": 25,
+      "recurring_topics": {
+        "authorization": 15,
+        "discovery_source": 7,
+        "sponsorship": 3
+      },
+      "rows": 546
+    },
+    "norm kind2": {
+      "forms": 107,
+      "patterns": 508,
+      "recurring_forms": 28,
+      "recurring_patterns": 10,
+      "recurring_rows": 35,
+      "recurring_topics": {
+        "age": 4,
+        "authorization": 15,
+        "availability": 2,
+        "demographics": 2,
+        "discovery_source": 7,
+        "sponsorship": 5
+      },
+      "rows": 546
+    },
+    "norm kind3": {
+      "forms": 107,
+      "patterns": 508,
+      "recurring_forms": 20,
+      "recurring_patterns": 5,
+      "recurring_rows": 25,
+      "recurring_topics": {
+        "authorization": 15,
+        "discovery_source": 7,
+        "sponsorship": 3
+      },
+      "rows": 546
+    },
+    "norm2": {
+      "forms": 107,
+      "patterns": 495,
+      "recurring_forms": 37,
+      "recurring_patterns": 13,
+      "recurring_rows": 48,
+      "recurring_topics": {
+        "age": 4,
+        "authorization": 21,
+        "availability": 2,
+        "demographics": 2,
+        "discovery_source": 13,
+        "sponsorship": 6
+      },
+      "rows": 546
+    },
+    "norm3": {
+      "forms": 107,
+      "patterns": 495,
+      "recurring_forms": 24,
+      "recurring_patterns": 4,
+      "recurring_rows": 29,
+      "recurring_topics": {
+        "authorization": 17,
+        "discovery_source": 8,
+        "sponsorship": 4
+      },
+      "rows": 546
+    }
+  },
+  "residual": {
+    "norm kind platform2": {
+      "forms": 109,
+      "patterns": 565,
+      "recurring_forms": 30,
+      "recurring_patterns": 11,
+      "recurring_rows": 38,
+      "recurring_topics": {
+        "age": 4,
+        "authorization": 15,
+        "availability": 2,
+        "demographics": 2,
+        "discovery_source": 7,
+        "nonresume_document": 3,
+        "sponsorship": 5
+      },
+      "rows": 605
+    },
+    "norm kind platform3": {
+      "forms": 109,
+      "patterns": 565,
+      "recurring_forms": 22,
+      "recurring_patterns": 6,
+      "recurring_rows": 28,
+      "recurring_topics": {
+        "authorization": 15,
+        "discovery_source": 7,
+        "nonresume_document": 3,
+        "sponsorship": 3
+      },
+      "rows": 605
+    },
+    "norm kind2": {
+      "forms": 109,
+      "patterns": 565,
+      "recurring_forms": 30,
+      "recurring_patterns": 11,
+      "recurring_rows": 38,
+      "recurring_topics": {
+        "age": 4,
+        "authorization": 15,
+        "availability": 2,
+        "demographics": 2,
+        "discovery_source": 7,
+        "nonresume_document": 3,
+        "sponsorship": 5
+      },
+      "rows": 605
+    },
+    "norm kind3": {
+      "forms": 109,
+      "patterns": 565,
+      "recurring_forms": 22,
+      "recurring_patterns": 6,
+      "recurring_rows": 28,
+      "recurring_topics": {
+        "authorization": 15,
+        "discovery_source": 7,
+        "nonresume_document": 3,
+        "sponsorship": 3
+      },
+      "rows": 605
+    },
+    "norm2": {
+      "forms": 109,
+      "patterns": 552,
+      "recurring_forms": 39,
+      "recurring_patterns": 14,
+      "recurring_rows": 51,
+      "recurring_topics": {
+        "age": 4,
+        "authorization": 21,
+        "availability": 2,
+        "demographics": 2,
+        "discovery_source": 13,
+        "nonresume_document": 3,
+        "sponsorship": 6
+      },
+      "rows": 605
+    },
+    "norm3": {
+      "forms": 109,
+      "patterns": 552,
+      "recurring_forms": 26,
+      "recurring_patterns": 5,
+      "recurring_rows": 32,
+      "recurring_topics": {
+        "authorization": 17,
+        "discovery_source": 8,
+        "nonresume_document": 3,
+        "sponsorship": 4
+      },
+      "rows": 605
+    }
+  }
+}

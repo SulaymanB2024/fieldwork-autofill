@@ -1,0 +1,217 @@
+{
+  "multiple": [
+    {
+      "expected": "website",
+      "hybrid": "website",
+      "static": "portfolio",
+      "unanimous": null,
+      "weighted": "website"
+    },
+    {
+      "expected": "portfolio",
+      "hybrid": "portfolio",
+      "static": "portfolio",
+      "unanimous": null,
+      "weighted": "portfolio"
+    },
+    {
+      "expected": "website",
+      "hybrid": "website",
+      "static": "linkedin",
+      "unanimous": null,
+      "weighted": "website"
+    },
+    {
+      "expected": "linkedin",
+      "hybrid": "linkedin",
+      "static": "linkedin",
+      "unanimous": null,
+      "weighted": "linkedin"
+    }
+  ],
+  "oneContraryVote": {
+    "summary": {
+      "hybrid": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 46,
+        "wrong": 0
+      },
+      "static": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 3,
+        "positive": 72,
+        "right": 56,
+        "wrong": 0
+      },
+      "unanimous": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 46,
+        "wrong": 0
+      },
+      "weighted": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 43,
+        "wrong": 0
+      }
+    },
+    "trained": 32
+  },
+  "standard": {
+    "summary": {
+      "hybrid": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 56,
+        "wrong": 0
+      },
+      "static": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 3,
+        "positive": 72,
+        "right": 56,
+        "wrong": 0
+      },
+      "unanimous": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 56,
+        "wrong": 0
+      },
+      "weighted": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 44,
+        "wrong": 0
+      }
+    },
+    "trained": 32
+  },
+  "two": {
+    "summary": {
+      "hybrid": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 40,
+        "wrong": 0
+      },
+      "static": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 3,
+        "positive": 72,
+        "right": 56,
+        "wrong": 0
+      },
+      "unanimous": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 40,
+        "wrong": 0
+      },
+      "weighted": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 30,
+        "wrong": 0
+      }
+    },
+    "trained": 20
+  },
+  "twoContraryVotes": {
+    "summary": {
+      "hybrid": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 46,
+        "wrong": 0
+      },
+      "static": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 3,
+        "positive": 72,
+        "right": 56,
+        "wrong": 0
+      },
+      "unanimous": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 46,
+        "wrong": 0
+      },
+      "weighted": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 40,
+        "wrong": 1
+      }
+    },
+    "trained": 32
+  },
+  "userPrefersSwappedLinks": {
+    "summary": {
+      "hybrid": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 56,
+        "wrong": 0
+      },
+      "static": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 3,
+        "positive": 72,
+        "right": 46,
+        "wrong": 10
+      },
+      "unanimous": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 56,
+        "wrong": 0
+      },
+      "weighted": {
+        "controlLabels": [],
+        "onControls": 0,
+        "onUntaught": 0,
+        "positive": 72,
+        "right": 44,
+        "wrong": 0
+      }
+    },
+    "trained": 32
+  }
+}

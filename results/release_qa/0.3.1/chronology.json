@@ -1,0 +1,4543 @@
+{
+  "version": "0.3.1",
+  "sources": {
+    "academic.js": "cf3eaeb6f915fb9dbc6f6da1127eb5035e7298cd11a5f27db319ce74c886484e",
+    "education.js": "2c2c712c6c3ecc53e352567e9d34e1945d901da36ec4b36ce14c785b853825fa",
+    "engine.js": "e4b3ca2af4ccf11f990aca9c176051a86e4e7768797672c0597403e756732d75",
+    "geo.js": "db145c939f568ef18023eda5138472febbfc561c4b3c3aa83f9b76e523b36824",
+    "icon128.png": "b5f9a89b92ee9ebc33fe30b5100dc93f07dc9d1e68e3b43968160898c02a67ce",
+    "icon16.png": "2b8fca62a8d1735873d7be9aec947e414996c1fe14a9d4417c55ff1b5e054f97",
+    "icon32.png": "ba5b730cf12423bb963a4ea77b5af378afb9005cd59fbe8dbc4dbe10985d5958",
+    "icon48.png": "755bd30b690a4b386ce93fa7e53c0f436bbb8d1e3bb673a5f66b324fe5474779",
+    "intelligence.js": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+    "learning.js": "f9e91132fb850b9722cde06bbaf11161db312c244dbb7cee58e6f30ede3bb903",
+    "manifest.json": "9a3d1058bf26d36ddb78c66fe985dd7c95a9e9711711fa93957aadd028bc391d",
+    "panel.css": "9e884b1f3550054ae5985689374df8d0b9de2584d6eb52dc94808fd8256aa63f",
+    "panel.html": "ee9f93b03af8ba2386b7fd7ffede91e8248d0d2d2f437ec50353a7abf1f30ac3",
+    "panel.js": "06c86546c21eecae3d397e1b4756c1d5ffe750b35d06e12c606e975bd922a0a3",
+    "policy.js": "fcefe0f24c03bebad184bebd9f1ae03d4e1c47abab4a62620f974576ad6495a6",
+    "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+    "student.js": "c8874ff92d99f8e667a9e1ed8231dc5ae69c82420b25e23c1e93a57ef80c9f1c",
+    "vendor/PDFJS-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "vendor/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+    "vendor/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+    "workday.js": "c2c16b4dad50ce9fe142e60924ae8bd90f08cde9dea44b6f414d50e3551c88b0",
+    "worker.js": "5f2900095c4f2897c521c0cc0489d114a4d642d18914af7dc918e0b7679cf25a"
+  },
+  "browser": "151.0.7922.34",
+  "offline": true,
+  "checks": {
+    "012-before": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "012-third": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "West"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "West"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "West",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "012-second": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "012-newest": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "North"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "North"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "North",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "North",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "021-before": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "021-third": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "West"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "West"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "West",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "021-second": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "021-newest": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "North"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "North"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "North",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "North",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "102-before": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "102-third": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "West"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "West"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "West",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "102-second": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "102-newest": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "North"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "North"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "North",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "North",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "120-before": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "120-third": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "West"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "West"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "West",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "120-second": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "120-newest": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "North"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "North"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "North",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "North",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "201-before": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "201-third": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "West"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "West"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "West",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "201-second": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "201-newest": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "North"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "North"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "North",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "North",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "210-before": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "210-third": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "West"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "West"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "West",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "210-second": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "210-newest": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "North"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "North"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "North",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "North",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "row-0": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "West"
+        ],
+        [
+          1,
+          "Assistant"
+        ],
+        [
+          2,
+          "2023-08"
+        ],
+        [
+          3,
+          "Phoenix, AZ"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "West",
+        "Assistant",
+        "2023-08",
+        "Phoenix, AZ"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Assistant",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2023-08",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Phoenix, AZ",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "West",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Assistant",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2023-08",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Phoenix, AZ",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "row-1": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "West"
+        ],
+        [
+          1,
+          "Assistant"
+        ],
+        [
+          2,
+          "2023-08"
+        ],
+        [
+          3,
+          "Phoenix, AZ"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "West",
+        "Assistant",
+        "2023-08",
+        "Phoenix, AZ"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Assistant",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2023-08",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Phoenix, AZ",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "West",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Assistant",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2023-08",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Phoenix, AZ",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "row-2": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ],
+        [
+          1,
+          "Designer"
+        ],
+        [
+          2,
+          "2024-08"
+        ],
+        [
+          3,
+          "Denver, CO"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South",
+        "Designer",
+        "2024-08",
+        "Denver, CO"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Designer",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2024-08",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Denver, CO",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Designer",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2024-08",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Denver, CO",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "row-3": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "North"
+        ],
+        [
+          1,
+          "Developer"
+        ],
+        [
+          2,
+          "2026-01"
+        ],
+        [
+          3,
+          "Cambridge, MA"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "North",
+        "Developer",
+        "2026-01",
+        "Cambridge, MA"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "North",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Developer",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2026-01",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Cambridge, MA",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "North",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Developer",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2026-01",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Cambridge, MA",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "row-4": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ],
+        [
+          1,
+          "Designer"
+        ],
+        [
+          2,
+          "2024-08"
+        ],
+        [
+          3,
+          "Denver, CO"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South",
+        "Designer",
+        "2024-08",
+        "Denver, CO"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Designer",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2024-08",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Denver, CO",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Designer",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2024-08",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Denver, CO",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "row-5": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "North"
+        ],
+        [
+          1,
+          "Developer"
+        ],
+        [
+          2,
+          "2026-01"
+        ],
+        [
+          3,
+          "Cambridge, MA"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "North",
+        "Developer",
+        "2026-01",
+        "Cambridge, MA"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "North",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Developer",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2026-01",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Cambridge, MA",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "North",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Developer",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2026-01",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Cambridge, MA",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "multiple": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "West"
+        ],
+        [
+          4,
+          "North"
+        ],
+        [
+          8,
+          "South"
+        ],
+        [
+          1,
+          "Assistant"
+        ],
+        [
+          2,
+          "2023-08"
+        ],
+        [
+          3,
+          "Phoenix, AZ"
+        ],
+        [
+          5,
+          "Developer"
+        ],
+        [
+          6,
+          "2026-01"
+        ],
+        [
+          7,
+          "Cambridge, MA"
+        ],
+        [
+          9,
+          "Designer"
+        ],
+        [
+          10,
+          "2024-08"
+        ],
+        [
+          11,
+          "Denver, CO"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "West",
+        "Assistant",
+        "2023-08",
+        "Phoenix, AZ",
+        "North",
+        "Developer",
+        "2026-01",
+        "Cambridge, MA",
+        "South",
+        "Designer",
+        "2024-08",
+        "Denver, CO"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Assistant",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2023-08",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Phoenix, AZ",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "North",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Developer",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2026-01",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Cambridge, MA",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Designer",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2024-08",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Denver, CO",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "West",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Assistant",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2023-08",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Phoenix, AZ",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "North",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Developer",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2026-01",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Cambridge, MA",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Designer",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2024-08",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Denver, CO",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "no-current": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "West"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "West"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "West",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "no-current-before": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "no-third": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "undated-third": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "undated-before": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "undated-second": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "tie": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "invalid": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "overlap": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "inverted": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "multiple-current": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "missing": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "unknown": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-0": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-1": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-2": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-3": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-4": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-5": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-6": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-7": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-8": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-9": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-10": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-11": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-12": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-13": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-14": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-15": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-16": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-17": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-18": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-19": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "ambiguous-20": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "existing-conflict": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "South",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "preserved",
+          "key": "company",
+          "value": "",
+          "reason": "Existing answer or manual edit"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "preserved",
+          "key": "company",
+          "value": "",
+          "reason": "Existing answer or manual edit"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "existing-match": {
+      "submits": 0,
+      "events": [
+        [
+          1,
+          "Assistant"
+        ],
+        [
+          2,
+          "2023-08"
+        ],
+        [
+          3,
+          "Phoenix, AZ"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "West",
+        "Assistant",
+        "2023-08",
+        "Phoenix, AZ"
+      ],
+      "scan": [
+        {
+          "status": "preserved",
+          "key": "company",
+          "value": "",
+          "reason": "Existing answer or manual edit"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Assistant",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2023-08",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Phoenix, AZ",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "preserved",
+          "key": "company",
+          "value": "",
+          "reason": "Existing answer or manual edit"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Assistant",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2023-08",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Phoenix, AZ",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "changed": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        ""
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "North",
+          "reason": "New or changed question. Scan again."
+        }
+      ],
+      "passed": true
+    },
+    "late": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        ""
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "West",
+          "reason": "Page changed during fill"
+        }
+      ],
+      "passed": true
+    },
+    "own-number": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "+1 617 555 0163"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "+1 617 555 0163"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "phone",
+          "value": "+1 617 555 0163",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "phone",
+          "value": "+1 617 555 0163",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "student-email": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "test@example.invalid"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "test@example.invalid"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "email",
+          "value": "test@example.invalid",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "email",
+          "value": "test@example.invalid",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "heading-contact": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "",
+          "value": "",
+          "reason": "Check the employer contact on this record"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "",
+          "value": "",
+          "reason": "Check the employer contact on this record"
+        }
+      ],
+      "passed": true
+    },
+    "sibling-headings": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "North"
+        ],
+        [
+          1,
+          "West"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "North",
+        "West"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "North",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "North",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "West",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "two-current": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Choose one of the current jobs in your profile"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Choose one of the current jobs in your profile"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Choose one of the current jobs in your profile"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Choose one of the current jobs in your profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Choose one of the current jobs in your profile"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Choose one of the current jobs in your profile"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Choose one of the current jobs in your profile"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Choose one of the current jobs in your profile"
+        }
+      ],
+      "passed": true
+    },
+    "anchor-current": {
+      "submits": 0,
+      "events": [
+        [
+          1,
+          "Designer"
+        ],
+        [
+          2,
+          "2024-08"
+        ],
+        [
+          3,
+          "Denver, CO"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South",
+        "Designer",
+        "2024-08",
+        "Denver, CO"
+      ],
+      "scan": [
+        {
+          "status": "preserved",
+          "key": "company",
+          "value": "",
+          "reason": "Existing answer or manual edit"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Designer",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2024-08",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Denver, CO",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "preserved",
+          "key": "company",
+          "value": "",
+          "reason": "Existing answer or manual edit"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Designer",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2024-08",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Denver, CO",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "conflicting-period": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Confirm which job this section describes"
+        }
+      ],
+      "passed": true
+    },
+    "date-ordered-without-current": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "South"
+        ],
+        [
+          1,
+          "Designer"
+        ],
+        [
+          2,
+          "2024-08"
+        ],
+        [
+          3,
+          "Denver, CO"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "South",
+        "Designer",
+        "2024-08",
+        "Denver, CO"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "South",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Designer",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2024-08",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Denver, CO",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "South",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Designer",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2024-08",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Denver, CO",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "missing-year-expectation": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        }
+      ],
+      "passed": true
+    },
+    "duplicate-rank": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Missing profile value"
+        },
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Missing profile value"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Missing profile value"
+        },
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Missing profile value"
+        }
+      ],
+      "passed": true
+    },
+    "repeated-unclear-roles": {
+      "submits": 0,
+      "events": [
+        [
+          4,
+          "North"
+        ],
+        [
+          5,
+          "Developer"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "",
+        "",
+        "",
+        "",
+        "North",
+        "Developer",
+        "",
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "North",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Developer",
+          "reason": "Local profile"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Missing profile value"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Missing profile value"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "jobTitle",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Check the order and dates of these jobs"
+        },
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "North",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Developer",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "review",
+          "key": "startDate",
+          "value": "",
+          "reason": "Missing profile value"
+        },
+        {
+          "status": "review",
+          "key": "location",
+          "value": "",
+          "reason": "Missing profile value"
+        }
+      ],
+      "passed": true
+    },
+    "mixed-child": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "",
+          "value": "",
+          "reason": "Check who or what this question refers to"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "",
+          "value": "",
+          "reason": "Check who or what this question refers to"
+        }
+      ],
+      "passed": true
+    },
+    "student-phone": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "+1 617 555 0163"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "+1 617 555 0163"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "phone",
+          "value": "+1 617 555 0163",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "phone",
+          "value": "+1 617 555 0163",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "earlier-anchor": {
+      "submits": 0,
+      "events": [
+        [
+          1,
+          "Assistant"
+        ],
+        [
+          2,
+          "2023-08"
+        ],
+        [
+          3,
+          "Phoenix, AZ"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "West",
+        "Assistant",
+        "2023-08",
+        "Phoenix, AZ"
+      ],
+      "scan": [
+        {
+          "status": "preserved",
+          "key": "company",
+          "value": "",
+          "reason": "Existing answer or manual edit"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Assistant",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2023-08",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Phoenix, AZ",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "preserved",
+          "key": "company",
+          "value": "",
+          "reason": "Existing answer or manual edit"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Assistant",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2023-08",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Phoenix, AZ",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "current-block": {
+      "submits": 0,
+      "events": [
+        [
+          0,
+          "North"
+        ],
+        [
+          4,
+          "West"
+        ],
+        [
+          1,
+          "Developer"
+        ],
+        [
+          2,
+          "2026-01"
+        ],
+        [
+          3,
+          "Cambridge, MA"
+        ],
+        [
+          5,
+          "Assistant"
+        ],
+        [
+          6,
+          "2023-08"
+        ],
+        [
+          7,
+          "Phoenix, AZ"
+        ]
+      ],
+      "offline": true,
+      "after": [
+        "North",
+        "Developer",
+        "2026-01",
+        "Cambridge, MA",
+        "West",
+        "Assistant",
+        "2023-08",
+        "Phoenix, AZ"
+      ],
+      "scan": [
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "North",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Developer",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2026-01",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Cambridge, MA",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "company",
+          "value": "West",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "jobTitle",
+          "value": "Assistant",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "startDate",
+          "value": "2023-08",
+          "reason": "Local profile"
+        },
+        {
+          "status": "ready",
+          "key": "location",
+          "value": "Phoenix, AZ",
+          "reason": "Local profile"
+        }
+      ],
+      "fill": [
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "North",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Developer",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2026-01",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Cambridge, MA",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "company",
+          "value": "West",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "jobTitle",
+          "value": "Assistant",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "startDate",
+          "value": "2023-08",
+          "reason": "Read back after fill"
+        },
+        {
+          "status": "filled",
+          "key": "location",
+          "value": "Phoenix, AZ",
+          "reason": "Read back after fill"
+        }
+      ],
+      "passed": true
+    },
+    "inactive-only": {
+      "submits": 0,
+      "events": [],
+      "offline": true,
+      "after": [
+        ""
+      ],
+      "scan": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Missing profile value"
+        }
+      ],
+      "fill": [
+        {
+          "status": "review",
+          "key": "company",
+          "value": "",
+          "reason": "Missing profile value"
+        }
+      ],
+      "passed": true
+    }
+  }
+}

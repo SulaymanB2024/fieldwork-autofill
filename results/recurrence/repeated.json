@@ -1,0 +1,246 @@
+{
+  "challenge": {
+    "100": 14.929743459489394,
+    "127": 21.0,
+    "20": 0.965039637235356,
+    "50": 5.266185029624875,
+    "8": 0.087789275690652
+  },
+  "education": {
+    "all": {
+      "controls": 79,
+      "employers": 35,
+      "observed_miss_employers": 10,
+      "outcomes": {
+        "blank": 12,
+        "correct": 64,
+        "unobserved": 3
+      },
+      "visits20": {
+        "after_two": 3.521,
+        "mean": 5.512,
+        "p3": 0.9566
+      }
+    },
+    "required": {
+      "controls": 64,
+      "employers": 30,
+      "observed_miss_employers": 9,
+      "outcomes": {
+        "blank": 11,
+        "correct": 50,
+        "unobserved": 3
+      },
+      "visits20": {
+        "after_two": 2.751,
+        "mean": 4.724,
+        "p3": 0.9042
+      }
+    }
+  },
+  "selectors": {
+    "degreeLevel": {
+      "all": {
+        "controls": 27,
+        "employers": 27,
+        "observed_miss_employers": 5,
+        "outcomes": {
+          "blank": 5,
+          "correct": 21,
+          "unobserved": 1
+        },
+        "visits20": {
+          "after_two": 2.298,
+          "mean": 4.252,
+          "p3": 0.8527
+        }
+      },
+      "required": {
+        "controls": 23,
+        "employers": 23,
+        "observed_miss_employers": 5,
+        "outcomes": {
+          "blank": 5,
+          "correct": 17,
+          "unobserved": 1
+        },
+        "visits20": {
+          "after_two": 1.716,
+          "mean": 3.622,
+          "p3": 0.7525
+        }
+      }
+    },
+    "major": {
+      "all": {
+        "controls": 21,
+        "employers": 21,
+        "observed_miss_employers": 1,
+        "outcomes": {
+          "blank": 1,
+          "correct": 19,
+          "unobserved": 1
+        },
+        "visits20": {
+          "after_two": 1.439,
+          "mean": 3.307,
+          "p3": 0.687
+        }
+      },
+      "required": {
+        "controls": 15,
+        "employers": 15,
+        "observed_miss_employers": 1,
+        "outcomes": {
+          "blank": 1,
+          "correct": 13,
+          "unobserved": 1
+        },
+        "visits20": {
+          "after_two": 0.7,
+          "mean": 2.362,
+          "p3": 0.4319
+        }
+      }
+    },
+    "school": {
+      "all": {
+        "controls": 31,
+        "employers": 30,
+        "observed_miss_employers": 6,
+        "outcomes": {
+          "blank": 6,
+          "correct": 24,
+          "unobserved": 1
+        },
+        "visits20": {
+          "after_two": 2.751,
+          "mean": 4.724,
+          "p3": 0.9042
+        }
+      },
+      "required": {
+        "controls": 26,
+        "employers": 25,
+        "observed_miss_employers": 5,
+        "outcomes": {
+          "blank": 5,
+          "correct": 20,
+          "unobserved": 1
+        },
+        "visits20": {
+          "after_two": 2.003,
+          "mean": 3.937,
+          "p3": 0.8075
+        }
+      }
+    }
+  },
+  "teach_all_known": {
+    "norm": {
+      "counts": {
+        "right": 563,
+        "unsupported": 4,
+        "wrong_known": 1
+      },
+      "examples": [
+        [
+          "country",
+          "country",
+          "countryPhone",
+          "combo"
+        ],
+        [
+          "full name",
+          "third_party_contact",
+          "fullName",
+          "text"
+        ],
+        [
+          "email",
+          "third_party_contact",
+          "email",
+          "text"
+        ],
+        [
+          "full name",
+          "third_party_contact",
+          "fullName",
+          "text"
+        ],
+        [
+          "email",
+          "third_party_contact",
+          "email",
+          "text"
+        ]
+      ]
+    },
+    "norm|kind": {
+      "counts": {
+        "right": 545,
+        "unsupported": 4,
+        "wrong_known": 1
+      },
+      "examples": [
+        [
+          "country",
+          "country",
+          "countryPhone",
+          "combo"
+        ],
+        [
+          "full name",
+          "third_party_contact",
+          "fullName",
+          "text"
+        ],
+        [
+          "email",
+          "third_party_contact",
+          "email",
+          "text"
+        ],
+        [
+          "full name",
+          "third_party_contact",
+          "fullName",
+          "text"
+        ],
+        [
+          "email",
+          "third_party_contact",
+          "email",
+          "text"
+        ]
+      ]
+    },
+    "norm|kind|platform": {
+      "counts": {
+        "right": 542,
+        "unsupported": 2,
+        "wrong_known": 1
+      },
+      "examples": [
+        [
+          "country",
+          "country",
+          "countryPhone",
+          "combo"
+        ],
+        [
+          "full name",
+          "third_party_contact",
+          "fullName",
+          "text"
+        ],
+        [
+          "full name",
+          "third_party_contact",
+          "fullName",
+          "text"
+        ]
+      ]
+    }
+  }
+}

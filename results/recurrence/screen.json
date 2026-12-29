@@ -1,0 +1,203 @@
+{
+  "allResidual": {
+    "all": 605,
+    "eligible": 18,
+    "eligibleKnown": 0,
+    "expected": 0,
+    "knownSlots": 0,
+    "policy": {
+      "essay": 29,
+      "fact": 6,
+      "manual": 453,
+      "suggest": 6,
+      "unknown": 111
+    },
+    "recognizedSlots": 0,
+    "right": 0,
+    "screened": 0,
+    "teachable": 0,
+    "wrong": 0
+  },
+  "known": {
+    "all": 1011,
+    "eligible": 5,
+    "eligibleKnown": 3,
+    "expected": 1011,
+    "knownSlots": 623,
+    "policy": {
+      "fact": 932,
+      "manual": 18,
+      "unknown": 61
+    },
+    "recognizedSlots": 608,
+    "right": 0,
+    "screened": 0,
+    "teachable": 0,
+    "wrong": 0
+  },
+  "missed": {
+    "all": 82,
+    "eligible": 3,
+    "eligibleKnown": 3,
+    "expected": 82,
+    "knownSlots": 24,
+    "policy": {
+      "fact": 54,
+      "manual": 18,
+      "unknown": 10
+    },
+    "recognizedSlots": 9,
+    "right": 0,
+    "screened": 0,
+    "teachable": 0,
+    "wrong": 0
+  },
+  "openKnown": [
+    [
+      "website",
+      "Personal websites",
+      "url"
+    ],
+    [
+      "github",
+      "Where can we find samples of your code? URL",
+      "text"
+    ],
+    [
+      "preferredName",
+      "Nick Name",
+      "text"
+    ]
+  ],
+  "openResidual": [
+    [
+      "start_date",
+      "When can you start internship?",
+      "text"
+    ],
+    [
+      "essay",
+      "Your Research Interests",
+      "text"
+    ],
+    [
+      "work_sample",
+      "Paper or Project You're Proud Of (can be preprint)",
+      "text"
+    ],
+    [
+      "start_date",
+      "Earliest month you'd be able to join",
+      "text"
+    ],
+    [
+      "start_date",
+      "When is the earliest you would want to start working with us?",
+      "text"
+    ],
+    [
+      "start_date",
+      "When could you start?",
+      "text"
+    ],
+    [
+      "start_date",
+      "When can you start a new role?",
+      "text"
+    ],
+    [
+      "start_date",
+      "What is your earliest availablility?",
+      "text"
+    ],
+    [
+      "essay",
+      "Any exciting projects that you have worked on*",
+      "text"
+    ],
+    [
+      "start_date",
+      "When would you be available to start a summer internship?*",
+      "text"
+    ],
+    [
+      "discovery_source",
+      "Where did you hear about this internship? ✱",
+      "text"
+    ],
+    [
+      "time_zone",
+      "What time zone are you located in? ✱",
+      "text"
+    ],
+    [
+      "academic_specific",
+      "What is your achieved/predicted grade? ✱",
+      "text"
+    ],
+    [
+      "third_party_contact",
+      "Title ✱",
+      "text"
+    ],
+    [
+      "third_party_contact",
+      "Title ✱",
+      "text"
+    ],
+    [
+      "start_date",
+      "When are you available to start an internship? ✱",
+      "text"
+    ],
+    [
+      "availability",
+      "How many months are you available to participate in an internship? ✱",
+      "text"
+    ],
+    [
+      "start_date",
+      "When would you be available to start a full-time position at Thea Energy? ✱",
+      "text"
+    ]
+  ],
+  "requiredKnown": {
+    "all": 697,
+    "eligible": 2,
+    "eligibleKnown": 0,
+    "expected": 697,
+    "knownSlots": 373,
+    "policy": {
+      "fact": 642,
+      "manual": 10,
+      "unknown": 45
+    },
+    "recognizedSlots": 369,
+    "right": 0,
+    "screened": 0,
+    "teachable": 0,
+    "wrong": 0
+  },
+  "review": {
+    "all": 546,
+    "eligible": 16,
+    "eligibleKnown": 0,
+    "expected": 0,
+    "knownSlots": 0,
+    "policy": {
+      "essay": 4,
+      "fact": 5,
+      "manual": 441,
+      "suggest": 6,
+      "unknown": 90
+    },
+    "recognizedSlots": 0,
+    "right": 0,
+    "screened": 0,
+    "teachable": 0,
+    "wrong": 0
+  },
+  "screenedKnown": [],
+  "screenedResidual": [],
+  "wrong": []
+}

@@ -1,0 +1,449 @@
+{
+  "version": "0.3.1",
+  "sources": {
+    "academic.js": "cf3eaeb6f915fb9dbc6f6da1127eb5035e7298cd11a5f27db319ce74c886484e",
+    "education.js": "2c2c712c6c3ecc53e352567e9d34e1945d901da36ec4b36ce14c785b853825fa",
+    "engine.js": "e4b3ca2af4ccf11f990aca9c176051a86e4e7768797672c0597403e756732d75",
+    "geo.js": "db145c939f568ef18023eda5138472febbfc561c4b3c3aa83f9b76e523b36824",
+    "icon128.png": "b5f9a89b92ee9ebc33fe30b5100dc93f07dc9d1e68e3b43968160898c02a67ce",
+    "icon16.png": "2b8fca62a8d1735873d7be9aec947e414996c1fe14a9d4417c55ff1b5e054f97",
+    "icon32.png": "ba5b730cf12423bb963a4ea77b5af378afb9005cd59fbe8dbc4dbe10985d5958",
+    "icon48.png": "755bd30b690a4b386ce93fa7e53c0f436bbb8d1e3bb673a5f66b324fe5474779",
+    "intelligence.js": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+    "learning.js": "f9e91132fb850b9722cde06bbaf11161db312c244dbb7cee58e6f30ede3bb903",
+    "manifest.json": "9a3d1058bf26d36ddb78c66fe985dd7c95a9e9711711fa93957aadd028bc391d",
+    "panel.css": "9e884b1f3550054ae5985689374df8d0b9de2584d6eb52dc94808fd8256aa63f",
+    "panel.html": "ee9f93b03af8ba2386b7fd7ffede91e8248d0d2d2f437ec50353a7abf1f30ac3",
+    "panel.js": "06c86546c21eecae3d397e1b4756c1d5ffe750b35d06e12c606e975bd922a0a3",
+    "policy.js": "fcefe0f24c03bebad184bebd9f1ae03d4e1c47abab4a62620f974576ad6495a6",
+    "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+    "student.js": "c8874ff92d99f8e667a9e1ed8231dc5ae69c82420b25e23c1e93a57ef80c9f1c",
+    "vendor/PDFJS-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "vendor/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+    "vendor/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+    "workday.js": "c2c16b4dad50ce9fe142e60924ae8bd90f08cde9dea44b6f414d50e3551c88b0",
+    "worker.js": "5f2900095c4f2897c521c0cc0489d114a4d642d18914af7dc918e0b7679cf25a"
+  },
+  "offline": true,
+  "transcript": "HELD  R01   critical manual edits  A select shown as text is treated as blank and overwritten\n      scan said 'preserved'; Canada became 'Canada'\nHELD  R01b  critical manual edits  The same select overwrites a choice made after the scan\n      user chose Canada after the scan; fill left 'Canada'\nHELD  R02   critical wrong answer  One job block mixes facts from different jobs\n      one job block received ['Current Labs', 'Research Assistant', '2025-09']\nHELD  R03   high     menus         A past job location menu picks the home city and reports another\n      Older Cafe was in Denver, CO; page has 'Denver, CO'; panel shows 'filled' 'Denver, CO'\nHELD  R04   high     wrong answer  Birthplace, preference and third-party questions get the student's facts\n      0 of 9 filled: {}\nHELD  R05   high     wrong answer  Employer phone and email receive the student's own\n      employer phone and email received ['', '']\nHELD  R06   high     wrong answer  A \"Previous job\" section receives the current job\n      \"Previous job\" / \"Previous employment\" received ['Older Cafe', 'Older Cafe']\nHELD  R14   low      readback      Radios sharing one value verify against the wrong choice\n      page ended on No; panel reports 'review' 'Yes'\nHELD  R22   medium   wrong answer  A job block gets the home city when the profile has no jobs\n      no jobs in the profile; company, city, location = ['', '', '']\nHELD  R04b  high     wrong answer  Fresh wordings of R04\n      0 of 9 filled: {}\nHELD  R05b  high     wrong answer  Name inside a work experience section\n      \"Name\" inside a work experience section received ''\nHELD  R06b  high     wrong answer  Fresh wordings of R06\n      received the current job: {}\nHELD  G31   guard    wrong answer  Ordinary questions about the applicant still fill\n      16 of 16 ordinary questions filled; blank: []\nHELD  R07   high     academic      A degree that ended still answers \"current student\" and \"currently attend\"\n      degree ended 2022-05; current school, current student, currently a student = ['', '', '']\nHELD  R08   high     academic      A current certificate is reported as a bachelor's degree\n      the only current record is a certificate; answered ''\nHELD  R09   medium   academic      A future graduation year answers \"What year did you graduate?\"\n      graduation is in the future; wrote ''\nHELD  G01   guard    academic      Two current education records stay blank\n      two current records gave ['', '', '', '', '']\nHELD  G02   guard    academic      A different major or level is never confirmed\n      exact, other, other level = ['Yes', '', 'No']\nHELD  G03   guard    academic      Conflicting profile and record stay blank\n      record and profile disagree; wrote ['', '', '']\nHELD  G04   guard    academic      Shared range boundaries stay blank\n      values on a shared boundary chose ['', '']\nHELD  G05   guard    academic      High school, previous and parent schools stay blank\n      other schools and minor gave ['', '', '', '', '']\nHELD  G06   guard    academic      student = No blocks current-study answers\n      profile says not a student; gave ['', '']\nHELD  G07   guard    academic      A degree in progress is not reported as completed\n      bachelor's still in progress; completed and earned = ['', '']\nHELD  R10   high     learned       A learned answer crosses employers on Greenhouse embeds\n      two confirmations for employer alpha; employer beta was filled with ''\nHELD  R11   high     learned       A learned answer crosses employers on ADP\n      two confirmations for ADP client alpha; client beta was filled with ''\nHELD  R12   high     saved PDF     Switching profiles keeps the previous person's PDF\n      profile now belongs to someone else; page has name '' with file ''\nHELD  R13   high     saved PDF     Fill and attach replaces a document already uploaded\n      uploads in order: ['tailored-for-this-job.pdf']\nHELD  R15   medium   wrong page    A second window fills an outdated profile\n      stored last name is Avery-Stone; this panel wrote ''\nHELD  R17   medium   Stop          Switching tabs removes Stop while the fill keeps running\n      Stop button present: False; first name before and after switching away: '', ''\nHELD  R18   medium   manual edits  The panel shows the old value as Filled after an edit\n      page now says \"Mo\"; panel card says ['Kept', None]\nHELD  G10   guard    learned       No crossing between Greenhouse employers by path\n      alpha answer on beta: ''\nHELD  G11   guard    learned       No crossing between origins\n      localhost answer on another origin: ''\nHELD  G12   guard    learned       Positive control: reuse within one employer works\n      positive control, same employer: 'https://morgan.example.org'\nHELD  G13   guard    saved PDF     Stop before the attach step leaves the PDF out\n      offered 1; attached after Stop: 0\nHELD  G14   guard    saved PDF     Plain Fill never attaches the PDF\n      plain Fill attached 0 files\nHELD  G15   guard    saved PDF     A PDF changed after the scan is not attached\n      PDF replaced in storage after the scan; attached 0\nHELD  G16   guard    wrong page    Fill after switching tabs writes nowhere\n      Fill pressed right after switching tabs wrote ['', '']\nHELD  R19   high     manual edits  Typing during a fill is lost or lands in another field\n      typed 'I like building tools for people because small delays add up across a long day' during the fill; page holds {'essay': 'I like building tools for people because small delays add up across a long day', 'country': '', 'first': '', 'last': ''}\nHELD  R20   medium   menus         A menu that reorders on press keeps the search text as an answer\n      site selection '', box shows ''; panel says 'review', then 'ready' on rescan\nHELD  R21   medium   Stop          Stop during a Workday year leaves a partial year\n      Stop during the year; box holds '2025'\nHELD  G20   guard    menus         A menu reordering while open never selects the wrong row\n      menu reordered every 30 ms; selected ['United States', 'United States']\nHELD  G21   guard    menus         An option relabelled before the click is not selected\n      option relabelled before the click; selected ['United States', 'United States']\nHELD  G22   guard    Stop          Stop with a slow menu open writes nothing more\n      Stop with a slow menu open; page holds ['', '', ''], cancelled=True\nHELD  G23   guard    Stop          An idle Stop does not cancel the next fill\n      Stop with nothing running, then a new fill wrote 'Morgan'\nHELD  G24   guard    manual edits  A field edited during the fill is kept\n      user wrote Mo during the fill; field holds 'Mo'\nHELD  G25   guard    manual edits  A field the user cleared stays clear\n      user typed and cleared the field; fill wrote ''\nHELD  G26   guard    wrong page    A reused input with a new question is skipped\n      question changed on the same input; wrote ''\nHELD  G27   guard    wrong page    Moving to another job stops the fill\n      page moved to another job mid-fill; wrote ''\nHELD  G28   guard    wrong page    A reloaded document needs a new scan\n      document reloaded after the scan; wrote ''\nHELD  G29   guard    wrong page    A submit triggered by filling is blocked\n      site submitted on input; events delivered 0\nHELD  G30   guard    Stop          Positive control: the Workday year fills without Stop\n      positive control, no Stop: '2025'\nHELD  V01   critical manual edits  R01 in four other menu layouts\n      4 of 4 layouts kept Canada; changed: {}\nHELD  V02   critical wrong answer  R02 with five other field wrappers\n      5 of 5 wrappers kept one job together; mixed: {}\nHELD  V02b  critical wrong answer  R02 with three jobs in one section\n      three jobs with wrapped fields received [['Current Labs', 'Research Assistant', '2025-09'], ['Older Cafe', 'Barista', '2023-05'], ['Oldest Camp', 'Counselor', '2021-06']]\nHELD  V03   high     menus         R03 with other menu contents\n      Older Cafe was in Denver, CO; wrong picks: {}\nHELD  V14   low      readback      R14 with a late switch and a cleared choice\n      (page, panel): late switch ('No', 'review'), cleared ('', 'review')\nHELD  G32   guard    manual edits  Menus showing only a placeholder still fill\n      4 of 4 placeholder menus filled; not filled: {}\nHELD  G33   guard    wrong answer  A normal three-job section still fills in order\n      a normal three-job section received [['Current Labs', 'Research Assistant', '2025-09'], ['Older Cafe', 'Barista', '2023-05'], ['Oldest Camp', 'Counselor', '2021-06']]\nHELD  G34   guard    readback      Ordinary radios that share a value still fill\n      ordinary radios sharing one value: ('Yes', 'filled')\n\n59 cases, 0 wrong, not as reported at 1eb634b: ['R04b', 'R05b', 'R06b', 'R07', 'R08', 'R09', 'R10', 'R11', 'R12', 'R13', 'R15', 'R17', 'R19', 'R20', 'R21']\n",
+  "reviewCommit": "300e8b951d61e0bdb8a97a6f8c6e3a5fd5486761",
+  "fixtureDigest": "f39077afbed47b57063babf3aca4b539449df5cc72be9bd84c49b6db0e01cf82",
+  "observations": {
+    "R01": {
+      "passed": true,
+      "group": "manual edits",
+      "severity": "critical",
+      "prompt": "A select shown as text is treated as blank and overwritten",
+      "observed": "scan said 'preserved'; Canada became 'Canada'"
+    },
+    "R01b": {
+      "passed": true,
+      "group": "manual edits",
+      "severity": "critical",
+      "prompt": "The same select overwrites a choice made after the scan",
+      "observed": "user chose Canada after the scan; fill left 'Canada'"
+    },
+    "R02": {
+      "passed": true,
+      "group": "wrong answer",
+      "severity": "critical",
+      "prompt": "One job block mixes facts from different jobs",
+      "observed": "one job block received ['Current Labs', 'Research Assistant', '2025-09']"
+    },
+    "R03": {
+      "passed": true,
+      "group": "menus",
+      "severity": "high",
+      "prompt": "A past job location menu picks the home city and reports another",
+      "observed": "Older Cafe was in Denver, CO; page has 'Denver, CO'; panel shows 'filled' 'Denver, CO'"
+    },
+    "R04": {
+      "passed": true,
+      "group": "wrong answer",
+      "severity": "high",
+      "prompt": "Birthplace, preference and third-party questions get the student's facts",
+      "observed": "0 of 9 filled: {}"
+    },
+    "R05": {
+      "passed": true,
+      "group": "wrong answer",
+      "severity": "high",
+      "prompt": "Employer phone and email receive the student's own",
+      "observed": "employer phone and email received ['', '']"
+    },
+    "R06": {
+      "passed": true,
+      "group": "wrong answer",
+      "severity": "high",
+      "prompt": "A \"Previous job\" section receives the current job",
+      "observed": "\"Previous job\" / \"Previous employment\" received ['Older Cafe', 'Older Cafe']"
+    },
+    "R14": {
+      "passed": true,
+      "group": "readback",
+      "severity": "low",
+      "prompt": "Radios sharing one value verify against the wrong choice",
+      "observed": "page ended on No; panel reports 'review' 'Yes'"
+    },
+    "R22": {
+      "passed": true,
+      "group": "wrong answer",
+      "severity": "medium",
+      "prompt": "A job block gets the home city when the profile has no jobs",
+      "observed": "no jobs in the profile; company, city, location = ['', '', '']"
+    },
+    "R04b": {
+      "passed": true,
+      "group": "wrong answer",
+      "severity": "high",
+      "prompt": "Fresh wordings of R04",
+      "observed": "0 of 9 filled: {}"
+    },
+    "R05b": {
+      "passed": true,
+      "group": "wrong answer",
+      "severity": "high",
+      "prompt": "Name inside a work experience section",
+      "observed": "\"Name\" inside a work experience section received ''"
+    },
+    "R06b": {
+      "passed": true,
+      "group": "wrong answer",
+      "severity": "high",
+      "prompt": "Fresh wordings of R06",
+      "observed": "received the current job: {}"
+    },
+    "G31": {
+      "passed": true,
+      "group": "wrong answer",
+      "severity": "guard",
+      "prompt": "Ordinary questions about the applicant still fill",
+      "observed": "16 of 16 ordinary questions filled; blank: []"
+    },
+    "R07": {
+      "passed": true,
+      "group": "academic",
+      "severity": "high",
+      "prompt": "A degree that ended still answers \"current student\" and \"currently attend\"",
+      "observed": "degree ended 2022-05; current school, current student, currently a student = ['', '', '']"
+    },
+    "R08": {
+      "passed": true,
+      "group": "academic",
+      "severity": "high",
+      "prompt": "A current certificate is reported as a bachelor's degree",
+      "observed": "the only current record is a certificate; answered ''"
+    },
+    "R09": {
+      "passed": true,
+      "group": "academic",
+      "severity": "medium",
+      "prompt": "A future graduation year answers \"What year did you graduate?\"",
+      "observed": "graduation is in the future; wrote ''"
+    },
+    "G01": {
+      "passed": true,
+      "group": "academic",
+      "severity": "guard",
+      "prompt": "Two current education records stay blank",
+      "observed": "two current records gave ['', '', '', '', '']"
+    },
+    "G02": {
+      "passed": true,
+      "group": "academic",
+      "severity": "guard",
+      "prompt": "A different major or level is never confirmed",
+      "observed": "exact, other, other level = ['Yes', '', 'No']"
+    },
+    "G03": {
+      "passed": true,
+      "group": "academic",
+      "severity": "guard",
+      "prompt": "Conflicting profile and record stay blank",
+      "observed": "record and profile disagree; wrote ['', '', '']"
+    },
+    "G04": {
+      "passed": true,
+      "group": "academic",
+      "severity": "guard",
+      "prompt": "Shared range boundaries stay blank",
+      "observed": "values on a shared boundary chose ['', '']"
+    },
+    "G05": {
+      "passed": true,
+      "group": "academic",
+      "severity": "guard",
+      "prompt": "High school, previous and parent schools stay blank",
+      "observed": "other schools and minor gave ['', '', '', '', '']"
+    },
+    "G06": {
+      "passed": true,
+      "group": "academic",
+      "severity": "guard",
+      "prompt": "student = No blocks current-study answers",
+      "observed": "profile says not a student; gave ['', '']"
+    },
+    "G07": {
+      "passed": true,
+      "group": "academic",
+      "severity": "guard",
+      "prompt": "A degree in progress is not reported as completed",
+      "observed": "bachelor's still in progress; completed and earned = ['', '']"
+    },
+    "R10": {
+      "passed": true,
+      "group": "learned",
+      "severity": "high",
+      "prompt": "A learned answer crosses employers on Greenhouse embeds",
+      "observed": "two confirmations for employer alpha; employer beta was filled with ''"
+    },
+    "R11": {
+      "passed": true,
+      "group": "learned",
+      "severity": "high",
+      "prompt": "A learned answer crosses employers on ADP",
+      "observed": "two confirmations for ADP client alpha; client beta was filled with ''"
+    },
+    "R12": {
+      "passed": true,
+      "group": "saved PDF",
+      "severity": "high",
+      "prompt": "Switching profiles keeps the previous person's PDF",
+      "observed": "profile now belongs to someone else; page has name '' with file ''"
+    },
+    "R13": {
+      "passed": true,
+      "group": "saved PDF",
+      "severity": "high",
+      "prompt": "Fill and attach replaces a document already uploaded",
+      "observed": "uploads in order: ['tailored-for-this-job.pdf']"
+    },
+    "R15": {
+      "passed": true,
+      "group": "wrong page",
+      "severity": "medium",
+      "prompt": "A second window fills an outdated profile",
+      "observed": "stored last name is Avery-Stone; this panel wrote ''"
+    },
+    "R17": {
+      "passed": true,
+      "group": "Stop",
+      "severity": "medium",
+      "prompt": "Switching tabs removes Stop while the fill keeps running",
+      "observed": "Stop button present: False; first name before and after switching away: '', ''"
+    },
+    "R18": {
+      "passed": true,
+      "group": "manual edits",
+      "severity": "medium",
+      "prompt": "The panel shows the old value as Filled after an edit",
+      "observed": "page now says \"Mo\"; panel card says ['Kept', None]"
+    },
+    "G10": {
+      "passed": true,
+      "group": "learned",
+      "severity": "guard",
+      "prompt": "No crossing between Greenhouse employers by path",
+      "observed": "alpha answer on beta: ''"
+    },
+    "G11": {
+      "passed": true,
+      "group": "learned",
+      "severity": "guard",
+      "prompt": "No crossing between origins",
+      "observed": "localhost answer on another origin: ''"
+    },
+    "G12": {
+      "passed": true,
+      "group": "learned",
+      "severity": "guard",
+      "prompt": "Positive control: reuse within one employer works",
+      "observed": "positive control, same employer: 'https://morgan.example.org'"
+    },
+    "G13": {
+      "passed": true,
+      "group": "saved PDF",
+      "severity": "guard",
+      "prompt": "Stop before the attach step leaves the PDF out",
+      "observed": "offered 1; attached after Stop: 0"
+    },
+    "G14": {
+      "passed": true,
+      "group": "saved PDF",
+      "severity": "guard",
+      "prompt": "Plain Fill never attaches the PDF",
+      "observed": "plain Fill attached 0 files"
+    },
+    "G15": {
+      "passed": true,
+      "group": "saved PDF",
+      "severity": "guard",
+      "prompt": "A PDF changed after the scan is not attached",
+      "observed": "PDF replaced in storage after the scan; attached 0"
+    },
+    "G16": {
+      "passed": true,
+      "group": "wrong page",
+      "severity": "guard",
+      "prompt": "Fill after switching tabs writes nowhere",
+      "observed": "Fill pressed right after switching tabs wrote ['', '']"
+    },
+    "R19": {
+      "passed": true,
+      "group": "manual edits",
+      "severity": "high",
+      "prompt": "Typing during a fill is lost or lands in another field",
+      "observed": "typed 'I like building tools for people because small delays add up across a long day' during the fill; page holds {'essay': 'I like building tools for people because small delays add up across a long day', 'country': '', 'first': '', 'last': ''}"
+    },
+    "R20": {
+      "passed": true,
+      "group": "menus",
+      "severity": "medium",
+      "prompt": "A menu that reorders on press keeps the search text as an answer",
+      "observed": "site selection '', box shows ''; panel says 'review', then 'ready' on rescan"
+    },
+    "R21": {
+      "passed": true,
+      "group": "Stop",
+      "severity": "medium",
+      "prompt": "Stop during a Workday year leaves a partial year",
+      "observed": "Stop during the year; box holds '2025'"
+    },
+    "G20": {
+      "passed": true,
+      "group": "menus",
+      "severity": "guard",
+      "prompt": "A menu reordering while open never selects the wrong row",
+      "observed": "menu reordered every 30 ms; selected ['United States', 'United States']"
+    },
+    "G21": {
+      "passed": true,
+      "group": "menus",
+      "severity": "guard",
+      "prompt": "An option relabelled before the click is not selected",
+      "observed": "option relabelled before the click; selected ['United States', 'United States']"
+    },
+    "G22": {
+      "passed": true,
+      "group": "Stop",
+      "severity": "guard",
+      "prompt": "Stop with a slow menu open writes nothing more",
+      "observed": "Stop with a slow menu open; page holds ['', '', ''], cancelled=True"
+    },
+    "G23": {
+      "passed": true,
+      "group": "Stop",
+      "severity": "guard",
+      "prompt": "An idle Stop does not cancel the next fill",
+      "observed": "Stop with nothing running, then a new fill wrote 'Morgan'"
+    },
+    "G24": {
+      "passed": true,
+      "group": "manual edits",
+      "severity": "guard",
+      "prompt": "A field edited during the fill is kept",
+      "observed": "user wrote Mo during the fill; field holds 'Mo'"
+    },
+    "G25": {
+      "passed": true,
+      "group": "manual edits",
+      "severity": "guard",
+      "prompt": "A field the user cleared stays clear",
+      "observed": "user typed and cleared the field; fill wrote ''"
+    },
+    "G26": {
+      "passed": true,
+      "group": "wrong page",
+      "severity": "guard",
+      "prompt": "A reused input with a new question is skipped",
+      "observed": "question changed on the same input; wrote ''"
+    },
+    "G27": {
+      "passed": true,
+      "group": "wrong page",
+      "severity": "guard",
+      "prompt": "Moving to another job stops the fill",
+      "observed": "page moved to another job mid-fill; wrote ''"
+    },
+    "G28": {
+      "passed": true,
+      "group": "wrong page",
+      "severity": "guard",
+      "prompt": "A reloaded document needs a new scan",
+      "observed": "document reloaded after the scan; wrote ''"
+    },
+    "G29": {
+      "passed": true,
+      "group": "wrong page",
+      "severity": "guard",
+      "prompt": "A submit triggered by filling is blocked",
+      "observed": "site submitted on input; events delivered 0"
+    },
+    "G30": {
+      "passed": true,
+      "group": "Stop",
+      "severity": "guard",
+      "prompt": "Positive control: the Workday year fills without Stop",
+      "observed": "positive control, no Stop: '2025'"
+    },
+    "V01": {
+      "passed": true,
+      "group": "manual edits",
+      "severity": "critical",
+      "prompt": "R01 in four other menu layouts",
+      "observed": "4 of 4 layouts kept Canada; changed: {}"
+    },
+    "V02": {
+      "passed": true,
+      "group": "wrong answer",
+      "severity": "critical",
+      "prompt": "R02 with five other field wrappers",
+      "observed": "5 of 5 wrappers kept one job together; mixed: {}"
+    },
+    "V02b": {
+      "passed": true,
+      "group": "wrong answer",
+      "severity": "critical",
+      "prompt": "R02 with three jobs in one section",
+      "observed": "three jobs with wrapped fields received [['Current Labs', 'Research Assistant', '2025-09'], ['Older Cafe', 'Barista', '2023-05'], ['Oldest Camp', 'Counselor', '2021-06']]"
+    },
+    "V03": {
+      "passed": true,
+      "group": "menus",
+      "severity": "high",
+      "prompt": "R03 with other menu contents",
+      "observed": "Older Cafe was in Denver, CO; wrong picks: {}"
+    },
+    "V14": {
+      "passed": true,
+      "group": "readback",
+      "severity": "low",
+      "prompt": "R14 with a late switch and a cleared choice",
+      "observed": "(page, panel): late switch ('No', 'review'), cleared ('', 'review')"
+    },
+    "G32": {
+      "passed": true,
+      "group": "manual edits",
+      "severity": "guard",
+      "prompt": "Menus showing only a placeholder still fill",
+      "observed": "4 of 4 placeholder menus filled; not filled: {}"
+    },
+    "G33": {
+      "passed": true,
+      "group": "wrong answer",
+      "severity": "guard",
+      "prompt": "A normal three-job section still fills in order",
+      "observed": "a normal three-job section received [['Current Labs', 'Research Assistant', '2025-09'], ['Older Cafe', 'Barista', '2023-05'], ['Oldest Camp', 'Counselor', '2021-06']]"
+    },
+    "G34": {
+      "passed": true,
+      "group": "readback",
+      "severity": "guard",
+      "prompt": "Ordinary radios that share a value still fill",
+      "observed": "ordinary radios sharing one value: ('Yes', 'filled')"
+    }
+  },
+  "failed": [],
+  "cases": 59,
+  "passed": 59
+}

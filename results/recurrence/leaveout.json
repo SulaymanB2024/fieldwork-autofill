@@ -1,0 +1,361 @@
+{
+  "exact": {
+    "employers": 0,
+    "extra": [],
+    "matched": 0,
+    "prompts": 0
+  },
+  "fixed": {
+    "employers": 14,
+    "extra": [],
+    "matched": 14,
+    "prompts": 14
+  },
+  "gate": {
+    "employers": 16,
+    "extra": [
+      [
+        "Availability",
+        false,
+        "candidate"
+      ],
+      [
+        "Availability",
+        false,
+        "candidate"
+      ]
+    ],
+    "matched": 16,
+    "prompts": 18
+  },
+  "guarded_0.25": {
+    "employers": 16,
+    "extra": [],
+    "matched": 16,
+    "prompts": 16
+  },
+  "guarded_0.4": {
+    "employers": 16,
+    "extra": [],
+    "matched": 16,
+    "prompts": 16
+  },
+  "guarded_0.5": {
+    "employers": 15,
+    "extra": [],
+    "matched": 15,
+    "prompts": 15
+  },
+  "guarded_0.57": {
+    "employers": 14,
+    "extra": [],
+    "matched": 14,
+    "prompts": 14
+  },
+  "guarded_0.65": {
+    "employers": 13,
+    "extra": [],
+    "matched": 13,
+    "prompts": 13
+  },
+  "guarded_0.8": {
+    "employers": 2,
+    "extra": [],
+    "matched": 2,
+    "prompts": 2
+  },
+  "loose_0.25": {
+    "employers": 16,
+    "extra": [
+      [
+        "Start date?",
+        false,
+        "plain_start"
+      ],
+      [
+        "Earliest start date. If applying for an internship, include your available dates.",
+        false,
+        "plain_start"
+      ],
+      [
+        "Earliest month you'd be able to join",
+        false,
+        "plain_start"
+      ],
+      [
+        "How did you hear about Exa?",
+        false,
+        "plain_source"
+      ],
+      [
+        "When is the earliest you would want to start working with us?",
+        false,
+        "plain_start"
+      ],
+      [
+        "What would you most like to work on?",
+        false,
+        "plain_start"
+      ],
+      [
+        "Tell us about an experiment or project that changed your mind.",
+        false,
+        "plain_source"
+      ],
+      [
+        "What is your earliest availablility?",
+        false,
+        "plain_start"
+      ],
+      [
+        "How did you hear about the ParetoHealth Internship?*",
+        false,
+        "plain_source"
+      ],
+      [
+        "Please provide your ideal start date*",
+        false,
+        "plain_start"
+      ],
+      [
+        "If \"Employee Referral\" was selected for \"How did you hear about this job?\" please type the full name of the referring employee. If not, please type in \"N/A\".*",
+        false,
+        "plain_source"
+      ],
+      [
+        "When would you be available to start a summer internship?*",
+        false,
+        "plain_start"
+      ],
+      [
+        "What did you contribute to it?*",
+        false,
+        "plain_source"
+      ],
+      [
+        "How did you hear about this opportunity? ✱",
+        false,
+        "plain_source"
+      ],
+      [
+        "What is your target start date? ✱",
+        false,
+        "plain_start"
+      ],
+      [
+        "When would you be available to start a full-time position at Thea Energy? ✱",
+        false,
+        "plain_start"
+      ],
+      [
+        "What school are you currently attending / did you graduate from?",
+        false,
+        "plain_source"
+      ],
+      [
+        "What is your expected graduation date?",
+        false,
+        "plain_start"
+      ],
+      [
+        "When is your anticipated graduation date?",
+        false,
+        "plain_start"
+      ],
+      [
+        "What is your anticipated Graduation Date?",
+        false,
+        "plain_start"
+      ]
+    ],
+    "matched": 16,
+    "prompts": 36
+  },
+  "loose_0.4": {
+    "employers": 16,
+    "extra": [
+      [
+        "Start date?",
+        false,
+        "plain_start"
+      ],
+      [
+        "Earliest start date. If applying for an internship, include your available dates.",
+        false,
+        "plain_start"
+      ],
+      [
+        "How did you hear about Exa?",
+        false,
+        "plain_source"
+      ],
+      [
+        "When is the earliest you would want to start working with us?",
+        false,
+        "plain_start"
+      ],
+      [
+        "What is your earliest availablility?",
+        false,
+        "plain_start"
+      ],
+      [
+        "How did you hear about the ParetoHealth Internship?*",
+        false,
+        "plain_source"
+      ],
+      [
+        "Please provide your ideal start date*",
+        false,
+        "plain_start"
+      ],
+      [
+        "If \"Employee Referral\" was selected for \"How did you hear about this job?\" please type the full name of the referring employee. If not, please type in \"N/A\".*",
+        false,
+        "plain_source"
+      ],
+      [
+        "When would you be available to start a summer internship?*",
+        false,
+        "plain_start"
+      ],
+      [
+        "How did you hear about this opportunity? ✱",
+        false,
+        "plain_source"
+      ],
+      [
+        "What is your target start date? ✱",
+        false,
+        "plain_start"
+      ],
+      [
+        "When would you be available to start a full-time position at Thea Energy? ✱",
+        false,
+        "plain_start"
+      ]
+    ],
+    "matched": 16,
+    "prompts": 28
+  },
+  "loose_0.5": {
+    "employers": 15,
+    "extra": [
+      [
+        "Start date?",
+        false,
+        "plain_start"
+      ],
+      [
+        "Earliest start date. If applying for an internship, include your available dates.",
+        false,
+        "plain_start"
+      ],
+      [
+        "How did you hear about Exa?",
+        false,
+        "plain_source"
+      ],
+      [
+        "How did you hear about the ParetoHealth Internship?*",
+        false,
+        "plain_source"
+      ],
+      [
+        "When would you be available to start a summer internship?*",
+        false,
+        "plain_start"
+      ],
+      [
+        "How did you hear about this opportunity? ✱",
+        false,
+        "plain_source"
+      ],
+      [
+        "What is your target start date? ✱",
+        false,
+        "plain_start"
+      ]
+    ],
+    "matched": 15,
+    "prompts": 22
+  },
+  "loose_0.57": {
+    "employers": 14,
+    "extra": [
+      [
+        "Start date?",
+        false,
+        "plain_start"
+      ],
+      [
+        "Earliest start date. If applying for an internship, include your available dates.",
+        false,
+        "plain_start"
+      ],
+      [
+        "How did you hear about Exa?",
+        false,
+        "plain_source"
+      ],
+      [
+        "How did you hear about the ParetoHealth Internship?*",
+        false,
+        "plain_source"
+      ],
+      [
+        "When would you be available to start a summer internship?*",
+        false,
+        "plain_start"
+      ],
+      [
+        "How did you hear about this opportunity? ✱",
+        false,
+        "plain_source"
+      ],
+      [
+        "What is your target start date? ✱",
+        false,
+        "plain_start"
+      ]
+    ],
+    "matched": 14,
+    "prompts": 21
+  },
+  "loose_0.65": {
+    "employers": 13,
+    "extra": [
+      [
+        "How did you hear about Exa?",
+        false,
+        "plain_source"
+      ],
+      [
+        "How did you hear about the ParetoHealth Internship?*",
+        false,
+        "plain_source"
+      ],
+      [
+        "When would you be available to start a summer internship?*",
+        false,
+        "plain_start"
+      ],
+      [
+        "How did you hear about this opportunity? ✱",
+        false,
+        "plain_source"
+      ]
+    ],
+    "matched": 13,
+    "prompts": 17
+  },
+  "loose_0.8": {
+    "employers": 2,
+    "extra": [],
+    "matched": 2,
+    "prompts": 2
+  },
+  "n": 1616,
+  "positive": 16,
+  "positiveEmployers": 16
+}
