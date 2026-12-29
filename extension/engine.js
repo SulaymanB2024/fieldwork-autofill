@@ -208,7 +208,8 @@ function read(f){
 }
 function signature(f,options){
   const doc=f.kind==='file'?[f.e.id,attr(f.e,'accept'),pdfCompatible(f.e),fileOwner(f.e)?.label,!!f.required]:null;
-  return JSON.stringify([doc,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,(options||list(f)).map(o=>[o.label,o.value])]);
+  return JSON.stringify([doc,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,
+    f.collection,f.row,f.recordGroup,(options||list(f)).map(o=>[o.label,o.value])]);
 }
 function scope(){
   const parts=location.pathname.split('/').filter(Boolean);
@@ -228,18 +229,44 @@ function rowType(f){
 }
 function assignRows(fields,p){
   const buckets={education:new Map(),experience:new Map()};
+  const memberships=[],shapes={education:new Map(),experience:new Map()};
   for(const f of fields){
     if(f.policy!=='fact')continue;
     const type=rowType(f);if(!type)continue;
     const workdayRow=FWWorkday.row(f.e);
-    const box=workdayRow||f.e.closest('fieldset,[data-row],[data-index],[role=group],.row,[class*="entry"],[class*="record"],[data-automation-id*="workExperience"],[data-automation-id*="education-"]');
     const numbered=ghRow(f.e)||norm(f.e.name+' '+f.e.id).match(/(?:education|experience|jobs|work|employment|school) (\d+)\b/);
-    if(type==='education'&&(numbered||workdayRow||box?.matches('[data-row],[data-index],[data-automation-id*="education-"]')))f.academicRow=true;
+    const explicit=workdayRow||f.e.closest('[data-row],[data-index]');
+    const parents=[];
+    // Field-level layout wrappers (including .row, .entry and role=group)
+    // are common. A record boundary needs more evidence than a CSS name.
+    if(!numbered&&!explicit){
+      for(let box=f.e.parentElement;box&&box!==document.body&&box!==f.e.form;box=box.parentElement){
+        if(!box.matches('fieldset,section,article,li,tr,[role=group],.row,[class*="entry" i],[class*="record" i],[class*="experience" i],[class*="education" i]'))continue;
+        parents.push(box);
+        if(!shapes[type].has(box))shapes[type].set(box,new Map());
+        const counts=shapes[type].get(box);
+        counts.set(f.key,(counts.get(f.key)||0)+1);
+      }
+    }
+    memberships.push({type,f,explicit,numbered,parents});
+  }
+  for(const {type,f,explicit,numbered,parents} of memberships){
+    let box=explicit;
+    for(const ancestor of parents){
+      const keys=shapes[type].get(ancestor);
+      // A section with multiple employers/schools spans more than one
+      // record. A two-column layout within one employer still binds once.
+      if(['company','jobTitle','school'].some(k=>keys.get(k)>1))break;
+      if(keys.size>1)box=ancestor;
+      if(box&&ancestor.matches('fieldset,article,li,tr'))break;
+    }
+    if(type==='education'&&(numbered||explicit))f.academicRow=true;
     // One school can also have a separate summary GPA or graduation prompt.
     const singular=type==='education'&&p.education?.length===1&&
       ['endDate','gpa','major','school','degree','degreeLevel'].includes(f.key)&&
       !numbered&&!box&&!/second|other|previous|prior|earlier|high school/.test(f.semantic);
     const key=singular?'summary':numbered?'n'+numbered[1]:box?id(box):f.section||'single';
+    f.recordGroup=key;
     const map=buckets[type];if(!map.has(key))map.set(key,[]);
     map.get(key).push(f);
   }
@@ -252,6 +279,7 @@ function assignRows(fields,p){
     if(!records.length)continue;
     const used=new Set();
     const candidates=rows.map(row=>{
+      if(type==='experience'&&['company','jobTitle'].some(key=>row.filter(f=>f.key===key).length>1))return [];
       const observed=row.filter(f=>clean(read(f))&&['company','jobTitle','school','major','degree'].includes(f.key));
       if(!observed.length)return null;
       return records.map((r,i)=>observed.every(f=>matches(f.kind==='select'?f.e.selectedOptions[0]?.label:read(f),r[f.key],f.key))?i:-1).filter(i=>i>=0);
