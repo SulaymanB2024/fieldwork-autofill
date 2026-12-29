@@ -116,6 +116,8 @@ class TimeSaved(unittest.TestCase):
         qs = [question("school", "school", "Boston University", combo=True),
               question("city", "city", "Boston", combo=True)]
         raw = trial(qs, {"school": "Boston University", "city": "Boston, MA"})
+        for snapshot in (raw["early"], raw["after"]):
+            snapshot[0]["selected"] = "Boston University"
         raw["audit"]["cityEvents"] = [["click", "Boston, MA"]]
         r = score(qs, raw)["scenarios"]["ordinary"]
         self.assertEqual((r["manualMenuMs"], r["sharedMenuMs"]), (600, 0))
@@ -133,11 +135,16 @@ class TimeSaved(unittest.TestCase):
         separate = score(qs, raw)
         combined = score(qs, raw, bundled_pdf=True)
         self.assertEqual(separate["counts"]["fileCredit"], 1)
-        self.assertEqual(separate["counts"]["combined"], 0)
-        self.assertEqual(combined["counts"]["combined"], 1)
+        self.assertEqual(separate["counts"]["combinedEligible"], 0)
+        self.assertEqual(combined["counts"]["combinedEligible"], 1)
         for name, rate in SCENARIOS.items():
             a, b = [x["scenarios"][name] for x in (separate, combined)]
-            self.assertEqual(b["netMs"] - a["netMs"], rate.clickMs)
+            self.assertEqual(b["netMs"], a["netMs"])
+            self.assertEqual(a["sensitivity"]["combinedIfAvailable"], a["netMs"])
+            self.assertEqual(b["sensitivity"]["combinedIfAvailable"] - a["netMs"], rate.clickMs)
+            self.assertEqual(b["sensitivity"]["extraAttachScan"], b["netMs"] - 250)
+            for kind in ("noPdfCredit", "cautious"):
+                self.assertEqual(a["sensitivity"][kind], b["sensitivity"][kind])
             self.assertEqual(b["fileMs"], 150)
             self.assertLess(b["sensitivity"]["noPdfCredit"], b["netMs"])
         for change in ("pending", "blocked", "browser", "optional", "wrong", "invalid"):
@@ -150,16 +157,50 @@ class TimeSaved(unittest.TestCase):
                 if change == "blocked":
                     raw["audit"]["fileRequestsBlocked"] = 1
                 x = score(qs, raw, bundled_pdf=True)
-                self.assertEqual((x["counts"]["fileCredit"], x["counts"]["combined"]), (0, 0))
-                self.assertEqual(x["times"]["fileMs"], 0 if change == "browser" else 150)
-                self.assertEqual(x["counts"]["separateAttach"], int(change != "browser"))
+                self.assertEqual((x["counts"]["fileCredit"], x["counts"]["combinedEligible"]), (0, 0))
+                scoped = change not in ("browser", "optional")
+                self.assertEqual(x["times"]["fileMs"], 150 if scoped else 0)
+                self.assertEqual(x["counts"]["separateAttach"], int(scoped))
+                self.assertEqual(x["counts"]["unverifiedFiles"], int(scoped))
+
+    def test_optional_probe_equals_no_file_action_even_if_probe_caused_drift(self):
+        qs, raw = document(required=False)
+        untouched = deepcopy(raw)
+        del untouched["pdf"]
+        raw["pdf"]["late"]["fields"][0]["value"] = ""
+        x = score(qs, raw, bundled_pdf=True)
+        self.assertEqual(x["counts"]["ignoredFileProbes"], 1)
+        self.assertEqual(x["counts"]["corrections"], 0)
+        self.assertEqual(x["scenarios"], score(qs, untouched)["scenarios"])
+
+    def test_picker_requires_selection_beyond_transient_text(self):
+        qs = [question("school", "school", "Boston University", combo=True)]
+        raw = trial(qs, {"school": "Boston University"})
+        raw["audit"]["education"] = [{"status": 200}]
+        x = score(qs, raw)
+        self.assertEqual(x["counts"]["correct"], 1)
+        self.assertEqual((x["counts"]["credited"], x["counts"]["lackingSelection"]), (0, 1))
+        self.assertEqual(x["scenarios"]["ordinary"]["sharedMenuMs"], 0)
+        for phase in ("early", "after"):
+            raw[phase][0]["selected"] = "Boston University"
+        self.assertEqual(score(qs, raw)["counts"]["credited"], 1)
+
+    def test_missing_control_adds_no_manual_demand(self):
+        qs, raw = document()
+        raw["started"], raw["status"] = False, "unavailable"
+        for k in ("before", "early", "after", "pdf", "workerMs"):
+            del raw[k]
+        x = score(qs, raw)
+        self.assertEqual((x["counts"]["missingInputs"], x["counts"]["chooser"]), (2, 0))
+        for s in x["scenarios"].values():
+            self.assertEqual((s["manualMs"], s["assistedMs"], s["netMs"]), (0, 0, 0))
 
     def test_post_pdf_missing_field_loses_credit(self):
         qs, raw = document()
         del raw["pdf"]["late"]["fields"][0]
         x = score(qs, raw, bundled_pdf=True)
         self.assertEqual((x["counts"]["correct"], x["counts"]["credited"]), (2, 1))
-        self.assertEqual((x["counts"]["fileCredit"], x["counts"]["combined"]), (0, 0))
+        self.assertEqual((x["counts"]["fileCredit"], x["counts"]["combinedEligible"]), (0, 0))
         del raw["pdf"]["late"]
         del raw["pdf"]["actionMs"]
         x = score(qs, raw)

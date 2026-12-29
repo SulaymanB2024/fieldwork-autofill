@@ -41,6 +41,8 @@ SENSITIVITY = {
     "noPickerOffset": "Remove the common menu delay from both paths.",
     "slowPicker": "Use 1000 ms per eligible menu with the same response and worker caps.",
     "noPdfCredit": "No avoided chooser work, including verified local attachments.",
+    "extraAttachScan": "Charge one additional preview scan for each separate extension attachment.",
+    "combinedIfAvailable": "Optimistic one-click reduction where a combined action might be offered.",
     "noTimeoutPenalty": "Remove all imputed missing durations. Keep measured waits and failure costs.",
     "cautious": "Required only, no chooser credit or picker offset, extra panel and extra review.",
 }
@@ -49,14 +51,16 @@ SENSITIVITY = {
 def assumptions():
     """The constants are scenarios for sensitivity analysis, not observed human behavior."""
     return {
-        "model": "fieldwork-repetitive-time-v1",
+        "model": "fieldwork-repetitive-time-v2",
         "scope": "Repetitive profile entry and one unambiguous required résumé chooser. "
                  "Excludes substantive writing, decisions, common final review and submission.",
         "majorAssumptions": [
             "A saved, correct profile and PDF already exist. Setup recovery is reported separately.",
             "Primary comparisons include all eligible optional facts. No work credit for worker claims.",
             "Scenarios prescribe an input strategy, action costs, preview, incremental checks and repairs.",
-            "Each started attempt pays for the whole scan, worker return and any extension file action.",
+            "Count only observed blank, unlocked inputs with matching type and requirement.",
+            "Each start pays for the scan, worker return and separate required extension file action.",
+            "Optional document probes are outside the modeled workflow. Neither build gets an assumed bundle.",
             "Failed starts without duration incur the protocol deadline. Unstarted rows save zero.",
             "Picker wait is a bounded assumption. Server-side upload acceptance is unknown.",
         ],
@@ -178,14 +182,26 @@ def _inspect(graded, raw, questions, bundled_pdf):
     before = _index(raw.get("before", []))
     snapshots = [_index(raw[k]) for k in ("early", "after") if k in raw]
     pdf = raw.get("pdf", {})
-    attach = started and pdf.get("mode") == "extension"
+    resumes = [q for q in questions if q.get("fileKind") == "resume"]
+    unique = len(resumes) == 1 and resumes[0]["required"]
+    target = resumes[0]["uid"] if unique else None
+    probe = started and pdf.get("mode") == "extension"
+    # Optional attachments were evaluator probes. Only simulate a file action
+    # for a required résumé. If the action went to a wrong target, retain the
+    # costs and readbacks, and never give a chooser saving for that action.
+    attach = probe and any(q["required"] for q in resumes)
     if attach:
         snapshots += [_index(pdf[k]["fields"]) for k in ("early", "late")
                       if "fields" in pdf.get(k, {})]
     expected_reads = 4 if attach else 2
-    fields = [q for uid, q in key.items() if uid in facts and
-              not _nonempty(before.get(uid)) and not before.get(uid, {}).get("locked")]
+    def eligible(q):
+        b = before.get(q["uid"])
+        return bool(b and not _nonempty(b) and not b.get("locked") and b["type"] == q["type"]
+                    and b["required"] == q["required"] and bool(b.get("combo")) == bool(q.get("combo")))
+
+    fields = [q for uid, q in key.items() if uid in facts and eligible(q)]
     credited = set()
+    no_selection = 0
     for q in fields:
         uid = q["uid"]
         if not measured or facts[uid]["status"] != "correct" or uid not in before:
@@ -196,12 +212,17 @@ def _inspect(graded, raw, questions, bundled_pdf):
             and s["type"] == q["type"] and _state(s) == _state(snapshots[0][uid])
             for snap in snapshots
         ):
+            picker = q.get("combo") or any(snap[uid].get("combo") for snap in snapshots)
+            witnessed_city = q["key"] in CITY and all(
+                snap[uid].get("combo") or (q["key"] in ("location", "city") and
+                                           snap[uid].get("id") == "location-input")
+                for snap in snapshots[:2])
+            if picker and not witnessed_city and not all(snap[uid].get("selected") for snap in snapshots):
+                no_selection += 1
+                continue
             credited.add(uid)
 
-    resumes = [q for q in questions if q.get("fileKind") == "resume"]
-    unique = len(resumes) == 1 and resumes[0]["required"]
-    target = resumes[0]["uid"] if unique else None
-    chooser = unique and not _nonempty(before.get(target)) and not before.get(target, {}).get("locked")
+    chooser = unique and eligible(resumes[0])
     held = bool(chooser and attach and measured and target == pdf.get("uid") and
                 target in before and totals.get("productHeldRequired") and totals.get("postStable") and
                 raw["audit"].get("fileRequestsBlocked") == 0 and not totals.get("fileResponses"))
@@ -215,7 +236,9 @@ def _inspect(graded, raw, questions, bundled_pdf):
                 credited=len(credited), controls=len(inventory), outputs=0, corrections=0,
                 extraOutputs=0, priorChanges=0, unplannedChanges=0, repairKeys=0, repairClicks=0,
                 chooser=int(chooser), fileAttempt=int(attach), fileCredit=int(held),
-                combined=int(combined), separateAttach=int(attach and not combined))
+                ignoredFileProbes=int(probe and not attach), unverifiedFiles=int(attach and not held),
+                missingInputs=sum(uid not in before for uid in facts), lackingSelection=no_selection,
+                combinedEligible=int(combined), separateAttach=int(attach))
     if started and snapshots:
         for uid in sorted(inventory):
             q = key.get(uid, {})
@@ -295,6 +318,8 @@ def _scenario(name, fields, credited, totals, c, times, started, measured, click
         noPickerOffset=net - shared,
         slowPicker=net + slow_shared - shared,
         noPdfCredit=net - file_saving,
+        extraAttachScan=net - times["scanMs"] * c["separateAttach"],
+        combinedIfAvailable=net + r.clickMs * c["combinedEligible"],
         noTimeoutPenalty=net + times["imputedMs"],
         cautious=required_net - file_saving - checks - extra,
     )

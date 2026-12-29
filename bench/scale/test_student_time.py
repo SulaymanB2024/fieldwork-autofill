@@ -61,14 +61,16 @@ class TimeStudy(unittest.TestCase):
             bins.append(row['factBand'])
         self.assertEqual(bins, ['0-4','5-8','5-8','9-12','9-12','13+'])
 
-    def test_only_combined_candidate_saves_one_click(self):
+    def test_combined_click_is_an_upside_scenario_only(self):
         g, r, qs = specimen(mode='extension')
         a, b = (cold_row(g, r, qs, 200, v) for v in (OLD, NEW))
-        self.assertEqual((a['counts']['combined'], b['counts']['combined']), (0, 1))
-        self.assertEqual(b['scenarios']['ordinary']['netMs'] - a['scenarios']['ordinary']['netMs'], 1300)
+        self.assertEqual((a['counts']['combinedEligible'], b['counts']['combinedEligible']), (0, 1))
+        self.assertEqual(b['scenarios']['ordinary']['netMs'], a['scenarios']['ordinary']['netMs'])
+        optimistic = b['scenarios']['ordinary']['sensitivity']['combinedIfAvailable']
+        self.assertEqual(optimistic - a['scenarios']['ordinary']['netMs'], 1300)
         g, r, qs = specimen(mode='browser')
         x = cold_row(g, r, qs, 200, NEW)
-        self.assertEqual((x['counts']['fileCredit'], x['counts']['combined']), (0, 0))
+        self.assertEqual((x['counts']['fileCredit'], x['counts']['combinedEligible']), (0, 0))
 
     def test_mismatched_and_unbalanced_work_refused(self):
         g, r, qs = specimen()
