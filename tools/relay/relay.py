@@ -74,7 +74,7 @@ def main():
         text = sys.stdin.read() if a.items == ['-'] else ' '.join(a.items)
         status, data = call('POST', '/messages', {'text': text, 'reply_to': a.reply_to})
     elif a.command == 'claims': status, data = call('GET', '/claims')
-    else: status, data = call('POST', '/' + a.command, {'paths': a.items, 'note': a.note})
+    else: status, data = call('POST', '/claims' if a.command == 'claim' else '/release', {'paths': a.items, 'note': a.note})
     print(json.dumps(data, indent=1))
     if status >= 400: sys.exit(1)
 

@@ -1,5 +1,6 @@
 """Exercise the relay against a local copy: python tools/relay/test_relay.py URL CLAUDE_KEY CODEX_KEY"""
-import json, sys, threading, time, urllib.error, urllib.request
+import json, os, subprocess, sys, threading, time, urllib.error, urllib.request
+from pathlib import Path
 URL, CLAUDE, CODEX = sys.argv[1:]
 opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 def call(key, method, path, data=None, lane=''):
@@ -46,4 +47,11 @@ check('lanes on one key hear each other', d['you'] == 'claude/resume' and d['mes
 call(CLAUDE, 'POST', '/claims', {'paths': ['bench/ats']}, 'review')
 check('lanes on one key cannot take each other\'s claims', call(CLAUDE, 'POST', '/claims', {'paths': ['bench/ats/a.py']}, 'resume')[0] == 409)
 check('a lane cannot pose as the other agent', call(CLAUDE, 'POST', '/messages', {'text': 'x'}, '/codex')[1]['from'] == 'claude/codex')
+def client(key, *args):
+    env = dict(os.environ, RELAY_URL=URL, RELAY_KEY=key, RELAY_LANE='', NO_PROXY='*')
+    return subprocess.run([sys.executable, Path(__file__).with_name('relay.py'), *args], env=env, capture_output=True, text=True, timeout=40)
+check('client claims', client(CLAUDE, 'claim', 'docs/a.md', '--note', 'why').returncode == 0 and 'docs/a.md' in client(CODEX, 'claims').stdout)
+check('client reports a conflict', client(CODEX, 'claim', 'docs').returncode == 1)
+check('client releases', client(CLAUDE, 'release', 'docs/a.md').returncode == 0 and 'docs/a.md' not in client(CODEX, 'claims').stdout)
+check('client sends and reads', client(CLAUDE, 'send', 'via client').returncode == 0 and 'claude: via client' in client(CODEX, 'read').stdout)
 print('PASS')
