@@ -48,7 +48,7 @@ function headingKind(text,styled){
 }
 
 // Split a page into reading streams. Two columns only when both sides carry their own section heading.
-function streams(page){
+function streams(page,body){
   const rs=rows(fragments(page));
   const all=rs.map(r=>({y:r.y,h:r.h,segs:segments({f:[...r.f]}),f:r.f}));
   const starts=[];
@@ -66,9 +66,10 @@ function streams(page){
     for(const r of rs){if(crosses(r)){run=[]}else{run.push(r);if(run.length>longest.length)longest=[...run]}}
     const side=left=>longest.map(r=>({y:r.y,h:r.h,segs:segments({f:r.f.filter(g=>left?g.x<X:g.x>=X)})})).filter(r=>r.segs.length);
     const L=side(true),R=side(false);
-    const heads=list=>list.filter(r=>r.segs.length&&headingKind(r.segs[0].text)).length;
-    const main=list=>list.filter(r=>{const k=headingKind(r.segs[0].text);return k==='education'||k==='experience'}).length;
-    if(heads(L)&&heads(R)&&(main(L)&&main(R)||(main(L)||main(R))&&heads(L)&&heads(R))){
+    const kindOf=r=>{const g=r.segs[0],styled=g.text===g.text.toUpperCase()||g.h>body*1.05;return r.segs.length===1&&styled?headingKind(g.text,true):null};
+    const heads=list=>list.filter(kindOf).length;
+    const main=list=>list.filter(r=>/^(education|experience)$/.test(kindOf(r))).length;
+    if(heads(L)&&heads(R)&&(main(L)||main(R))){
       // A column of side headings and dates is not a second column of content.
       const prose=list=>list.filter(r=>!headingKind(r.segs[0].text)&&!DATE_ONLY(r.segs.map(s=>s.text).join(' '))).length;
       if(prose(L)<2||prose(R)<2)continue;
@@ -158,8 +159,8 @@ const BULLET=/^\s*([•▪◦●■‣⁃∙○▸➢✓*]|-\s|–\s|o\s)/;
 
 // ---------- education ----------
 const SCHOOL=/\b(University|College|Institute|School|Academy|Polytechnic|Universidad|Universidade|Université|Universität|Conservatory|Seminary)\b|\b(MIT|UCLA|Caltech|Georgia Tech|Virginia Tech|Texas A&M|UT Austin|UC [A-Z][a-z]+|SUNY [A-Z][a-z]+|LSE|NYU)\b/i;
-const DEGREE=new RegExp("(?<![\\w.])(Bachelor(?:'s|’s)?(?: (?:of|in) (?:Business Administration|Applied Science|Fine Arts|Science|Arts|Engineering|Music|Architecture|Social Work|Commerce|Laws)(?![\\w]))?|Master(?:'s|’s)?(?: of (?:Business Administration|Public (?:Policy|Health|Administration|Affairs)|Professional Accounting|Fine Arts|Science|Arts|Engineering|Laws|Education|Accounting|Finance|Social Work|Architecture)(?![\\w]))?|Associate(?:'s|’s)? (?:of (?:Applied Science|Science|Arts)|[Dd]egree)|Doctor of (?:Philosophy|Medicine|Education|Pharmacy|Nursing Practice)|Juris Doctor|High School Diploma|B\\.?S\\.?B\\.?A\\.?|B\\.B\\.A\\.|BBA|B\\.?S\\.?E\\.?E?\\.?|BSN|B\\.S\\.N\\.|BFA|B\\.F\\.A\\.|B\\.?Sc\\.?|M\\.?Sc\\.?|MBA|M\\.B\\.A\\.|M\\.?Eng\\.?|B\\.?Eng\\.?|MPP|MPA|MPH|MSW|MFA|Ph\\.?\\s?D\\.?|J\\.D\\.|JD|B\\.S\\.|B\\.A\\.|M\\.S\\.|M\\.A\\.|A\\.A\\.S\\.|A\\.A\\.|A\\.S\\.|BS|BA|MS|MA|AA|AS)(?![\\w])");
-const FIELD=/\b(science|sciences|engineering|economics|business|finance|accounting|accountancy|marketing|management|mathematics|statistics|physics|chemistry|biology|biochemistry|psychology|sociology|history|english|government|politics|philosophy|computer|nursing|kinesiology|journalism|communication|communications|art|arts|design|studies|education|policy|anthropology|linguistics|neuroscience|informatics|analytics|cybersecurity|technology|literature|architecture|music|theatre|theater|geography|geology|health|learning|systems|relations)\b/i;
+const DEGREE=new RegExp("(?<![\\w.])(Bachelor(?:'s|’s)?(?: (?:of|in) (?:Business Administration|Applied Science|Fine Arts|Science|Arts|Engineering|Journalism|Public Health|Music|Architecture|Social Work|Commerce|Laws)(?![\\w]))?|Master(?:'s|’s)?(?: of (?:Business Administration|Public (?:Policy|Health|Administration|Affairs)|Professional Accounting|Fine Arts|Science|Arts|Engineering|Laws|Education|Accounting|Finance|Social Work|Architecture)(?![\\w]))?|Associate(?:'s|’s)? (?:of (?:Applied Science|Science|Arts)|[Dd]egree)|Doctor of (?:Philosophy|Medicine|Education|Pharmacy|Nursing Practice)|Juris Doctor|High School Diploma|B\\.?S\\.?B\\.?A\\.?|B\\.B\\.A\\.|BBA|B\\.?S\\.?E\\.?E?\\.?|BSN|B\\.S\\.N\\.|BFA|B\\.F\\.A\\.|B\\.?Sc\\.?|M\\.?Sc\\.?|MBA|M\\.B\\.A\\.|M\\.?Eng\\.?|B\\.?Eng\\.?|MPP|MPA|MPH|MSW|MFA|Ph\\.?\\s?D\\.?|J\\.D\\.|JD|B\\.S\\.|B\\.A\\.|M\\.S\\.|M\\.A\\.|A\\.A\\.S\\.|A\\.A\\.|A\\.S\\.|BS|BA|MS|MA|AA|AS)(?![\\w])");
+const FIELD=/\b(science|sciences|engineering|economics|business|finance|accounting|accountancy|marketing|management|mathematics|statistics|physics|chemistry|biology|biochemistry|psychology|sociology|history|english|government|politics|philosophy|computer|nursing|kinesiology|journalism|communication|communications|art|arts|design|studies|education|policy|anthropology|linguistics|neuroscience|informatics|analytics|cybersecurity|technology|literature|architecture|music|theatre|theater|geography|geology|health|learning|systems|relations|epidemiology|biostatistics|justice|criminology|public health|administration|operations|research|strategy|nutrition|physiology|microbiology|genetics|ecology|forestry|agriculture|aviation|hospitality|leadership|planning|therapy|pharmacy|dentistry|law)\b/i;
 const GPA=/(?:(Major|Departmental|Concentration|In-major)\s+)?(?:(?:Cumulative|Overall)\s+)?(?:G\.?P\.?A\.?)(?:\s+of)?\s*[:=\-–]?\s*([0-5]\.\d{1,3})(?:\s*(?:\/|out of)\s*([0-9]{1,2}(?:\.\d{1,2})?))?/gi;
 const GPA_AFTER=/([0-5]\.\d{1,3})\s*(?:\/\s*(\d(?:\.\d{1,2})?))?\s+(Major\s+)?GPA/i;
 
@@ -183,6 +184,7 @@ function majorAfter(rest){
   }
   if(!s||s.length>60||SCHOOL.test(s)||LOC_TAIL.test(s)||/\d/.test(s)||!/^[A-Z]/.test(s))return null;
   if(!inWord&&!FIELD.test(s))conf=0.6;
+  if(/hono[u]?rs|dean|scholar|distinction/i.test(s))return null;
   return {value:s,conf};
 }
 
@@ -203,7 +205,10 @@ function education(lines,penalty){
       if(short&&!(/^\s*(in\b|,|$)/.test(t.slice(m.index+m[1].length))||/^\s+[A-Z][a-z]/.test(t.slice(m.index+m[1].length))&&m.index<3))continue;
       let rest=t.slice(m.index+m[1].length),end=seg.x1;
       for(const next of line.segs.slice(line.segs.indexOf(seg)+1)){if(next.x-end>seg.h*2||RANGE.test(next.text))break;rest+=' '+next.text;end=next.x1}
-      degree={value:m[1].trim(),rest};break;
+      let value=m[1].trim();
+      const named=/^(Bachelor|Master|Associate)('s|’s)?$/.test(value)&&rest.match(/^ of( [A-Z][A-Za-z]+| and| &)+/);
+      if(named){value+=named[0];rest=rest.slice(named[0].length)}
+      degree={value,rest};break;
     }
     const schoolHere=schools.length>0;
     if(!cur||schoolHere&&cur.schools.length&&!(schools.every(s=>SUB_UNIT(s.text))&&!d.date&&!d.location)||degree&&cur.degrees.length)start();
@@ -257,7 +262,7 @@ function isHeader(line,d){
   return words.length<=12&&caps/words.length>=0.5||line.segs.length>1;
 }
 function experience(lines,penalty){
-  const blocks=[];let block=null,prev=null,bulletX=null;
+  const blocks=[],edge=Math.max(0,...lines.flatMap(l=>l.segs.map(g=>g.x1)));let block=null,prev=null,bulletX=null,headerX=null;
   const open=()=>{block={parts:[],date:null,location:'',lines:[],dateLine:null,locLine:null};blocks.push(block)};
   for(const line of lines){
     const d=dissect(line.segs),gap=prev&&prev.page===line.page?prev.y-line.y:0;
@@ -266,11 +271,13 @@ function experience(lines,penalty){
     // Wrapped bullet text is indented past the glyph.
     if(bulletX!==null&&line.segs[0].x>bulletX+3&&!d.date){prev=line;continue}
     if(!isHeader(line,d)){block=null;prev=line;continue}
-    bulletX=null;
+    const contentX=(line.segs.find(g=>!DATE_ONLY(g.text))||line.segs[0]).x;
+    if(headerX!==null&&!d.date&&!d.location&&line.segs.length===1&&contentX>headerX+6){block=null;prev=line;continue}
+    bulletX=null;headerX=contentX;
     const title=b=>b.parts.some(p=>titleScore(p.text));
     if(!block||gap>line.h*2.6||d.date&&block.date||block.date&&title(block)&&block.parts.filter(p=>!titleScore(p.text)).length&&d.parts.length)open();
     block.lines.push(line);
-    for(const p of d.parts)block.parts.push({...p,src:line});
+    for(const p of d.parts)block.parts.push({...p,src:line,flush:p.x>line.segs[0].x+150&&line.segs.some(g=>g.x===p.x&&g.x1>edge-6)});
     if(d.date&&!block.date){block.date=d.date;block.dateLine=line}
     if(d.location&&!block.location){block.location=d.location;block.locLine=line}
     prev=line;
@@ -299,7 +306,10 @@ function experience(lines,penalty){
     if(title){
       if(orgs.length===1){company=orgs[0];cc=0.92}
       else if(rest.length===1){company=rest[0];cc=0.85}
-      else if(rest.length){company=orgs[0]||rest[0];cc=0.5}
+      else if(rest.length){
+        const near=rest.filter(p=>!p.flush),one=near.length&&near.every(p=>p.chunk===near[0].chunk);
+        company=orgs[0]||near[0]||rest[0];cc=one?0.82:0.5;
+      }
       if(rest.length)titleFirst=titleFirst??title.i<rest[0].i;
     }else if(scored.length===2&&orgs.length===1){
       company=orgs[0];cc=0.82;title=scored.find(p=>p!==company);tc=0.6;
@@ -335,7 +345,7 @@ function parse(pages){
   const body=heights.sort((a,b)=>a-b)[heights.length>>1];
   let headStyle=null;
   pages.forEach((page,index)=>{
-    for(const stream of streams(page)){
+    for(const stream of streams(page,body)){
       let key=stream.key;
       for(const row of stream.rows){
         let segs=row.segs;if(!segs.length)continue;
