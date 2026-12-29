@@ -24,7 +24,7 @@ These gates were checked against 24 development prompts and 32 negative controls
 
 ## Assessment
 
-The same developer wrote the synthetic fixtures and the model. The questionnaire was frozen before implementing the scorer. It uses fictional employers and a single invented profile. Three teaching documents each attempted one explicit association per field type across 12 types. An upstream rule already recognized one prompt, leaving 35 eligible associations. The assessment used six unseen tenant names, all-text controls, and no exact normalized training or validation labels. Template structure and vocabulary overlap intentionally. This is a development study with held-out wording, not an independent employer evaluation.
+The same developer wrote the synthetic fixtures and the model. The questionnaire was frozen before implementing the scorer. It uses fictional employers and a single invented profile. Three teaching documents each attempted one explicit association per field type across 12 types. An upstream rule already recognized one prompt, leaving 35 eligible associations. The assessment used six unseen tenant names, all-text controls, and no exact normalized training or validation labels. Template structure and vocabulary overlap intentionally. This development study holds out wording. Independently sampled employers would be needed to assess transfer.
 
 | Method | Correct keys of 72 | Wrong keys | Proposals on 115 controls |
 | --- | ---: | ---: | ---: |
@@ -42,7 +42,7 @@ The prior exact-site method should abstain on new tenants. Its zero counts only 
 
 The 115 controls include 105 unsupported or sensitive prompts and 10 examples of five untaught keys. A separate 240-case stress test inserted conflicting hints, groups or section labels into 12 familiar questions. No proposal appeared. Forcing all 355 controls past the upstream classifier still produced no proposals. Four reached the ranker.
 
-Concept aliases alone covered more examples than the full model. In a supplementary test written after that result, two users' possible destinations within one concept were represented by four distinct prompts. The full model and the version without trigrams distinguished all four, while aliases alone abstained on all four. This small follow-up motivated further testing of simpler models. It does not establish a benefit for the trigram component.
+Concept aliases alone covered more examples than the full model. In a supplementary test written after that result, four distinct prompts used different destinations within two coarse concepts. The full model and the version without trigrams distinguished all four, while aliases alone abstained on all four. This small follow-up motivated further testing of simpler models. It does not establish a benefit for the trigram component.
 
 Changing the user's chosen homepage and portfolio keys consistently swapped all six suggestions made on the 12 link prompts. Swapping only the first of three teaching sessions lowered coverage to five correct keys. Swapping two produced one wrong suggestion relative to the original preference. Repeated mistakes can teach the wrong preference. Independent confirmation and deletion remain important.
 
