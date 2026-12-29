@@ -17,7 +17,7 @@ sys.path.insert(0,str(ROOT))
 from bench.reviewer import replay
 EXT=ROOT/'extension'
 BROWSER_SUITES=['power','documents','suggestions','records','student_forms','guided']
-SAFETY=['tests/safety/profile.py']
+SAFETY=['tests/safety/profile.py','tests/safety/windows.py']
 REVIEW=['bench/reviewer/replay.py',*(str(p.relative_to(ROOT)) for p in sorted(replay.FIXTURES.glob('*.py')))]
 ACADEMIC=['bench/academic/browser.py','bench/academic/check.cjs']
 INPUTS=['tests/run_candidate.py',*('tests/'+s+'.py' for s in BROWSER_SUITES),*ACADEMIC,*SAFETY,*REVIEW,
@@ -46,7 +46,7 @@ def collect(out):
         temp=Path(scratch)
         env={**os.environ,'FIELDWORK_EXTENSION':str(EXT),'FIELDWORK_OUTPUT':scratch,
              'FIELDWORK_ACADEMIC_OUTPUT':str(temp/'checks.json'),'PYTHONDONTWRITEBYTECODE':'1'}
-        for suite in [*BROWSER_SUITES,'profile','academic','academic_unit','review']:
+        for suite in [*BROWSER_SUITES,'profile','windows','academic','academic_unit','review']:
             assert sources()==src and inputs()==meta['tests']
             print('Checking',suite,flush=True)
             if suite=='review':
@@ -59,10 +59,10 @@ def collect(out):
                 subprocess.run(['node',ACADEMIC[1],'--write'],cwd=ROOT,env=env,check=True)
                 data=read(temp/'checks.json')
             else:
-                script={'academic':ACADEMIC[0], 'profile':SAFETY[0]}.get(suite,'tests/'+suite+'.py')
+                script={'academic':ACADEMIC[0], 'profile':SAFETY[0], 'windows':SAFETY[1]}.get(suite,'tests/'+suite+'.py')
                 cmd=[sys.executable,'-B','scripts/reap.py',sys.executable,'-B',script]
                 env['FIELDWORK_OUTPUT']=str(temp/suite)
-                if suite=='profile':
+                if suite in ('profile','windows'):
                     (temp/suite).mkdir()
                     cmd+=['--source',str(EXT),'--out',str(temp/suite/(version+'.json'))]
                 proc=subprocess.run(cmd,cwd=ROOT,env=env,check=True,text=True,

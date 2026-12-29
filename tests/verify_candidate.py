@@ -58,7 +58,7 @@ def verify(folder=EVIDENCE,*,archived=True):
     assert lock['version']==VERSION and lock['sources']==expected and lock['tests']==inputs()
     assert datetime.fromisoformat(lock['finishedUTC'])>=datetime.fromisoformat(lock['startedUTC'])
     reports={}
-    for suite in BROWSER_SUITES+['profile','academic','academic_unit','review']:
+    for suite in BROWSER_SUITES+['profile','windows','academic','academic_unit','review']:
         path=folder/(suite+'.json')
         assert lock['reports'][path.name]==digest(path),suite
         data=reports[suite]=read(path)
@@ -77,6 +77,9 @@ def verify(folder=EVIDENCE,*,archived=True):
     assert set(lock['reports'])=={name+'.json' for name in reports}
     assert {x.name for x in folder.iterdir()}=={'lock.json',*lock['reports']}
     checks=reports['profile']['checks']
+    windows=reports['windows']['checks']
+    assert set(windows)==set('delete-stable-identity concurrent-toggle concurrent-forget different-person-forget different-person-reset different-person-view current-forget'.split())
+    assert all(passed is True for passed in windows.values())
     assert len(checks)==27 and all(passed is True for passed in checks.values())
     assert set('selection-local-only selection-add-blank selection-shows-owner selection-switch-firstName selection-switch-email selection-discard selection-stale-file'.split())<=checks.keys()
     assert set('save-firstName save-lastName save-email save-fullName stale-save stale-reset stale-changed late hiddenAttachment existingNative removeText clean'.split())<=checks.keys()

@@ -29,6 +29,26 @@ const sameOwner=(a,b)=>identityFields.every(k=>identityPart(a,k)===identityPart(
 const acceptsDraft=(owner,next)=>identityFields.every(k=>!identityPart(owner,k)||identityPart(owner,k)===identityPart(next,k));
 const noDocument={resume:null,resumeName:null,resumeRevision:null};
 const lockedEdit=fn=>navigator.locks.request('fieldwork-profile-edit',fn);
+const displayedAnswers=new WeakMap();
+// All profile and answer writes share the same lock across extension windows.
+// Re-read inside it so another student's data can never be restored by a stale
+// click, and unrelated answers added elsewhere survive a local confirmation.
+async function editSaved(change){
+  const expected=snapshot(profile);
+  return lockedEdit(async()=>{
+    const saved=await chrome.storage.local.get(['profile','memory','localSuggestions']);
+    if(expected!==snapshot(saved.profile||{})||expected!==snapshot(profile))
+      throw Error('Profile changed in another window. Check the saved details.');
+    return change(FWLearn.prune(saved.memory||[]),!!saved.localSuggestions);
+  });
+}
+async function editAnswers(change){
+  await editSaved(async(live,enabled)=>{
+    const next=change(live,enabled).slice(0,100);
+    await chrome.storage.local.set({memory:next});
+    memory=next;
+  });
+}
 const labels={
  firstName:'First name',lastName:'Last name',preferredName:'Preferred name',middleName:'Middle name',fullName:'Full legal name override',
  schoolEmail:'Student email',student:'Currently a student',degreeLevel:'Degree level',expectedGraduation:'Expected graduation',email:'Personal email',phone:'Phone with calling code',phoneCode:'Calling code, e.g. +1',phoneCountry:'Phone country',
@@ -93,6 +113,7 @@ function navigate(to){
     $('#learningCount').textContent=localSuggestions?
       'Learning from '+learned+' confirmed page'+(learned===1?'':'s')+'.':'Cross-site learning is off.';
     $('#saved').innerHTML=memory.map((x,i)=>`<div class="card"><div class="sub">${esc(x.scope)}</div><h3>${esc(x.label)}</h3>${x.link?'<p class="sub">'+esc(labels[x.link])+' · '+Number(x.votes)+'/2 confirmations · '+(x.auto&&x.votes>=2?'Linked':'Review')+'</p>':''}<div class="row"><span>${esc(x.value)}</span>${btn('delete:'+i,'Forget','textButton')}</div></div>`).join('')||'<div class="card sub">No saved answers.</div>';
+    $$('#saved [data-action]').forEach((el,i)=>displayedAnswers.set(el,memory[i]));
   } else render();
   window.scrollTo(0,0);
 }
@@ -314,7 +335,8 @@ async function operate(mode,f=null,card=null,decision=''){
     let message='';
     if(mode==='undo'||mode==='fill'){
       const demote=new Set(result.fields.filter(x=>mode==='undo'?(x.learned||x.explicitLink):(x.learned&&x.status==='review')).map(x=>x.memoryId));
-      if(demote.size){memory=FWLearn.revoke(memory,demote);await chrome.storage.local.set({memory})}
+      if(demote.size)await editAnswers(live=>FWLearn.revoke(live,demote));
+      if(epoch!==run)return;
     }
     if(includePdf&&epoch===run&&stopEpoch!==run){
       const next=uniqueResume(result);
@@ -349,17 +371,22 @@ async function operate(mode,f=null,card=null,decision=''){
     else{
       const row=result.fields[0];
       if(mode==='apply'&&row?.status==='filled'&&f.memoryId){
-        const prior=memory.filter(x=>x.id!==f.memoryId);
-        if(card.querySelector('[data-remember]').checked){
-          const ref=card.querySelector('[data-link]')?.value;
-          const link=ref&&profile[ref]===opts.value?ref:'';
-          const old=memory.find(x=>x.id===f.memoryId);
-          const item=FWLearn.vote(f,opts.value,link,card.querySelector('[data-auto]')?.checked,old);
-          // Teach only on a successful user-confirmed exact write, never from a prediction.
-          prior.unshift(localSuggestions&&link&&row.features&&row.explicitLink&&row.value===opts.value?
-            FWIntelligence.teach(item,f,profile,old):item);
-        }
-        memory=prior.slice(0,100);await chrome.storage.local.set({memory});
+        const remember=card.querySelector('[data-remember]').checked;
+        const ref=card.querySelector('[data-link]')?.value;
+        const automatic=card.querySelector('[data-auto]')?.checked;
+        const link=ref&&profile[ref]===opts.value?ref:'';
+        await editAnswers((live,enabled)=>{
+          const prior=live.filter(x=>x.id!==f.memoryId);
+          if(remember){
+            const old=live.find(x=>x.id===f.memoryId);
+            const item=FWLearn.vote(f,opts.value,link,automatic,old);
+            // Teach only on a successful user-confirmed exact write, never from a prediction.
+            prior.unshift(enabled&&link&&row.features&&row.explicitLink&&row.value===opts.value?
+              FWIntelligence.teach(item,f,profile,old):item);
+          }
+          return prior;
+        });
+        if(epoch!==run)return;
       }
       message=row?.status==='filled'?'Answer confirmed.':row?.reason||'Check the page.';
       const scanned=await send({mode:'scan'});
@@ -397,7 +424,12 @@ async function act(k,el){
       target.insertAdjacentHTML('beforeend',record(arg,{},target.children.length));target.lastElementChild.querySelector('input').focus();dirty=true;break;
     }
     case 'remove':el.closest('[data-record]').remove();dirty=true;break;
-    case 'delete':memory.splice(Number(arg),1);await chrome.storage.local.set({memory});data=null;navigate('manage');break;
+    case 'delete':{
+      const shown=displayedAnswers.get(el);
+      if(!shown)return;
+      await editAnswers(live=>live.filter(x=>x.id!==shown.id||snapshot(x)!==snapshot(shown)));
+      data=null;navigate('manage');break;
+    }
     case 'suggest':{
       const f=data?.fields[arg],card=el.closest('article');
       const proposal=localSuggestions&&f&&FWIntelligence.fit(memory,profile).predict(f);
@@ -439,19 +471,35 @@ $('#localSuggestions').onchange=handle(async()=>{
   input.disabled=true;
   try{
     const enabled=input.checked;
-    const retained=enabled?memory:FWIntelligence.forget(memory);
-    await chrome.storage.local.set({localSuggestions:enabled,memory:retained});
-    localSuggestions=enabled;memory=retained;data=null;navigate('manage');
+    await editSaved(async live=>{
+      const retained=enabled?live:FWIntelligence.forget(live);
+      await chrome.storage.local.set({localSuggestions:enabled,memory:retained});
+      localSuggestions=enabled;memory=retained;
+    });
+    data=null;navigate('manage');
   }finally{input.checked=localSuggestions;input.disabled=false}
 });
 $('#forget').onclick=handle(async()=>{
-  if(memory.length&&!confirm('Clear all saved question suggestions?'))return;
-  memory=[];data=null;await chrome.storage.local.remove('memory');navigate('manage');
+  if(!memory.length||!confirm('Clear all saved question suggestions?'))return;
+  const confirmed=snapshot(memory);
+  await editSaved(async live=>{
+    if(confirmed!==snapshot(live))throw Error('Answers changed in another window. Check them before clearing.');
+    await chrome.storage.local.remove('memory');
+    memory=[];
+  });
+  data=null;navigate('manage');
 });
 $('#reset').onclick=handle(async()=>{
   if(!confirm('Delete your local profile, PDF and all saved suggestions?'))return;
-  ++pdfSequence;readingPdf=false;pendingPdf=null;
-  localSuggestions=false;resumeRevision=null;resumeName=null;profile={};memory=[];data=null;dirty=false;editor({});await chrome.storage.local.remove(['profile','memory','resume','resumeName','resumeRevision','localSuggestions']);navigate('app');
+  const revision=resumeRevision;
+  await editSaved(async()=>{
+    const saved=await chrome.storage.local.get('resumeRevision');
+    if((saved.resumeRevision||null)!==revision)throw Error('PDF changed. Reload saved details.');
+    ++pdfSequence;readingPdf=false;pendingPdf=null;
+    await chrome.storage.local.remove(['profile','memory','resume','resumeName','resumeRevision','localSuggestions']);
+    localSuggestions=false;resumeRevision=null;resumeName=null;profile={};memory=[];data=null;dirty=false;editor({});
+  });
+  navigate('app');
 });
 $('#download').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(profile,null,2)],{type:'application/json'}));a.download='fieldwork-profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
@@ -493,12 +541,18 @@ chrome.storage.onChanged.addListener(handle((changes,area)=>{
   resumeName=null;resumeRevision=null;
   if(route==='app')render();
   if(route==='profile'){if(!dirty)editor(profile);showResume()}
+  if(route==='manage')navigate('manage');
   notify('Profile changed in another window. Reload saved details or scan again.',7000);
 }));
 chrome.tabs.onUpdated.addListener((id,change)=>{if(tab?.id===id&&(change.status==='loading'||change.url))handle(tabChange)()});
 handle(async()=>{
-  ({profile={},memory=[],resumeName=null,resumeRevision=null,localSuggestions=false}=await chrome.storage.local.get(['profile','memory','resumeName','resumeRevision','localSuggestions']));
-  const live=FWLearn.prune(memory);if(live.length!==memory.length||live.some((row,i)=>memory[i]!==row)){memory=live;await chrome.storage.local.set({memory})}
+  await lockedEdit(async()=>{
+    ({profile={},memory=[],resumeName=null,resumeRevision=null,localSuggestions=false}=await chrome.storage.local.get(['profile','memory','resumeName','resumeRevision','localSuggestions']));
+    const live=FWLearn.prune(memory);
+    if(live.length!==memory.length||live.some((row,i)=>memory[i]!==row)){
+      memory=live;await chrome.storage.local.set({memory});
+    }
+  });
   tab=await current();navigate('app');await inspect();
 })();
 
