@@ -1,0 +1,345 @@
+{
+  "classifier": "dfc055cc5fe06f6c18018ccf0e9b555c373ef6b06c7b818f928b4f86aec1f800",
+  "benchmark": "72225063db177dae8b12bb0826b0cbe0a9634dfa5913d4822d41675b53d8d45b",
+  "summary": {
+    "correct": 23,
+    "total": 40,
+    "accuracy": 0.575,
+    "false_receipts": 0,
+    "missed_receipts": 4,
+    "incomplete_as_received": 0,
+    "abstentions": 19,
+    "false_abstentions": 14,
+    "expected_uncertain": 5,
+    "by_slice": {
+      "independent_author": {
+        "correct": 23,
+        "total": 40
+      }
+    },
+    "expected_rows_predicted_columns": {
+      "received": {
+        "received": 1,
+        "action_required": 1,
+        "incomplete": 0,
+        "interview": 1,
+        "assessment": 0,
+        "rejection": 0,
+        "unrelated": 0,
+        "uncertain": 2
+      },
+      "action_required": {
+        "received": 0,
+        "action_required": 3,
+        "incomplete": 0,
+        "interview": 0,
+        "assessment": 0,
+        "rejection": 0,
+        "unrelated": 0,
+        "uncertain": 2
+      },
+      "incomplete": {
+        "received": 0,
+        "action_required": 0,
+        "incomplete": 2,
+        "interview": 0,
+        "assessment": 0,
+        "rejection": 0,
+        "unrelated": 0,
+        "uncertain": 3
+      },
+      "interview": {
+        "received": 0,
+        "action_required": 0,
+        "incomplete": 0,
+        "interview": 4,
+        "assessment": 0,
+        "rejection": 0,
+        "unrelated": 0,
+        "uncertain": 1
+      },
+      "assessment": {
+        "received": 0,
+        "action_required": 0,
+        "incomplete": 0,
+        "interview": 1,
+        "assessment": 2,
+        "rejection": 0,
+        "unrelated": 0,
+        "uncertain": 2
+      },
+      "rejection": {
+        "received": 0,
+        "action_required": 0,
+        "incomplete": 0,
+        "interview": 0,
+        "assessment": 0,
+        "rejection": 3,
+        "unrelated": 0,
+        "uncertain": 2
+      },
+      "unrelated": {
+        "received": 0,
+        "action_required": 0,
+        "incomplete": 0,
+        "interview": 0,
+        "assessment": 0,
+        "rejection": 0,
+        "unrelated": 3,
+        "uncertain": 2
+      },
+      "uncertain": {
+        "received": 0,
+        "action_required": 0,
+        "incomplete": 0,
+        "interview": 0,
+        "assessment": 0,
+        "rejection": 0,
+        "unrelated": 0,
+        "uncertain": 5
+      }
+    },
+    "cases": [
+      {
+        "id": "ext-05",
+        "slice": "independent_author",
+        "expected": "interview",
+        "predicted": "interview"
+      },
+      {
+        "id": "ext-02",
+        "slice": "independent_author",
+        "expected": "unrelated",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-31",
+        "slice": "independent_author",
+        "expected": "incomplete",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-20",
+        "slice": "independent_author",
+        "expected": "unrelated",
+        "predicted": "unrelated"
+      },
+      {
+        "id": "ext-22",
+        "slice": "independent_author",
+        "expected": "assessment",
+        "predicted": "assessment"
+      },
+      {
+        "id": "ext-34",
+        "slice": "independent_author",
+        "expected": "incomplete",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-25",
+        "slice": "independent_author",
+        "expected": "action_required",
+        "predicted": "action_required"
+      },
+      {
+        "id": "ext-09",
+        "slice": "independent_author",
+        "expected": "received",
+        "predicted": "action_required"
+      },
+      {
+        "id": "ext-11",
+        "slice": "independent_author",
+        "expected": "rejection",
+        "predicted": "rejection"
+      },
+      {
+        "id": "ext-27",
+        "slice": "independent_author",
+        "expected": "interview",
+        "predicted": "interview"
+      },
+      {
+        "id": "ext-03",
+        "slice": "independent_author",
+        "expected": "action_required",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-40",
+        "slice": "independent_author",
+        "expected": "action_required",
+        "predicted": "action_required"
+      },
+      {
+        "id": "ext-18",
+        "slice": "independent_author",
+        "expected": "rejection",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-15",
+        "slice": "independent_author",
+        "expected": "incomplete",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-14",
+        "slice": "independent_author",
+        "expected": "assessment",
+        "predicted": "assessment"
+      },
+      {
+        "id": "ext-36",
+        "slice": "independent_author",
+        "expected": "rejection",
+        "predicted": "rejection"
+      },
+      {
+        "id": "ext-28",
+        "slice": "independent_author",
+        "expected": "unrelated",
+        "predicted": "unrelated"
+      },
+      {
+        "id": "ext-32",
+        "slice": "independent_author",
+        "expected": "uncertain",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-24",
+        "slice": "independent_author",
+        "expected": "incomplete",
+        "predicted": "incomplete"
+      },
+      {
+        "id": "ext-12",
+        "slice": "independent_author",
+        "expected": "unrelated",
+        "predicted": "unrelated"
+      },
+      {
+        "id": "ext-29",
+        "slice": "independent_author",
+        "expected": "assessment",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-04",
+        "slice": "independent_author",
+        "expected": "incomplete",
+        "predicted": "incomplete"
+      },
+      {
+        "id": "ext-35",
+        "slice": "independent_author",
+        "expected": "interview",
+        "predicted": "interview"
+      },
+      {
+        "id": "ext-19",
+        "slice": "independent_author",
+        "expected": "action_required",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-10",
+        "slice": "independent_author",
+        "expected": "interview",
+        "predicted": "interview"
+      },
+      {
+        "id": "ext-33",
+        "slice": "independent_author",
+        "expected": "uncertain",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-13",
+        "slice": "independent_author",
+        "expected": "action_required",
+        "predicted": "action_required"
+      },
+      {
+        "id": "ext-01",
+        "slice": "independent_author",
+        "expected": "received",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-30",
+        "slice": "independent_author",
+        "expected": "rejection",
+        "predicted": "rejection"
+      },
+      {
+        "id": "ext-26",
+        "slice": "independent_author",
+        "expected": "received",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-07",
+        "slice": "independent_author",
+        "expected": "rejection",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-08",
+        "slice": "independent_author",
+        "expected": "assessment",
+        "predicted": "interview"
+      },
+      {
+        "id": "ext-17",
+        "slice": "independent_author",
+        "expected": "received",
+        "predicted": "interview"
+      },
+      {
+        "id": "ext-37",
+        "slice": "independent_author",
+        "expected": "unrelated",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-16",
+        "slice": "independent_author",
+        "expected": "uncertain",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-06",
+        "slice": "independent_author",
+        "expected": "uncertain",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-39",
+        "slice": "independent_author",
+        "expected": "received",
+        "predicted": "received"
+      },
+      {
+        "id": "ext-21",
+        "slice": "independent_author",
+        "expected": "interview",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-38",
+        "slice": "independent_author",
+        "expected": "assessment",
+        "predicted": "uncertain"
+      },
+      {
+        "id": "ext-23",
+        "slice": "independent_author",
+        "expected": "uncertain",
+        "predicted": "uncertain"
+      }
+    ]
+  }
+}

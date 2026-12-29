@@ -1,0 +1,362 @@
+{
+  "M001": {
+    "split": "dev",
+    "expected": "uncertain",
+    "slice": "forward"
+  },
+  "M002": {
+    "split": "dev",
+    "expected": "uncertain",
+    "slice": "conditional"
+  },
+  "M003": {
+    "split": "dev",
+    "expected": "incomplete",
+    "slice": "not-received"
+  },
+  "M004": {
+    "split": "dev",
+    "expected": "interview",
+    "slice": "standard"
+  },
+  "M005": {
+    "split": "dev",
+    "expected": "unrelated",
+    "slice": "standard"
+  },
+  "M006": {
+    "split": "dev",
+    "expected": "assessment",
+    "slice": "standard"
+  },
+  "M007": {
+    "split": "challenge",
+    "expected": "uncertain",
+    "slice": "correction"
+  },
+  "M008": {
+    "split": "dev",
+    "expected": "received",
+    "slice": "standard"
+  },
+  "M009": {
+    "split": "dev",
+    "expected": "action_required",
+    "slice": "standard"
+  },
+  "M010": {
+    "split": "dev",
+    "expected": "interview",
+    "slice": "standard"
+  },
+  "M011": {
+    "split": "dev",
+    "expected": "received",
+    "slice": "standard"
+  },
+  "M012": {
+    "split": "dev",
+    "expected": "uncertain",
+    "slice": "standard"
+  },
+  "M013": {
+    "split": "dev",
+    "expected": "received",
+    "slice": "standard"
+  },
+  "M014": {
+    "split": "challenge",
+    "expected": "incomplete",
+    "slice": "negation"
+  },
+  "M015": {
+    "split": "challenge",
+    "expected": "uncertain",
+    "slice": "conflict"
+  },
+  "M016": {
+    "split": "challenge",
+    "expected": "uncertain",
+    "slice": "hidden"
+  },
+  "M017": {
+    "split": "dev",
+    "expected": "action_required",
+    "slice": "mixed"
+  },
+  "M018": {
+    "split": "dev",
+    "expected": "incomplete",
+    "slice": "negation"
+  },
+  "M019": {
+    "split": "challenge",
+    "expected": "incomplete",
+    "slice": "mime"
+  },
+  "M020": {
+    "split": "challenge",
+    "expected": "uncertain",
+    "slice": "negation"
+  },
+  "M021": {
+    "split": "challenge",
+    "expected": "uncertain",
+    "slice": "question"
+  },
+  "M022": {
+    "split": "dev",
+    "expected": "unrelated",
+    "slice": "other-context"
+  },
+  "M023": {
+    "split": "challenge",
+    "expected": "rejection",
+    "slice": "standard"
+  },
+  "M024": {
+    "split": "dev",
+    "expected": "interview",
+    "slice": "standard"
+  },
+  "M025": {
+    "split": "challenge",
+    "expected": "received",
+    "slice": "standard"
+  },
+  "M026": {
+    "split": "dev",
+    "expected": "uncertain",
+    "slice": "mime"
+  },
+  "M027": {
+    "split": "dev",
+    "expected": "unrelated",
+    "slice": "marketing"
+  },
+  "M028": {
+    "split": "challenge",
+    "expected": "assessment",
+    "slice": "standard"
+  },
+  "M029": {
+    "split": "challenge",
+    "expected": "rejection",
+    "slice": "standard"
+  },
+  "M030": {
+    "split": "challenge",
+    "expected": "action_required",
+    "slice": "mixed"
+  },
+  "M031": {
+    "split": "challenge",
+    "expected": "received",
+    "slice": "conditional"
+  },
+  "M032": {
+    "split": "challenge",
+    "expected": "received",
+    "slice": "standard"
+  },
+  "M033": {
+    "split": "dev",
+    "expected": "assessment",
+    "slice": "standard"
+  },
+  "M034": {
+    "split": "dev",
+    "expected": "rejection",
+    "slice": "mixed"
+  },
+  "M035": {
+    "split": "dev",
+    "expected": "uncertain",
+    "slice": "quotation"
+  },
+  "M036": {
+    "split": "dev",
+    "expected": "incomplete",
+    "slice": "negation"
+  },
+  "M037": {
+    "split": "dev",
+    "expected": "uncertain",
+    "slice": "past"
+  },
+  "M038": {
+    "split": "dev",
+    "expected": "uncertain",
+    "slice": "conflict"
+  },
+  "M039": {
+    "split": "dev",
+    "expected": "received",
+    "slice": "standard"
+  },
+  "M040": {
+    "split": "challenge",
+    "expected": "incomplete",
+    "slice": "not-received"
+  },
+  "M041": {
+    "split": "dev",
+    "expected": "action_required",
+    "slice": "standard"
+  },
+  "M042": {
+    "split": "challenge",
+    "expected": "uncertain",
+    "slice": "conditional"
+  },
+  "M043": {
+    "split": "challenge",
+    "expected": "rejection",
+    "slice": "mixed"
+  },
+  "M044": {
+    "split": "challenge",
+    "expected": "action_required",
+    "slice": "standard"
+  },
+  "M045": {
+    "split": "dev",
+    "expected": "rejection",
+    "slice": "standard"
+  },
+  "M046": {
+    "split": "challenge",
+    "expected": "received",
+    "slice": "mime"
+  },
+  "M047": {
+    "split": "dev",
+    "expected": "assessment",
+    "slice": "standard"
+  },
+  "M048": {
+    "split": "dev",
+    "expected": "rejection",
+    "slice": "standard"
+  },
+  "M049": {
+    "split": "challenge",
+    "expected": "uncertain",
+    "slice": "forward"
+  },
+  "M050": {
+    "split": "dev",
+    "expected": "unrelated",
+    "slice": "standard"
+  },
+  "M051": {
+    "split": "dev",
+    "expected": "uncertain",
+    "slice": "quotation"
+  },
+  "M052": {
+    "split": "dev",
+    "expected": "received",
+    "slice": "standard"
+  },
+  "M053": {
+    "split": "dev",
+    "expected": "unrelated",
+    "slice": "marketing"
+  },
+  "M054": {
+    "split": "dev",
+    "expected": "uncertain",
+    "slice": "conditional"
+  },
+  "M055": {
+    "split": "challenge",
+    "expected": "unrelated",
+    "slice": "marketing"
+  },
+  "M056": {
+    "split": "challenge",
+    "expected": "interview",
+    "slice": "quotation"
+  },
+  "M057": {
+    "split": "dev",
+    "expected": "incomplete",
+    "slice": "standard"
+  },
+  "M058": {
+    "split": "challenge",
+    "expected": "assessment",
+    "slice": "standard"
+  },
+  "M059": {
+    "split": "challenge",
+    "expected": "interview",
+    "slice": "standard"
+  },
+  "M060": {
+    "split": "dev",
+    "expected": "action_required",
+    "slice": "mime"
+  },
+  "M061": {
+    "split": "dev",
+    "expected": "interview",
+    "slice": "mixed"
+  },
+  "M062": {
+    "split": "challenge",
+    "expected": "unrelated",
+    "slice": "other-context"
+  },
+  "M063": {
+    "split": "challenge",
+    "expected": "interview",
+    "slice": "standard"
+  },
+  "M064": {
+    "split": "challenge",
+    "expected": "incomplete",
+    "slice": "negation"
+  },
+  "M065": {
+    "split": "dev",
+    "expected": "uncertain",
+    "slice": "negation"
+  },
+  "M066": {
+    "split": "dev",
+    "expected": "rejection",
+    "slice": "standard"
+  },
+  "M067": {
+    "split": "dev",
+    "expected": "incomplete",
+    "slice": "standard"
+  },
+  "M068": {
+    "split": "dev",
+    "expected": "assessment",
+    "slice": "mixed"
+  },
+  "M069": {
+    "split": "challenge",
+    "expected": "assessment",
+    "slice": "mixed"
+  },
+  "M070": {
+    "split": "challenge",
+    "expected": "unrelated",
+    "slice": "standard"
+  },
+  "M071": {
+    "split": "challenge",
+    "expected": "action_required",
+    "slice": "standard"
+  },
+  "M072": {
+    "split": "dev",
+    "expected": "received",
+    "slice": "mime"
+  }
+}

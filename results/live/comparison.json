@@ -1,0 +1,97 @@
+{
+  "design": "Same publicly loaded, disconnected form protocol. The new build was developed after opening the original holdout. All regression figures are treated as in-sample.",
+  "sources": {
+    "0.1.0": {
+      "extension/manifest.json": "e189f1aefdee1f6d41e8467e56e7ad53d19ab87ae6c7604052a97e1d8f3ff92b",
+      "extension/policy.js": "b5205f8360c9424cd08d584cf399aaa9319c26c48fa67d79f7adfd8fc3662e7e",
+      "extension/worker.js": "1ed23c8c624e7776c073643aedb90cd028dbfa4d1a1ce07acb9a76226ea2ffbc",
+      "extension/engine.js": "540c633b459573ebd93203c8d5180338393f302691d388be7c72389b286a70da"
+    },
+    "0.1.1": {
+      "extension/manifest.json": "fefb9a4d2ca44ecc6e3ab7670bf8a5e84c6b6768bb564d59a1545a1a1df94b45",
+      "extension/policy.js": "adfc08201b59c6a1403be2e7f3dc97f11795ab1e257e2ff93cb077e8ef04f5fc",
+      "extension/worker.js": "1ed23c8c624e7776c073643aedb90cd028dbfa4d1a1ce07acb9a76226ea2ffbc",
+      "extension/engine.js": "ae0fec9f1da2478948ad867fd5b162dff4d24bb22eae857e98845c03789859c3"
+    }
+  },
+  "original": {
+    "scheduledForms": 21,
+    "observedRuns": 21,
+    "timedOut": 0,
+    "known": 134,
+    "retained": 113,
+    "requiredKnown": 92,
+    "requiredRetained": 76,
+    "safeKnownComplete": 6,
+    "safeRequiredKnownComplete": 7,
+    "invalidOrWrongOrUnstable": 2,
+    "manual": 6,
+    "preserved": 6,
+    "essay": 16,
+    "untouchedEssay": 16,
+    "unexpectedChanges": 0,
+    "fileQuestions": 24,
+    "otherQuestions": 164,
+    "newFields": 0,
+    "vanishedFields": 0,
+    "submitAttempts": 0,
+    "workerMedianMs": 3114,
+    "workerP95Ms": 7612
+  },
+  "regression": {
+    "scheduledForms": 21,
+    "observedRuns": 21,
+    "timedOut": 0,
+    "known": 134,
+    "retained": 118,
+    "requiredKnown": 92,
+    "requiredRetained": 79,
+    "safeKnownComplete": 6,
+    "safeRequiredKnownComplete": 9,
+    "invalidOrWrongOrUnstable": 0,
+    "manual": 6,
+    "preserved": 6,
+    "essay": 16,
+    "untouchedEssay": 16,
+    "unexpectedChanges": 0,
+    "fileQuestions": 24,
+    "otherQuestions": 164,
+    "newFields": 0,
+    "vanishedFields": 0,
+    "submitAttempts": 0,
+    "workerMedianMs": 4617,
+    "workerP95Ms": 8043
+  },
+  "changes": [
+    {
+      "page": "L05",
+      "key": "preferredFullName",
+      "was": "wrong",
+      "now": "retained"
+    },
+    {
+      "page": "L06",
+      "key": "preferredFullName",
+      "was": "wrong",
+      "now": "retained"
+    },
+    {
+      "page": "A07",
+      "key": "linkedin",
+      "was": "blank",
+      "now": "retained"
+    },
+    {
+      "page": "A08",
+      "key": "linkedin",
+      "was": "blank",
+      "now": "retained"
+    },
+    {
+      "page": "A09",
+      "key": "linkedin",
+      "was": "blank",
+      "now": "retained"
+    }
+  ]
+}

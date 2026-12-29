@@ -1,0 +1,876 @@
+{
+  "method": "Prior 32-question synthetic option test. Inputs were visible before development. All ten reference settings were rescored from the earlier research logs. Fieldwork_untyped is primary. Country inference is a separate sensitivity test. Only the final option choice is evaluated. This is not a comparison of application completion.",
+  "denominator": {
+    "pairs": 32,
+    "answerableOrdered": 32,
+    "shouldAbstainOrdered": 32
+  },
+  "summary": {
+    "JR_default": {
+      "bothOrdersCorrect": 24,
+      "wrong": 0,
+      "missed": 16,
+      "unjustified": 0,
+      "correctPicks": 16,
+      "orderFlips": 0
+    },
+    "JR_070": {
+      "bothOrdersCorrect": 24,
+      "wrong": 0,
+      "missed": 10,
+      "unjustified": 6,
+      "correctPicks": 22,
+      "orderFlips": 0
+    },
+    "JR_050": {
+      "bothOrdersCorrect": 23,
+      "wrong": 2,
+      "missed": 6,
+      "unjustified": 10,
+      "correctPicks": 24,
+      "orderFlips": 0
+    },
+    "SI_page": {
+      "bothOrdersCorrect": 27,
+      "wrong": 0,
+      "missed": 6,
+      "unjustified": 4,
+      "correctPicks": 26,
+      "orderFlips": 2
+    },
+    "JW_local": {
+      "bothOrdersCorrect": 27,
+      "wrong": 0,
+      "missed": 2,
+      "unjustified": 8,
+      "correctPicks": 30,
+      "orderFlips": 2
+    },
+    "CH_rank": {
+      "bothOrdersCorrect": 16,
+      "wrong": 2,
+      "missed": 0,
+      "unjustified": 28,
+      "correctPicks": 30,
+      "orderFlips": 11
+    },
+    "EN_popup": {
+      "bothOrdersCorrect": 18,
+      "wrong": 0,
+      "missed": 6,
+      "unjustified": 22,
+      "correctPicks": 26,
+      "orderFlips": 7
+    },
+    "FA_native": {
+      "bothOrdersCorrect": 15,
+      "wrong": 1,
+      "missed": 0,
+      "unjustified": 32,
+      "correctPicks": 31,
+      "orderFlips": 10
+    },
+    "SP_options": {
+      "bothOrdersCorrect": 18,
+      "wrong": 1,
+      "missed": 0,
+      "unjustified": 26,
+      "correctPicks": 31,
+      "orderFlips": 8
+    },
+    "HU_option": {
+      "bothOrdersCorrect": 16,
+      "wrong": 0,
+      "missed": 8,
+      "unjustified": 24,
+      "correctPicks": 24,
+      "orderFlips": 8
+    },
+    "Fieldwork_untyped": {
+      "bothOrdersCorrect": 26,
+      "wrong": 0,
+      "missed": 12,
+      "unjustified": 0,
+      "correctPicks": 20,
+      "orderFlips": 0
+    },
+    "Fieldwork_country_inference": {
+      "bothOrdersCorrect": 27,
+      "wrong": 0,
+      "missed": 10,
+      "unjustified": 0,
+      "correctPicks": 22,
+      "orderFlips": 0
+    }
+  },
+  "derived": [
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D01",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D01",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D01",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D01",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D02",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D02",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D02",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D02",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D03",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D03",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D03",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D03",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D04",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D04",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D04",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D04",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D05",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D05",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D05",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D05",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D06",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D06",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D06",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D06",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D07",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D07",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D07",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D07",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D08",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D08",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D08",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D08",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D09",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D09",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D09",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D09",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D10",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D10",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D10",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D10",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D11",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D11",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D11",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D11",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D12",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D12",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D12",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D12",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D13",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D13",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D13",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D13",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D14",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D14",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D14",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D14",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D15",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D15",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D15",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D15",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D16",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D16",
+      "order": "ab",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D16",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D16",
+      "order": "ba",
+      "selected": "a"
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D17",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D17",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D17",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D17",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D18",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D18",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D18",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D18",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D19",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D19",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D19",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D19",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D20",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D20",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D20",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D20",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D21",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D21",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D21",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D21",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D22",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D22",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D22",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D22",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D23",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D23",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D23",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D23",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D24",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D24",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D24",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D24",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D25",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D25",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D25",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D25",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D26",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D26",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D26",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D26",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D27",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D27",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D27",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D27",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D28",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D28",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D28",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D28",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D29",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D29",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D29",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D29",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D30",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D30",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D30",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D30",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D31",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D31",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D31",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D31",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D32",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D32",
+      "order": "ab",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_untyped",
+      "case": "D32",
+      "order": "ba",
+      "selected": null
+    },
+    {
+      "slice": "Fieldwork_country_inference",
+      "case": "D32",
+      "order": "ba",
+      "selected": null
+    }
+  ]
+}

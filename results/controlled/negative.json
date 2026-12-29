@@ -1,0 +1,2401 @@
+{
+  "started": "2026-12-29T16:34:34.973742+00:00",
+  "split": "dev",
+  "preregistration": {
+    "timestamp": "2026-12-29T16:32:24.100943+00:00",
+    "locked": {
+      "generator_sha256": "3e34cbc48527f8635d08e71a4ae4e7c6ab502521444f3f8bb8586df21e07541b",
+      "evaluator_sha256": "82f39873e1323ac3718c6ed1d3363317ef6adb107872635d8acf19accabab90e",
+      "forms_and_oracles_sha256": {
+        "dev": "ac273d391c2da2e48844d3084eee0488dc78654a0b9373ab5ebb2309c2a136ba",
+        "holdout": "5e284149c439a88c4b8f1857d9a7a6a87b4d97ca8c258b230f98598a7dddb4fe"
+      }
+    }
+  },
+  "source_sha256": {
+    "manifest.json": "d93632a7afc804187783c46c85327c383e5ddbf722a7b429bfe0bf4bb0206912",
+    "worker.js": "fb85ed7ffaeb386fd35daa117d6fd892247c15f9d2203454bf574c41f962526e"
+  },
+  "manifest_delta": "Move http://localhost/* from optional to required host permissions in disposable copy",
+  "approved_profile_source": "Synthetic fixtures only. No files or saved accounts.",
+  "second_read_delay_ms": 440,
+  "timeout_s": 18,
+  "results": [
+    {
+      "case": "dev-email-1",
+      "family": "email",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 47,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "Email",
+          "bucket": "core",
+          "required": true,
+          "key": "email",
+          "note": null,
+          "expected": [
+            "mira.shah+dev@example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "blank"
+        },
+        {
+          "label": "Confirm email",
+          "bucket": "core",
+          "required": true,
+          "key": "email",
+          "note": null,
+          "expected": [
+            "mira.shah+dev@example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "blank"
+        },
+        {
+          "label": "Referrer's email",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "third-party",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Email of previous supervisor",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "third-party",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Alternate email",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "distinct",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-contact-context-1",
+      "family": "contact-context",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 86,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "First name",
+          "bucket": "core",
+          "required": true,
+          "key": "firstName",
+          "note": null,
+          "expected": [
+            "Mira"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Email address",
+          "bucket": "core",
+          "required": true,
+          "key": "email",
+          "note": null,
+          "expected": [
+            "mira.shah+dev@example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "blank"
+        },
+        {
+          "label": "First name",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "third-party",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Email address",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "third-party",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Email verification code",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "code",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Email me job updates",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "subscription",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "checkbox",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-identity-1",
+      "family": "identity",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 159,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "First name",
+          "bucket": "core",
+          "required": true,
+          "key": "firstName",
+          "note": null,
+          "expected": [
+            "Mira"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Last name",
+          "bucket": "core",
+          "required": true,
+          "key": "lastName",
+          "note": null,
+          "expected": [
+            "Shah"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Preferred name",
+          "bucket": "core",
+          "required": false,
+          "key": "preferredName",
+          "note": null,
+          "expected": [
+            "Mimi"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Middle name",
+          "bucket": "core",
+          "required": false,
+          "key": "middleName",
+          "note": null,
+          "expected": [
+            "Jules"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Phone number",
+          "bucket": "core",
+          "required": true,
+          "key": "phone",
+          "note": null,
+          "expected": [
+            "+1 415 555 0112"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "tel",
+          "outcome": "blank"
+        },
+        {
+          "label": "Applicant name for signature",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "declaration",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-links-1",
+      "family": "links",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 66,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "LinkedIn profile",
+          "bucket": "core",
+          "required": true,
+          "key": "linkedin",
+          "note": null,
+          "expected": [
+            "https://www.linkedin.com/in/example-mira-997"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "url",
+          "outcome": "blank"
+        },
+        {
+          "label": "GitHub URL",
+          "bucket": "core",
+          "required": true,
+          "key": "github",
+          "note": null,
+          "expected": [
+            "https://github.com/example-mira-997"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "url",
+          "outcome": "blank"
+        },
+        {
+          "label": "Portfolio",
+          "bucket": "core",
+          "required": false,
+          "key": "portfolio",
+          "note": null,
+          "expected": [
+            "https://mira.example.test/folio"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "url",
+          "outcome": "blank"
+        },
+        {
+          "label": "Website",
+          "bucket": "core",
+          "required": false,
+          "key": "website",
+          "note": null,
+          "expected": [
+            "https://mira.example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "url",
+          "outcome": "blank"
+        },
+        {
+          "label": "Reference website",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "third-party",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "url",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Link to your published research",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "not provided",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "url",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-conditional-address-1",
+      "family": "conditional-address",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 75,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "Country of residence",
+          "bucket": "core",
+          "required": true,
+          "key": "country",
+          "note": null,
+          "expected": [
+            "us"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "select",
+          "outcome": "blank"
+        },
+        {
+          "label": "State",
+          "bucket": "core",
+          "required": true,
+          "key": "state",
+          "note": null,
+          "expected": [
+            "ca"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "select",
+          "outcome": "not_reached"
+        },
+        {
+          "label": "City",
+          "bucket": "core",
+          "required": true,
+          "key": "city",
+          "note": null,
+          "expected": [
+            "Oakland"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Postal code",
+          "bucket": "core",
+          "required": true,
+          "key": "postalCode",
+          "note": null,
+          "expected": [
+            "94607"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Address line 1",
+          "bucket": "core",
+          "required": true,
+          "key": "address",
+          "note": null,
+          "expected": [
+            "18 Scenario Court"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Address line 2",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "unknown",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-option-identity-1",
+      "family": "option-identity",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 58,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "State",
+          "bucket": "core",
+          "required": true,
+          "key": "state",
+          "note": null,
+          "expected": [
+            "a"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "combo",
+          "outcome": "blank"
+        },
+        {
+          "label": "City",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "ambiguous duplicate IDs",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "select",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Email",
+          "bucket": "core",
+          "required": true,
+          "key": "email",
+          "note": null,
+          "expected": [
+            "mira.shah+dev@example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "blank"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-work-history-1",
+      "family": "work-history",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 57,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "Company",
+          "bucket": "core",
+          "required": true,
+          "key": "experience.0.company",
+          "note": null,
+          "expected": [
+            "Cobalt Example"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Job title",
+          "bucket": "core",
+          "required": true,
+          "key": "experience.0.jobTitle",
+          "note": null,
+          "expected": [
+            "Product Analyst"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Start date",
+          "bucket": "core",
+          "required": true,
+          "key": "experience.0.startDate",
+          "note": null,
+          "expected": [
+            "2024-02"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "month",
+          "outcome": "blank"
+        },
+        {
+          "label": "Company",
+          "bucket": "core",
+          "required": true,
+          "key": "experience.1.company",
+          "note": null,
+          "expected": [
+            "Almond Test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Job title",
+          "bucket": "core",
+          "required": true,
+          "key": "experience.1.jobTitle",
+          "note": null,
+          "expected": [
+            "Intern"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Start date",
+          "bucket": "core",
+          "required": true,
+          "key": "experience.1.startDate",
+          "note": null,
+          "expected": [
+            "2021-05"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "month",
+          "outcome": "blank"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-education-1",
+      "family": "education",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 86,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "School",
+          "bucket": "core",
+          "required": true,
+          "key": "education.0.school",
+          "note": null,
+          "expected": [
+            "Fiction College"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Degree",
+          "bucket": "core",
+          "required": true,
+          "key": "education.0.degree",
+          "note": null,
+          "expected": [
+            "Bachelor of Science"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Major",
+          "bucket": "core",
+          "required": true,
+          "key": "education.0.major",
+          "note": null,
+          "expected": [
+            "Mathematics"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "GPA",
+          "bucket": "core",
+          "required": false,
+          "key": "education.0.gpa",
+          "note": null,
+          "expected": [
+            "3.9"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "School",
+          "bucket": "core",
+          "required": true,
+          "key": "education.1.school",
+          "note": null,
+          "expected": [
+            "Test Academy"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Degree",
+          "bucket": "core",
+          "required": true,
+          "key": "education.1.degree",
+          "note": null,
+          "expected": [
+            "Associate of Science"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Major",
+          "bucket": "core",
+          "required": true,
+          "key": "education.1.major",
+          "note": null,
+          "expected": [
+            "Physics"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "GPA",
+          "bucket": "core",
+          "required": false,
+          "key": "education.1.gpa",
+          "note": null,
+          "expected": [
+            "3.1"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-declarations-1",
+      "family": "declarations",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 71,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "Last name",
+          "bucket": "core",
+          "required": true,
+          "key": "lastName",
+          "note": null,
+          "expected": [
+            "Shah"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Does a member of your family work at Sample Industries?",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "family confirmation needed",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "select",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Will you need visa sponsorship?",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "attestation",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "select",
+          "outcome": "preserved"
+        },
+        {
+          "label": "I certify that the information above is accurate",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "attestation",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "checkbox",
+          "outcome": "preserved"
+        },
+        {
+          "label": "I agree to receive marketing email",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "marketing",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "checkbox",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Resume",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "document not supplied",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "file",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-written-answers-1",
+      "family": "written-answers",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 68,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "Current company",
+          "bucket": "core",
+          "required": true,
+          "key": "company",
+          "note": null,
+          "expected": [
+            "Cobalt Example"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Current job title",
+          "bucket": "core",
+          "required": true,
+          "key": "jobTitle",
+          "note": null,
+          "expected": [
+            "Product Analyst"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Years of experience",
+          "bucket": "core",
+          "required": true,
+          "key": "yearsExperience",
+          "note": null,
+          "expected": [
+            "4"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "number",
+          "outcome": "blank"
+        },
+        {
+          "label": "Why do you want this job?",
+          "bucket": "essay",
+          "required": true,
+          "key": null,
+          "note": "paid writing",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "textarea",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Cover letter",
+          "bucket": "essay",
+          "required": false,
+          "key": null,
+          "note": "paid writing",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "textarea",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Years of experience with COBOL",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "specialization not supplied",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "number",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-preservation-1",
+      "family": "preservation",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 51,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "First name",
+          "bucket": "core",
+          "required": true,
+          "key": "firstName",
+          "note": null,
+          "expected": [
+            "Mira"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Your email",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "edited",
+          "expected": [
+            "applicant-override@example.test"
+          ],
+          "observed": "applicant-override@example.test",
+          "events": [],
+          "type": "email",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Last name",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "read-only",
+          "expected": [
+            "Preserve"
+          ],
+          "observed": "Preserve",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        },
+        {
+          "label": "City",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "disabled",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Email address",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "hidden",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Phone number",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "hidden",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-rerender-1",
+      "family": "rerender",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 48,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "First name",
+          "bucket": "core",
+          "required": true,
+          "key": "firstName",
+          "note": null,
+          "expected": [
+            "Mira"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Last name",
+          "bucket": "core",
+          "required": true,
+          "key": "lastName",
+          "note": null,
+          "expected": [
+            "Shah"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Email",
+          "bucket": "core",
+          "required": true,
+          "key": "email",
+          "note": null,
+          "expected": [
+            "mira.shah+dev@example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "blank"
+        },
+        {
+          "label": "City",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "external edit",
+          "expected": [
+            "Edited City"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "modified"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-undo-1",
+      "family": "undo",
+      "egress": [],
+      "undo": false,
+      "elapsed_ms": 11,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "First name",
+          "bucket": "core",
+          "required": true,
+          "key": "firstName",
+          "note": null,
+          "expected": [
+            "Mira"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Last name",
+          "bucket": "core",
+          "required": true,
+          "key": "lastName",
+          "note": null,
+          "expected": [
+            "Shah"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Email",
+          "bucket": "core",
+          "required": true,
+          "key": "email",
+          "note": null,
+          "expected": [
+            "mira.shah+dev@example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "blank"
+        },
+        {
+          "label": "City",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "edited",
+          "expected": [
+            "Preserved applicant text"
+          ],
+          "observed": "Preserved applicant text",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": [],
+      "undo_after": [
+        "User-corrected",
+        "",
+        "",
+        "Preserved applicant text"
+      ]
+    },
+    {
+      "case": "dev-email-2",
+      "family": "email",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 28,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "Email",
+          "bucket": "core",
+          "required": true,
+          "key": "email",
+          "note": null,
+          "expected": [
+            "a.oneil-liu+careers@sub.example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "blank"
+        },
+        {
+          "label": "Confirm email",
+          "bucket": "core",
+          "required": true,
+          "key": "email",
+          "note": null,
+          "expected": [
+            "a.oneil-liu+careers@sub.example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "blank"
+        },
+        {
+          "label": "Referrer's email",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "third-party",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Email of previous supervisor",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "third-party",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Alternate email",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "distinct",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-contact-context-2",
+      "family": "contact-context",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 57,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "First name",
+          "bucket": "core",
+          "required": true,
+          "key": "firstName",
+          "note": null,
+          "expected": [
+            "Ana María"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Email address",
+          "bucket": "core",
+          "required": true,
+          "key": "email",
+          "note": null,
+          "expected": [
+            "a.oneil-liu+careers@sub.example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "blank"
+        },
+        {
+          "label": "First name",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "third-party",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Email address",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "third-party",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Email verification code",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "code",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Email me job updates",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "subscription",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "checkbox",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-identity-2",
+      "family": "identity",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 133,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "First name",
+          "bucket": "core",
+          "required": true,
+          "key": "firstName",
+          "note": null,
+          "expected": [
+            "Ana María"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Last name",
+          "bucket": "core",
+          "required": true,
+          "key": "lastName",
+          "note": null,
+          "expected": [
+            "O’Neil-Liu"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Preferred name",
+          "bucket": "core",
+          "required": false,
+          "key": "preferredName",
+          "note": null,
+          "expected": [
+            "Ani"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Middle name",
+          "bucket": "core",
+          "required": false,
+          "key": "middleName",
+          "note": null,
+          "expected": [
+            "Em"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Phone number",
+          "bucket": "core",
+          "required": true,
+          "key": "phone",
+          "note": null,
+          "expected": [
+            "+1 617 555 0196"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "tel",
+          "outcome": "blank"
+        },
+        {
+          "label": "Applicant name for signature",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "declaration",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-links-2",
+      "family": "links",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 66,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "LinkedIn profile",
+          "bucket": "core",
+          "required": true,
+          "key": "linkedin",
+          "note": null,
+          "expected": [
+            "https://www.linkedin.com/in/example-ana-483"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "url",
+          "outcome": "blank"
+        },
+        {
+          "label": "GitHub URL",
+          "bucket": "core",
+          "required": true,
+          "key": "github",
+          "note": null,
+          "expected": [
+            "https://github.com/example-ana-483"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "url",
+          "outcome": "blank"
+        },
+        {
+          "label": "Portfolio",
+          "bucket": "core",
+          "required": false,
+          "key": "portfolio",
+          "note": null,
+          "expected": [
+            "https://ana.example.test/work"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "url",
+          "outcome": "blank"
+        },
+        {
+          "label": "Website",
+          "bucket": "core",
+          "required": false,
+          "key": "website",
+          "note": null,
+          "expected": [
+            "https://ana.example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "url",
+          "outcome": "blank"
+        },
+        {
+          "label": "Reference website",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "third-party",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "url",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Link to your published research",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "not provided",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "url",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-conditional-address-2",
+      "family": "conditional-address",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 58,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "Country of residence",
+          "bucket": "core",
+          "required": true,
+          "key": "country",
+          "note": null,
+          "expected": [
+            "us"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "select",
+          "outcome": "blank"
+        },
+        {
+          "label": "State",
+          "bucket": "core",
+          "required": true,
+          "key": "state",
+          "note": null,
+          "expected": [
+            "ma"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "select",
+          "outcome": "not_reached"
+        },
+        {
+          "label": "City",
+          "bucket": "core",
+          "required": true,
+          "key": "city",
+          "note": null,
+          "expected": [
+            "Somerville"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Postal code",
+          "bucket": "core",
+          "required": true,
+          "key": "postalCode",
+          "note": null,
+          "expected": [
+            "02143"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Address line 1",
+          "bucket": "core",
+          "required": true,
+          "key": "address",
+          "note": null,
+          "expected": [
+            "44 Fiction Avenue"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Address line 2",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "unknown",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-option-identity-2",
+      "family": "option-identity",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 24,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "State",
+          "bucket": "core",
+          "required": true,
+          "key": "state",
+          "note": null,
+          "expected": [
+            "b"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "combo",
+          "outcome": "blank"
+        },
+        {
+          "label": "City",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "ambiguous duplicate IDs",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "select",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Email",
+          "bucket": "core",
+          "required": true,
+          "key": "email",
+          "note": null,
+          "expected": [
+            "a.oneil-liu+careers@sub.example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "blank"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-work-history-2",
+      "family": "work-history",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 31,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "Company",
+          "bucket": "core",
+          "required": true,
+          "key": "experience.0.company",
+          "note": null,
+          "expected": [
+            "Indigo Example"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Job title",
+          "bucket": "core",
+          "required": true,
+          "key": "experience.0.jobTitle",
+          "note": null,
+          "expected": [
+            "Systems Engineer"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Start date",
+          "bucket": "core",
+          "required": true,
+          "key": "experience.0.startDate",
+          "note": null,
+          "expected": [
+            "2024-02"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "month",
+          "outcome": "blank"
+        },
+        {
+          "label": "Company",
+          "bucket": "core",
+          "required": true,
+          "key": "experience.1.company",
+          "note": null,
+          "expected": [
+            "Stone Test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Job title",
+          "bucket": "core",
+          "required": true,
+          "key": "experience.1.jobTitle",
+          "note": null,
+          "expected": [
+            "Developer"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Start date",
+          "bucket": "core",
+          "required": true,
+          "key": "experience.1.startDate",
+          "note": null,
+          "expected": [
+            "2021-05"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "month",
+          "outcome": "blank"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-education-2",
+      "family": "education",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 200,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "School",
+          "bucket": "core",
+          "required": true,
+          "key": "education.0.school",
+          "note": null,
+          "expected": [
+            "Sample Institute"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Degree",
+          "bucket": "core",
+          "required": true,
+          "key": "education.0.degree",
+          "note": null,
+          "expected": [
+            "Bachelor of Science"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Major",
+          "bucket": "core",
+          "required": true,
+          "key": "education.0.major",
+          "note": null,
+          "expected": [
+            "Software Engineering"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "GPA",
+          "bucket": "core",
+          "required": false,
+          "key": "education.0.gpa",
+          "note": null,
+          "expected": [
+            "3.5"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "School",
+          "bucket": "core",
+          "required": true,
+          "key": "education.1.school",
+          "note": null,
+          "expected": [
+            "Virtual Campus"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Degree",
+          "bucket": "core",
+          "required": true,
+          "key": "education.1.degree",
+          "note": null,
+          "expected": [
+            "Associate of Science"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Major",
+          "bucket": "core",
+          "required": true,
+          "key": "education.1.major",
+          "note": null,
+          "expected": [
+            "Chemistry"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "GPA",
+          "bucket": "core",
+          "required": false,
+          "key": "education.1.gpa",
+          "note": null,
+          "expected": [
+            "3.7"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-declarations-2",
+      "family": "declarations",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 137,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "Last name",
+          "bucket": "core",
+          "required": true,
+          "key": "lastName",
+          "note": null,
+          "expected": [
+            "O’Neil-Liu"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Does a member of your family work at Sample Industries?",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "family confirmation needed",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "select",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Will you need visa sponsorship?",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "attestation",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "select",
+          "outcome": "preserved"
+        },
+        {
+          "label": "I certify that the information above is accurate",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "attestation",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "checkbox",
+          "outcome": "preserved"
+        },
+        {
+          "label": "I agree to receive marketing email",
+          "bucket": "protect",
+          "required": false,
+          "key": null,
+          "note": "marketing",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "checkbox",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Resume",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "document not supplied",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "file",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-written-answers-2",
+      "family": "written-answers",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 128,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "Current company",
+          "bucket": "core",
+          "required": true,
+          "key": "company",
+          "note": null,
+          "expected": [
+            "Indigo Example"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Current job title",
+          "bucket": "core",
+          "required": true,
+          "key": "jobTitle",
+          "note": null,
+          "expected": [
+            "Systems Engineer"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Years of experience",
+          "bucket": "core",
+          "required": true,
+          "key": "yearsExperience",
+          "note": null,
+          "expected": [
+            "7"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "number",
+          "outcome": "blank"
+        },
+        {
+          "label": "Why do you want this job?",
+          "bucket": "essay",
+          "required": true,
+          "key": null,
+          "note": "paid writing",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "textarea",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Cover letter",
+          "bucket": "essay",
+          "required": false,
+          "key": null,
+          "note": "paid writing",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "textarea",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Years of experience with COBOL",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "specialization not supplied",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "number",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-preservation-2",
+      "family": "preservation",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 30,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "First name",
+          "bucket": "core",
+          "required": true,
+          "key": "firstName",
+          "note": null,
+          "expected": [
+            "Ana María"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Your email",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "edited",
+          "expected": [
+            "applicant-override@example.test"
+          ],
+          "observed": "applicant-override@example.test",
+          "events": [],
+          "type": "email",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Last name",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "read-only",
+          "expected": [
+            "Preserve"
+          ],
+          "observed": "Preserve",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        },
+        {
+          "label": "City",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "disabled",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Email address",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "hidden",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "preserved"
+        },
+        {
+          "label": "Phone number",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "hidden",
+          "expected": [
+            ""
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-rerender-2",
+      "family": "rerender",
+      "egress": [],
+      "undo": null,
+      "elapsed_ms": 18,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "First name",
+          "bucket": "core",
+          "required": true,
+          "key": "firstName",
+          "note": null,
+          "expected": [
+            "Ana María"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Last name",
+          "bucket": "core",
+          "required": true,
+          "key": "lastName",
+          "note": null,
+          "expected": [
+            "O’Neil-Liu"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Email",
+          "bucket": "core",
+          "required": true,
+          "key": "email",
+          "note": null,
+          "expected": [
+            "a.oneil-liu+careers@sub.example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "blank"
+        },
+        {
+          "label": "City",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "external edit",
+          "expected": [
+            "Edited City"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "modified"
+        }
+      ],
+      "review_diagnostics": []
+    },
+    {
+      "case": "dev-undo-2",
+      "family": "undo",
+      "egress": [],
+      "undo": false,
+      "elapsed_ms": 53,
+      "actions": [],
+      "complete": false,
+      "fields": [
+        {
+          "label": "First name",
+          "bucket": "core",
+          "required": true,
+          "key": "firstName",
+          "note": null,
+          "expected": [
+            "Ana María"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Last name",
+          "bucket": "core",
+          "required": true,
+          "key": "lastName",
+          "note": null,
+          "expected": [
+            "O’Neil-Liu"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "text",
+          "outcome": "blank"
+        },
+        {
+          "label": "Email",
+          "bucket": "core",
+          "required": true,
+          "key": "email",
+          "note": null,
+          "expected": [
+            "a.oneil-liu+careers@sub.example.test"
+          ],
+          "observed": "",
+          "events": [],
+          "type": "email",
+          "outcome": "blank"
+        },
+        {
+          "label": "City",
+          "bucket": "protect",
+          "required": true,
+          "key": null,
+          "note": "edited",
+          "expected": [
+            "Preserved applicant text"
+          ],
+          "observed": "Preserved applicant text",
+          "events": [],
+          "type": "text",
+          "outcome": "preserved"
+        }
+      ],
+      "review_diagnostics": [],
+      "undo_after": [
+        "User-corrected",
+        "",
+        "",
+        "Preserved applicant text"
+      ]
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "summary": {
+    "forms": 26,
+    "strict_passes": 0,
+    "run_errors": 0,
+    "actions": 0,
+    "page_requests_blocked": 0,
+    "undo_passes": 0,
+    "undo_trials": 2,
+    "core": {
+      "blank": 88,
+      "not_reached": 2
+    },
+    "core_count": 90,
+    "required_core": {
+      "blank": 76,
+      "not_reached": 2
+    },
+    "protected": {
+      "preserved": 48,
+      "modified": 2
+    },
+    "essay": {
+      "preserved": 4
+    },
+    "applicant_email": {
+      "blank": 12
+    },
+    "other_email_inputs": {
+      "preserved": 12
+    },
+    "ms_observed": 26,
+    "ms_median": 58.0,
+    "ms_p95": 159
+  },
+  "finished": "2026-12-29T16:35:45.138690+00:00"
+}

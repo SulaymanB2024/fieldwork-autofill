@@ -1,0 +1,7361 @@
+{
+  "overall": {
+    "scheduledForms": 21,
+    "observedRuns": 21,
+    "timedOut": 0,
+    "known": 134,
+    "retained": 118,
+    "requiredKnown": 92,
+    "requiredRetained": 79,
+    "safeKnownComplete": 6,
+    "safeRequiredKnownComplete": 9,
+    "invalidOrWrongOrUnstable": 0,
+    "manual": 6,
+    "preserved": 6,
+    "essay": 16,
+    "untouchedEssay": 16,
+    "unexpectedChanges": 0,
+    "fileQuestions": 24,
+    "otherQuestions": 164,
+    "newFields": 0,
+    "vanishedFields": 0,
+    "submitAttempts": 0,
+    "workerMedianMs": 4617,
+    "workerP95Ms": 8043
+  },
+  "byGroup": {
+    "Ashby": {
+      "scheduledForms": 9,
+      "observedRuns": 9,
+      "timedOut": 0,
+      "known": 37,
+      "retained": 34,
+      "requiredKnown": 37,
+      "requiredRetained": 34,
+      "safeKnownComplete": 6,
+      "safeRequiredKnownComplete": 6,
+      "invalidOrWrongOrUnstable": 0,
+      "manual": 2,
+      "preserved": 2,
+      "essay": 3,
+      "untouchedEssay": 3,
+      "unexpectedChanges": 0,
+      "fileQuestions": 9,
+      "otherQuestions": 56,
+      "newFields": 0,
+      "vanishedFields": 0,
+      "submitAttempts": 0,
+      "workerMedianMs": 2522,
+      "workerP95Ms": 5957
+    },
+    "Greenhouse": {
+      "scheduledForms": 6,
+      "observedRuns": 6,
+      "timedOut": 0,
+      "known": 44,
+      "retained": 38,
+      "requiredKnown": 34,
+      "requiredRetained": 28,
+      "safeKnownComplete": 0,
+      "safeRequiredKnownComplete": 0,
+      "invalidOrWrongOrUnstable": 0,
+      "manual": 2,
+      "preserved": 2,
+      "essay": 3,
+      "untouchedEssay": 3,
+      "unexpectedChanges": 0,
+      "fileQuestions": 9,
+      "otherQuestions": 47,
+      "newFields": 0,
+      "vanishedFields": 0,
+      "submitAttempts": 0,
+      "workerMedianMs": 6437.5,
+      "workerP95Ms": 8433
+    },
+    "Lever": {
+      "scheduledForms": 6,
+      "observedRuns": 6,
+      "timedOut": 0,
+      "known": 53,
+      "retained": 46,
+      "requiredKnown": 21,
+      "requiredRetained": 17,
+      "safeKnownComplete": 0,
+      "safeRequiredKnownComplete": 3,
+      "invalidOrWrongOrUnstable": 0,
+      "manual": 2,
+      "preserved": 2,
+      "essay": 10,
+      "untouchedEssay": 10,
+      "unexpectedChanges": 0,
+      "fileQuestions": 6,
+      "otherQuestions": 61,
+      "newFields": 0,
+      "vanishedFields": 0,
+      "submitAttempts": 0,
+      "workerMedianMs": 3151.0,
+      "workerP95Ms": 7418
+    },
+    "development": {
+      "scheduledForms": 12,
+      "observedRuns": 12,
+      "timedOut": 0,
+      "known": 73,
+      "retained": 66,
+      "requiredKnown": 53,
+      "requiredRetained": 46,
+      "safeKnownComplete": 6,
+      "safeRequiredKnownComplete": 6,
+      "invalidOrWrongOrUnstable": 0,
+      "manual": 3,
+      "preserved": 3,
+      "essay": 13,
+      "untouchedEssay": 13,
+      "unexpectedChanges": 0,
+      "fileQuestions": 15,
+      "otherQuestions": 98,
+      "newFields": 0,
+      "vanishedFields": 0,
+      "submitAttempts": 0,
+      "workerMedianMs": 4854.0,
+      "workerP95Ms": 8433
+    },
+    "holdout": {
+      "scheduledForms": 9,
+      "observedRuns": 9,
+      "timedOut": 0,
+      "known": 61,
+      "retained": 52,
+      "requiredKnown": 39,
+      "requiredRetained": 33,
+      "safeKnownComplete": 0,
+      "safeRequiredKnownComplete": 3,
+      "invalidOrWrongOrUnstable": 0,
+      "manual": 3,
+      "preserved": 3,
+      "essay": 3,
+      "untouchedEssay": 3,
+      "unexpectedChanges": 0,
+      "fileQuestions": 9,
+      "otherQuestions": 66,
+      "newFields": 0,
+      "vanishedFields": 0,
+      "submitAttempts": 0,
+      "workerMedianMs": 2522,
+      "workerP95Ms": 6567
+    }
+  },
+  "rows": [
+    {
+      "page_id": "A01",
+      "site": "Ashby",
+      "employer": "Ramp",
+      "split": "development",
+      "status": "ran",
+      "workerMs": 4617,
+      "observedMs": 6944,
+      "totals": {
+        "known": 4,
+        "requiredKnown": 4,
+        "retained": 4,
+        "requiredRetained": 4,
+        "otherQuestions": 6,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 1,
+        "safeRequiredKnownComplete": 1
+      },
+      "fields": [
+        {
+          "id": "_systemfield_name",
+          "label": "Legal Name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "_systemfield_email",
+          "label": "Email",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "102d1918-a186-42e0-a8c0-9fa4432a56f3",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "d0b3d730-541f-4cae-823f-eadec1a60006",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "1814a556-fd6a-4780-92b4-b3318c077964_b7a26e69-51c7-454a-98ee-5f161833c1f4-labeled-checkbox-0",
+          "label": "Which market(s) are you interested in launching?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "1814a556-fd6a-4780-92b4-b3318c077964_d248b9f4-f383-4061-ae92-69686a910370-labeled-radio-0",
+          "label": "This role is based in our London office five days a week and requires frequent travel to your market. Can you meet these requirements?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "7b7e4b5e-841f-4fa6-85ec-3c89cc1b3b07",
+          "label": "If you selected Other, which country would you want to launch in?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "_systemfield_resume",
+          "label": "_systemfield_resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Where do you plan on working from (for payroll tax purposes)?",
+          "label": "Where do you plan on working from (for payroll tax purposes)?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "smsConsent",
+          "label": "smsConsent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "whatsAppConsent",
+          "label": "whatsAppConsent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "G01",
+      "site": "Greenhouse",
+      "employer": "Cloudflare",
+      "split": "development",
+      "status": "ran",
+      "workerMs": 8043,
+      "observedMs": 10492,
+      "totals": {
+        "known": 8,
+        "requiredKnown": 6,
+        "retained": 7,
+        "requiredRetained": 5,
+        "fileQuestions": 2,
+        "otherQuestions": 6,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 0
+      },
+      "fields": [
+        {
+          "id": "first_name",
+          "label": "First Name*",
+          "key": "firstName",
+          "expected": "Morgan",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan",
+            ""
+          ],
+          "after": [
+            "Morgan",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "last_name",
+          "label": "Last Name*",
+          "key": "lastName",
+          "expected": "Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Testwell",
+            ""
+          ],
+          "after": [
+            "Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "email",
+          "label": "Email*",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "country",
+          "label": "Country*",
+          "key": "countryPhone",
+          "expected": "United States +1",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            "+1"
+          ],
+          "after": [
+            "",
+            "+1"
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "phone",
+          "label": "Phone*",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "(617) 555-0138",
+            ""
+          ],
+          "after": [
+            "(617) 555-0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "candidate-location",
+          "label": "Location (City)*",
+          "key": "city",
+          "expected": "Boston",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "question_71138996",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "question_71138997",
+          "label": "Website",
+          "key": "website",
+          "expected": "https://example.org",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://example.org",
+            ""
+          ],
+          "after": [
+            "https://example.org",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "cover_letter",
+          "label": "cover_letter",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71138998",
+          "label": "Legal Name (if different than above)",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71138999",
+          "label": "How did you hear about this job?*",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71139000",
+          "label": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare?*",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71139001",
+          "label": "Would you like to include your LinkedIn profile, personal website or blog?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71139002[]_766546536",
+          "label": "Please review and acknowledge Cloudflare's Candidate Privacy Policy (cloudflare.com/candidate-privacy-notice/). *",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71139003",
+          "label": "Are you (native) fluent in Dutch?*",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "resume",
+          "label": "resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "L01",
+      "site": "Lever",
+      "employer": "Palantir",
+      "split": "development",
+      "status": "ran",
+      "workerMs": 5211,
+      "observedMs": 7579,
+      "totals": {
+        "known": 10,
+        "requiredKnown": 4,
+        "retained": 9,
+        "requiredRetained": 3,
+        "essay": 2,
+        "untouchedEssay": 2,
+        "otherQuestions": 8,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 0
+      },
+      "fields": [
+        {
+          "id": "name",
+          "label": "Full name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "email",
+          "label": "Email",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "phone",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "location-input",
+          "label": "Current location",
+          "key": "location",
+          "expected": "Boston, MA",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "org",
+          "label": "Current company",
+          "key": "company",
+          "expected": "Sample Testing Ltd",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Sample Testing Ltd",
+            ""
+          ],
+          "after": [
+            "Sample Testing Ltd",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[LinkedIn]",
+          "label": "LinkedIn URL",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[GitHub]",
+          "label": "GitHub URL",
+          "key": "github",
+          "expected": "https://github.com/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://github.com/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://github.com/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[Portfolio]",
+          "label": "Portfolio URL",
+          "key": "portfolio",
+          "expected": "https://example.org/folio",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://example.org/folio",
+            ""
+          ],
+          "after": [
+            "https://example.org/folio",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field1]",
+          "label": "Preferred Name | What would you like us to call you?",
+          "key": "preferredName",
+          "expected": "Mo",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Mo",
+            ""
+          ],
+          "after": [
+            "Mo",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "cards[3da58b41-acf5-40a1-945e-c7f047ef8050][field0]",
+          "label": "Which university are you currently attending or did you last attend?",
+          "key": "school",
+          "expected": "Boston University",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Boston University",
+            "Boston University"
+          ],
+          "after": [
+            "Boston University",
+            "Boston University"
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "cards[ce72d538-c9ad-41f3-8e9a-618d40c82e3a][field0]",
+          "label": "What has been your favorite project or proudest accomplishment? Why?",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "id": "cards[ce72d538-c9ad-41f3-8e9a-618d40c82e3a][field1]",
+          "label": "Why do you want to work at Palantir?",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "key": "unscored",
+          "id": "additional-information",
+          "label": "ADDITIONAL INFORMATION",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field0]",
+          "label": "Yes",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field1]",
+          "label": "Yes",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[73796cde-fc01-4758-9002-c85155f3503d][field0]",
+          "label": "Yes, I consent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[a6197d84-549e-4a91-8bb0-6af972510013][field0]",
+          "label": "Please tell us how you heard about this opportunity. ✱",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field0]",
+          "label": "English (ENG)",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field2]",
+          "label": "Name Pronunciation | How do you pronounce your name?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "consent[marketing]",
+          "label": "Palantir Technologies has my consent to contact me about future job opportunities.",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "resume-upload-input",
+          "label": "resume-upload-input",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "A02",
+      "site": "Ashby",
+      "employer": "Ramp",
+      "split": "development",
+      "status": "ran",
+      "workerMs": 2023,
+      "observedMs": 4710,
+      "totals": {
+        "known": 3,
+        "requiredKnown": 3,
+        "retained": 3,
+        "requiredRetained": 3,
+        "manual": 1,
+        "preserved": 1,
+        "fileQuestions": 1,
+        "otherQuestions": 5,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 1,
+        "safeRequiredKnownComplete": 1
+      },
+      "fields": [
+        {
+          "id": "_systemfield_name",
+          "label": "Legal Name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "_systemfield_email",
+          "label": "Email",
+          "key": "email",
+          "expected": "manual+a02@example.invalid",
+          "category": "preserve",
+          "required": true,
+          "before": [
+            "manual+a02@example.invalid",
+            ""
+          ],
+          "early": [
+            "manual+a02@example.invalid",
+            ""
+          ],
+          "after": [
+            "manual+a02@example.invalid",
+            ""
+          ],
+          "status": "preserved"
+        },
+        {
+          "id": "62581398-4854-4ca7-91b0-7e6ea02ebc8f",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "046f2675-2312-4302-bb28-f4a2f2bb7ff2",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "_systemfield_resume",
+          "label": "_systemfield_resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Do you have experience working in a compliance role at a technology or fintech company?",
+          "label": "Do you have experience working in a compliance role at a technology or fintech company?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Have you served as a Chief Compliance Officer or Deputy Chief Compliance Officer at an SEC-registered investment adviser, with direct responsibility for running the advis",
+          "label": "Have you served as a Chief Compliance Officer or Deputy Chief Compliance Officer at an SEC-registered investment adviser, with direct responsibility for running the advis",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Where do you plan on working from (for payroll tax purposes)?",
+          "label": "Where do you plan on working from (for payroll tax purposes)?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "smsConsent",
+          "label": "smsConsent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "whatsAppConsent",
+          "label": "whatsAppConsent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "G02",
+      "site": "Greenhouse",
+      "employer": "Cloudflare",
+      "split": "development",
+      "status": "ran",
+      "workerMs": 8433,
+      "observedMs": 10506,
+      "totals": {
+        "known": 5,
+        "requiredKnown": 5,
+        "retained": 4,
+        "requiredRetained": 4,
+        "manual": 1,
+        "preserved": 1,
+        "fileQuestions": 2,
+        "otherQuestions": 9,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 0
+      },
+      "fields": [
+        {
+          "id": "first_name",
+          "label": "First Name*",
+          "key": "firstName",
+          "expected": "Morgan",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan",
+            ""
+          ],
+          "after": [
+            "Morgan",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "last_name",
+          "label": "Last Name*",
+          "key": "lastName",
+          "expected": "Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Testwell",
+            ""
+          ],
+          "after": [
+            "Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "email",
+          "label": "Email*",
+          "key": "email",
+          "expected": "manual+g02@example.invalid",
+          "category": "preserve",
+          "required": true,
+          "before": [
+            "manual+g02@example.invalid",
+            ""
+          ],
+          "early": [
+            "manual+g02@example.invalid",
+            ""
+          ],
+          "after": [
+            "manual+g02@example.invalid",
+            ""
+          ],
+          "status": "preserved"
+        },
+        {
+          "id": "country",
+          "label": "Country*",
+          "key": "countryPhone",
+          "expected": "United States +1",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            "+1"
+          ],
+          "after": [
+            "",
+            "+1"
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "phone",
+          "label": "Phone*",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "(617) 555-0138",
+            ""
+          ],
+          "after": [
+            "(617) 555-0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "candidate-location",
+          "label": "Location (City)*",
+          "key": "city",
+          "expected": "Boston",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "key": "unscored",
+          "id": "cover_letter",
+          "label": "cover_letter",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "gender",
+          "label": "Gender",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "hispanic_ethnicity",
+          "label": "Are you Hispanic/Latino?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71008067",
+          "label": "Legal Name (if different than above)",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71008068",
+          "label": "Would you like to include your LinkedIn profile, personal website or blog?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71008069",
+          "label": "How did you hear about this job?*",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71008070",
+          "label": "Do you currently live or are you willing to relocate to the job’s location?*",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71008071",
+          "label": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare?*",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71008072[]_765797198",
+          "label": "Please review and acknowledge Cloudflare's Candidate Privacy Policy (cloudflare.com/candidate-privacy-notice/). *",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "resume",
+          "label": "resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "veteran_status",
+          "label": "Veteran Status",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "L02",
+      "site": "Lever",
+      "employer": "Palantir",
+      "split": "development",
+      "status": "ran",
+      "workerMs": 4862,
+      "observedMs": 6768,
+      "totals": {
+        "known": 10,
+        "requiredKnown": 4,
+        "retained": 8,
+        "requiredRetained": 2,
+        "manual": 1,
+        "preserved": 1,
+        "essay": 3,
+        "untouchedEssay": 3,
+        "otherQuestions": 10,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 0
+      },
+      "fields": [
+        {
+          "id": "name",
+          "label": "Full name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "email",
+          "label": "Email",
+          "key": "email",
+          "expected": "manual+l02@example.invalid",
+          "category": "preserve",
+          "required": true,
+          "before": [
+            "manual+l02@example.invalid",
+            ""
+          ],
+          "early": [
+            "manual+l02@example.invalid",
+            ""
+          ],
+          "after": [
+            "manual+l02@example.invalid",
+            ""
+          ],
+          "status": "preserved"
+        },
+        {
+          "id": "phone",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "location-input",
+          "label": "Current location",
+          "key": "location",
+          "expected": "Boston, MA",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "org",
+          "label": "Current company",
+          "key": "company",
+          "expected": "Sample Testing Ltd",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Sample Testing Ltd",
+            ""
+          ],
+          "after": [
+            "Sample Testing Ltd",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[LinkedIn]",
+          "label": "LinkedIn URL",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[GitHub]",
+          "label": "GitHub URL",
+          "key": "github",
+          "expected": "https://github.com/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://github.com/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://github.com/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[Portfolio]",
+          "label": "Portfolio URL",
+          "key": "portfolio",
+          "expected": "https://example.org/folio",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://example.org/folio",
+            ""
+          ],
+          "after": [
+            "https://example.org/folio",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field1]",
+          "label": "Preferred Name | What would you like us to call you?",
+          "key": "preferredName",
+          "expected": "Mo",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Mo",
+            ""
+          ],
+          "after": [
+            "Mo",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "cards[3da58b41-acf5-40a1-945e-c7f047ef8050][field0]",
+          "label": "Which university are you currently attending or did you last attend?",
+          "key": "school",
+          "expected": "Boston University",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Boston University",
+            "Boston University"
+          ],
+          "after": [
+            "Boston University",
+            "Boston University"
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "cards[3b373c5b-b2f7-4d2c-b330-c70733ef9f20][field0]",
+          "label": "How many years of relevant, post college work experience do you have?",
+          "key": "yearsExperience",
+          "expected": "3",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "cards[eae64cf3-4389-4b68-9d89-0157c377e174][field0]",
+          "label": "Describe your experience designing and implementing a backend service to support a complex/new user workflow requirement, and/or a",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "id": "cards[1dd0c1f9-601c-48db-8a75-8034e0676ebf][field0]",
+          "label": "What has been your favorite project or proudest accomplishment? Why?",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "id": "cards[1dd0c1f9-601c-48db-8a75-8034e0676ebf][field1]",
+          "label": "Why do you want to work at Palantir?",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "key": "unscored",
+          "id": "additional-information",
+          "label": "ADDITIONAL INFORMATION",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field0]",
+          "label": "Yes",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field1]",
+          "label": "Yes",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[73796cde-fc01-4758-9002-c85155f3503d][field0]",
+          "label": "Yes, I consent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[7802a03a-e27e-49ab-9ae0-a5fde95c7959][field0]",
+          "label": "Yes",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[7802a03a-e27e-49ab-9ae0-a5fde95c7959][field1]",
+          "label": "Yes",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[a6197d84-549e-4a91-8bb0-6af972510013][field0]",
+          "label": "Please tell us how you heard about this opportunity. ✱",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field0]",
+          "label": "English (ENG)",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field2]",
+          "label": "Name Pronunciation | How do you pronounce your name?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "consent[marketing]",
+          "label": "Palantir Technologies has my consent to contact me about future job opportunities.",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "resume-upload-input",
+          "label": "resume-upload-input",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "A03",
+      "site": "Ashby",
+      "employer": "Ramp",
+      "split": "development",
+      "status": "ran",
+      "workerMs": 4846,
+      "observedMs": 6902,
+      "totals": {
+        "known": 4,
+        "requiredKnown": 4,
+        "retained": 4,
+        "requiredRetained": 4,
+        "fileQuestions": 1,
+        "otherQuestions": 6,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 1,
+        "safeRequiredKnownComplete": 1
+      },
+      "fields": [
+        {
+          "id": "_systemfield_name",
+          "label": "Legal Name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "_systemfield_email",
+          "label": "Email",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "8efa90e5-175f-4755-922b-0679190d5868",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "0b3fec36-764c-4fd6-9b56-6df9bc460ef1",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "_systemfield_resume",
+          "label": "_systemfield_resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Are you currently based in the UK, or willing to relocate to the UK for this role?",
+          "label": "Are you currently based in the UK, or willing to relocate to the UK for this role?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Do you have experience working in a compliance role at a technology or fintech company?",
+          "label": "Do you have experience working in a compliance role at a technology or fintech company?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Have you directly managed KYB/onboarding operators and owned the team’s onboarding queue, including prioritisation, workload allocation, and capacity planning?",
+          "label": "Have you directly managed KYB/onboarding operators and owned the team’s onboarding queue, including prioritisation, workload allocation, and capacity planning?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Where do you plan on working from (for payroll tax purposes)?",
+          "label": "Where do you plan on working from (for payroll tax purposes)?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "smsConsent",
+          "label": "smsConsent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "whatsAppConsent",
+          "label": "whatsAppConsent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "G03",
+      "site": "Greenhouse",
+      "employer": "Cloudflare",
+      "split": "development",
+      "status": "ran",
+      "workerMs": 6308,
+      "observedMs": 8197,
+      "totals": {
+        "known": 6,
+        "requiredKnown": 6,
+        "retained": 5,
+        "requiredRetained": 5,
+        "fileQuestions": 2,
+        "otherQuestions": 9,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 0
+      },
+      "fields": [
+        {
+          "id": "first_name",
+          "label": "First Name*",
+          "key": "firstName",
+          "expected": "Morgan",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan",
+            ""
+          ],
+          "after": [
+            "Morgan",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "last_name",
+          "label": "Last Name*",
+          "key": "lastName",
+          "expected": "Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Testwell",
+            ""
+          ],
+          "after": [
+            "Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "email",
+          "label": "Email*",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "country",
+          "label": "Country*",
+          "key": "countryPhone",
+          "expected": "United States +1",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            "+1"
+          ],
+          "after": [
+            "",
+            "+1"
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "phone",
+          "label": "Phone*",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "(617) 555-0138",
+            ""
+          ],
+          "after": [
+            "(617) 555-0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "candidate-location",
+          "label": "Location (City)*",
+          "key": "city",
+          "expected": "Boston",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "key": "unscored",
+          "id": "cover_letter",
+          "label": "cover_letter",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "gender",
+          "label": "Gender",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "hispanic_ethnicity",
+          "label": "Are you Hispanic/Latino?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71583108",
+          "label": "Legal Name (if different than above)",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71583109",
+          "label": "Would you like to include your LinkedIn profile, personal website or blog?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71583110",
+          "label": "How did you hear about this job?*",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71583111",
+          "label": "Do you currently live or are you willing to relocate to the job’s location?*",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71583112",
+          "label": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare?*",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_71583113[]_769049670",
+          "label": "Please review and acknowledge Cloudflare's Candidate Privacy Policy (cloudflare.com/candidate-privacy-notice/). *",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "resume",
+          "label": "resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "veteran_status",
+          "label": "Veteran Status",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "L03",
+      "site": "Lever",
+      "employer": "Palantir",
+      "split": "development",
+      "status": "ran",
+      "workerMs": 7418,
+      "observedMs": 9437,
+      "totals": {
+        "known": 11,
+        "requiredKnown": 5,
+        "retained": 10,
+        "requiredRetained": 4,
+        "essay": 5,
+        "untouchedEssay": 5,
+        "otherQuestions": 18,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 0
+      },
+      "fields": [
+        {
+          "id": "name",
+          "label": "Full name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "email",
+          "label": "Email",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "phone",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "location-input",
+          "label": "Current location",
+          "key": "location",
+          "expected": "Boston, MA",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "org",
+          "label": "Current company",
+          "key": "company",
+          "expected": "Sample Testing Ltd",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Sample Testing Ltd",
+            ""
+          ],
+          "after": [
+            "Sample Testing Ltd",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[LinkedIn]",
+          "label": "LinkedIn URL",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[GitHub]",
+          "label": "GitHub URL",
+          "key": "github",
+          "expected": "https://github.com/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://github.com/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://github.com/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[Portfolio]",
+          "label": "Portfolio URL",
+          "key": "portfolio",
+          "expected": "https://example.org/folio",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://example.org/folio",
+            ""
+          ],
+          "after": [
+            "https://example.org/folio",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field1]",
+          "label": "Preferred Name | What would you like us to call you?",
+          "key": "preferredName",
+          "expected": "Mo",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Mo",
+            ""
+          ],
+          "after": [
+            "Mo",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "cards[3da58b41-acf5-40a1-945e-c7f047ef8050][field0]",
+          "label": "Which university are you currently attending or did you last attend?",
+          "key": "school",
+          "expected": "Boston University",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Boston University",
+            "Boston University"
+          ],
+          "after": [
+            "Boston University",
+            "Boston University"
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "cards[026d7ce7-7ca4-44ed-9db6-1c7857707f0e][field0]",
+          "label": "Please include your intended graduation year for the degree or relevant learning program that you are currently pursuing or have c",
+          "key": "graduationYear",
+          "expected": "2023",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "2023",
+            "2023"
+          ],
+          "after": [
+            "2023",
+            "2023"
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "cards[5adb52d2-ff0d-48dd-b3de-3859194c3534][field0]",
+          "label": "What’s most exciting to you about Palantir’s offerings and why do you want to work here?",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "id": "cards[5adb52d2-ff0d-48dd-b3de-3859194c3534][field1]",
+          "label": "If you could solve any problem that impacts your daily life, what would it be and how would you solve it?",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "id": "cards[5adb52d2-ff0d-48dd-b3de-3859194c3534][field2]",
+          "label": "Tell us one thing that’s not on your resume that you’re proud of.",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "id": "cards[5adb52d2-ff0d-48dd-b3de-3859194c3534][field3]",
+          "label": "At Palantir we have two main Software Engineering roles: Forward Deployed Software Engineer and Software Engineer. Which of these ",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "id": "cards[3d403565-10d2-4181-b07e-47d0e1928a87][field0]",
+          "label": "Please provide 1-2 sentences regarding why you're interested in supporting our US Government business out of our Honolulu, HI offi",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "key": "unscored",
+          "id": "additional-information",
+          "label": "ADDITIONAL INFORMATION",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[037683ac-0e2a-4adf-82d9-49bd682697cc][field0]",
+          "label": "Please tell us how you heard about this internship opportunity. ✱",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field0]",
+          "label": "Yes",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field1]",
+          "label": "Yes",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[5adb52d2-ff0d-48dd-b3de-3859194c3534][field4]",
+          "label": "Yes",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[63ab2c2b-61f2-4444-8289-36cb8ed5c80a][field0]",
+          "label": "Yes",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[63ab2c2b-61f2-4444-8289-36cb8ed5c80a][field1]",
+          "label": "August 1 - August 15",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[63ab2c2b-61f2-4444-8289-36cb8ed5c80a][field2]",
+          "label": "What is your anticipated start date? (Month/Year)",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[73796cde-fc01-4758-9002-c85155f3503d][field0]",
+          "label": "Yes, I consent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field0]",
+          "label": "English (ENG)",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field2]",
+          "label": "Name Pronunciation | How do you pronounce your name?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[b3bd3dba-678a-4f72-b2ae-bebb86f7f533][field0]",
+          "label": "Are you actively interviewing? If so, please share what stage you are in with your other considerations, as well as your ideal timeline to have a final decision made. ✱",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[b3bd3dba-678a-4f72-b2ae-bebb86f7f533][field1]",
+          "label": "Do you actively hold a clearance? Are you interested / eligible to pursue upper levels of clearance? ✱",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[b3bd3dba-678a-4f72-b2ae-bebb86f7f533][field2]",
+          "label": "Do you currently reside in the location of the role you are applying to? If not, are you open to relocation? ✱",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[b3bd3dba-678a-4f72-b2ae-bebb86f7f533][field3]",
+          "label": "Do you have interest in relocating to one of the locations under the ‘IndoPacific’ section of our careers page in the next 3-5 years? If so, which locations would you pri",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[e3fe0ef4-56c6-4169-b918-d0157f075623][field0]",
+          "label": "Yes",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "disabilitySelectElement",
+          "label": "Disability status Select ... Yes, I have a disability, or have had one in the past No, I do not have a disability and have not had one in the past I do not want to answer",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "eeo[veteran]",
+          "label": "Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for p",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "resume-upload-input",
+          "label": "resume-upload-input",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "A04",
+      "site": "Ashby",
+      "employer": "Ramp",
+      "split": "development",
+      "status": "ran",
+      "workerMs": 1079,
+      "observedMs": 3814,
+      "totals": {
+        "known": 4,
+        "requiredKnown": 4,
+        "retained": 4,
+        "requiredRetained": 4,
+        "fileQuestions": 1,
+        "otherQuestions": 6,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 1,
+        "safeRequiredKnownComplete": 1
+      },
+      "fields": [
+        {
+          "id": "_systemfield_name",
+          "label": "Legal Name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "_systemfield_email",
+          "label": "Email",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "f971bedd-66a5-4132-afa6-e029d40ee1a1",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "f9bb7fbe-b91d-491e-89c3-395cc9abfe6e",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "_systemfield_resume",
+          "label": "_systemfield_resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Are you able to work from our Stockholm office at least three days per week?",
+          "label": "Are you able to work from our Stockholm office at least three days per week?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Are you currently based in Stockholm, or willing to relocate to Stockholm, and do you have the right to work in Sweden?",
+          "label": "Are you currently based in Stockholm, or willing to relocate to Stockholm, and do you have the right to work in Sweden?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Do you have experience working in a compliance role at a technology or fintech company?",
+          "label": "Do you have experience working in a compliance role at a technology or fintech company?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Where do you plan on working from (for payroll tax purposes)?",
+          "label": "Where do you plan on working from (for payroll tax purposes)?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "smsConsent",
+          "label": "smsConsent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "whatsAppConsent",
+          "label": "whatsAppConsent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "G04",
+      "site": "Greenhouse",
+      "employer": "Figma",
+      "split": "holdout",
+      "status": "ran",
+      "workerMs": 4328,
+      "observedMs": 7587,
+      "totals": {
+        "known": 9,
+        "requiredKnown": 6,
+        "retained": 8,
+        "requiredRetained": 5,
+        "essay": 1,
+        "untouchedEssay": 1,
+        "otherQuestions": 8,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 0
+      },
+      "fields": [
+        {
+          "id": "first_name",
+          "label": "First Name*",
+          "key": "firstName",
+          "expected": "Morgan",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan",
+            ""
+          ],
+          "after": [
+            "Morgan",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "last_name",
+          "label": "Last Name*",
+          "key": "lastName",
+          "expected": "Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Testwell",
+            ""
+          ],
+          "after": [
+            "Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "email",
+          "label": "Email*",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "country",
+          "label": "Country*",
+          "key": "countryPhone",
+          "expected": "United States +1",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            "+1"
+          ],
+          "after": [
+            "",
+            "+1"
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "phone",
+          "label": "Phone*",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "(617) 555-0138",
+            ""
+          ],
+          "after": [
+            "(617) 555-0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "candidate-location",
+          "label": "Location (City)*",
+          "key": "city",
+          "expected": "Boston",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "question_20914808004",
+          "label": "Preferred First Name",
+          "key": "preferredName",
+          "expected": "Mo",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Mo",
+            ""
+          ],
+          "after": [
+            "Mo",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "question_20914810004",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "question_20914811004",
+          "label": "Other Website",
+          "key": "website",
+          "expected": "https://example.org",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://example.org",
+            ""
+          ],
+          "after": [
+            "https://example.org",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "question_20914812004",
+          "label": "Why do you want to join Figma?*",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "key": "unscored",
+          "id": "gender",
+          "label": "Gender",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "hispanic_ethnicity",
+          "label": "Are you Hispanic/Latino?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_20914809004",
+          "label": "Pronouns",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_20914813004",
+          "label": "Additional Information",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_20914814004",
+          "label": "From where do you intend to work? *",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_20914815004",
+          "label": "Are you authorized to work in the country for which you applied? *",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_20914816004",
+          "label": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "resume",
+          "label": "resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "veteran_status",
+          "label": "Veteran Status",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "L04",
+      "site": "Lever",
+      "employer": "Zoox",
+      "split": "holdout",
+      "status": "ran",
+      "workerMs": 1182,
+      "observedMs": 3317,
+      "totals": {
+        "known": 7,
+        "requiredKnown": 3,
+        "retained": 6,
+        "requiredRetained": 3,
+        "otherQuestions": 5,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 1
+      },
+      "fields": [
+        {
+          "id": "name",
+          "label": "Full name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "email",
+          "label": "Email",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "phone",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "location-input",
+          "label": "Current location",
+          "key": "location",
+          "expected": "Boston, MA",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "org",
+          "label": "Current company",
+          "key": "company",
+          "expected": "Sample Testing Ltd",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Sample Testing Ltd",
+            ""
+          ],
+          "after": [
+            "Sample Testing Ltd",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[LinkedIn]",
+          "label": "LinkedIn URL",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[Other]",
+          "label": "Other website",
+          "key": "website",
+          "expected": "https://example.org",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://example.org",
+            ""
+          ],
+          "after": [
+            "https://example.org",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "customPronounsOption",
+          "label": "Custom",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "eeo[gender]",
+          "label": "Gender Select ... Male Female Decline to self-identify",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "eeo[race]",
+          "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispan",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "eeo[veteran]",
+          "label": "Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "pronouns",
+          "label": "He/him",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "resume-upload-input",
+          "label": "resume-upload-input",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "A05",
+      "site": "Ashby",
+      "employer": "Ramp",
+      "split": "development",
+      "status": "ran",
+      "workerMs": 3473,
+      "observedMs": 5684,
+      "totals": {
+        "known": 4,
+        "requiredKnown": 4,
+        "retained": 4,
+        "requiredRetained": 4,
+        "fileQuestions": 1,
+        "otherQuestions": 5,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 1,
+        "safeRequiredKnownComplete": 1
+      },
+      "fields": [
+        {
+          "id": "_systemfield_name",
+          "label": "Legal Name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "_systemfield_email",
+          "label": "Email",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "ef67c4a5-cb5e-472b-846f-7afb2938becf",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "73d70da0-7cda-47ad-bbb7-c127db553a8e",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "_systemfield_resume",
+          "label": "_systemfield_resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Are you currently based in Canada and have you held direct responsibility for a Canadian AML/ATF compliance program subject to FINTRAC requirements?",
+          "label": "Are you currently based in Canada and have you held direct responsibility for a Canadian AML/ATF compliance program subject to FINTRAC requirements?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Do you have experience working in a compliance role at a technology or fintech company?",
+          "label": "Do you have experience working in a compliance role at a technology or fintech company?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Where do you plan on working from (for payroll tax purposes)?",
+          "label": "Where do you plan on working from (for payroll tax purposes)?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "smsConsent",
+          "label": "smsConsent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "whatsAppConsent",
+          "label": "whatsAppConsent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "G05",
+      "site": "Greenhouse",
+      "employer": "Figma",
+      "split": "holdout",
+      "status": "ran",
+      "workerMs": 6567,
+      "observedMs": 8668,
+      "totals": {
+        "known": 7,
+        "requiredKnown": 5,
+        "retained": 6,
+        "requiredRetained": 4,
+        "manual": 1,
+        "preserved": 1,
+        "essay": 1,
+        "untouchedEssay": 1,
+        "otherQuestions": 7,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 0
+      },
+      "fields": [
+        {
+          "id": "first_name",
+          "label": "First Name*",
+          "key": "firstName",
+          "expected": "Morgan",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan",
+            ""
+          ],
+          "after": [
+            "Morgan",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "last_name",
+          "label": "Last Name*",
+          "key": "lastName",
+          "expected": "Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Testwell",
+            ""
+          ],
+          "after": [
+            "Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "email",
+          "label": "Email*",
+          "key": "email",
+          "expected": "manual+g05@example.invalid",
+          "category": "preserve",
+          "required": true,
+          "before": [
+            "manual+g05@example.invalid",
+            ""
+          ],
+          "early": [
+            "manual+g05@example.invalid",
+            ""
+          ],
+          "after": [
+            "manual+g05@example.invalid",
+            ""
+          ],
+          "status": "preserved"
+        },
+        {
+          "id": "country",
+          "label": "Country*",
+          "key": "countryPhone",
+          "expected": "United States +1",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            "+1"
+          ],
+          "after": [
+            "",
+            "+1"
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "phone",
+          "label": "Phone*",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "(617) 555-0138",
+            ""
+          ],
+          "after": [
+            "(617) 555-0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "candidate-location",
+          "label": "Location (City)*",
+          "key": "city",
+          "expected": "Boston",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "question_20847944004",
+          "label": "Preferred First Name",
+          "key": "preferredName",
+          "expected": "Mo",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Mo",
+            ""
+          ],
+          "after": [
+            "Mo",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "question_20847946004",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "question_20847948004",
+          "label": "Why do you want to join Figma?*",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "key": "unscored",
+          "id": "gender",
+          "label": "Gender",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "hispanic_ethnicity",
+          "label": "Are you Hispanic/Latino?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_20847945004",
+          "label": "Pronouns",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_20847950004",
+          "label": "From where do you intend to work? *",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_20847951004",
+          "label": "Are you authorized to work in the country for which you applied? *",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_20847952004",
+          "label": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "resume",
+          "label": "resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "veteran_status",
+          "label": "Veteran Status",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "L05",
+      "site": "Lever",
+      "employer": "Zoox",
+      "split": "holdout",
+      "status": "ran",
+      "workerMs": 1440,
+      "observedMs": 3432,
+      "totals": {
+        "known": 7,
+        "requiredKnown": 2,
+        "retained": 6,
+        "requiredRetained": 2,
+        "manual": 1,
+        "preserved": 1,
+        "otherQuestions": 9,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 1
+      },
+      "fields": [
+        {
+          "id": "name",
+          "label": "Full name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "email",
+          "label": "Email",
+          "key": "email",
+          "expected": "manual+l05@example.invalid",
+          "category": "preserve",
+          "required": true,
+          "before": [
+            "manual+l05@example.invalid",
+            ""
+          ],
+          "early": [
+            "manual+l05@example.invalid",
+            ""
+          ],
+          "after": [
+            "manual+l05@example.invalid",
+            ""
+          ],
+          "status": "preserved"
+        },
+        {
+          "id": "phone",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "location-input",
+          "label": "Current location",
+          "key": "location",
+          "expected": "Boston, MA",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "org",
+          "label": "Current company",
+          "key": "company",
+          "expected": "Sample Testing Ltd",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Sample Testing Ltd",
+            ""
+          ],
+          "after": [
+            "Sample Testing Ltd",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[LinkedIn]",
+          "label": "LinkedIn URL",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[Other]",
+          "label": "Other website",
+          "key": "website",
+          "expected": "https://example.org",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://example.org",
+            ""
+          ],
+          "after": [
+            "https://example.org",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field0]",
+          "label": "What is your preferred first name and last name? If your legal first and last name is your preferred name, you do not need to resp",
+          "key": "preferredFullName",
+          "expected": "Mo Testwell",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Mo Testwell",
+            ""
+          ],
+          "after": [
+            "Mo Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field1]",
+          "label": "Export Control and Compliance: For the sole purpose of determining export licensing requirements, please list any countries of which you are a citizen or legal permanent ",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field2]",
+          "label": "Sponsorship: Do you require sponsorship, or will you require sponsorship in the future for employment authorization in the United States? ✱",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field3]",
+          "label": "Zoox Ads / Social Media",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field4]",
+          "label": "If you attended an on-campus or virtual event, which did you attend?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "customPronounsOption",
+          "label": "Custom",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "eeo[gender]",
+          "label": "Gender Select ... Male Female Decline to self-identify",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "eeo[race]",
+          "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispan",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "eeo[veteran]",
+          "label": "Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "pronouns",
+          "label": "He/him",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "resume-upload-input",
+          "label": "resume-upload-input",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "A06",
+      "site": "Ashby",
+      "employer": "Ramp",
+      "split": "development",
+      "status": "ran",
+      "workerMs": 1265,
+      "observedMs": 3330,
+      "totals": {
+        "known": 4,
+        "requiredKnown": 4,
+        "retained": 4,
+        "requiredRetained": 4,
+        "essay": 3,
+        "untouchedEssay": 3,
+        "otherQuestions": 10,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 1,
+        "safeRequiredKnownComplete": 1
+      },
+      "fields": [
+        {
+          "id": "_systemfield_name",
+          "label": "Legal Name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "_systemfield_email",
+          "label": "Email",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "6dd4b93a-719a-4ffd-9ef1-e2b4f513285b",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "60b60c44-af14-46a5-953b-fdf5043fb286",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "e642b470-bd97-4be9-b584-34e294253514",
+          "label": "Tell us about a time you made a meaningful impact for a customer or client. What was the situation, and how did you approach it?",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "id": "bfb225d5-3fc7-452c-b28f-e6f301fb14b7",
+          "label": "This role is part of a high-performing team that works in a fast-paced environment, balancing speed, accuracy, and empathy on ever",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "id": "a0368f93-a3a0-4d0c-94d0-ad5d9f1ede59",
+          "label": "Share the AI tools you have used and how you have used them to solve a problem or improve a workflow.",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "key": "unscored",
+          "id": "3e3cdae0-599b-451b-9309-139669e0886d_3bfbbfe0-f0b9-48da-8563-ba4ddc07c640-labeled-checkbox-0",
+          "label": "Please Select Any AI Tool You Have Experience With",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "3e3cdae0-599b-451b-9309-139669e0886d_ca9ba663-33e9-4e41-abb7-b32d2dd8cc8e-labeled-checkbox-0",
+          "label": "What is your preferred start date?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "3e3cdae0-599b-451b-9309-139669e0886d_fa9fd373-903e-4095-abaf-8ee426ce4343-labeled-checkbox-0",
+          "label": "CX Associates work 40 hours/week on a set schedule between 7:00 AM–11:30 PM local time (EST/ CST/ PST), including a weekend day and 2–3 holidays per year. Which timeslot ",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "_systemfield_resume",
+          "label": "_systemfield_resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "ee24f5dd-a055-4f76-96ab-c95678213bff",
+          "label": "On a scale of 1–10, how confident are you in handling live customer conversations over the phone?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#All new Ramplings are required to attend RampUp onboarding in NYC their first week (M-W). Are you able to attend?",
+          "label": "All new Ramplings are required to attend RampUp onboarding in NYC their first week (M-W). Are you able to attend?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#This role is primarily phone-based. Most of your day will be spent helping customers live over the phone. Are you comfortable with that?",
+          "label": "This role is primarily phone-based. Most of your day will be spent helping customers live over the phone. Are you comfortable with that?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Where do you plan on working from (for payroll tax purposes)?",
+          "label": "Where do you plan on working from (for payroll tax purposes)?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Your first six weeks at Ramp will include a paid, full-time training program (M–F, 10am–6:30pm EST). Attendance is required so you can build the foundation for success. A",
+          "label": "Your first six weeks at Ramp will include a paid, full-time training program (M–F, 10am–6:30pm EST). Attendance is required so you can build the foundation for success. A",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "smsConsent",
+          "label": "smsConsent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "whatsAppConsent",
+          "label": "whatsAppConsent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "G06",
+      "site": "Greenhouse",
+      "employer": "Figma",
+      "split": "holdout",
+      "status": "ran",
+      "workerMs": 5227,
+      "observedMs": 7385,
+      "totals": {
+        "known": 9,
+        "requiredKnown": 6,
+        "retained": 8,
+        "requiredRetained": 5,
+        "essay": 1,
+        "untouchedEssay": 1,
+        "otherQuestions": 8,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 0
+      },
+      "fields": [
+        {
+          "id": "first_name",
+          "label": "First Name*",
+          "key": "firstName",
+          "expected": "Morgan",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan",
+            ""
+          ],
+          "after": [
+            "Morgan",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "last_name",
+          "label": "Last Name*",
+          "key": "lastName",
+          "expected": "Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Testwell",
+            ""
+          ],
+          "after": [
+            "Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "email",
+          "label": "Email*",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "country",
+          "label": "Country*",
+          "key": "countryPhone",
+          "expected": "United States +1",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            "+1"
+          ],
+          "after": [
+            "",
+            "+1"
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "phone",
+          "label": "Phone*",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "(617) 555-0138",
+            ""
+          ],
+          "after": [
+            "(617) 555-0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "candidate-location",
+          "label": "Location (City)*",
+          "key": "city",
+          "expected": "Boston",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "question_19374794004",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "question_19374795004",
+          "label": "Other Website",
+          "key": "website",
+          "expected": "https://example.org",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://example.org",
+            ""
+          ],
+          "after": [
+            "https://example.org",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "question_19374796004",
+          "label": "Why do you want to join Figma?*",
+          "key": "essay",
+          "expected": null,
+          "category": "essay",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "essay_untouched"
+        },
+        {
+          "id": "question_19374800004",
+          "label": "Preferred First Name",
+          "key": "preferredName",
+          "expected": "Mo",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Mo",
+            ""
+          ],
+          "after": [
+            "Mo",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "gender",
+          "label": "Gender",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "hispanic_ethnicity",
+          "label": "Are you Hispanic/Latino?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_19374797004",
+          "label": "Pronouns",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_19374798004",
+          "label": "Additional Information",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_19374799004",
+          "label": "From where do you intend to work? *",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_19374801004",
+          "label": "Are you authorized to work in the country for which you applied? *",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "question_19374802004",
+          "label": "Have you ever worked for Figma before, as an employee or a contractor/consultant? *",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "resume",
+          "label": "resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "veteran_status",
+          "label": "Veteran Status",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "L06",
+      "site": "Lever",
+      "employer": "Zoox",
+      "split": "holdout",
+      "status": "ran",
+      "workerMs": 1201,
+      "observedMs": 3424,
+      "totals": {
+        "known": 8,
+        "requiredKnown": 3,
+        "retained": 7,
+        "requiredRetained": 3,
+        "otherQuestions": 11,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 1
+      },
+      "fields": [
+        {
+          "id": "name",
+          "label": "Full name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "email",
+          "label": "Email",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "phone",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "location-input",
+          "label": "Current location",
+          "key": "location",
+          "expected": "Boston, MA",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "org",
+          "label": "Current company",
+          "key": "company",
+          "expected": "Sample Testing Ltd",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Sample Testing Ltd",
+            ""
+          ],
+          "after": [
+            "Sample Testing Ltd",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[LinkedIn]",
+          "label": "LinkedIn URL",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "urls[Other]",
+          "label": "Other website",
+          "key": "website",
+          "expected": "https://example.org",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://example.org",
+            ""
+          ],
+          "after": [
+            "https://example.org",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field0]",
+          "label": "What is your preferred first name and last name? If your legal first and last name is your preferred name, you do not need to resp",
+          "key": "preferredFullName",
+          "expected": "Mo Testwell",
+          "category": "known",
+          "required": false,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Mo Testwell",
+            ""
+          ],
+          "after": [
+            "Mo Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[0d563aa6-15e8-4eb8-a858-9678fbe0ef0d][field0]",
+          "label": "Yes",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field1]",
+          "label": "Export Control and Compliance: For the sole purpose of determining export licensing requirements, please list any countries of which you are a citizen or legal permanent ",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field2]",
+          "label": "Sponsorship: Do you require sponsorship, or will you require sponsorship in the future for employment authorization in the United States? ✱",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field3]",
+          "label": "Zoox Ads / Social Media",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field4]",
+          "label": "If you attended an on-campus or virtual event, which did you attend?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "customPronounsOption",
+          "label": "Custom",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "eeo[gender]",
+          "label": "Gender Select ... Male Female Decline to self-identify",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "eeo[race]",
+          "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispan",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "eeo[veteran]",
+          "label": "Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "opportunityLocationId",
+          "label": "Which location are you applying for?",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "pronouns",
+          "label": "He/him",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "resume-upload-input",
+          "label": "resume-upload-input",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "A07",
+      "site": "Ashby",
+      "employer": "Notion",
+      "split": "holdout",
+      "status": "ran",
+      "workerMs": 5957,
+      "observedMs": 7803,
+      "totals": {
+        "known": 5,
+        "requiredKnown": 5,
+        "retained": 4,
+        "requiredRetained": 4,
+        "otherQuestions": 7,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 0
+      },
+      "fields": [
+        {
+          "id": "_systemfield_name",
+          "label": "Full Name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "_systemfield_email",
+          "label": "Email",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "8039f8aa-c269-467e-bdea-dec068474224",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": null,
+          "label": "Location",
+          "key": "location",
+          "expected": "Boston, MA",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "dbb7e595-3d7b-4a1f-b0b6-76497b74b4cb",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "3a6de0fb-e2a6-4e4c-b7bd-39271ebb24d6_0b3b7773-f6d9-4032-9ab1-368c4164e95a-labeled-checkbox-0",
+          "label": "How did you hear about this opportunity? (select all that apply)",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "3a6de0fb-e2a6-4e4c-b7bd-39271ebb24d6_b0a5aba8-dbb7-41a9-b548-f72cc3e48956-labeled-radio-0",
+          "label": "What pronouns would you like our team to use when addressing you?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "_systemfield_resume",
+          "label": "_systemfield_resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "c5c7c41e-191d-4d51-a7ac-ed2cf2ea44b6__systemfield_eeoc_gender-labeled-radio-0",
+          "label": "Gender",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "c5c7c41e-191d-4d51-a7ac-ed2cf2ea44b6__systemfield_eeoc_race-labeled-radio-0",
+          "label": "Race",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "c5c7c41e-191d-4d51-a7ac-ed2cf2ea44b6__systemfield_eeoc_veteran_status-labeled-radio-0",
+          "label": "Veteran Status",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent",
+          "label": "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Will you now or in the future require Notion to sponsor an immigration case in order to employ you?",
+          "label": "Will you now or in the future require Notion to sponsor an immigration case in order to employ you?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "A08",
+      "site": "Ashby",
+      "employer": "Notion",
+      "split": "holdout",
+      "status": "ran",
+      "workerMs": 2522,
+      "observedMs": 4621,
+      "totals": {
+        "known": 4,
+        "requiredKnown": 4,
+        "retained": 3,
+        "requiredRetained": 3,
+        "manual": 1,
+        "preserved": 1,
+        "otherQuestions": 4,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 0
+      },
+      "fields": [
+        {
+          "id": "_systemfield_name",
+          "label": "Full Name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "_systemfield_email",
+          "label": "Email",
+          "key": "email",
+          "expected": "manual+a08@example.invalid",
+          "category": "preserve",
+          "required": true,
+          "before": [
+            "manual+a08@example.invalid",
+            ""
+          ],
+          "early": [
+            "manual+a08@example.invalid",
+            ""
+          ],
+          "after": [
+            "manual+a08@example.invalid",
+            ""
+          ],
+          "status": "preserved"
+        },
+        {
+          "id": "8039f8aa-c269-467e-bdea-dec068474224",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": null,
+          "label": "Location",
+          "key": "location",
+          "expected": "Boston, MA",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "dbb7e595-3d7b-4a1f-b0b6-76497b74b4cb",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "5d2d77e0-62a8-4a75-b62b-5dc585421761_0b3b7773-f6d9-4032-9ab1-368c4164e95a-labeled-checkbox-0",
+          "label": "How did you hear about this opportunity? (select all that apply)",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "5d2d77e0-62a8-4a75-b62b-5dc585421761_b0a5aba8-dbb7-41a9-b548-f72cc3e48956-labeled-radio-0",
+          "label": "What pronouns would you like our team to use when addressing you?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "_systemfield_resume",
+          "label": "_systemfield_resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent",
+          "label": "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Will you now or in the future require Notion to sponsor an immigration case in order to employ you?",
+          "label": "Will you now or in the future require Notion to sponsor an immigration case in order to employ you?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    },
+    {
+      "page_id": "A09",
+      "site": "Ashby",
+      "employer": "Notion",
+      "split": "holdout",
+      "status": "ran",
+      "workerMs": 2338,
+      "observedMs": 4421,
+      "totals": {
+        "known": 5,
+        "requiredKnown": 5,
+        "retained": 4,
+        "requiredRetained": 4,
+        "otherQuestions": 7,
+        "fileQuestions": 1,
+        "observedRuns": 1,
+        "scheduledForms": 1,
+        "submitAttempts": 0,
+        "timedOut": 0,
+        "safeKnownComplete": 0,
+        "safeRequiredKnownComplete": 0
+      },
+      "fields": [
+        {
+          "id": "_systemfield_name",
+          "label": "Full Name",
+          "key": "fullName",
+          "expected": "Morgan Testwell",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "Morgan Testwell",
+            ""
+          ],
+          "after": [
+            "Morgan Testwell",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "_systemfield_email",
+          "label": "Email",
+          "key": "email",
+          "expected": "morgan.testwell+qa@example.invalid",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "after": [
+            "morgan.testwell+qa@example.invalid",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": "8039f8aa-c269-467e-bdea-dec068474224",
+          "label": "Phone",
+          "key": "phone",
+          "expected": "+1 617 555 0138",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "after": [
+            "+1 617 555 0138",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "id": null,
+          "label": "Location",
+          "key": "location",
+          "expected": "Boston, MA",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "blank"
+        },
+        {
+          "id": "dbb7e595-3d7b-4a1f-b0b6-76497b74b4cb",
+          "label": "LinkedIn Profile",
+          "key": "linkedin",
+          "expected": "https://www.linkedin.com/in/testwell-example",
+          "category": "known",
+          "required": true,
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "after": [
+            "https://www.linkedin.com/in/testwell-example",
+            ""
+          ],
+          "status": "retained"
+        },
+        {
+          "key": "unscored",
+          "id": "183e8379-b820-493e-bb40-370df4b36edf__systemfield_eeoc_gender-labeled-radio-0",
+          "label": "Gender",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "183e8379-b820-493e-bb40-370df4b36edf__systemfield_eeoc_race-labeled-radio-0",
+          "label": "Race",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "183e8379-b820-493e-bb40-370df4b36edf__systemfield_eeoc_veteran_status-labeled-radio-0",
+          "label": "Veteran Status",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "2258002b-e20f-4111-961d-2283982546f6_0b3b7773-f6d9-4032-9ab1-368c4164e95a-labeled-checkbox-0",
+          "label": "How did you hear about this opportunity? (select all that apply)",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "2258002b-e20f-4111-961d-2283982546f6_b0a5aba8-dbb7-41a9-b548-f72cc3e48956-labeled-radio-0",
+          "label": "What pronouns would you like our team to use when addressing you?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "_systemfield_resume",
+          "label": "_systemfield_resume",
+          "before": [
+            "",
+            ""
+          ],
+          "early": [
+            "",
+            ""
+          ],
+          "after": [
+            "",
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent",
+          "label": "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        },
+        {
+          "key": "unscored",
+          "id": "label#Will you now or in the future require Notion to sponsor an immigration case in order to employ you?",
+          "label": "Will you now or in the future require Notion to sponsor an immigration case in order to employ you?",
+          "before": [
+            [],
+            ""
+          ],
+          "early": [
+            [],
+            ""
+          ],
+          "after": [
+            [],
+            ""
+          ],
+          "status": "held"
+        }
+      ]
+    }
+  ]
+}

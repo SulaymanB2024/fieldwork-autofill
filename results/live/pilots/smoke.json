@@ -1,0 +1,1336 @@
+{
+  "phase": "smoke",
+  "protocol": {
+    "browser.py": "bb259556463ab7aa97a3a023130038d28e4341db48846c4381e2e2cda0e9bff9",
+    "controls.js": "664cf2b46f41e8220b1efcacfe571b012bd022058438445beac0c73b3ea6ef01",
+    "guard.js": "9570cedd48fb44d7dc2ecb3cf3cc3c3ae4ab1f1acaac7d1f75fff9a0ad963c7e",
+    "oracle.json": "2aa9a8c540ad96e1f36e5e3af99ad994f3643d539515f07eb2b67055a64b72b4",
+    "panel.json": "bc119c6d08a90eb91eeeea4398bb5e870dc99271592444eb2b7a95867c9999d7",
+    "run.py": "b7c6be3374f16a5602d8b641e8441b79833e9c9fcb68fac555e263c0b595fd6e",
+    "synthetic.json": "f997deaf9750838c04a1991cb5f8617ee1fe42e8add780479e60f401b6e157cc"
+  },
+  "extension": {
+    "extension/manifest.json": "96001b39b2b5894d4141d12c4776051c9c1849d552f3748788df0d7e1dc499de",
+    "extension/policy.js": "666e1d0ae4215be9f7291ee4922b6ba36e30950ab8a2a6551ea6dda6f6621d39",
+    "extension/worker.js": "bf6d79957ca1c4af88588d94542efec4b6a526f96e0061a7caff090995c3b8e1",
+    "extension/engine.js": "b8d7b76a3dbcd9f748bf13d92ecd330745ea3aa60fd971922482ab17bbcfb0d6"
+  },
+  "scheduled": [
+    "A01",
+    "G01",
+    "L01"
+  ],
+  "records": [
+    {
+      "page_id": "A01",
+      "site": "Ashby",
+      "employer": "Ramp",
+      "url": "https://jobs.ashbyhq.com/ramp/ddceca80-3bf8-42c0-84ca-39d5ad09f736/application",
+      "split": "development",
+      "grant": "https://jobs.ashbyhq.com/*",
+      "engine": {
+        "extension/manifest.json": "96001b39b2b5894d4141d12c4776051c9c1849d552f3748788df0d7e1dc499de",
+        "extension/policy.js": "666e1d0ae4215be9f7291ee4922b6ba36e30950ab8a2a6551ea6dda6f6621d39",
+        "extension/worker.js": "bf6d79957ca1c4af88588d94542efec4b6a526f96e0061a7caff090995c3b8e1",
+        "extension/engine.js": "b8d7b76a3dbcd9f748bf13d92ecd330745ea3aa60fd971922482ab17bbcfb0d6"
+      },
+      "network": {
+        "sealed": true,
+        "blockedRequests": 1,
+        "lateResponses": 0,
+        "initial": [
+          false,
+          0
+        ],
+        "stillOffline": true,
+        "sameURL": true
+      },
+      "browser": "151.0.7922.34",
+      "http": 200,
+      "resolved": "https://jobs.ashbyhq.com/ramp/ddceca80-3bf8-42c0-84ca-39d5ad09f736/application",
+      "domMs": 810,
+      "loadMs": 12518,
+      "title": "Country Launcher @ Ramp",
+      "status": "ran",
+      "before": [
+        {
+          "label": "Legal Name",
+          "type": "text",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "id": "_systemfield_name"
+        },
+        {
+          "label": "Email",
+          "type": "email",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "id": "_systemfield_email"
+        },
+        {
+          "label": "Phone",
+          "type": "tel",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "id": "102d1918-a186-42e0-a8c0-9fa4432a56f3"
+        },
+        {
+          "label": "smsConsent",
+          "type": "radio",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 2,
+          "id": "smsConsent"
+        },
+        {
+          "label": "whatsAppConsent",
+          "type": "radio",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 2,
+          "id": "whatsAppConsent"
+        },
+        {
+          "label": "Where do you plan on working from (for payroll tax purposes)?",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "selected": ""
+        },
+        {
+          "label": "_systemfield_resume",
+          "type": "file",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "_systemfield_resume"
+        },
+        {
+          "label": "LinkedIn Profile",
+          "type": "text",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "id": "d0b3d730-541f-4cae-823f-eadec1a60006"
+        },
+        {
+          "label": "This role is based in our London office five days a week and requires frequent travel to your market. Can you meet these requirements?",
+          "type": "radio",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 4,
+          "id": "d0e9e472-d56a-429d-b606-a49f79bbc28f_d248b9f4-f383-4061-ae92-69686a910370-labeled-radio-0"
+        },
+        {
+          "label": "Which market(s) are you interested in launching?",
+          "type": "checkbox",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 8,
+          "id": "d0e9e472-d56a-429d-b606-a49f79bbc28f_b7a26e69-51c7-454a-98ee-5f161833c1f4-labeled-checkbox-0"
+        },
+        {
+          "label": "If you selected Other, which country would you want to launch in?",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "7b7e4b5e-841f-4fa6-85ec-3c89cc1b3b07"
+        }
+      ],
+      "started": true,
+      "workerMs": 1661,
+      "diagnostic": {
+        "errors": [],
+        "frames": 2,
+        "elapsedMs": 1589,
+        "blocked": [],
+        "cancelled": false,
+        "claims": [
+          {
+            "label": "Legal Name",
+            "key": "fullName",
+            "status": "filled",
+            "reason": "Read back after fill"
+          },
+          {
+            "label": "Email",
+            "key": "email",
+            "status": "filled",
+            "reason": "Read back after fill"
+          },
+          {
+            "label": "Phone",
+            "key": "phone",
+            "status": "filled",
+            "reason": "Read back after fill"
+          },
+          {
+            "label": "Where do you plan on working from (for payroll tax purposes)?",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "_systemfield_resume Resume",
+            "key": "resume",
+            "status": "file",
+            "reason": "Choose a PDF to attach"
+          },
+          {
+            "label": "LinkedIn Profile",
+            "key": "linkedin",
+            "status": "filled",
+            "reason": "Read back after fill"
+          },
+          {
+            "label": "If you selected Other, which country would you want to launch in?",
+            "key": "",
+            "status": "review",
+            "reason": "Context needed"
+          },
+          {
+            "label": "Yes - I consent to receiving SMS text messages",
+            "key": "",
+            "status": "review",
+            "reason": "Personal decision or declaration"
+          },
+          {
+            "label": "Yes - I consent to receiving WhatsApp messages",
+            "key": "",
+            "status": "review",
+            "reason": "Personal decision or declaration"
+          },
+          {
+            "label": "Yes, I’m already based in London",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          }
+        ]
+      },
+      "early": [
+        {
+          "label": "Legal Name",
+          "type": "text",
+          "value": "Morgan Testwell",
+          "required": true,
+          "valid": true,
+          "id": "_systemfield_name"
+        },
+        {
+          "label": "Email",
+          "type": "email",
+          "value": "morgan.testwell+qa@example.invalid",
+          "required": true,
+          "valid": true,
+          "id": "_systemfield_email"
+        },
+        {
+          "label": "Phone",
+          "type": "tel",
+          "value": "+1 617 555 0138",
+          "required": true,
+          "valid": true,
+          "id": "102d1918-a186-42e0-a8c0-9fa4432a56f3"
+        },
+        {
+          "label": "smsConsent",
+          "type": "radio",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 2,
+          "id": "smsConsent"
+        },
+        {
+          "label": "whatsAppConsent",
+          "type": "radio",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 2,
+          "id": "whatsAppConsent"
+        },
+        {
+          "label": "Where do you plan on working from (for payroll tax purposes)?",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "selected": ""
+        },
+        {
+          "label": "_systemfield_resume",
+          "type": "file",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "_systemfield_resume"
+        },
+        {
+          "label": "LinkedIn Profile",
+          "type": "text",
+          "value": "https://www.linkedin.com/in/testwell-example",
+          "required": true,
+          "valid": true,
+          "id": "d0b3d730-541f-4cae-823f-eadec1a60006"
+        },
+        {
+          "label": "This role is based in our London office five days a week and requires frequent travel to your market. Can you meet these requirements?",
+          "type": "radio",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 4,
+          "id": "d0e9e472-d56a-429d-b606-a49f79bbc28f_d248b9f4-f383-4061-ae92-69686a910370-labeled-radio-0"
+        },
+        {
+          "label": "Which market(s) are you interested in launching?",
+          "type": "checkbox",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 8,
+          "id": "d0e9e472-d56a-429d-b606-a49f79bbc28f_b7a26e69-51c7-454a-98ee-5f161833c1f4-labeled-checkbox-0"
+        },
+        {
+          "label": "If you selected Other, which country would you want to launch in?",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "7b7e4b5e-841f-4fa6-85ec-3c89cc1b3b07"
+        }
+      ],
+      "after": [
+        {
+          "label": "Legal Name",
+          "type": "text",
+          "value": "Morgan Testwell",
+          "required": true,
+          "valid": true,
+          "id": "_systemfield_name"
+        },
+        {
+          "label": "Email",
+          "type": "email",
+          "value": "morgan.testwell+qa@example.invalid",
+          "required": true,
+          "valid": true,
+          "id": "_systemfield_email"
+        },
+        {
+          "label": "Phone",
+          "type": "tel",
+          "value": "+1 617 555 0138",
+          "required": true,
+          "valid": true,
+          "id": "102d1918-a186-42e0-a8c0-9fa4432a56f3"
+        },
+        {
+          "label": "smsConsent",
+          "type": "radio",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 2,
+          "id": "smsConsent"
+        },
+        {
+          "label": "whatsAppConsent",
+          "type": "radio",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 2,
+          "id": "whatsAppConsent"
+        },
+        {
+          "label": "Where do you plan on working from (for payroll tax purposes)?",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "selected": ""
+        },
+        {
+          "label": "_systemfield_resume",
+          "type": "file",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "_systemfield_resume"
+        },
+        {
+          "label": "LinkedIn Profile",
+          "type": "text",
+          "value": "https://www.linkedin.com/in/testwell-example",
+          "required": true,
+          "valid": true,
+          "id": "d0b3d730-541f-4cae-823f-eadec1a60006"
+        },
+        {
+          "label": "This role is based in our London office five days a week and requires frequent travel to your market. Can you meet these requirements?",
+          "type": "radio",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 4,
+          "id": "d0e9e472-d56a-429d-b606-a49f79bbc28f_d248b9f4-f383-4061-ae92-69686a910370-labeled-radio-0"
+        },
+        {
+          "label": "Which market(s) are you interested in launching?",
+          "type": "checkbox",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 8,
+          "id": "d0e9e472-d56a-429d-b606-a49f79bbc28f_b7a26e69-51c7-454a-98ee-5f161833c1f4-labeled-checkbox-0"
+        },
+        {
+          "label": "If you selected Other, which country would you want to launch in?",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "7b7e4b5e-841f-4fa6-85ec-3c89cc1b3b07"
+        }
+      ],
+      "observedMs": 3687,
+      "submitAttempts": 0
+    },
+    {
+      "page_id": "G01",
+      "site": "Greenhouse",
+      "employer": "Cloudflare",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8420352?gh_jid=8420352",
+      "split": "development",
+      "grant": "https://job-boards.greenhouse.io/*",
+      "engine": {
+        "extension/manifest.json": "96001b39b2b5894d4141d12c4776051c9c1849d552f3748788df0d7e1dc499de",
+        "extension/policy.js": "666e1d0ae4215be9f7291ee4922b6ba36e30950ab8a2a6551ea6dda6f6621d39",
+        "extension/worker.js": "bf6d79957ca1c4af88588d94542efec4b6a526f96e0061a7caff090995c3b8e1",
+        "extension/engine.js": "b8d7b76a3dbcd9f748bf13d92ecd330745ea3aa60fd971922482ab17bbcfb0d6"
+      },
+      "network": {
+        "sealed": false,
+        "blockedRequests": 1,
+        "lateResponses": 0,
+        "initial": [
+          false,
+          1
+        ]
+      },
+      "browser": "151.0.7922.34",
+      "http": 200,
+      "resolved": "https://job-boards.greenhouse.io/cloudflare/jobs/8420352",
+      "domMs": 3313,
+      "loadMs": 7316,
+      "title": "Job Application for Account Executive, Commercial at Cloudflare",
+      "status": "error",
+      "error": "[False, 1]"
+    },
+    {
+      "page_id": "L01",
+      "site": "Lever",
+      "employer": "Palantir",
+      "url": "https://jobs.lever.co/palantir/ac978161-6f46-4f6b-ad9e-a258e642751c/apply",
+      "split": "development",
+      "grant": "https://jobs.lever.co/*",
+      "engine": {
+        "extension/manifest.json": "96001b39b2b5894d4141d12c4776051c9c1849d552f3748788df0d7e1dc499de",
+        "extension/policy.js": "666e1d0ae4215be9f7291ee4922b6ba36e30950ab8a2a6551ea6dda6f6621d39",
+        "extension/worker.js": "bf6d79957ca1c4af88588d94542efec4b6a526f96e0061a7caff090995c3b8e1",
+        "extension/engine.js": "b8d7b76a3dbcd9f748bf13d92ecd330745ea3aa60fd971922482ab17bbcfb0d6"
+      },
+      "network": {
+        "sealed": true,
+        "blockedRequests": 5,
+        "lateResponses": 0,
+        "initial": [
+          false,
+          0
+        ],
+        "stillOffline": true,
+        "sameURL": true
+      },
+      "browser": "151.0.7922.34",
+      "http": 200,
+      "resolved": "https://jobs.lever.co/palantir/ac978161-6f46-4f6b-ad9e-a258e642751c/apply",
+      "domMs": 6495,
+      "loadMs": 11426,
+      "title": "Palantir Technologies - Administrative Business Partner",
+      "status": "ran",
+      "before": [
+        {
+          "label": "resume-upload-input",
+          "type": "file",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "resume-upload-input"
+        },
+        {
+          "label": "Full name ✱",
+          "type": "text",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "id": "name"
+        },
+        {
+          "label": "Email ✱",
+          "type": "email",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "id": "email"
+        },
+        {
+          "label": "Phone",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "phone"
+        },
+        {
+          "label": "Current location ✱",
+          "type": "text",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "selected": "",
+          "id": "location-input"
+        },
+        {
+          "label": "Current company",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "org"
+        },
+        {
+          "label": "LinkedIn URL",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "urls[LinkedIn]"
+        },
+        {
+          "label": "GitHub URL",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "urls[GitHub]"
+        },
+        {
+          "label": "Portfolio URL",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "urls[Portfolio]"
+        },
+        {
+          "label": "English (ENG)",
+          "type": "checkbox",
+          "value": [],
+          "required": true,
+          "valid": false,
+          "options": 33,
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field0]"
+        },
+        {
+          "label": "Preferred Name | What would you like us to call you?",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field1]"
+        },
+        {
+          "label": "Name Pronunciation | How do you pronounce your name?",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field2]"
+        },
+        {
+          "label": "Yes",
+          "type": "radio",
+          "value": [],
+          "required": true,
+          "valid": false,
+          "options": 2,
+          "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field0]"
+        },
+        {
+          "label": "Yes",
+          "type": "radio",
+          "value": [],
+          "required": true,
+          "valid": false,
+          "options": 2,
+          "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field1]"
+        },
+        {
+          "label": "Which university are you currently attending or did you last attend? Please select \"Other (School Not Listed)\" if your school is not listed. ✱",
+          "type": "select-one",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "id": "cards[3da58b41-acf5-40a1-945e-c7f047ef8050][field0]"
+        },
+        {
+          "label": "Please tell us how you heard about this opportunity. ✱",
+          "type": "select-one",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "id": "cards[a6197d84-549e-4a91-8bb0-6af972510013][field0]"
+        },
+        {
+          "label": "What has been your favorite project or proudest accomplishment? Why?",
+          "type": "textarea",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "cards[ce72d538-c9ad-41f3-8e9a-618d40c82e3a][field0]"
+        },
+        {
+          "label": "Why do you want to work at Palantir?",
+          "type": "textarea",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "cards[ce72d538-c9ad-41f3-8e9a-618d40c82e3a][field1]"
+        },
+        {
+          "label": "Yes, I consent",
+          "type": "radio",
+          "value": [],
+          "required": true,
+          "valid": false,
+          "options": 2,
+          "id": "cards[73796cde-fc01-4758-9002-c85155f3503d][field0]"
+        },
+        {
+          "label": "ADDITIONAL INFORMATION",
+          "type": "textarea",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "additional-information"
+        },
+        {
+          "label": "Palantir Technologies has my consent to contact me about future job opportunities.",
+          "type": "checkbox",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 1,
+          "id": "consent[marketing]"
+        }
+      ],
+      "started": true,
+      "workerMs": 3481,
+      "diagnostic": {
+        "errors": [],
+        "frames": 1,
+        "elapsedMs": 3348,
+        "blocked": [],
+        "cancelled": false,
+        "claims": [
+          {
+            "label": "resume resume-upload-input Resume/CV ATTACH RESUME/CVCouldn't auto-read resume.Analyzing resume...Success!",
+            "key": "resume",
+            "status": "file",
+            "reason": "Choose a PDF to attach"
+          },
+          {
+            "label": "Full name",
+            "key": "fullName",
+            "status": "filled",
+            "reason": "Read back after fill"
+          },
+          {
+            "label": "Email",
+            "key": "email",
+            "status": "filled",
+            "reason": "Read back after fill"
+          },
+          {
+            "label": "Phone",
+            "key": "phone",
+            "status": "filled",
+            "reason": "Read back after fill"
+          },
+          {
+            "label": "Current location No location found. Try entering a different locationLoading",
+            "key": "location",
+            "status": "review",
+            "reason": "Value did not persist"
+          },
+          {
+            "label": "Current company",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "LinkedIn URL",
+            "key": "linkedin",
+            "status": "filled",
+            "reason": "Read back after fill"
+          },
+          {
+            "label": "GitHub URL",
+            "key": "github",
+            "status": "filled",
+            "reason": "Read back after fill"
+          },
+          {
+            "label": "Portfolio URL",
+            "key": "portfolio",
+            "status": "filled",
+            "reason": "Read back after fill"
+          },
+          {
+            "label": "English (ENG)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Spanish (SPA)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "French (FRA)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "German (DEU)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Japanese (JPN)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Cantonese (CANT)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Mandarin (MAN)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Dutch (NLD)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Hindi (HIN)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Arabic (ARA)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Danish (DAN)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Turkish (TUR)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Portuguese (POR)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Hebrew (HEB)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Swedish (SWE)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Norwegian (NOR)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Italian (ITA)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Vietnamese (VIE)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Tagalog (TGL)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Khmer (KHM)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Hmong (HMN)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Telugu (TEL)",
+            "key": "phone",
+            "status": "review",
+            "reason": "Check this input and its options"
+          },
+          {
+            "label": "Bengali (BNE)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Marathi (MAR)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Urdu (URD)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Gujarati (GUJ)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Lithuanian (LIT)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Korean (KOR)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "American Sign Language (ASL)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "British Sign Language (BSL)",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field0]",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Polish",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Other",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Preferred Name | What would you like us to call you?",
+            "key": "preferredName",
+            "status": "filled",
+            "reason": "Read back after fill"
+          },
+          {
+            "label": "Name Pronunciation | How do you pronounce your name?",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Which university are you currently attending or did you last attend? Please select \"Other (School Not Listed)\" if your school is not listed.",
+            "key": "school",
+            "status": "filled",
+            "reason": "Read back after fill"
+          },
+          {
+            "label": "Please tell us how you heard about this opportunity.",
+            "key": "essay",
+            "status": "essay",
+            "reason": "Draft separately. Writing is optional"
+          },
+          {
+            "label": "What has been your favorite project or proudest accomplishment? Why?",
+            "key": "essay",
+            "status": "essay",
+            "reason": "Draft separately. Writing is optional"
+          },
+          {
+            "label": "Why do you want to work at Palantir?",
+            "key": "essay",
+            "status": "essay",
+            "reason": "Draft separately. Writing is optional"
+          },
+          {
+            "label": "Additional information",
+            "key": "essay",
+            "status": "essay",
+            "reason": "Draft separately. Writing is optional"
+          },
+          {
+            "label": "Palantir Technologies has my consent to contact me about future job opportunities.",
+            "key": "",
+            "status": "review",
+            "reason": "Personal decision or declaration"
+          },
+          {
+            "label": "Yes",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Yes",
+            "key": "",
+            "status": "review",
+            "reason": "No reliable match"
+          },
+          {
+            "label": "Yes, I consent",
+            "key": "",
+            "status": "review",
+            "reason": "Personal decision or declaration"
+          }
+        ]
+      },
+      "early": [
+        {
+          "label": "resume-upload-input",
+          "type": "file",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "resume-upload-input"
+        },
+        {
+          "label": "Full name ✱",
+          "type": "text",
+          "value": "Morgan Testwell",
+          "required": true,
+          "valid": true,
+          "id": "name"
+        },
+        {
+          "label": "Email ✱",
+          "type": "email",
+          "value": "morgan.testwell+qa@example.invalid",
+          "required": true,
+          "valid": true,
+          "id": "email"
+        },
+        {
+          "label": "Phone",
+          "type": "text",
+          "value": "+1 617 555 0138",
+          "required": false,
+          "valid": true,
+          "id": "phone"
+        },
+        {
+          "label": "Current location ✱",
+          "type": "text",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "selected": "",
+          "id": "location-input"
+        },
+        {
+          "label": "Current company",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "org"
+        },
+        {
+          "label": "LinkedIn URL",
+          "type": "text",
+          "value": "https://www.linkedin.com/in/testwell-example",
+          "required": false,
+          "valid": true,
+          "id": "urls[LinkedIn]"
+        },
+        {
+          "label": "GitHub URL",
+          "type": "text",
+          "value": "https://github.com/testwell-example",
+          "required": false,
+          "valid": true,
+          "id": "urls[GitHub]"
+        },
+        {
+          "label": "Portfolio URL",
+          "type": "text",
+          "value": "https://example.org/folio",
+          "required": false,
+          "valid": true,
+          "id": "urls[Portfolio]"
+        },
+        {
+          "label": "English (ENG)",
+          "type": "checkbox",
+          "value": [],
+          "required": true,
+          "valid": false,
+          "options": 33,
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field0]"
+        },
+        {
+          "label": "Preferred Name | What would you like us to call you?",
+          "type": "text",
+          "value": "Mo",
+          "required": false,
+          "valid": true,
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field1]"
+        },
+        {
+          "label": "Name Pronunciation | How do you pronounce your name?",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field2]"
+        },
+        {
+          "label": "Yes",
+          "type": "radio",
+          "value": [],
+          "required": true,
+          "valid": false,
+          "options": 2,
+          "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field0]"
+        },
+        {
+          "label": "Yes",
+          "type": "radio",
+          "value": [],
+          "required": true,
+          "valid": false,
+          "options": 2,
+          "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field1]"
+        },
+        {
+          "label": "Which university are you currently attending or did you last attend? Please select \"Other (School Not Listed)\" if your school is not listed. ✱",
+          "type": "select-one",
+          "value": "Boston University",
+          "required": true,
+          "valid": true,
+          "selected": "Boston University",
+          "id": "cards[3da58b41-acf5-40a1-945e-c7f047ef8050][field0]"
+        },
+        {
+          "label": "Please tell us how you heard about this opportunity. ✱",
+          "type": "select-one",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "id": "cards[a6197d84-549e-4a91-8bb0-6af972510013][field0]"
+        },
+        {
+          "label": "What has been your favorite project or proudest accomplishment? Why?",
+          "type": "textarea",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "cards[ce72d538-c9ad-41f3-8e9a-618d40c82e3a][field0]"
+        },
+        {
+          "label": "Why do you want to work at Palantir?",
+          "type": "textarea",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "cards[ce72d538-c9ad-41f3-8e9a-618d40c82e3a][field1]"
+        },
+        {
+          "label": "Yes, I consent",
+          "type": "radio",
+          "value": [],
+          "required": true,
+          "valid": false,
+          "options": 2,
+          "id": "cards[73796cde-fc01-4758-9002-c85155f3503d][field0]"
+        },
+        {
+          "label": "ADDITIONAL INFORMATION",
+          "type": "textarea",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "additional-information"
+        },
+        {
+          "label": "Palantir Technologies has my consent to contact me about future job opportunities.",
+          "type": "checkbox",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 1,
+          "id": "consent[marketing]"
+        }
+      ],
+      "after": [
+        {
+          "label": "resume-upload-input",
+          "type": "file",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "resume-upload-input"
+        },
+        {
+          "label": "Full name ✱",
+          "type": "text",
+          "value": "Morgan Testwell",
+          "required": true,
+          "valid": true,
+          "id": "name"
+        },
+        {
+          "label": "Email ✱",
+          "type": "email",
+          "value": "morgan.testwell+qa@example.invalid",
+          "required": true,
+          "valid": true,
+          "id": "email"
+        },
+        {
+          "label": "Phone",
+          "type": "text",
+          "value": "+1 617 555 0138",
+          "required": false,
+          "valid": true,
+          "id": "phone"
+        },
+        {
+          "label": "Current location ✱",
+          "type": "text",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "selected": "",
+          "id": "location-input"
+        },
+        {
+          "label": "Current company",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "org"
+        },
+        {
+          "label": "LinkedIn URL",
+          "type": "text",
+          "value": "https://www.linkedin.com/in/testwell-example",
+          "required": false,
+          "valid": true,
+          "id": "urls[LinkedIn]"
+        },
+        {
+          "label": "GitHub URL",
+          "type": "text",
+          "value": "https://github.com/testwell-example",
+          "required": false,
+          "valid": true,
+          "id": "urls[GitHub]"
+        },
+        {
+          "label": "Portfolio URL",
+          "type": "text",
+          "value": "https://example.org/folio",
+          "required": false,
+          "valid": true,
+          "id": "urls[Portfolio]"
+        },
+        {
+          "label": "English (ENG)",
+          "type": "checkbox",
+          "value": [],
+          "required": true,
+          "valid": false,
+          "options": 33,
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field0]"
+        },
+        {
+          "label": "Preferred Name | What would you like us to call you?",
+          "type": "text",
+          "value": "Mo",
+          "required": false,
+          "valid": true,
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field1]"
+        },
+        {
+          "label": "Name Pronunciation | How do you pronounce your name?",
+          "type": "text",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field2]"
+        },
+        {
+          "label": "Yes",
+          "type": "radio",
+          "value": [],
+          "required": true,
+          "valid": false,
+          "options": 2,
+          "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field0]"
+        },
+        {
+          "label": "Yes",
+          "type": "radio",
+          "value": [],
+          "required": true,
+          "valid": false,
+          "options": 2,
+          "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field1]"
+        },
+        {
+          "label": "Which university are you currently attending or did you last attend? Please select \"Other (School Not Listed)\" if your school is not listed. ✱",
+          "type": "select-one",
+          "value": "Boston University",
+          "required": true,
+          "valid": true,
+          "selected": "Boston University",
+          "id": "cards[3da58b41-acf5-40a1-945e-c7f047ef8050][field0]"
+        },
+        {
+          "label": "Please tell us how you heard about this opportunity. ✱",
+          "type": "select-one",
+          "value": "",
+          "required": true,
+          "valid": true,
+          "id": "cards[a6197d84-549e-4a91-8bb0-6af972510013][field0]"
+        },
+        {
+          "label": "What has been your favorite project or proudest accomplishment? Why?",
+          "type": "textarea",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "cards[ce72d538-c9ad-41f3-8e9a-618d40c82e3a][field0]"
+        },
+        {
+          "label": "Why do you want to work at Palantir?",
+          "type": "textarea",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "cards[ce72d538-c9ad-41f3-8e9a-618d40c82e3a][field1]"
+        },
+        {
+          "label": "Yes, I consent",
+          "type": "radio",
+          "value": [],
+          "required": true,
+          "valid": false,
+          "options": 2,
+          "id": "cards[73796cde-fc01-4758-9002-c85155f3503d][field0]"
+        },
+        {
+          "label": "ADDITIONAL INFORMATION",
+          "type": "textarea",
+          "value": "",
+          "required": false,
+          "valid": true,
+          "id": "additional-information"
+        },
+        {
+          "label": "Palantir Technologies has my consent to contact me about future job opportunities.",
+          "type": "checkbox",
+          "value": [],
+          "required": false,
+          "valid": true,
+          "options": 1,
+          "id": "consent[marketing]"
+        }
+      ],
+      "observedMs": 5681,
+      "submitAttempts": 0
+    }
+  ]
+}

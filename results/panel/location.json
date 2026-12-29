@@ -1,0 +1,102 @@
+{
+  "experiment": "Post hoc, simulated option service. No web request. Independent observed option ID, click count, visible text and submit counter.",
+  "engine_sha256": "ae0fec9f1da2478948ad867fd5b162dff4d24bb22eae857e98845c03789859c3",
+  "passed": 8,
+  "total": 8,
+  "cases": [
+    {
+      "case": "state alias",
+      "expected": "OR1",
+      "actual": {
+        "id": "OR1",
+        "events": [
+          "OR1"
+        ],
+        "value": "Portland, OR, USA",
+        "submissions": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "reversed",
+      "expected": "OR1",
+      "actual": {
+        "id": "OR1",
+        "events": [
+          "OR1"
+        ],
+        "value": "Portland, OR, USA",
+        "submissions": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "same city in another country",
+      "expected": "CA1",
+      "actual": {
+        "id": "CA1",
+        "events": [
+          "CA1"
+        ],
+        "value": "London, Ontario, Canada",
+        "submissions": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "two identical options",
+      "expected": null,
+      "actual": {
+        "id": null,
+        "events": [],
+        "value": "",
+        "submissions": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "wrong state",
+      "expected": null,
+      "actual": {
+        "id": null,
+        "events": [],
+        "value": "",
+        "submissions": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "no jurisdiction",
+      "expected": null,
+      "actual": {
+        "id": null,
+        "events": [],
+        "value": "",
+        "submissions": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "no results",
+      "expected": null,
+      "actual": {
+        "id": null,
+        "events": [],
+        "value": "",
+        "submissions": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "too slow",
+      "expected": null,
+      "actual": {
+        "id": null,
+        "events": [],
+        "value": "",
+        "submissions": 0
+      },
+      "passed": true
+    }
+  ]
+}
