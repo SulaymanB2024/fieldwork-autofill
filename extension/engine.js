@@ -319,9 +319,9 @@ function viewKey(f){
 }
 // The panel receives only a document-local generation number. The context
 // stays here. It can veto a stale confirmation but never approve a write.
-function draftContext(f){
+function draftContext(f,afterWrite=false){
   const e=f.e,evidence=[];
-  if(f.before!==''||f.options.length||
+  if(!afterWrite&&f.before!==''||f.options.length||
      e.readOnly||e.multiple||e.list||attr(e,'list')||attr(e,'aria-controls')||attr(e,'aria-owns')||
      !e.parentNode||!FWLearn.eligible?.(f,evidence)||!connected(f))return;
   if(!draftOwners.has(e.parentNode))draftOwners.set(e.parentNode,++draftNumber);
@@ -884,6 +884,22 @@ function allowed(f){
   if(f.kind==='combo'&&f.e.maxLength===4&&f.academic?.key==='endDate'&&f.academic.part==='date'&&!f.academic.both)return true;
   return f.e.maxLength==null||f.e.maxLength<0||f.e.maxLength>=f.value.length;
 }
+function uniqueSelection(f,options){
+  let selected;
+  for(const {e} of options){
+    const on=f.kind==='select'?e.selected:f.kind==='radio'?e.checked:
+      attr(e,f.kind==='toggle'?'aria-pressed':'aria-checked')==='true';
+    if(on){
+      if(selected)return null;
+      selected=e;
+    }
+  }
+  return selected;
+}
+function validPeers(f,options){
+  return options.every(({e})=>e.isConnected&&!e.matches(':disabled,[aria-disabled=true]')&&
+    attr(e,'aria-invalid')!=='true'&&e.validity?.valid!==false);
+}
 function testValue(f){
   if(FWWorkday.handles(f))return FWWorkday.verified(f);
   if(FWEdu.handles(f))return FWEdu.verified(f);
@@ -903,10 +919,9 @@ function testValue(f){
   if(f.match){
     // Radios routinely share a default value of "on". Check the selected
     // control itself, including after a framework has reconciled the group.
-    const selected=list(f).filter(o=>f.kind==='select'?o.e.selected:
-      f.kind==='radio'?o.e.checked:attr(o.e,f.kind==='toggle'?'aria-pressed':'aria-checked')==='true');
-    return selected.length===1&&selected[0].e===f.match.e&&selected[0].label===f.match.label&&
-      selected[0].value===f.match.value;
+    const options=list(f);
+    return uniqueSelection(f,options)===f.match.e&&options.some(o=>o.e===f.match.e&&
+      o.label===f.match.label&&o.value===f.match.value)&&(!f.decision||validPeers(f,options));
   }
   if(f.key==='phone'){
     const digits=x=>String(x).replace(/\D/g,'');
@@ -919,6 +934,10 @@ function validate(f){
   if(!f.e.isConnected)return 'Control replaced. Scan again';
   if(changed.has(f.e)&&f.kind!=='file')return 'Manually edited. Check the page';
   if(!sameGraduation(f))return 'Graduation format changed. Check the date on the page';
+  if(f.decision&&(!quickChoice(f)||!sameQuestion(f)||signature(f)!==f.signature))
+    return 'Question changed. Check your answer on the page';
+  if(f.draftContext&&(!sameQuestion(f)||draftContext(f,true)!==f.draftContext))
+    return 'Prompt changed. Check your answer on the page';
   if(!testValue(f))return f.filterOnly?'Selection unconfirmed. Check the site menu':'Value did not persist';
   if(attr(f.e,'aria-invalid')==='true'||f.e.validity?.valid===false)return 'Form validation failed';
   if(f.key==='location'&&f.e.form?.querySelector('input[name=selectedLocation]')?.value==='')return 'Text visible. Choose a location in the site menu';
@@ -986,7 +1005,8 @@ function quickChoice(f){
   if(f.kind==='select'&&Array.from(f.e.options).some(o=>o.value&&o.matches(':disabled')))return false;
   if(f.kind==='toggle'&&f.e.parentElement.querySelectorAll('button[data-option]').length!==2)return false;
   if(f.kind==='radio'&&(!f.e.name||f.e.getRootNode().querySelectorAll('input[type=radio][name="'+CSS.escape(f.e.name)+'"]').length!==2))return false;
-  return f.options.every(x=>x.e.isConnected&&!x.e.matches(':disabled,[aria-disabled=true]')&&safeChoice(x.e));
+  return f.options.every(x=>x.e.isConnected&&!x.e.matches(':disabled,[aria-disabled=true]')&&
+    attr(x.e,'aria-invalid')!=='true'&&safeChoice(x.e));
 }
 function info(f,status,reason){
   const item={id:f.id,label:f.label,key:f.key,status,kind:f.kind,required:f.required,
@@ -1001,18 +1021,19 @@ function info(f,status,reason){
   // alone does not prove a prior answer survived dependent field updates.
   if(status==='filled'){
     item.proof=++writeNumber;
-    verifiedWrites.set(f.e,{id:item.proof,signature:f.signature,after:read(f),option:f.match?.e});
+    verifiedWrites.set(f.e,{id:item.proof,signature:f.signature,after:read(f),option:f.match?.e,
+      decision:f.decision,draft:f.draftContext,view:viewKey(f),url:location.href});
   }else if(status==='preserved'){
     const prior=verifiedWrites.get(f.e);
     if(prior){
-      const o=prior.option;
-      const selected=!o||o.isConnected&&(f.kind==='select'?o.selected:f.kind==='radio'?o.checked:
-        attr(o,f.kind==='toggle'?'aria-pressed':'aria-checked')==='true');
+      const selected=!prior.option||prior.option.isConnected&&uniqueSelection(f,f.options)===prior.option&&
+        (!prior.decision||quickChoice(f)&&validPeers(f,f.options));
       if(selected&&connected(f)&&prior.signature===f.signature&&prior.after===f.before&&
+        prior.url===location.href&&prior.view===viewKey(f)&&(!prior.draft||draftContext(f,true)===prior.draft)&&
         attr(f.e,'aria-invalid')!=='true'&&f.e.validity?.valid!==false)item.proof=prior.id;
       else verifiedWrites.delete(f.e);
     }
-  }
+  }else verifiedWrites.delete(f.e);
   return item;
 }
 function disposition(f){
@@ -1115,6 +1136,7 @@ function guideState(f){
   }
   const value=clean(read(f));
   let answered=!!value&&(f.peers||[e]).every(valid);
+  if(answered&&f.peers)answered=!!uniqueSelection(f,list(f));
   if(answered&&kind==='combo'&&e.matches('input,textarea')&&!FWWorkday.handles(f)){
     // An uncommitted search filter can be nonempty and natively valid.
     // A previous write is evidence only until the user edits it.
@@ -1192,6 +1214,7 @@ async function drive(p,o={}){
     }
     checkPreview(first);
     if(['apply','attach','decide'].includes(mode)){
+      if(document.hidden||token.cancelled)return {fields:[],cancelled:true};
       const f=first.find(f=>f.id===o.id);
       if(!f||!bound||bound.url!==token.url||bound.view!==viewKey(f))throw Error('The question changed. Scan the page again.');
       if(bound.signature!==f.signature||bound.before!==f.before)throw Error('The question changed. Scan the page again.');
@@ -1226,6 +1249,10 @@ async function drive(p,o={}){
       const attemptedWrite=await write(f,token);
       if(attemptedWrite)remember(f,batch);
       await pause(270);
+      if(token.cancelled||document.hidden||location.href!==token.url){
+        verifiedWrites.delete(f.e);
+        return {fields:[],cancelled:true,undos:tx.length+Number(batch.length>0)};
+      }
       const problem=attemptedWrite?validate(f):'Write blocked';
       return {fields:[info(f,problem?'review':'filled',problem||'Confirmed by you')],undos:tx.length+Number(batch.length>0)};
     }

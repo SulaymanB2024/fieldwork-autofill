@@ -379,6 +379,26 @@ async function guide(){
     if(!stale())throw error;
   }finally{guiding=false;guideToken=''}
 }
+function completeRead(result){
+  return result?.cancelled===false&&result.interrupted===false&&result.blockedSubmission===false&&
+    Array.isArray(result.errors)&&!result.errors.length&&Array.isArray(result.blocked)&&!result.blocked.length&&
+    Number.isInteger(result.frames)&&result.frames>0&&Array.isArray(result.fields);
+}
+function samePrompt(a,b){
+  return !!a&&!!b&&!!a.documentId&&!!a.id&&Number.isInteger(a.frameId)&&a.frameId>=0&&
+    ['documentId','id','frameId','label','kind','required','scope','policy','key'].every(k=>a[k]===b[k]);
+}
+// A click may reach the site and still fail to stick. Require an independent
+// read of the same write in the same document before confirming or teaching.
+function verifiedAnswer(f,opts,result,scan){
+  if(!completeRead(result)||result.frames!==1||result.fields.length!==1||!completeRead(scan))return false;
+  const row=result.fields[0];
+  if(!samePrompt(f,row)||row.status!=='filled'||row.source!=='confirmed'||
+     !Number.isSafeInteger(row.proof)||row.proof<1||!row.value||typeof row.value!=='string')return false;
+  if(opts.mode==='decide'?row.value.toLowerCase()!==opts.value.toLowerCase():row.value!==opts.value)return false;
+  const [target,duplicate]=scan.fields.filter(x=>x?.documentId===f.documentId&&x.id===f.id);
+  return !duplicate&&samePrompt(row,target)&&target.status==='preserved'&&target.proof===row.proof;
+}
 async function operate(mode,f=null,card=null,decision=''){
   if(busy)return;
   const run=++epoch;
@@ -387,6 +407,7 @@ async function operate(mode,f=null,card=null,decision=''){
   if(includePdf&&!reviewed)return notify('Scan for a single required résumé first.');
   if(includePdf)mode='fill';
   const opts={mode};
+  let preference;
   if(mode==='fill')opts.preview=data.fields.map(({documentId,id})=>({documentId,id}));
   if(f){opts.documentId=f.documentId;opts.id=f.id}
   if(mode==='focus'){
@@ -405,6 +426,11 @@ async function operate(mode,f=null,card=null,decision=''){
     if(localSuggestions && f.features)opts.reviewFeatures=f.features;
     opts.value=card.querySelector('[data-value]').value.trim();
     if(!opts.value)return notify('Choose or enter an answer first.');
+    if(f.memoryId)preference={
+      remember:!!card.querySelector('[data-remember]')?.checked,
+      automatic:!!card.querySelector('[data-auto]')?.checked,
+      prior:snapshot(memory.find(x=>x.id===f.memoryId))
+    };
   }
   if(mode==='attach'){
     const file=card.querySelector('[data-file]').files[0];
@@ -416,6 +442,7 @@ async function operate(mode,f=null,card=null,decision=''){
   }
   if(epoch!==run)return;
   if(includePdf||mode==='attach'||mode==='undo')reviewDrafts.clear();
+  if(mode==='decide'||mode==='apply')$('#notification').hidden=true;
   busy=true;foot(btn('cancel','Stop','secondary'),'Checking this page…');
   try{
     let result=await send(opts);
@@ -468,13 +495,25 @@ async function operate(mode,f=null,card=null,decision=''){
       data=scanned;
     }else if(mode==='fill'){data=result;filter=result.fields.some(pending)?'pending':'all';window.scrollTo(0,0)}
     else{
-      const row=result.fields[0];
-      if(mode==='apply'&&row?.status==='filled'&&f.memoryId){
-        const remember=card.querySelector('[data-remember]').checked;
-        const ref=card.querySelector('[data-link]')?.value;
-        const automatic=card.querySelector('[data-auto]')?.checked;
-        const link=ref&&profile[ref]===opts.value?ref:'';
+      const row=result.fields?.[0];
+      if(result.cancelled||stopEpoch===run){
+        data=null;problem='Stopped. Check any edits already made on the page.';
+        notify(problem);return;
+      }
+      const scanned=await send({mode:'scan'});
+      if(epoch!==run)return;
+      if(stopEpoch===run||scanned.cancelled||scanned.interrupted||scanned.blockedSubmission){
+        data=null;problem='Verification stopped. Check the page for edits, then scan again.';
+        notify(problem);return;
+      }
+      const verified=verifiedAnswer(f,opts,result,scanned);
+      if(verified&&preference){
+        const {remember,automatic}=preference;
+        const link=opts.link&&profile[opts.link]===opts.value?opts.link:'';
         await editAnswers((live,enabled)=>{
+          if(epoch!==run||stopEpoch===run)throw Error('Stopped. Check any edits already made on the page.');
+          if(snapshot(live.find(x=>x.id===f.memoryId))!==preference.prior)
+            throw Error('Saved answer changed. Check the page and review your preferences.');
           const prior=live.filter(x=>x.id!==f.memoryId);
           if(remember){
             const old=live.find(x=>x.id===f.memoryId);
@@ -487,13 +526,13 @@ async function operate(mode,f=null,card=null,decision=''){
         });
         if(epoch!==run)return;
       }
-      message=row?.status==='filled'?'Answer confirmed.':row?.reason||'Check the page.';
-      const scanned=await send({mode:'scan'});
-      if(epoch!==run)return;
-      const previous=[...data.fields.filter(x=>x.status==='filled'),...result.fields];
-      for(const x of scanned.fields){
-        const old=previous.find(v=>v.documentId===x.documentId&&v.id===x.id&&v.label===x.label);
-        if(old&&x.status==='preserved'&&old.status==='filled'&&old.proof&&old.proof===x.proof)
+      message=mode==='attach'?row?.reason||'Check the file on the page.':
+        verified&&stopEpoch!==run?'Answer confirmed.':'Could not verify that answer. Check the page before continuing.';
+      const previous=data.fields.filter(x=>x.status==='filled'&&rowKey(x)!==rowKey(f));
+      if(verified)previous.push(row);
+      if(completeRead(scanned)&&stopEpoch!==run)for(const x of scanned.fields){
+        const old=previous.find(v=>samePrompt(v,x));
+        if(old&&x.status==='preserved'&&old.proof&&old.proof===x.proof)
           Object.assign(x,{status:'filled',value:old.value,reason:old.reason,source:old.source});
       }
       data=scanned;

@@ -118,7 +118,11 @@ function setup(fields=[ready,field]){
     tabs:{query:async()=>[state.tab],onActivated:listen('activate'),onUpdated:listen('update')},
     storage:{onChanged:listen('storage'),local:{get:async()=>state.saved,
       async set(value){writes.push(structuredClone(value));Object.assign(state.saved,value)}}},
-    runtime:{async sendMessage(msg){calls.push(structuredClone(msg));return state.reply(msg.options)}}
+    runtime:{async sendMessage(msg){
+      calls.push(structuredClone(msg))
+      return {frames:1,errors:[],blocked:[],cancelled:false,interrupted:false,blockedSubmission:false,
+        ...state.reply(msg.options)}
+    }}
   }
   const realm=vm.createContext({document,chrome,window:{scrollTo(){}},navigator:{locks:{request:(_,fn)=>fn()}},
     clearTimeout(){},setTimeout(){},initial:structuredClone(fields),state,
@@ -162,7 +166,7 @@ async function panelChecks(){
     const target=mode==='apply'?first:mode==='fill'?ready:{...first,policy:'manual',quickChoice:true}
     const s=setup([target,field])
     s.input().value=text
-    const written={...target,status:'filled',proof:5,value:'first answer'}
+    const written={...target,status:'filled',source:'confirmed',proof:5,value:mode==='decide'?'Yes':'first answer'}
     s.reply=opts=>opts.mode==='scan'?{fields:[field,{...written,status:'preserved'}]}:
       opts.mode==='fill'?{fields:[field,written]}:{fields:[written]}
     if(mode==='apply'){
@@ -211,7 +215,8 @@ async function panelChecks(){
     await s.filter('profile');await s.filter('pending')
     check(!s.calls.length&&!s.writes.length,'unconfirmed opt-out changes no preference')
     s.active=s.card()
-    s.reply=opts=>opts.mode==='scan'?{fields:[ready]}:{fields:[{...field,status:'filled',value:text}]}
+    s.reply=opts=>opts.mode==='scan'?{fields:[ready,{...field,proof:7,status:'preserved'}]}:
+      {fields:[{...field,proof:7,source:'confirmed',status:'filled',value:text}]}
     await s.run("operate('apply',data.fields[1],state.active)")
     check(s.calls[0].options.value===text&&!s.calls[0].options.link,'only explicit confirmation sends the text')
     check(s.writes.length===1&&!s.writes[0].memory.length&&!s.taught,'explicit opt-out honored on confirmation')
@@ -226,10 +231,34 @@ async function panelChecks(){
     s.active.controls['[data-link]'].value='firstName'
     s.active.controls['[data-auto]'].checked=true
     s.active.controls['[data-remember]'].checked=true
-    s.reply=opts=>opts.mode==='scan'?{fields:[field]}:{fields:[{...first,status:'filled',features:{},explicitLink:true,value:'Artificial'}]}
+    s.reply=opts=>opts.mode==='scan'?{fields:[field,{...first,proof:8,status:'preserved'}]}:
+      {fields:[{...first,proof:8,source:'confirmed',status:'filled',features:{},explicitLink:true,value:'Artificial'}]}
     await s.run("operate('apply',data.fields[0],state.active)")
     check(s.taught&&s.writes[0].memory[0].auto&&s.writes[0].memory[0].link==='firstName','fresh explicit teaching unchanged')
     check(s.input(0).value===text&&!JSON.stringify(s.writes).includes(text),'other draft excluded from teaching')
+  }
+  for(const [cause,corrupt] of Object.entries({
+    missing:v=>{v.fields=[]},duplicate:v=>v.fields.push(v.fields[0]),
+    unproved:v=>delete v.fields[0].proof,different:v=>v.fields[0].proof++,
+    changed:v=>v.fields[0].label='New',rejected:v=>v.fields[0].status='review',
+    document:v=>v.fields[0].documentId='new',frame:v=>v.fields[0].frameId=1,
+    error:v=>v.errors=['incomplete'],blocked:v=>v.blocked=['frame'],
+    interrupted:v=>v.interrupted=true,cancelled:v=>v.cancelled=true,
+    submit:v=>v.blockedSubmission=true,noMetadata:v=>v.frames=0
+  }))for(const at of ['apply','scan']){
+    const s=setup([first,field])
+    s.input(0).value='Confirmation'
+    s.active=s.card(0)
+    s.active.controls['[data-remember]'].checked=true
+    s.reply=opts=>{
+      const written={...first,proof:7,source:'confirmed',status:'filled',value:'Confirmation'}
+      const result={fields:[opts.mode==='scan'?{...first,proof:7,status:'preserved'}:written]}
+      if(opts.mode===at)corrupt(result)
+      return result
+    }
+    await s.run("operate('apply',data.fields[0],state.active)")
+    check(!s.writes.length&&!s.taught&&s.document.querySelector('#notification').textContent!=='Answer confirmed.',
+      'no positive feedback or memory for '+cause+' on '+at)
   }
   {
     const s=setup()
