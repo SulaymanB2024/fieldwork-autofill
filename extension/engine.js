@@ -11,6 +11,8 @@ const text=e=>clean(e?.innerText||e?.textContent||'').slice(0,350);
 const refs=(e,attribute='aria-labelledby')=>attr(e,attribute).split(/\s+/).filter(Boolean).map(id=>text(e.getRootNode().getElementById(id))).filter(Boolean).join(' ');
 const selector='input:not([type=hidden],[type=button],[type=submit],[type=reset],[type=image],[type=range],[type=color],[type=password],[type=search]),select,textarea,[role=combobox]:not(input),[role=radiogroup]:not(:has(input)),[contenteditable=true][role=textbox],button[type="button"][aria-haspopup="listbox"]:is([id*="address--countryRegion"],[id*="address--state"]),[data-automation-id*="address--countryRegion"] button[type="button"][aria-haspopup="listbox"]';
 const ids=new WeakMap(), changed=new WeakSet(), rootsSeen=new WeakSet(), tx=[], signatures=new Map();
+const verifiedWrites=new WeakMap();
+let writeNumber=0;
 let uid=1, active=null;
 function id(e){if(!ids.has(e))ids.set(e,String(uid++));return ids.get(e)}
 function watch(root){
@@ -143,7 +145,9 @@ function describe(e,peers){
   if(kind==='file'&&(!pdfCompatible(e)||upload?.existing))q={key:'',policy:'manual',reason:upload?.existing?'Document already present':'Choose this document on the site'};
   if(e.form?.querySelector('input[type=password]')||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
   const semantic=norm(label||e.name||e.id||'');
-  const required=!!(upload?.required||e.required||attr(e,'aria-required')==='true'||peers?.some(p=>p.required)||/[*✱]|\brequired\b/i.test(label));
+  const required=!!(upload?.required||e.required||attr(e,'aria-required')==='true'||peers?.some(p=>p.required)||
+    attr(box,'aria-required')==='true'||entry?.querySelector('.ashby-application-form-question-title-required')||
+    /[*✱]|\brequired\b/i.test(label));
   const title=clean(label.replace(/[*✱]/g,''))||e.name||e.id||'Unlabeled field';
   return {e,peers,kind,section:sec,label:title.slice(0,250),required,id:id(e),semantic,group,...q};
 }
@@ -213,6 +217,7 @@ function signature(f,options){
   return JSON.stringify([doc,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,
     f.collection,f.row,f.recordGroup,(options||list(f)).map(o=>[o.label,o.value])]);
 }
+function viewKey(f){return JSON.stringify([f.semantic,f.label,f.group,f.section,f.kind,f.required])}
 function scope(){
   const parts=location.pathname.split('/').filter(Boolean);
   if(/(^|\.)(ashbyhq\.com|lever\.co|greenhouse\.io|myworkdayjobs\.com)$/.test(location.hostname)&&parts[0]&&!['jobs','embed','application'].includes(parts[0]))
@@ -737,6 +742,14 @@ async function write(f,token){
   }
   return true;
 }
+function quickChoice(f){
+  if(!FWPolicy.reviewChoice(f)||!connected(f)||f.e.multiple||
+     f.e.closest('a,nav,header,footer,[role=search]')||f.e.form?.querySelector('input[type=password]')||
+     attr(f.e,'aria-describedby')||attr(f.e,'aria-description')||attr(f.e,'aria-invalid')==='true')return false;
+  if(f.kind==='select'&&Array.from(f.e.options).some(o=>o.value&&o.matches(':disabled')))return false;
+  if(f.kind==='radio'&&(!f.e.name||f.e.getRootNode().querySelectorAll('input[type=radio][name="'+CSS.escape(f.e.name)+'"]').length!==2))return false;
+  return f.options.every(x=>x.e.isConnected&&!x.e.matches(':disabled,[aria-disabled=true]')&&safeChoice(x.e));
+}
 function info(f,status,reason){
   const item={id:f.id,label:f.label,key:f.key,status,kind:f.kind,required:f.required,
     value:f.value||'',source:f.source,policy:f.policy,reason:reason||'',scope:scope()};
@@ -745,6 +758,23 @@ function info(f,status,reason){
     item.options=f.options.map(x=>x.label).slice(0,150);item.memoryId=f.memoryId;
   }
   if(f.record)item.record=f.row;
+  if(status==='review'&&!f.before&&quickChoice(f))item.quickChoice=true;
+  // After a single answer the panel rescans the page. A matching DOM ID
+  // alone does not prove a prior answer survived dependent field updates.
+  if(status==='filled'){
+    item.proof=++writeNumber;
+    verifiedWrites.set(f.e,{id:item.proof,signature:f.signature,after:read(f),option:f.match?.e});
+  }else if(status==='preserved'){
+    const prior=verifiedWrites.get(f.e);
+    if(prior){
+      const o=prior.option;
+      const selected=!o||o.isConnected&&(f.kind==='select'?o.selected:f.kind==='radio'?o.checked:
+        attr(o,f.kind==='toggle'?'aria-pressed':'aria-checked')==='true');
+      if(selected&&connected(f)&&prior.signature===f.signature&&prior.after===f.before&&
+        attr(f.e,'aria-invalid')!=='true'&&f.e.validity?.valid!==false)item.proof=prior.id;
+      else verifiedWrites.delete(f.e);
+    }
+  }
   return item;
 }
 function disposition(f){
@@ -781,7 +811,7 @@ function undo(){
 // these pickers. Country and state are earlier because they invalidate dependents.
 const rank=f=>(f.kind==='combo'||FWGeo.handles(f))&&['location','city'].includes(f.key)?20:({country:1,phoneCode:1,state:2,school:2,company:2,current:3,degree:4,major:5}[f.key]||10);
 async function run(p,o={}){
-  if(!['fill','apply','attach','undo'].includes(o.mode))return drive(p,o);
+  if(!['fill','apply','attach','decide','focus','undo'].includes(o.mode))return drive(p,o);
   let blocked=false;
   const prevent=event=>{
     event.preventDefault();
@@ -844,17 +874,29 @@ async function drive(p,o={}){
       }
     }
     checkPreview(first);
-    if(['focus','apply','attach'].includes(mode)){
+    if(['focus','apply','attach','decide'].includes(mode)){
       const f=first.find(f=>f.id===o.id);
-      if(!f||!bound||bound.signature!==f.signature||bound.url!==token.url||bound.before!==f.before)throw Error('The question changed. Scan the page again.');
+      if(!f||!bound||bound.url!==token.url||bound.view!==viewKey(f))throw Error('The question changed. Scan the page again.');
       if(mode==='focus'){
-        f.e.scrollIntoView({behavior:'smooth',block:'center'});f.e.focus({preventScroll:true});
-        return {fields:[disposition(f)]};
+        // Navigation needs no applicant profile and cannot authorize a write.
+        const answered=o.skipAnswered&&!!f.before&&f.e.validity?.valid!==false&&attr(f.e,'aria-invalid')!=='true';
+        if(!answered){
+          const target=f.kind==='file'?fileOwner(f.e)?.trigger||f.e:f.e;
+          target.scrollIntoView({behavior:'instant',block:'center'});target.focus({preventScroll:true});
+        }
+        return {fields:[{id:f.id,status:answered?'answered':'focused'}]};
       }
+      if(bound.signature!==f.signature||bound.before!==f.before)throw Error('The question changed. Scan the page again.');
       if(f.before||!connected(f))throw Error('This question already has an answer or was edited.');
       if(mode==='attach'){
         if(f.policy!=='file'||!o.file?.name)throw Error('Select a résumé first.');
         f.value=o.file.name;
+      }else if(mode==='decide'){
+        if(!bound.quick||!quickChoice(f)||!['Yes','No'].includes(o.value)||!sameQuestion(f))
+          throw Error('Check the choices on the page and scan again.');
+        f.match=choose(f.options,o.value,'');
+        if(!f.match)throw Error('Check the options on the page.');
+        f.value=f.match.label;f.source='confirmed';
       }else{
         if(!['suggest','unknown'].includes(f.policy))throw Error('Please answer this item on the page.');
         if(o.reviewFeatures){
@@ -933,8 +975,8 @@ async function drive(p,o={}){
       out.set(f.id,info({...f,value:''},'review','No longer visible. Close any open menu and rescan.'));
     signatures.clear();
     for(const f of fields){
-      signatures.set(f.id,{signature:f.signature,before:f.before,url:token.url});
       if(!out.has(f.id))out.set(f.id,disposition(f));
+      signatures.set(f.id,{signature:f.signature,before:f.before,url:token.url,view:viewKey(f),quick:!!out.get(f.id)?.quickChoice});
     }
     for(const f of written.values()){
       const problem=validate(f);

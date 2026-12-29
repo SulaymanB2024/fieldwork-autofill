@@ -178,5 +178,19 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(!t && kind==='tel')return result('phone');
   return result('','unknown');
 }
-globalThis.FWPolicy={norm,clean,matches,choose,classify,aliases};
+// Only where the whole question and both choices can be shown verbatim.
+// This is permission to display two unselected buttons, never a prediction.
+function reviewChoice({label='',kind,group='',section='',options=[],policy,required}){
+  if(policy!=='manual'||!['radio','select','toggle'].includes(kind)||!required||
+     !label||label.length>190||options.length!==2)return false;
+  const q=norm(label),g=norm(group);
+  if(g&&g!==q&&!/^(application questions|additional questions|eligibility|work authorization|work location|availability)$/.test(g))return false;
+  if(!/^(?:are you|will you|do you|can you|would you) /.test(q))return false;
+  if(/\b(acknowledge\w*|confirm|certif\w*|attest\w*|accept|agree|understand|consent|declar\w*|signature|permission|privacy|terms|transfer|share|background|disabilit\w*|medical|gender|sex|religio\w*|ethnic\w*|demographic\w*|disclos\w*|veteran|race|military|referr\w*|contact|citizen\w*|nationality|passport|age|salary|compensation|dependent|relatives?|family|spouse|not|never|unless|except|above|below|explai\w*|click|polic\w*|documents?|criminal)\b/.test(q+' '+g+' '+norm(section)))return false;
+  if(!/\b(sponsorship|sponsor|authori[sz]ed to work|work authori[sz]ation|work permit|relocate|relocation|work on ?site|work in (?:our|the) office|commute)\b/.test(q))return false;
+  const [a,b]=options;
+  return !!a&&!!b&&a.value!==b.value&&[a,b].every(o=>o.value!==''&&!o.disabled&&/^(?:yes|no)$/i.test(clean(o.label)))&&
+    norm(a.label)!==norm(b.label);
+}
+globalThis.FWPolicy={norm,clean,matches,choose,classify,aliases,reviewChoice};
 })();
