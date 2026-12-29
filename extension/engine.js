@@ -175,10 +175,11 @@ function list(f){
   if(f.kind==='radiogroup')return all(f.e,'[role=radio]').filter(visible).map(o=>({e:o,label:text(o),value:attr(o,'data-value')||text(o)}));
   return [];
 }
-function comboText(e){
+function selectedText(e){
   const box=e.closest('[class*="__control"],[class*="value-container"],[class*="control--"]')||e.parentElement;
-  return text(box?.querySelector('[class*="single-value"],[class*="singleValue"],[data-selected-value]'))||clean(attr(e,'aria-valuetext'))||clean(e.value||'');
+  return text(box?.querySelector('[class*="single-value"],[class*="singleValue"],[data-selected-value]'))||clean(attr(e,'aria-valuetext'));
 }
+const comboText=e=>selectedText(e)||clean(e.value||'');
 function read(f){
   const {e,kind}=f;
   if(FWWorkday.handles(f))return FWWorkday.read(f);
@@ -339,7 +340,7 @@ function snapshot(p,memory=[],localSuggestions=false){
     if(f.phoneMenu){
       f.value=p.phoneCountry||p.country||'';f.dial=p.phoneCode;
     }
-    if(f.policy==='fact'&&(f.kind==='select'||f.kind==='radio'||f.kind==='radiogroup'||f.kind==='toggle')){
+    if(f.policy==='fact'&&f.before===''&&(f.kind==='select'||f.kind==='radio'||f.kind==='radiogroup'||f.kind==='toggle')){
       f.match=FWAcademic.choose(f.options,f.value,f.matchKey||f.key,f);
       if(!f.match&&f.value)f.reason='No unique matching choice';
     }
@@ -363,12 +364,78 @@ function connected(f){
 function safeChoice(e){
   return !e.closest('a,button:not([type="button"]),[role="link"],[type="submit"],[type="reset"]');
 }
-function openOptions(f){
-  const root=f.e.getRootNode();
-  const owned=(attr(f.e,'aria-controls')+' '+attr(f.e,'aria-owns')).split(/\s+/).filter(Boolean).map(i=>root.getElementById(i)).filter(Boolean);
-  const boxes=owned.length?owned:all(root,'[role=listbox]').filter(visible);
-  if(boxes.length!==1)return [];
-  return all(boxes[0],'[role=option]').filter(e=>visible(e)&&attr(e,'aria-disabled')!=='true'&&safeChoice(e)).map(e=>({label:text(e),value:attr(e,'data-value'),e}));
+// Wait on the active widget, including portalled options. The timeout covers a
+// late-mounted owner, property-only changes and cancelled or dropped responses.
+function menuWatch(token,e,box){
+  let busy=null,emptySince=0;
+  function reset(){busy=null;emptySince=0}
+  function empty(){
+    const b=box();
+    if(b&&attr(b,'aria-busy')==='true')busy=b;
+    // A blank list, or a transient message during debounce, is not final.
+    if(!b||busy!==b||attr(b,'aria-busy')!=='false'||!visible(b)||
+        b.querySelector('[role=option]')||!b.querySelector('[role=status]')||
+        !/^no (?:options|matches|results)(?: found| available)?$/.test(norm(text(b)))){
+      emptySince=0;return false;
+    }
+    emptySince ||= performance.now();
+    return performance.now()-emptySince>=500;
+  }
+  function next(ms){
+    if(ms<=0||token.cancelled||location.href!==token.url)return Promise.resolve();
+    const target=box();
+    return new Promise(resolve=>{
+      const observer=new MutationObserver(records=>{
+        if(target||!e.isConnected||records.some(r=>r.target===e)||box())wake();
+      });
+      const timer=setTimeout(wake,Math.ceil(ms));
+      function wake(){
+        clearTimeout(timer);
+        observer.disconnect();
+        e.removeEventListener('blur',wake);
+        token.wake=null;
+        resolve();
+      }
+      token.wake=wake;
+      e.addEventListener('blur',wake,{once:true});
+      observer.observe(e,{attributes:true,attributeFilter:['disabled','readonly','aria-controls','aria-owns','aria-expanded','aria-busy']});
+      if(target)observer.observe(target,{subtree:true,childList:true,characterData:true,attributes:true,
+        attributeFilter:['hidden','class','style','aria-busy','aria-disabled','aria-hidden','disabled','role','data-value']});
+      else {
+        // A portal can mount elsewhere in this root. Observe insertions only
+        // until the explicitly referenced box appears.
+        const scope=attr(e,'aria-controls')||attr(e,'aria-owns')?e.getRootNode():e.parentElement;
+        if(scope)observer.observe(scope,{subtree:true,childList:true});
+      }
+    });
+  }
+  return {next,empty,reset};
+}
+function sameQuestion(f){
+  const live=describe(f.e,f.peers);
+  return live.key===f.key&&live.semantic===f.semantic&&live.kind===f.kind&&
+    live.policy===f.policy&&live.section===f.section&&live.group===f.group;
+}
+function comboBox(e,preexisting){
+  const root=e.getRootNode();
+  const ids=[...new Set((attr(e,'aria-controls')+' '+attr(e,'aria-owns')).split(/\s+/).filter(Boolean))];
+  if(ids.length)return ids.length===1?root.getElementById(ids[0]):null;
+  const boxes=all(root,'[role=listbox]').filter(visible);
+  return boxes.length===1&&!preexisting.has(boxes[0])?boxes[0]:null;
+}
+function openOptions(box,f){
+  if(!box||attr(box,'aria-busy')==='true')return [];
+  const options=[];
+  for(const e of all(box,'[role=option]')){
+    // Long country lists are common. Read every label, but only force style
+    // and geometry checks for possible matches. Empty code labels and
+    // compound locations still go through the full choice policy.
+    const label=text(e);
+    if(f.key==='country'&&norm(label)&&!matches(label,f.value,'country'))continue;
+    if(visible(e)&&safeChoice(e)&&!e.closest('[aria-disabled=true],[disabled]')&&!e.querySelector('a,button,input'))
+      options.push({label,value:attr(e,'data-value'),e});
+  }
+  return options;
 }
 function locationMatch(opts,f){
   if(!f.geo?.city||!f.geo?.state)return null;
@@ -381,50 +448,90 @@ function locationMatch(opts,f){
 }
 function optionFor(opts,f){return locationMatch(opts,f)||FWAcademic.choose(opts,f.value,f.matchKey||f.key,f)}
 async function combo(f,token){
-  const e=f.e;
+  const e=f.e,root=e.getRootNode();
   if(e.matches('button:not([type="button"]),a')||e.closest('[role=link]'))return false;
-  e.focus({preventScroll:true});
-  await pause(52);
-  if(read(f)||!connected(f)||token.cancelled)return false;
-  if(attr(e,'aria-expanded')!=='true'){
-    trigger(e,'mousedown');
-    trigger(e,'mouseup');
-    if(!e.matches('input')&&attr(e,'aria-expanded')!=='true')trigger(e,'click');
-    await pause(60);
-    if(connected(f)&&!token.cancelled&&attr(e,'aria-expanded')==='false'&&attr(e,'role')==='combobox')
-      e.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,cancelable:true,key:'ArrowDown',code:'ArrowDown'}));
-  }
-  let typed=false, picked=false;
+  const existing=new Set(all(root,'[role=listbox]').filter(visible));
+  const box=()=>comboBox(e,existing);
+  const watch=menuWatch(token,e,box);
+  let typed=false,picked=false;
+  const focused=()=>root.activeElement===e||!e.matches('input,button,[tabindex]')&&
+    (!root.activeElement||root.activeElement===e.ownerDocument.body);
+  const current=()=>connected(f)&&!token.cancelled&&location.href===token.url&&
+    focused()&&read(f)===(typed?f.value:'');
+  const choice=()=>{
+    if(attr(e,'aria-expanded')==='false')return null;
+    const hit=optionFor(openOptions(box(),f),f);
+    if(f.dial&&hit&&hit.label.includes('+')&&!hit.label.replace(/\s/g,'').includes(f.dial))return null;
+    return hit;
+  };
   try{
-    for(let i=0;i<(f.key==='school'?18:10);i++){
-      await pause(i<2?45:85);
-      if(!connected(f)||token.cancelled||location.href!==token.url)return false;
-      const opts=openOptions(f);
-      let choice=optionFor(opts,f);
-      if(f.dial&&choice&&choice.label.includes('+')&&!choice.label.replace(/\s/g,'').includes(f.dial))choice=null;
-      if(choice){
-        const old=choice.e;
-        await pause(50);
-        if(!connected(f)||token.cancelled||!visible(old)||optionFor(openOptions(f),f)?.e!==old)return false;
+    e.focus({preventScroll:true});
+    if(attr(e,'aria-expanded')!=='true')await watch.next(52);
+    if(!current())return false;
+    if(attr(e,'aria-expanded')!=='true'){
+      trigger(e,'mousedown');
+      if(!current())return false;
+      trigger(e,'mouseup');
+      if(!e.matches('input')&&attr(e,'aria-expanded')!=='true')trigger(e,'click');
+      if(attr(e,'aria-expanded')!=='true')await watch.next(60);
+      if(current()&&attr(e,'aria-expanded')==='false'&&attr(e,'role')==='combobox')
+        e.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,cancelable:true,key:'ArrowDown',code:'ArrowDown'}));
+    }
+    let changedAt=performance.now();
+    const searchAt=changedAt+90,end=searchAt+(f.key==='school'?1440:750);
+    while(current()&&performance.now()<end){
+      const hit=choice();
+      if(hit){
+        const old=hit.e,owner=box();
+        await pause(Math.max(50,Math.ceil(changedAt+105-performance.now())));
+        if(!current()||!sameQuestion(f))return false;
+        const stable=()=>{
+          const next=choice();
+          return owner===box()&&next?.e===old&&next.label===hit.label&&next.value===hit.value;
+        };
+        if(!stable())continue;
         f.flag=Array.from(old.querySelector('.iti__flag')?.classList||[]).find(c=>/^iti__[a-z]{2}$/.test(c));
-        trigger(old,'mousedown');
-        if(old.isConnected&&visible(old)){trigger(old,'mouseup');trigger(old,'click')}
-        await pause(70); picked=true;
-        f.chosen=choice.label;
+        f.chosen=hit.label;
+        // Search text can equal the requested value even if selection failed.
+        // Only a change during the click or an independent selection display
+        // can confirm that case. Preserve ambiguous text for manual review.
+        f.filterOnly=typed;
+        const committed=()=>{f.filterOnly=false};
+        if(typed)for(const name of ['input','change'])e.addEventListener(name,committed);
+        try{
+          trigger(old,'mousedown');
+          if(current()&&stable()){
+            trigger(old,'mouseup');
+            if(current()&&stable())trigger(old,'click');
+          }
+          picked=true;
+          if(!testValue(f))await pause(70);
+        }finally{
+          if(typed)for(const name of ['input','change'])e.removeEventListener(name,committed);
+        }
         break;
       }
-      if(i===1 && e.matches('input')&&!e.readOnly&&!read(f)){
+      const canSearch=attr(box(),'aria-busy')!=='true'||performance.now()>=searchAt+250;
+      if(!typed&&canSearch&&performance.now()>=searchAt&&e.matches('input')&&!e.readOnly){
+        if(!sameQuestion(f))return false;
+        watch.reset();changedAt=performance.now();
         typed=true;setNative(e,'value',f.value);
         e.dispatchEvent(new InputEvent('input',{bubbles:true,composed:true,inputType:'insertText',data:f.value}));
+        continue;
       }
+      if(typed&&watch.empty())break;
+      const now=performance.now();
+      await watch.next(Math.min(now<searchAt?searchAt-now:150,end-now));
     }
   } finally {
-    if(typed&&!picked&&connected(f)&&e.value===f.value){setNative(e,'value','');e.dispatchEvent(new Event('input',{bubbles:true}))}
+    if(typed&&!picked&&connected(f)&&e.value===f.value&&location.href===token.url){
+      setNative(e,'value','');e.dispatchEvent(new Event('input',{bubbles:true}));
+    }
     if(!picked&&e.isConnected&&!changed.has(e)&&attr(e,'aria-expanded')==='true'){
       e.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));
-      await pause(50);
+      if(attr(e,'aria-expanded')==='true')await watch.next(50);
     }
-    if(e===e.ownerDocument.activeElement)e.blur();
+    if(e===root.activeElement&&!changed.has(e))e.blur();
   }
   return picked;
 }
@@ -450,7 +557,7 @@ function testValue(f){
   if(FWGeo.handles(f))return FWGeo.verified(f);
   const after=read(f);
   if(f.kind==='combo'){
-    if(!f.chosen||attr(f.e,'aria-expanded')==='true')return false;
+    if(!f.chosen||attr(f.e,'aria-expanded')==='true'||f.filterOnly&&after===f.value&&!selectedText(f.e))return false;
     if(f.flag&&after===f.dial){
       const got=f.e.closest('.select__control')?.querySelector('.select__single-value .iti__flag');
       return !!got?.classList.contains(f.flag);
@@ -469,11 +576,25 @@ function testValue(f){
 function validate(f){
   if(!f.e.isConnected)return 'Control replaced. Scan again';
   if(changed.has(f.e)&&f.kind!=='file')return 'Manually edited. Check the page';
-  if(!testValue(f))return 'Value did not persist';
+  if(!testValue(f))return f.filterOnly?'Selection unconfirmed. Check the site menu':'Value did not persist';
   if(attr(f.e,'aria-invalid')==='true'||f.e.validity?.valid===false)return 'Form validation failed';
   if(f.key==='location'&&f.e.form?.querySelector('input[name=selectedLocation]')?.value==='')return 'Text visible. Choose a location in the site menu';
   if(f.kind==='file')return 'File selected. Confirm upload on the page';
   return '';
+}
+function pdfBytes(file){
+  const limit=5*1024*1024;
+  if(typeof file?.data!=='string'||file.data.length>4*Math.ceil(limit/3)||
+      typeof file.name!=='string'||!file.name.toLowerCase().endsWith('.pdf'))return null;
+  let bytes;
+  if(Uint8Array.fromBase64)bytes=Uint8Array.fromBase64(file.data,{lastChunkHandling:'strict'});
+  else {
+    // Chrome 116 supports atob. Avoid an intermediate array of boxed numbers.
+    const raw=atob(file.data);
+    bytes=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  }
+  return bytes.length<=limit&&new TextDecoder().decode(bytes.subarray(0,5))==='%PDF-'?bytes:null;
 }
 async function write(f,token){
   const {kind,e,match,value}=f;
@@ -491,10 +612,8 @@ async function write(f,token){
     if(!pdfCompatible(e)||!fileVisible(e)||fileOwner(e)?.existing)return false;
     const current=describe(e);
     if(current.policy!=='file'||current.key!=='resume'||signature(current)!==f.signature)return false;
-    const file=token.file;
-    if(!file||file.data.length>7100000||!file.name.toLowerCase().endsWith('.pdf'))return false;
-    const bin=Uint8Array.from(atob(file.data),c=>c.charCodeAt(0));
-    if(new TextDecoder().decode(bin.slice(0,5))!=='%PDF-')return false;
+    const file=token.file,bin=pdfBytes(file);
+    if(!bin)return false;
     const dt=new DataTransfer();
     dt.items.add(new File([bin],file.name,{type:'application/pdf'}));
     setNative(e,'files',dt.files);emit(e);
@@ -502,7 +621,10 @@ async function write(f,token){
     e.focus({preventScroll:true});
     if(!connected(f)||read(f)!==f.before||token.cancelled)return false;
     if(f.reviewFeatures&&JSON.stringify(FWIntelligence.features(f))!==JSON.stringify(f.reviewFeatures))return false;
-    if(kind==='select')setNative(e,'selectedIndex',match.e.index);
+    if(kind==='select'){
+      if(!sameQuestion(f)||signature(f)!==f.signature||e.options[match.e.index]!==match.e)return false;
+      setNative(e,'selectedIndex',match.e.index);
+    }
     else setNative(e,'value',value);
     emit(e);
     if(e.isConnected)e.blur();
@@ -558,7 +680,7 @@ async function run(p,o={}){
     event.preventDefault();
     event.stopImmediatePropagation();
     blocked=true;
-    if(active)active.cancelled=true;
+    if(active){active.cancelled=true;active.wake?.()}
   };
   // A page may request a form submission in response to a programmatic input.
   // Only intercept submit events during this operation, never after manual handoff.
@@ -569,22 +691,52 @@ async function run(p,o={}){
     return result;
   }finally{window.removeEventListener('submit',prevent,true)}
 }
+// Count the settling interval from the last write. A final inventory is
+// required even if the site updated values by property assignment alone.
+async function settle(token,until){
+  if(token.cancelled||!until)return;
+  let changedAt=0;
+  const observer=new MutationObserver(()=>{changedAt=performance.now()});
+  observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,
+    attributeFilter:['aria-invalid','disabled','required','aria-hidden','value','hidden','readonly']});
+  try{
+    // A busy renderer can consume the wall-clock budget before a queued
+    // validation runs. Always give pending page tasks a turn.
+    await pause(Math.max(0,Math.ceil(until-performance.now())));
+    const remaining=changedAt+35-performance.now();
+    if(remaining>0&&!token.cancelled)await pause(Math.ceil(remaining));
+  }finally{observer.disconnect()}
+}
 async function drive(p,o={}){
   const mode=o.mode||'scan';
-  if(mode==='cancel'){if(active)active.cancelled=true;return {fields:[],cancelled:true}}
+  if(mode==='cancel'){
+    // A delayed Stop for a completed operation must not stop a later fill.
+    if(active&&(!o.operation||o.operation===active.operation)){active.cancelled=true;active.wake?.()}
+    return {fields:[],cancelled:true};
+  }
   if(active)throw Error('The current form is already being processed.');
   if(mode==='undo')return undo();
-  const token=active={url:location.href,cancelled:false,file:o.file,started:performance.now()};
+  const token=active={url:location.href,operation:o.operation,cancelled:false,file:o.file,started:performance.now(),
+    menu:(e,box)=>menuWatch(token,e,box),sameQuestion};
   const timing={discoveryMs:0,writeMs:0,geoMs:0,readbackMs:0,passes:0};
   const batch=[],out=new Map(),attempted=new Set(),written=new Map();
   try{
     const bound=signatures.get(o.id);
     const first=snapshot(p,o.memory,o.localSuggestions);timing.discoveryMs=Math.round(performance.now()-token.started);
     const excluded=new Set();
-    if(mode==='fill'&&o.preview){
-      const approved=new Set(o.preview);
-      for(const f of first)if(!approved.has(f.id)||signatures.get(f.id)?.signature!==f.signature||signatures.get(f.id)?.before!==f.before){excluded.add(f.id);f.policy='manual';f.reason='New or changed question. Scan again.'}
+    const approved=mode==='fill'&&o.preview?new Set(o.preview):null;
+    function checkPreview(fields){
+      if(!approved)return;
+      for(const f of fields){
+        if(attempted.has(f.id))continue;
+        const prior=signatures.get(f.id);
+        if(!approved.has(f.id)||prior?.url!==token.url||prior.signature!==f.signature||prior.before!==f.before){
+          excluded.add(f.id);
+          f.policy='manual';f.reason='New or changed question. Scan again.';
+        }
+      }
     }
+    checkPreview(first);
     if(['focus','apply','attach'].includes(mode)){
       const f=first.find(f=>f.id===o.id);
       if(!f||!bound||bound.signature!==f.signature||bound.url!==token.url||bound.before!==f.before)throw Error('The question changed. Scan the page again.');
@@ -618,7 +770,14 @@ async function drive(p,o={}){
       return {fields:[info(f,problem?'review':'filled',problem||'Confirmed by you')],undos:tx.length+Number(batch.length>0)};
     }
     const blocked=all(document,'iframe').filter(e=>visible(e)&&e.src&&/ashbyhq|greenhouse|lever\.co|workday|icims|smartrecruiters|jobs|apply|career/.test(e.src)).flatMap(e=>{try{return new URL(e.src).origin!==location.origin?[new URL(e.src).origin]:[]}catch{return []}});
-    let fields=first, passes=0;
+    let fields=first,passes=0,settleBy=0;
+    async function refresh(final){
+      const check=performance.now();
+      if(final){await settle(token,settleBy);settleBy=0}
+      fields=snapshot(p,o.memory,o.localSuggestions);
+      checkPreview(fields);
+      timing.readbackMs+=Math.round(performance.now()-check);
+    }
     const stop=()=>token.cancelled||location.href!==token.url||performance.now()-token.started>24000;
     while(mode==='fill'&&passes++<4&&!stop()){
       const queue=fields.filter(f=>allowed(f)&&!attempted.has(f.id)&&!excluded.has(f.id)).sort((a,b)=>rank(a)-rank(b));
@@ -646,27 +805,20 @@ async function drive(p,o={}){
           timing[rank(f)===20?'geoMs':'writeMs']+=Math.round(performance.now()-startWrite);
           if(!done){out.set(f.id,info(f,'review',f.kind==='combo'?'Menu needs a unique selection on the page':'Page changed during fill'));continue}
           remember(f,batch);written.set(f.id,f);changes++;
-          if(rank(f)<10||f.kind==='select')await pause(44);
-          else if(changes%4===0)await pause(0);
+          const interactive=['combo','select','radio','radiogroup','toggle','checkbox'].includes(f.kind)||FWGeo.handles(f);
+          settleBy=Math.max(settleBy,performance.now()+(interactive?185:125));
+          // Country, current-role and native choices can invalidate downstream
+          // fields. Plain company, school and degree inputs can share the final wait.
+          if((['country','current'].includes(f.key)||f.kind==='select')&&f!==queue.at(-1))await pause(44);
+          else if(changes%4===0||interactive)await pause(0);
         }catch(e){out.set(f.id,info(f,'review','Control unavailable'))}
       }
-      if(changes){
-        const interactive=queue.some(x=>['combo','select','radio','radiogroup','toggle','checkbox'].includes(x.kind));
-        await pause(interactive?72:16);
-      }
-      fields=snapshot(p,o.memory,o.localSuggestions);
+      // Redirect pending work to newly mounted controls without adding
+      // another full delay. The readback deadline still covers the whole batch.
+      await refresh(!changes||!queue.some(f=>!f.e.isConnected));
       if(!changes)break;
     }
-    if(mode==='fill'){
-      const check=performance.now();
-      // Slow conditional sections get another pass, static pages avoid a full extra scan.
-      let touched=false;
-      const observer=new MutationObserver(()=>{touched=true});
-      observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-invalid','disabled','required','aria-hidden','value']});
-      await pause(108);observer.disconnect();
-      if(touched)fields=snapshot(p,o.memory,o.localSuggestions);
-      timing.readbackMs=Math.round(performance.now()-check);
-    }
+    if(settleBy)await refresh(true);
     // Report disappeared and modal-obscured fields too. Never infer completion from absence.
     const stillHere=new Set(fields.map(f=>f.id));
     for(const f of first)if(!stillHere.has(f.id)&&!out.has(f.id)&&!written.has(f.id))

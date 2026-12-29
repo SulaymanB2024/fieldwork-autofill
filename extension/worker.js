@@ -1,24 +1,49 @@
 // No content scripts run until the user chooses a tab and an action.
 chrome.sidePanel.setPanelBehavior({openPanelOnActionClick:true}).catch(console.error);
 chrome.storage.local.setAccessLevel({accessLevel:'TRUSTED_CONTEXTS'}).catch(console.error);
-const running = new Set();
+const running = new Map();
+let sequence=0;
+const stopped=()=>({fields:[],errors:[],frames:0,timing:[],elapsedMs:0,
+  blocked:[],blockedSubmission:false,undos:0,reverted:0,cancelled:true});
 async function fieldworkRun(tabId, profile = {}, opts = {}) {
   const mode = opts.mode || 'scan';
   if (!Number.isInteger(tabId)) throw Error('Choose a web page first.');
   if (running.has(tabId) && mode !== 'cancel') throw Error('This tab is busy. Wait or cancel the current fill.');
-  if (mode !== 'cancel') running.add(tabId);
+  const operation=mode==='cancel'?running.get(tabId):{id:++sequence,url:opts.targetURL};
+  if(mode!=='cancel')running.set(tabId,operation);
+  else if(operation){
+    if(opts.targetURL&&operation.url&&opts.targetURL!==operation.url)throw Error('The page changed. Scan again.');
+    operation.cancelled=true;
+    // Stop also covers the interval before the first document is ready.
+    if(!operation.frames)return stopped();
+  }
   try {
     const tab = await chrome.tabs.get(tabId);
     if (!tab.url || !/^https?:/.test(tab.url)) throw Error('Click the Fieldwork toolbar icon while viewing a job application to give access.');
     if (opts.targetURL && tab.url !== opts.targetURL) throw Error('The page changed. Scan again.');
+    if(mode!=='cancel'&&operation.cancelled)return stopped();
     const start = Date.now();
     let frames;
-    const inject = allFrames => chrome.scripting.executeScript({target:{tabId,allFrames},files:['policy.js','academic.js','learning.js','intelligence.js','workday.js','geo.js','education.js','engine.js']});
-    try {frames = await inject(true)} catch {frames = await inject(false)}
+    // A panel action bound to a scan can only use those exact isolated
+    // documents. Ask Chrome to target them directly. Never reinject or retry
+    // a write in a replacement frame. Unbound scans still enumerate all frames.
+    if(mode==='cancel'&&operation)frames=operation.frames;
+    else if(opts.documentId)frames=[{documentId:opts.documentId}];
+    else if(mode==='fill'&&opts.preview)
+      frames=[...new Set(opts.preview.map(x=>x.documentId))].map(documentId=>({documentId}));
+    else {
+      const inject = allFrames => chrome.scripting.executeScript({target:{tabId,allFrames},files:['policy.js','academic.js','learning.js','intelligence.js','workday.js','geo.js','education.js','engine.js']});
+      try {frames = await inject(true)} catch {frames = await inject(false)}
+    }
     if (!frames?.length) throw Error('Page unavailable. Open the application in its own tab and try again.');
+    if(mode!=='cancel'){
+      if(operation.cancelled)return stopped();
+      operation.frames=frames.map(({documentId})=>({documentId}));
+    }
     const results = await Promise.all(frames.map(async frame=>{
       if (opts.documentId && opts.documentId !== frame.documentId) return null;
       const options = {...opts};
+      if(operation)options.operation=operation.id;
       if(opts.preview) options.preview=opts.preview.filter(x=>x.documentId===frame.documentId).map(x=>x.id);
       if(options.preview && !options.preview.length) return null;
       try {
@@ -27,6 +52,7 @@ async function fieldworkRun(tabId, profile = {}, opts = {}) {
           func:async (p,o,url)=>{
             try {
               if (window===window.top && location.href!==url) throw Error('The page has changed. Scan again.');
+              if (!globalThis.fieldwork) throw Error('Scan this document again.');
               return await globalThis.fieldwork.run(p,o);
             } catch (e) {return {error:e.message,fields:[]}}
           },
@@ -34,7 +60,10 @@ async function fieldworkRun(tabId, profile = {}, opts = {}) {
         });
         if (!r?.result) throw Error('The document is no longer available.');
         return {...r.result,documentId:r.documentId,frameId:r.frameId};
-      } catch(e){return {fields:[],error:e.message}}
+      } catch(e){
+        const error=/No document with id/i.test(e.message)?'This document has changed. Scan again.':e.message;
+        return {fields:[],error};
+      }
     }));
     const ok=results.filter(Boolean);
     if(!ok.length) throw Error('This document has changed. Scan it again.');

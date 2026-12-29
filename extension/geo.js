@@ -40,7 +40,7 @@ function verified(f){
   const e=f.e,site=platform(e);
   if(!site||!f.chosen||!e.isConnected||e.getAttribute('aria-expanded')==='true'||e.getAttribute('aria-invalid')==='true')return false;
   const label=site==='greenhouse'?e.closest('.select__control')?.querySelector('.select__single-value')?.innerText:e.value;
-  return exact(label,f.geo)&&norm(label)===norm(f.chosen);
+  return (site!=='greenhouse'||!e.value)&&exact(label,f.geo)&&norm(label)===norm(f.chosen);
 }
 function type(e,value){
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,value);
@@ -52,47 +52,59 @@ function mouse(e,type){
 async function pick(f,token,connected){
   const e=f.e,site=platform(e),q=clean(f.geo?.city);
   if(!site||!q||!clean(f.geo.state)||e.value||!connected()||token.cancelled)return false;
-  const current=()=>connected()&&location.href===token.url&&!token.cancelled;
+  const current=()=>connected()&&location.href===token.url&&!token.cancelled&&platform(e)===site;
+  const active=()=>current()&&e.getRootNode().activeElement===e;
+  const watch=token.menu?.(e,()=>menu(e,site));
+  const wait=watch?.next||(ms=>pause(Math.min(ms,45)));
   let picked=false,typed=false;
   try{
     e.focus({preventScroll:true});
-    if(site!=='lever'){
-      await pause(35);
-      if(!current()||e.value)return false;
+    if(site!=='lever'&&e.getAttribute('aria-expanded')!=='true'){
+      await wait(35);
+      if(!active()||e.value)return false;
       if(e.getAttribute('aria-expanded')!=='true'){
-        mouse(e,'mousedown');mouse(e,'mouseup');
+        mouse(e,'mousedown');
+        if(!active()||e.value)return false;
+        mouse(e,'mouseup');
       }
     }
-    // React Select resets the search value on its focus/render transition.
+    // React Select can clear a query during focus, even after announcing
+    // expansion. Preserve the transition guard before sending any city text.
     if(site==='greenhouse'){
       await pause(150);
-      for(let i=0;i<7&&e.getAttribute('aria-expanded')!=='true'&&current();i++)await pause(35);
+      const readyBy=performance.now()+245;
+      while(active()&&e.getAttribute('aria-expanded')!=='true'&&performance.now()<readyBy)
+        await wait(Math.min(80,readyBy-performance.now()));
     }
-    if(!current()||e.value)return false;
+    if(!active()||e.value||token.sameQuestion?.(f)===false)return false;
     typed=true;type(e,q);
     // Lever observes the key pair. End starts search without activating a submit control.
     if(site==='lever')for(const name of ['keydown','keyup']){
+      if(!active()||e.value!==q)return false;
       e.dispatchEvent(new KeyboardEvent(name,{key:'End',code:'End',keyCode:35,which:35,bubbles:true,cancelable:true}));
     }
-    const deadline=performance.now()+6500;
-    let prev=null;
-    do {
-      await pause(prev?60:45);
-      if(!current()||e.value!==q||e.getRootNode().activeElement!==e)return false;
-      const candidate=unique(f,site);
-      if(candidate&&prev===candidate){
-        f.chosen=clean(candidate.innerText);
+    const queried=performance.now(),deadline=queried+6550;
+    while(active()&&e.value===q&&performance.now()<deadline){
+      const box=menu(e,site),candidate=unique(f,site);
+      if(candidate){
+        const chosen=clean(candidate.innerText);
+        await pause(Math.max(60,Math.ceil(queried+105-performance.now())));
+        if(!active()||e.value!==q||token.sameQuestion?.(f)===false)return false;
+        const stable=()=>menu(e,site)===box&&unique(f,site)===candidate&&clean(candidate.innerText)===chosen;
+        if(!stable())continue;
+        f.chosen=chosen;
         mouse(candidate,'mousedown');
-        if(visible(candidate)&&current()&&unique(f,site)===candidate){
+        if(active()&&stable()){
           mouse(candidate,'mouseup');
-          if(visible(candidate)&&current()&&unique(f,site)===candidate)mouse(candidate,'click');
+          if(active()&&stable())mouse(candidate,'click');
         }
         picked=true;
-        await pause(65);
+        if(!verified(f))await pause(65);
         break;
       }
-      prev=candidate;
-    } while(performance.now()<deadline);
+      if(watch?.empty())break;
+      await wait(Math.min(150,deadline-performance.now()));
+    }
   } finally {
     // Delete only our own unresolved query. Never overwrite intervening edits.
     if(typed&&!picked&&connected()&&e.value===q&&location.href===token.url)type(e,'');

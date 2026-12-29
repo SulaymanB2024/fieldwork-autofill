@@ -36,8 +36,12 @@ function resolve(values,desired,type){
   if(direct===-1&&broad)return Math.max(-1,unique(broad));
   return Math.max(-1,direct);
 }
+function menu(e){
+  const id=e.getAttribute('aria-controls');
+  return id&&e.getRootNode().getElementById(id);
+}
 function list(e){
-  const id=e.getAttribute('aria-controls'),box=id&&e.getRootNode().getElementById(id);
+  const box=menu(e);
   if(!box||box.getAttribute('role')!=='listbox'||!shown(box)||box.getAttribute('aria-busy')==='true')return [];
   return [...box.querySelectorAll('[role=option]')].filter(o=>shown(o)&&
     !o.closest('button,input,a,[role=link],[disabled],[aria-disabled=true]')&&!o.querySelector('a,button,input'));
@@ -51,46 +55,75 @@ function type(e,v){
 }
 function verified(f){
   const e=f.e;
-  return !!(handles(f)&&f.chosen&&e.isConnected&&e.getAttribute('aria-expanded')!=='true'&&
+  return !!(handles(f)&&f.chosen&&!e.value&&e.isConnected&&e.getAttribute('aria-expanded')!=='true'&&
     e.getAttribute('aria-invalid')!=='true'&&norm(selected(e))===norm(f.chosen)&&resolve([f.chosen],f.value,kind(f))===0);
 }
 async function pick(f,token,connected){
   const e=f.e,k=kind(f),target=clean(f.value),id=e.id;
   const current=()=>connected()&&!token.cancelled&&location.href===token.url&&kind(f)===k&&e.id===id;
   if(!k||!current()||e.value||e.readOnly||selected(e)||!target||target.length>160)return false;
+  const watch=token.menu?.(e,()=>menu(e));
+  const wait=watch?.next||(ms=>pause(Math.min(ms,55)));
   let query='',committed=false;
-  const started=performance.now();
+  const active=()=>current()&&e.getRootNode().activeElement===e&&!e.readOnly&&e.value===query&&!selected(e);
+  const started=performance.now(),deadline=started+6250;
+  const searchAt=started+(k==='school'?240:1650);
+  let unmatched=null;
   try{
-    e.focus({preventScroll:true});await pause(40);
-    if(!current()||e.value||selected(e))return false;
-    if(e.getAttribute('aria-expanded')!=='true'){mouse(e,'mousedown');mouse(e,'mouseup')}
-    // Degree and most disciplines are already in the initial page of results.
-    // Search only after opening the control, otherwise React may clear the query.
-    while(performance.now()-started<6200){
-      await pause(55);
-      if(!current()||e.getRootNode().activeElement!==e||e.value!==query||selected(e))return false;
-      const open=e.getAttribute('aria-expanded')==='true';
-      if(!open)continue;
+    e.focus({preventScroll:true});
+    if(e.getAttribute('aria-expanded')!=='true')await wait(40);
+    if(!active())return false;
+    if(e.getAttribute('aria-expanded')!=='true'){
+      mouse(e,'mousedown');
+      if(!active())return false;
+      mouse(e,'mouseup');
+    }
+    let changedAt=performance.now();
+    // Prefer an exact choice in the just-opened menu. Retain the search deadline
+    // for widgets that issue a second lookup only after receiving a filter.
+    while(active()&&performance.now()<deadline){
+      if(e.getAttribute('aria-expanded')!=='true'){await wait(100);continue}
+      const box=menu(e);
       const entries=list(e),labels=entries.map(label),candidate=entries[resolve(labels,target,k)];
       if(candidate){
         const chosen=label(candidate);
-        await pause(45);
-        if(!current()||e.getRootNode().activeElement!==e||e.value!==query||selected(e))return false;
-        const next=list(e);
-        if(next[resolve(next.map(label),target,k)]!==candidate||label(candidate)!==chosen)continue;
+        // A fast first paint can still be followed by duplicate campus rows.
+        await pause(Math.max(45,Math.ceil(changedAt+100-performance.now())));
+        if(!active()||token.sameQuestion?.(f)===false)return false;
+        const stable=()=>{
+          if(box!==menu(e)||e.getAttribute('aria-expanded')!=='true'||label(candidate)!==chosen)return false;
+          const next=list(e);
+          return next[resolve(next.map(label),target,k)]===candidate;
+        };
+        if(!stable())continue;
         f.chosen=chosen;
         mouse(candidate,'mousedown');
-        if(current()&&shown(candidate)&&label(candidate)===chosen){
+        if(active()&&stable()){
           mouse(candidate,'mouseup');
-          if(current()&&shown(candidate)&&label(candidate)===chosen)mouse(candidate,'click');
+          if(active()&&stable())mouse(candidate,'click');
         }
-        committed=true;await pause(65);
+        committed=true;
+        if(!verified(f))await pause(65);
         break;
       }
-      if(k==='degree'&&entries.length)break;
-      if(!query&&k!=='degree'&&(entries.length||performance.now()-started>(k==='school'?240:1650))){
+      const now=performance.now(),empty=watch?.empty();
+      if(k==='degree'){
+        // Do not give up on a partial first render. A degree is never guessed
+        // from a more specialized or duplicate option.
+        if(entries.length){
+          const revision=JSON.stringify(labels);
+          if(!unmatched||unmatched.box!==box||unmatched.revision!==revision)unmatched={box,revision,since:now};
+          if(now-unmatched.since>=220)break;
+        }else unmatched=null;
+      }else if(!query&&(entries.length||empty||now>=searchAt)){
+        if(token.sameQuestion?.(f)===false)return false;
+        watch?.reset();changedAt=performance.now();
         query=target;type(e,query);
+        continue;
       }
+      if(empty)break;
+      const next=unmatched?unmatched.since+220:!query&&k!=='degree'?searchAt:deadline;
+      await wait(Math.min(150,next-now,deadline-now));
     }
   }finally{
     if(!committed&&connected()&&e.id===id&&token.url===location.href){
