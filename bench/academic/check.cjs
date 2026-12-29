@@ -17,12 +17,12 @@ const options = labels => labels.map((label,i) => typeof label==='string' ? {lab
 const results = [];
 
 function check(label,kind,expected,args = {}) {
-  const {choices,profile:p = profile,...extra} = args;
+  const {choices,profile:p = profile,now=new Date(2026,11,29),...extra} = args;
   const input = {label,kind,...extra};
   const base = FWPolicy.classify(input);
   const assigned = FWAcademic.classify(input,base);
   const f = {...input,...(assigned||base)};
-  const resolved = FWAcademic.resolve(f,p);
+  const resolved = FWAcademic.resolve(f,p,now);
   if (resolved) f.academic = resolved;
   const views = choices ? [options(choices),options(choices).reverse()] : [null];
   for (const [i,list] of views.entries()) {
@@ -31,7 +31,7 @@ function check(label,kind,expected,args = {}) {
     if (selected) assert(list.includes(selected),'must return the original visible option object');
     const actual = f.policy!=='fact' ? null : !assigned ? 'delegated '+f.key :
       list ? selected?.label || null : offered || null;
-    const result = {label,kind,choices,reverse:!!i,baseKey:base.key,key:f.key,expected,actual,reason:resolved?.reason || f.reason || ''};
+    const result = {label,kind,asOf:[now.getFullYear(),now.getMonth()+1],choices,reverse:!!i,baseKey:base.key,key:f.key,expected,actual,reason:resolved?.reason || f.reason || ''};
     results.push(result);
     if (actual!==expected) console.error(JSON.stringify(result));
   }
@@ -67,7 +67,13 @@ for (const [label,kind,expected,args] of [
   ['Graduation date','date',null],
   ['Expected graduation date','number',null],
   ['What year did you graduate?','text',null],
-  ['What year did you graduate?','text','2028',{profile:past}],
+  ['What year did you graduate?','text',null,{profile:past}],
+  ['What year did you graduate?','text',null,{profile:past,now:new Date(2028,4,15)}],
+  ['What year did you graduate?','text','2028',{profile:past,now:new Date(2028,5,1)}],
+  ['What university do you currently attend?','text',null,{now:new Date(2028,5,1)}],
+  ['Are you a current student?','text',null,{now:new Date(2028,5,1)}],
+  ['Are you a current student?','text',null,{profile:record({startDate:'2027-01'})}],
+  ['Degree level','text',null,{profile:record({degree:'Certificate in Data Science'})}],
   ['What year are you expected to graduate?','textarea','2028'],
   ['What is your current overall GPA?','text','3.80'],
   ['CGPA','number','3.80'],

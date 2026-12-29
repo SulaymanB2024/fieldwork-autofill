@@ -392,6 +392,9 @@ function fact(f,p){
     return academic.value;
   }
   const r=f.record||p,k=f.key, label=norm(f.label);
+  if((k==='student'||k==='enrollmentAndField')&&(p.student===true||p.student==='Yes')&&FWAcademic.conflictsWithCurrent(p)){
+    f.reason='Confirm current enrollment and study dates';return '';
+  }
   let v=r[k];
   if(k==='degreeLevel'&&!v)v=p.degreeLevel;
   if(k==='enrollmentAndField')v=p.student===true&&p.education?.[0]?.school&&p.education[0].major?['Yes',p.education[0].school,p.education[0].major].join(', '):'';

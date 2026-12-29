@@ -45,7 +45,9 @@ function enrollment(p,now=new Date()){
   if(!explicit&&!(start!==null&&start<=today&&end!==null&&end>today&&r.school&&r.degree))return null;
   const primary=level(p.degreeLevel),named=level(r.degree);
   if(primary&&named&&primary!==named)return null;
-  const degree=named||primary;
+  // A named certificate or an unfamiliar credential is evidence about this
+  // record. A general degree-level preference cannot silently replace it.
+  const degree=named||(clean(r.degree)?'':primary);
   const why=[explicit?'Current student':'Current study dates',display[degree],r.endDate||p.expectedGraduation].filter(Boolean).join(' · ');
   return {active:true,degree,end,major:clean(r.major),country:norm(r.schoolCountry),school:clean(r.school),why};
 }

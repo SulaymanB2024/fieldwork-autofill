@@ -174,9 +174,24 @@ function graduation(a,f,raw) {
   return given({...a,target:12*Number(yyyy)+Number(mm)-1},value);
 }
 
-function resolve(f,p) {
+function monthBoundary(now){
+  return String(now.getFullYear()).padStart(4,'0')+'-'+String(now.getMonth()+1).padStart(2,'0');
+}
+const dateKey=value=>/^\d{4}-(?:0[1-9]|1[0-2])$/.test(fact(value))?fact(value):'';
+function conflictsWithCurrent(p,record,now=new Date()){
+  const today=monthBoundary(now),end=dateKey(p.expectedGraduation);
+  if(end&&end<today)return true;
+  const rows=record?[record]:Array.isArray(p.education)?p.education:[];
+  return rows.length>0&&rows.every(r=>{
+    const start=dateKey(r?.startDate),finish=dateKey(r?.endDate);
+    return start&&start>today||finish&&finish<today;
+  });
+}
+function resolve(f,p,now=new Date()) {
   const a = f.academic;
   if (!a || f.policy!=='fact' || a.key!==f.key) return null;
+  if(yes(p.student)&&(a.key==='student'||a.current)&&conflictsWithCurrent(p,a.current?f.record:null,now))
+    return denied(a,'Your dates conflict with enrollment. Confirm the current program');
   if (a.key==='student') return given(a,yes(p.student) ? 'Yes' : no(p.student) ? 'No' : '');
   if (a.current && !yes(p.student)) return denied(a,'Confirm current enrollment first');
   const rows = Array.isArray(p.education) ? p.education : [];
@@ -189,14 +204,14 @@ function resolve(f,p) {
     const direct = !a.past && !indexed ? fact(p.expectedGraduation) : '';
     const recorded = fact(r.endDate);
     if (direct && recorded && direct!==recorded) return denied(a,ambiguity);
-    if (a.past && yes(p.student)) return denied(a,ambiguity);
+    if (a.past && (yes(p.student)||!dateKey(recorded)||recorded>=monthBoundary(now))) return denied(a,ambiguity);
     return graduation(a,f,direct || recorded);
   }
   if (a.key==='gpa') return grade(a,r,f);
   if (a.key==='degreeLevel') {
     const direct = indexed && f.row>0 ? '' : fact(p.degreeLevel);
     const recorded = degreeLevel(r.degree);
-    if (direct && recorded && degreeLevel(direct)!==recorded) return denied(a,ambiguity);
+    if (direct && fact(r.degree) && (!recorded||degreeLevel(direct)!==recorded)) return denied(a,ambiguity);
     const levels = {associate:"Associate's",bachelor:"Bachelor's",master:"Master's",doctoral:'Doctorate'};
     return given(a,direct || levels[recorded]);
   }
@@ -336,5 +351,5 @@ function choose(options,value,key,f) {
   return match;
 }
 
-globalThis.FWAcademic = Object.freeze({classify,resolve,choose});
+globalThis.FWAcademic = Object.freeze({classify,resolve,choose,conflictsWithCurrent});
 })();
