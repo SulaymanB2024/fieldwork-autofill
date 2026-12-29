@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Apply for a test role</title>
+<style>
+body{font:16px system-ui;padding:16px}section,label{display:block;margin:10px}
+input,select,button,[role=option]{padding:5px} [role=listbox]{min-height:8px}
+[hidden]{display:none!important}
+</style>
+<form>
+<label>Referrer's email<input id="referrer" type="email"></label>
+<label>Email address<input id="personal" type="email" value="keep@example.invalid"></label>
+<label><input id="terms" type="checkbox"> I accept these terms</label>
+<section id="stage"></section>
+<button type="button">Continue</button>
+<button type="submit">Submit</button>
+</form>
+<script>
+'use strict';
+const config = FIXTURE_CONFIG;
+const form = document.querySelector('form');
+const stage = document.getElementById('stage');
+const states = {};
+const audit = window.audit = {actions:[], edits:[], menus:[], commits:[], queries:[], clears:[], guard:[], updates:[]};
+const stamp = () => Math.round(performance.now());
+form.addEventListener('submit', ev => {ev.preventDefault();audit.actions.push('submit')});
+for (const btn of form.querySelectorAll('button')) {
+  btn.addEventListener('click', ev => {ev.preventDefault();audit.actions.push(btn.innerText)});
+}
+for(const type of ['input', 'change']) {
+  form.addEventListener(type, ev=>{
+    if(['referrer','personal','terms'].includes(ev.target.id))audit.edits.push([ev.target.id,type]);
+  });
+}
+function render(spec,index) {
+  const {kind,id,label,mode,items,delay=0}=spec;
+  const container=document.createElement('section');
+  const group=['school','degree','discipline','greenhouse'].includes(kind);
+  if(group)container.className='select__control';
+  if(kind==='lever')container.className='application-field';
+  const title=document.createElement('label');
+  title.htmlFor=id;
+  title.innerText=label;
+  const e=document.createElement('input'),slot=document.createElement('span');
+  const menu=document.createElement('div');
+  slot.className='select__single-value';
+  menu.id='choices'+index;
+  menu.hidden=true;
+  menu.setAttribute('role','listbox');
+  e.id=id;
+  e.setAttribute('aria-expanded','false');
+  if(kind==='lever'){
+    e.className='location-input';menu.className='dropdown-results';
+  }else{
+    e.setAttribute('role','combobox');
+    e.setAttribute('aria-controls',menu.id);
+    if(kind==='ashby') e.className='ashby-application-form-input-autocomplete';
+    else if(group)e.className='select__input';
+  }
+  container.append(title,slot,e);
+  stage.append(container);
+  if(!spec.portal)container.append(menu);
+  const state=states[id]={e,menu,slot,committed:'',group};
+  function close() {
+    menu.hidden=true;
+    e.setAttribute('aria-expanded','false');
+  }
+  function select(key,text){
+    audit.commits.push([id,key,stamp()]);
+    close();
+    if(mode==='no-commit'){e.value='';return}
+    if(mode==='query-only')return;
+    state.committed=key;
+    if(group){slot.innerText=text;e.value=''}else e.value=text;
+    e.dispatchEvent(new Event('change',{bubbles:true}));
+    if(mode==='reset')setTimeout(()=>{slot.innerText='';e.value='';state.committed='';audit.updates.push([id,'reset',stamp()])},95);
+    if(mode==='invalid')setTimeout(()=>{e.setAttribute('aria-invalid','true');audit.updates.push([id,'invalid',stamp()])},spec.invalidAfter||88);
+  }
+  function present(options){
+    menu.replaceChildren();
+    menu.setAttribute('aria-busy','false');
+    if(!options.length){
+      const status=document.createElement('div');
+      status.setAttribute('role','status');
+      status.innerText='No results found';
+      menu.append(status);
+    }
+    for(const [key,text] of options){
+      const row=document.createElement('div');
+      row.setAttribute('role','option');
+      row.innerText=text;
+      row.setAttribute('data-value',key);
+      if(mode==='disabled'||mode==='activate')row.setAttribute('aria-disabled','true');
+      if(mode==='activate')setTimeout(()=>row.removeAttribute('aria-disabled'),480);
+      if(mode==='link'){
+        const a=document.createElement('a');
+        a.textContent=text;
+        a.href='#unexpected';
+        row.replaceChildren(a);
+      }
+      row.onmousedown=ev=>{ev.preventDefault();if(kind==='lever')select(key,text)};
+      row.onclick=()=>{if(kind!=='lever')select(key,text)};
+      menu.append(row);
+    }
+    audit.menus.push([id,'options',options.map(x=>x[0]),stamp()]);
+  }
+  function load(filtered){
+    menu.setAttribute('aria-busy','true');
+    menu.innerText='Loading';
+    const initial=spec.initial;
+    const options=filtered?items:initial||items;
+    const after=filtered?spec.filterDelay??delay:delay;
+    if(mode==='slow-initial'&&!filtered)return;
+    if(mode==='stale-busy'){
+      present([['obsolete',items[0][1]]]);
+      menu.setAttribute('aria-busy','true');
+    }
+    const arrive=()=>{
+      if(mode==='duplicate-later'){
+        present(options);
+        setTimeout(()=>present([...options,['second',options[0][1]]]),76);
+      }else if(mode==='quiet-empty'){
+        present([]);menu.removeAttribute('aria-busy');
+        setTimeout(()=>present(options),560);
+      }else if(mode==='reorder'){
+        present([['obsolete',items[0][1]]]);
+        setTimeout(()=>present(options),24);
+      }else if(mode==='partial'){
+        present([['preliminary','Other degree']]);
+        setTimeout(()=>present(options),80);
+      }else if(mode==='brief-empty'){
+        present([]);
+        setTimeout(()=>present(options),120);
+      }else present(options);
+    };
+    if(after)setTimeout(arrive,after);else arrive();
+  }
+  function open(){
+    if(e.getAttribute('aria-expanded')==='true')return;
+    e.setAttribute('aria-expanded','true');
+    if(spec.portal)setTimeout(()=>document.body.append(menu),35);
+    menu.hidden=false;
+    audit.menus.push([id,'open',[],stamp()]);
+    if(group&&kind!=='greenhouse'||kind==='generic'||kind==='country')load(false);
+    if(mode==='mount-reset')setTimeout(()=>{e.value=''},80);
+    if(mode==='detach')setTimeout(()=>{
+      const copy=e.cloneNode(true);
+      copy.value='';copy.setAttribute('aria-expanded','false');e.replaceWith(copy);
+      state.e=copy;close();
+    },28);
+    if(mode==='context')setTimeout(()=>{title.innerText='Supervisor school'},30);
+    if(mode==='submit')setTimeout(()=>{
+      const event=new Event('submit',{bubbles:true,cancelable:true});
+      audit.guard.push(form.dispatchEvent(event));
+    },40);
+  }
+  e.onfocus=()=>{audit.menus.push([id,'focus',[],stamp()]);if(spec.onFocus)open()};
+  e.onmousedown=()=>open();
+  e.oninput=ev=>{
+    if(ev.isTrusted){close();return}
+    if(e.value){
+      audit.queries.push([id,e.value,stamp()]);
+      open();load(true);
+    }else audit.clears.push([id,stamp()]);
+  };
+  e.onkeydown=ev=>{if(ev.key==='Escape')close()};
+}
+function native(mode){
+  if(mode==='reveal'){
+    stage.innerHTML='<label>Country<select id="country"><option value="">Choose</option><option value="us">United States</option></select></label>'+
+      '<label hidden>State<select id="region"><option value="">Choose</option><option value="ma">Massachusetts</option></select></label>';
+    const country=document.getElementById('country'),region=document.getElementById('region');
+    country.onchange=()=>setTimeout(()=>{region.parentElement.hidden=false},75);
+    states.country={e:country};states.region={e:region};return;
+  }
+  stage.innerHTML='<label>First name<input id="applicant"></label>';
+  const e=document.getElementById('applicant');
+  const state=states.applicant={e};
+  e.oninput=()=>setTimeout(()=>{
+    if(mode==='remount'||mode==='late-remount'){
+      const replacement=e.cloneNode(true);replacement.value='';
+      state.e=replacement;e.replaceWith(replacement);
+    }else if(mode==='manual')e.value='Changed by applicant';
+    else if(mode==='reject')e.setAttribute('aria-invalid','true');
+  },mode==='late-remount'?115:92);
+}
+if(config.native)native(config.native);
+for(const [i,spec] of (config.controls||[]).entries())render(spec,i);
+if(config.competitor){
+  const other=document.createElement('div');
+  other.setAttribute('role','listbox');
+  other.innerHTML='<div role="option">'+config.competitor+'</div>';
+  other.onclick=()=>audit.actions.push('competing list');
+  document.body.append(other);
+}
+window.observe=()=>({
+  url:location.href,
+  values:Object.fromEntries(Object.entries(states).map(([k,s])=>[k,{
+    value:s.e.value,
+    label:s.slot?.innerText||'',
+    selected:s.committed||'',
+    invalid:s.e.getAttribute('aria-invalid')==='true'||!s.e.validity.valid,
+    open:s.e.getAttribute('aria-expanded')==='true',
+    visible:!!s.e.getClientRects().length,
+    connected:s.e.isConnected
+  }])),
+  kept:[document.getElementById('referrer').value,document.getElementById('personal').value,document.getElementById('terms').checked],
+  audit,stamp:stamp()
+});
+</script>
+</html>
