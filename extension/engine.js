@@ -226,8 +226,20 @@ function ghRow(e){
 function rowType(f){
   const t=norm(f.section+' '+f.e.name+' '+f.e.id);
   if((f.key==='endDate'&&/graduat/.test(f.semantic))||/\b(education|school|academic|university)\b/.test(t)||['school','degree','major','gpa'].includes(f.key))return 'education';
-  if(/\b(experience|employment|work history|work record|job \d|employer \d|work entry)\b/.test(t)&&!['yearsExperience','email','phone','firstName','lastName','fullName'].includes(f.key))return 'experience';
+  if(/\b(experience|employment(?! application)|work history|work record|job \d|employer \d|work entry|(?:current|past|previous|former|prior) (?:job|role|employer))\b/.test(t)&&!['yearsExperience','email','phone','firstName','lastName','fullName'].includes(f.key))return 'experience';
   return null;
+}
+function rolePeriod(row){
+  const wording=norm(row.map(f=>f.section+' '+f.group).join(' '));
+  const past=/\b(previous|prior|former|past)\b/.test(wording);
+  const present=/\bcurrent (?:job|employer|role|position|employment)\b/.test(wording);
+  return past&&!present?'past':present&&!past?'current':'';
+}
+function inPeriod(record,period){
+  if(!period)return true;
+  const current=record.current===true||record.current==='Yes';
+  if(period==='current')return current&&!record.endDate;
+  return !current&&(record.current===false||record.current==='No'||!!record.endDate);
 }
 function assignRows(fields,p){
   const buckets={education:new Map(),experience:new Map()};
@@ -278,13 +290,14 @@ function assignRows(fields,p){
       map.get('n0').push(...map.get('summary'));map.delete('summary');
     }
     const rows=Array.from(map.values());
-    if(!records.length)continue;
+    if(!records.length&&type!=='experience')continue;
     const used=new Set();
-    const candidates=rows.map(row=>{
+    const periods=rows.map(row=>type==='experience'?rolePeriod(row):'');
+    const candidates=rows.map((row,idx)=>{
       if(type==='experience'&&['company','jobTitle'].some(key=>row.filter(f=>f.key===key).length>1))return [];
       const observed=row.filter(f=>clean(read(f))&&['company','jobTitle','school','major','degree'].includes(f.key));
       if(!observed.length)return null;
-      return records.map((r,i)=>observed.every(f=>matches(f.kind==='select'?f.e.selectedOptions[0]?.label:read(f),r[f.key],f.key))?i:-1).filter(i=>i>=0);
+      return records.map((r,i)=>inPeriod(r,periods[idx])&&observed.every(f=>matches(f.kind==='select'?f.e.selectedOptions[0]?.label:read(f),r[f.key],f.key))?i:-1).filter(i=>i>=0);
     });
     const bind=(row,i)=>row.forEach(f=>{f.record=records[i]||{};f.row=i;f.collection=type;});
     // Resolve constrained records first. Never reuse a record or break a tie by score.
@@ -299,8 +312,13 @@ function assignRows(fields,p){
       for(const [j,i] of forced)if(i!=null){bind(rows[i],j);pending.delete(i);used.add(j);progress=true}
       if(!progress)break;
     }
-    const free=records.map((_,i)=>i).filter(i=>!used.has(i));
-    rows.forEach((row,i)=>{if(!row[0].record)bind(row,pending.size?-1:free.shift()??-1)});
+    // Explicitly dated sections have priority over generic work history.
+    // The editor asks for most recent first within each such section.
+    for(const constrained of [true,false])rows.forEach((row,i)=>{
+      if(row[0].record||Boolean(periods[i])!==constrained)return;
+      const j=pending.size?-1:records.findIndex((r,n)=>!used.has(n)&&inPeriod(r,periods[i]));
+      bind(row,j);if(j>=0)used.add(j);
+    });
   }
 }
 function fact(f,p){
