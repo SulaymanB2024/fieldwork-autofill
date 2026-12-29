@@ -42,7 +42,7 @@ async function frame(doc, count, trace){
   win.top=doc==='A'?win:{};
   const location={hostname:'fixture.invalid',href:doc==='A'?initial.url:initial.url+'/child'};
   const context=vm.createContext({
-    window:win,document:page,location,performance:clock,scrollY:0,
+    window:win,document:page,location,performance:clock,scrollY:0,setTimeout,clearTimeout,
     getComputedStyle:()=>({visibility:'visible',display:'block',opacity:'1'}),
     FWPolicy:{jobHeading:()=>false,clean:v=>String(v??'').trim(),norm:v=>String(v??'').trim().toLowerCase(),
       classify:()=>({policy:'manual',key:''}),reviewChoice:()=>false},
@@ -69,7 +69,7 @@ async function frame(doc, count, trace){
   }
   vm.runInContext(source.engine,context,{filename:'engine.js'});
   const scan=await context.fieldwork.run({},{mode:'scan'});
-  const rows=scan.fields.map(f=>({...f,documentId:doc}));
+  const rows=scan.fields.map(f=>({...f,documentId:doc,frameId:doc==='A'?0:1}));
   assert.deepEqual(copy(rows.map(f=>f.id)),nodes.map((e,i)=>String(i+1)));
   return {rows,nodes,context,page,win,location};
 }
@@ -278,6 +278,74 @@ test('focus interruption wins over an apparent focused receipt',async({docs,cont
   const a=docs.A;a.nodes[0].onFocus=()=>a.win.emit('pointerdown',{isTrusted:true});
   await control.click();assert.equal(control.cursor(),'');assert.doesNotMatch(message(),/^Project detail/);
 },{guard:true});
+// Separate functional probes. All scheduled timing scenarios stay unchanged.
+async function rebind({docs,control}){
+  const scan=await docs.A.context.fieldwork.run({},{mode:'scan'});
+  const rows=scan.fields.map(f=>({...f,documentId:'A',frameId:0}));
+  control.bind({...initial},[...rows,...docs.B.rows],'');
+  return rows[0];
+}
+for(const method of ['microtask','timer','remove','owner']){
+  test(method+' after focus must not advance the cursor',async({docs,control,message})=>{
+    const {nodes,page}=docs.A;
+    nodes[0].onFocus=node=>{
+      const change=()=>{
+        if(method==='owner')node.form={querySelector:()=>null,getAttribute:()=>null};
+        else if(method==='remove'){node.isConnected=false;page.activeElement=page.body}
+        else page.activeElement=nodes[2];
+      };
+      if(method==='timer')setTimeout(change,0);else queueMicrotask(change);
+    };
+    await control.click();
+    await new Promise(r=>setTimeout(r,5));
+    assert.equal(control.cursor(),'');assert.match(message(),/moved|changed|scan/i);
+  },{guard:true});
+}
+for(const change of ['form','name','hidden','inactive']){
+  test(change+' before dispatch cannot direct a student to stale data',async f=>{
+    const {docs,active,t,control}=f;
+    if(change==='form'){
+      const form=()=>({querySelector:()=>null,getAttribute:()=>null});
+      docs.A.nodes[0].form=form();await rebind(f);
+      docs.A.nodes[0].form=form();
+    }
+    if(change==='name')docs.A.nodes[0].name='replacement';
+    if(change==='hidden')docs.A.page.hidden=true;
+    if(change==='inactive')t.beforeGet=()=>active.active=false;
+    await control.click();assert.equal(control.cursor(),'');assert.deepEqual(t.focuses,[]);
+    if(change==='inactive')assert.deepEqual(called(t),[]);
+  },{guard:true});
+}
+test('a required preserved answer may be cleared after preview',async f=>{
+  const {docs,t,control}=f,first=docs.A.nodes[0];
+  first.userEdit('Previous');assert.equal((await rebind(f)).status,'preserved');
+  answer(docs.A);answer(docs.B);first.userEdit('');await control.click();
+  assert.deepEqual(t.focuses,['A/1']);assert.equal(control.cursor(),'A/1');
+},{guard:true});
+for(const confirmed of [false,true]){
+  test(confirmed?'a validated selection counts as a choice':'filter text alone is not a choice',async f=>{
+    const {docs,t,control}=f,first=docs.A.nodes[0],get=first.getAttribute.bind(first);
+    first.tagName='INPUT';first.type='text';first.matches=s=>s==='input,textarea';
+    first.getAttribute=k=>k==='role'?'combobox':k==='aria-valuetext'&&confirmed?'Boston':get(k);
+    docs.A.page.body.querySelector=()=>null;
+    assert.equal((await rebind(f)).kind,'combo');
+    answer(docs.A);answer(docs.B);first.userEdit(confirmed?'Boston':'Bos');await control.click();
+    assert.deepEqual(t.focuses,confirmed?[]:['A/1']);
+  },{guard:true});
+}
+for(const kind of ['fields-only','wrong-frame','extra-frame','no-stop-status']){
+  test(kind+' response cannot authorize another frame',async({docs,t,control,message})=>{
+    answer(docs.A);
+    t.reply=r=>{
+      if(kind==='fields-only')return {fields:r.fields};
+      if(kind==='wrong-frame')return {...r,fields:r.fields.map(f=>({...f,frameId:99}))};
+      if(kind==='extra-frame')return {...r,frames:2};
+      const {cancelled,...rest}=r;return rest;
+    };
+    await control.click();assert.deepEqual(called(t),['A']);assert.deepEqual(t.focuses,[]);
+    assert.equal(control.cursor(),'');assert.match(message(),/changed|scan again/i);
+  },{guard:true});
+}
 (async()=>{
   let passed=0,failed=0,gaps=0;
   for(const x of tests){
