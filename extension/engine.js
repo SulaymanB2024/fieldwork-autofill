@@ -179,12 +179,25 @@ function selectedText(e){
   const box=e.closest('[class*="__control"],[class*="value-container"],[class*="control--"]')||e.parentElement;
   return text(box?.querySelector('[class*="single-value"],[class*="singleValue"],[data-selected-value]'))||clean(attr(e,'aria-valuetext'));
 }
-const comboText=e=>selectedText(e)||clean(e.value||'');
+function comboText(e){
+  const stored=selectedText(e)||clean(e.value||'');
+  if(stored||e.matches('input,textarea'))return stored;
+  // Some closed menus render only a text node. Treat unknown display text
+  // as an answer, even if the widget has no value property or change events.
+  const shown=clean((e.innerText||'').replace(/[\u200B\uFEFF]/g,''));
+  if(!shown||shown===attr(e,'aria-placeholder'))return '';
+  const prompt=norm(shown);
+  if(/^(?:please )?(?:select|choose)(?: (?:an? )?(?:option|value|item|one|country|state|province|city|location|degree|school))?$/.test(prompt))return '';
+  return shown;
+}
 function read(f){
   const {e,kind}=f;
   if(FWWorkday.handles(f))return FWWorkday.read(f);
   if(kind==='toggle')return list(f).find(o=>attr(o.e,'aria-pressed')==='true')?.value||'';
-  if(f.peers)return f.peers.find(o=>o.checked)?.value??'';
+  if(f.peers){
+    const selected=f.peers.find(o=>o.checked);
+    return selected?(selected.value||'checked'):'';
+  }
   if(kind==='radiogroup')return list(f).find(o=>attr(o.e,'aria-checked')==='true')?.value||'';
   if(kind==='checkbox')return e.checked?'true':'';
   if(kind==='select')return e.selectedIndex===-1?'':e.value;
@@ -586,7 +599,14 @@ function testValue(f){
     return matches(after,f.value,f.key)||norm(after)===norm(f.chosen);
   }
   if(f.kind==='file')return after===f.value;
-  if(f.match)return after===f.match.value&&list(f).filter(o=>o.value===after&&o.label===f.match.label).length===1;
+  if(f.match){
+    // Radios routinely share a default value of "on". Check the selected
+    // control itself, including after a framework has reconciled the group.
+    const selected=list(f).filter(o=>f.kind==='select'?o.e.selected:
+      f.kind==='radio'?o.e.checked:attr(o.e,f.kind==='toggle'?'aria-pressed':'aria-checked')==='true');
+    return selected.length===1&&selected[0].e===f.match.e&&selected[0].label===f.match.label&&
+      selected[0].value===f.match.value;
+  }
   if(f.key==='phone'){
     const digits=x=>String(x).replace(/\D/g,'');
     const a=digits(after),b=digits(f.value);
@@ -679,7 +699,8 @@ function remember(f,batch){
 function undo(){
   let reverted=0;const fields=[];
   for(const {f,after,index} of (tx.pop()||[]).reverse()){
-    if(!connected(f)||read(f)!==after||signature(f)!==f.signature||f.kind==='select'&&f.e.selectedIndex!==index){fields.push(info({...f,value:''},'preserved','Changed since fill'));continue}
+    if(!connected(f)||read(f)!==after||signature(f)!==f.signature||f.kind==='select'&&f.e.selectedIndex!==index||
+       f.kind==='radio'&&!f.match.e.checked){fields.push(info({...f,value:''},'preserved','Changed since fill'));continue}
     if(f.kind==='radio'){setNative(f.match.e,'checked',false);emit(f.match.e)}
     else if(f.kind==='checkbox'){setNative(f.e,'checked',false);emit(f.e)}
     else {
