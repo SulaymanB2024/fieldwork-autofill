@@ -62,7 +62,8 @@ def verify(raw,expected,previous):
 
 
 def visits(plan,blank,questions,phase):
-    rows,order=(blank,plan['order']) if phase=='cold' else (ui_sample(blank),read(CLOSED)['uiOrder'])
+    rows=blank if phase=='cold' else ui_sample(blank)
+    order=read(CLOSED)['coldOrder' if phase=='cold' else 'uiOrder']
     for r in rows:
         pid=r['page_id']
         if pid not in questions:
@@ -97,7 +98,7 @@ async def collect(phase):
     previous,stopped=start()
     if phase=='panel':
         previous,stopped=audit_order(plan,blank,questions,'cold',previous,stopped)
-        from bench.panel_time import panel_trials
+        import panel_trial
     else:
         require(phase=='cold','Unexpected study')
     signature=digest(REGISTRATION),digest(CLOSED)
@@ -117,7 +118,7 @@ async def collect(phase):
                         try:
                             with tempfile.TemporaryDirectory(dir=tmp,ignore_cleanup_errors=True) as work:
                                 args=(pw,Path(work),builds[version],r)
-                                task=(cold.trial(*args,raw) if phase=='cold' else panel_trials.one(*args,r,raw))
+                                task=(cold.trial(*args,raw) if phase=='cold' else panel_trial.one(*args,r,raw))
                                 await asyncio.wait_for(task,120)
                         except Exception as e:
                             raw.update(status='error',error=type(e).__name__)

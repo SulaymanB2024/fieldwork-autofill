@@ -12,6 +12,7 @@ sys.path.insert(0,str(HERE.parent/'scale'))
 import preflight as access
 import key as answers
 import run as cold
+from grade import correct
 
 OUT=ROOT/'results/confirm'
 REGISTRATION=HERE/'plan.json'
@@ -81,15 +82,17 @@ def enrollment(candidate):
             require(digest(ROOT/name)==d,'Draw inputs changed')
     require(digest(REVISIT)==read(SOURCES)['samples'][REVISIT.name],'Returning group changed')
     rows=panel()
-    order=schedule(rows,candidate,'cold')
+    schedule(rows,candidate,'cold')  # Validate the full draw before access.
     files=[proof,TABLE,INFO,REVISIT,SOURCES,HERE/'precheck.py',HERE/'pairs.py',HERE/'results.py',
-           HERE/'ui.py',HERE.parent/'panel_time/panel_trials.py',HERE.parent/'panel_time/analyze.py',
+           HERE/'ui.py',HERE/'panel_trial.py',HERE/'identity_check.py',HERE/'adjudicate.py',
+           HERE.parent/'panel_time/panel_trials.py',HERE.parent/'panel_time/analyze.py',
            HERE.parent/'scale/student_time.py',HERE.parent/'time_saved/model.py',HERE.parent/'coverage/topics.py',
            HERE.parent/'scale/key.py',answers.BASE,HERE.parent/'scale/crosscheck.py',
            HERE.parent/'scale/study.py',HERE.parent/'scale/contrast.py']
     return dict(baseline=OLD,candidate=candidate,archives={v:d['archive'] for v,d in builds.items()},
                 inventory=access.RULE|dict(sample_sha256=cold.gold(rows)),protocol=cold.protocol(),
-                files={p.relative_to(ROOT).as_posix():digest(p) for p in files},order=order,
+                files={p.relative_to(ROOT).as_posix():digest(p) for p in files},
+                firstBuild='Alternate among eligible blank forms in draw order by market and site. Freeze before either build.',
                 method='All jobs are new. Employers are new only for internship and graduate. Compare pairs in order, fresh profiles, '
                        'one at a time. Score missing or guarded attempts as zero and preserve inaccessible pages. '
                        'Report all three markets separately. Workday is outside this check.',
@@ -178,11 +181,43 @@ def resolved():
     return items
 
 
+def adjudicated(rows,review):
+    """Every control receives a decision before either extension sees this sample."""
+    covered=review['answers']
+    defaults=review['requiredDefaults']
+    eligible={r['page_id']:r['fields'] for r in rows if r['status']=='application'}
+    require(set(covered)==set(defaults)==set(eligible),'Missing blind review')
+    approvals={}
+    for pid,fields in eligible.items():
+        require(set(covered[pid])=={f['uid'] for f in fields},'Every question requires review')
+        required=set()
+        approvals[pid]={}
+        for f in fields:
+            uid=f['uid']
+            saved=bool(f['value'] or f.get('selected'))
+            require((covered[pid][uid]=='preserve')==saved,'Do not reclassify defaults')
+            if not saved and f['type']=='file':
+                require(covered[pid][uid]=='file','Do not reclassify a file')
+            if saved and f['required']:
+                required.add(uid)
+                fact=defaults[pid].get(uid)
+                if fact=='review':
+                    continue
+                require(fact in answers.VALUES and correct(
+                    dict(f,key=fact,expected=answers.VALUES[fact]),f,dict(cityEvents=[],education=[])),
+                    'Default does not match the locked profile')
+                approvals[pid][uid]=f.get('selected') or f['value']
+        require(set(defaults[pid])==required,'Default coverage changed')
+    return answers.table(rows,covered),approvals
+
+
 def seal(verify):
+    from adjudicate import materialize
     plan=registered()
     rows=resolved()
     reviewed=read(REVIEW)
-    inventory=answers.table(rows,reviewed)
+    require(materialize(rows,reviewed['decisions'])==reviewed,'Blind review is inconsistent')
+    inventory,approvals=adjudicated(rows,reviewed)
     require(inventory,'Nothing eligible')
     for k,questions in inventory.items():
         require(len(questions)==len({q['uid'] for q in questions}),k+' duplicate inventory identity')
@@ -194,6 +229,8 @@ def seal(verify):
         write(QUESTIONS,inventory)
     sealed=(read(CLOSED)['sealedUTC'] if verify or CLOSED.exists() else cold.utc())
     lock=dict(sealedUTC=sealed,plan=digest(REGISTRATION),key=digest(QUESTIONS),review=digest(REVIEW),
+              approvedDefaults=approvals,
+              coldOrder=schedule([r for r in rows if r['page_id'] in inventory],plan['candidate'],'cold'),
               uiOrder=schedule(ui_sample(rows),plan['candidate'],'panel'),
               blanks={p.name:digest(p) for p in sorted(RAW.glob('*.json'))},
               denominators=dict(Counter(q['category'] for a in inventory.values() for q in a)))

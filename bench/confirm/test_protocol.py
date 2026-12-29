@@ -11,6 +11,7 @@ import precheck as p
 import pairs
 import results
 import ui
+import adjudicate
 from bench.panel_time.test_analysis import _fixture,QUESTIONS
 
 OLD,NEW=VERSIONS='0.2.4','0.9.9'
@@ -20,6 +21,8 @@ QUESTIONS=[q|dict(label=q['key'],combo=False,id=q['uid']) for q in QUESTIONS]
 def opening(i,market='internship',site='Ashby'):
     return dict(page_id='fake'+str(i),employer_id='g'+str(i),employer='Sample',site=site,wave=1,cohort='primary',
                 market=market,status='application',url='https://jobs.ashbyhq.com/fictitious/'+str(i),
+                fields=[dict(uid=q['uid'],type=q['type'],required=q['required'],label=q['label'],
+                             id=q['id'],value='',selected='',valid=True,combo=False) for q in QUESTIONS],
                 resolved='https://example.invalid/form')
 
 
@@ -28,11 +31,15 @@ def mock_trial(row,meta,n):
     for stage in ('before','early','after'):
         for observed,blank in zip(t[stage],QUESTIONS,strict=True):
             observed['label']=blank['label']
+            observed['combo']=False
     if meta['phase']=='cold':
         t.update(expectedUrl=t['resolved'],workerMs=200,observedMs=2050,loadMs=300,domMs=100,http=200,
                  submitVisible=True,diagnostic=dict(errors=0,cancelled=False,blockedSubmission=False,engineMs=165))
         for k in ('machineMs','scanMs','panelActionMs','scanWithDriverMs','clickToResultMs','renderedResult'):
             del t[k]
+    else:
+        t['conclusion']=dict(rendered=True,settled=True,cancelled=False,interrupted=False,
+                             submissionBlocked=False,errors=0)
     return t
 
 
@@ -42,6 +49,23 @@ def write(path,o):
 
 
 class Schedule(unittest.TestCase):
+    def test_review_without_listing_or_profile_identifiers(self):
+        job=opening('secret')
+        job['fields'][0].update(value=p.answers.VALUES['firstName'])
+        job['fields'][1].update(label='Last name at Sample (https://example.invalid/listing)')
+        job['fields'][2].update(choices=['New Person','Yes'])
+        items,_=adjudicate.tasks([job])
+        public=json.dumps(items)
+        for secret in ['secret','New Person','Sample','example.invalid',p.answers.VALUES['firstName']]:
+            self.assertNotIn(secret,public)
+        assigned={k:'preserve/firstName' if q['preset'] else 'review' for k,q in items.items()}
+        review=adjudicate.materialize([job],assigned)
+        self.assertEqual(review['requiredDefaults'][job['page_id']],{'a':'firstName'})
+        with self.assertRaises(ValueError):
+            adjudicate.materialize([job],{})
+        with self.assertRaises(ValueError):
+            adjudicate.materialize([job],dict.fromkeys(items,'preserve'))
+
     def test_platform_balance_and_closure(self):
         groups=[opening(i,'graduate') for i in range(133)]
         rare=opening('rare','graduate','Lever')
@@ -80,6 +104,40 @@ class Schedule(unittest.TestCase):
         self.assertEqual(empty['scheduled']['matched']['n'],0)
         self.assertFalse(empty['scanMs'])
 
+    def test_every_control_reviewed(self):
+        job=opening('blank')
+        job['fields'][0].update(value=QUESTIONS[0]['expected'])
+        pid=job['page_id']
+        review=dict(answers={pid:{'a':'preserve','b':'lastName','c':'review'}},
+                    requiredDefaults={pid:{'a':'review'}})
+        keys,approved=p.adjudicated([job],review)
+        self.assertEqual(approved,{pid:{}})
+        self.assertEqual(len(keys[pid]),3)
+        review['requiredDefaults'][pid].clear()
+        with self.assertRaises(ValueError):
+            p.adjudicated([job],review)
+        review['requiredDefaults'][pid]['a']='firstName'
+        job['fields'][0]['value']=p.answers.VALUES['firstName']
+        self.assertEqual(p.adjudicated([job],review)[1][pid]['a'],p.answers.VALUES['firstName'])
+        del review['answers'][pid]['c']
+        with self.assertRaises(ValueError):
+            p.adjudicated([job],review)
+
+    def test_impossible_clocks_and_partial_review(self):
+        analyzer=ui.isolated(ui.ANALYZER,VERSIONS)
+        for change in (
+                lambda t:t.update(observedMs=t['clickToResultMs']),
+                lambda t:t.update(scanMs=10000),
+                lambda t:t.update(finishedUTC=t['startedUTC']),
+                lambda t:t['afterReview'].update(online=False),
+                lambda t:t['earlyReview'].update(submitEvents=1),
+                lambda t:t['conclusion'].update(cancelled=True)):
+            row=mock_trial(None,dict(version=NEW,phase='panel'),1)
+            ui.validate_clocks(analyzer,row)
+            change(row)
+            with self.assertRaises(ValueError):
+                ui.validate_clocks(analyzer,row)
+
 
 class Exercise(unittest.TestCase):
     def setUp(self):
@@ -94,10 +152,11 @@ class Exercise(unittest.TestCase):
         rows=self.rows=[opening(i,m) for i,m in enumerate(p.MARKETS)]
         rows.append(opening('x')|dict(status='expired'))
         keys=self.keys={r['page_id']:QUESTIONS for r in rows[:3]}
-        plan=self.plan=dict(order=p.schedule(rows,NEW,'cold'),candidate=NEW,method='synthetic',
+        plan=self.plan=dict(candidate=NEW,method='synthetic',
                             timing={},archives=dict.fromkeys(VERSIONS,'test'))
         write(root/'plan',plan)
-        write(root/'sealed',dict(sealedUTC='2025-12-31',uiOrder=p.schedule(p.ui_sample(rows),NEW,'panel')))
+        write(root/'sealed',dict(sealedUTC='2025-12-31',uiOrder=p.schedule(p.ui_sample(rows),NEW,'panel'),
+              coldOrder=p.schedule(rows[:3],NEW,'cold'),approvedDefaults={k:{} for k in keys}))
         for mod in (ui,results):
             self.enterContext(patch.object(mod,'registered',return_value=plan))
             self.enterContext(patch.object(mod,'seal',return_value=(rows,keys)))
@@ -122,11 +181,14 @@ class Exercise(unittest.TestCase):
             c=cold[name]['versions'][NEW]
             self.assertEqual(c['totals']['endToEnd'],1)
             self.assertEqual(c['independentTotals']['correct'],2)
+            self.assertEqual(c['strict']['totals']['auditedEndToEnd'],1)
+            self.assertEqual(c['strict']['totals']['correct'],2)
         ui.analyze(False)
         ui.analyze(True)
         timings=p.read(self.root/'timing.json')['markets']
         costs=p.read(self.root/'student-time.json')['markets']
         self.assertEqual(timings['graduate']['scheduled']['sameInputOutputNoNewErrors']['n'],1)
+        self.assertEqual(timings['graduate']['scheduled']['strictSameOutput']['n'],1)
         self.assertEqual(costs['internship']['withFiles']['fullDraw'][NEW]['forms'],2)
         self.assertEqual(costs['returning']['panelMatched'][OLD]['forms'],1)
 
@@ -180,6 +242,17 @@ class Exercise(unittest.TestCase):
         self.change(0,'cold',lambda t:t['audit'].update(eventTypes=['attempt']))
         with self.assertRaises(ValueError):
             results.cold_result()
+
+    def test_same_control_different_question_and_browser(self):
+        self.change(0,'panel',lambda t:t['before'][0].update(label='Wrong question'))
+        results.run(False)
+        ui.analyze(False)
+        timings=p.read(self.root/'timing.json')['markets']['internship']['scheduled']
+        self.assertEqual(timings['sameInputOutputNoNewErrors']['n'],0)
+        self.assertEqual(timings['identity'][NEW]['totals']['auditedEndToEnd'],0)
+        self.change(1,'panel',lambda t:t.update(browser='changed'))
+        with self.assertRaises(ValueError):
+            ui.analyze(True)
 
 
 if __name__=='__main__':

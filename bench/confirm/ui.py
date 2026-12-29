@@ -1,5 +1,6 @@
 """Real panel clocks, matched output comparisons and signed student time estimates."""
 import argparse
+from collections import Counter
 from importlib.util import module_from_spec, spec_from_file_location
 from statistics import median
 
@@ -8,6 +9,8 @@ from pairs import start,audit_order,filename,metadata
 from results import DEST,cold_result
 from study import by_site,emit
 from bench.time_saved import model
+import identity_check
+from grade import grade
 
 ANALYZER=HERE.parent/'panel_time/analyze.py'
 COSTS=HERE.parent/'scale/student_time.py'
@@ -24,15 +27,43 @@ def isolated(path,versions):
     return m
 
 
-def score(ui,t,questions,plan):
+def validate_clocks(ui,raw):
+    elapsed=(ui._utc(raw['finishedUTC'])-ui._utc(raw['startedUTC'])).total_seconds()*1000
+    require(elapsed>=0,'Negative trial duration')
+    if 'scanMs' in raw:
+        require(raw['scanMs']<=raw['scanWithDriverMs']+1,'Preview exceeds enclosing driver interval')
+    if 'observedMs' in raw:
+        require(raw['observedMs']+2>=raw['clickToResultMs']+1700,'Delayed observation cut short')
+    lower=raw.get('scanWithDriverMs',0)+raw.get('observedMs',raw.get('clickToResultMs',0))
+    require(lower<=elapsed+3,'Non-overlapping phase times exceed total trial time')
+    if raw['status']=='ran':
+        require(all(raw[k]['online'] is True and raw[k]['submitEvents']==0 for k in ('earlyReview','afterReview')),
+                'Incomplete online review or unexpected submit event')
+        require(raw.get('conclusion')==dict(rendered=True,settled=True,cancelled=False,interrupted=False,
+                                            submissionBlocked=False,errors=0),'Unverified panel outcome')
+
+
+def score(ui,t,questions,plan,browsers):
     pid=t['page_id']
     evidence={}
+    lock=read(CLOSED)
     for v in ui.VERSIONS:
         path=filename(t,v,'panel')
-        raw=read(path)
+        raw=ui._json(path.read_bytes())
         ui._check_record(raw,pid,v,metadata(t,questions,v,plan,'panel'))
-        evidence[v]=ui._score(raw,questions,digest(path))
-    return ui._pair(dict(page_id=pid,site=t['site'],order=read(CLOSED)['uiOrder'][pid],
+        validate_clocks(ui,raw)
+        if raw.get('browser'):
+            browsers.add(raw['browser'])
+            require(len(browsers)==1,'Inconsistent panel browser versions')
+        obs,verified,flags,writes,initial=ui._score(raw,questions,digest(path))
+        graded=grade(raw|dict(audit=raw.get('audit',{})),questions)
+        obs['strict']=identity_check.assess(t,questions,raw,graded,approvals=lock['approvedDefaults'][pid])
+        if obs['measured']:
+            for f in raw['before']:
+                uid=f['uid']
+                initial[uid]+=(f.get('label'),f.get('subLabel'),f.get('fileKind'),f.get('manualAlternative'))
+        evidence[v]=(obs,verified,flags,writes,initial)
+    return ui._pair(dict(page_id=pid,site=t['site'],order=lock['uiOrder'][pid],
                          split='returning' if t['market']=='returning' else 'test'),evidence)
 
 
@@ -41,6 +72,13 @@ def clocks(ui,rows,draws=10000):
         result=ui._summary(batch,draws)
         common=[r for r in batch if r['sameInitial'] and r['sameOutputNoNewErrors']]
         result['sameInputOutputNoNewErrors']=ui._effects(common,ui.CLOCKS,draws)
+        strict=[r for r in common if all(v['strict']['totals']['matchedForm'] and
+                v['strict']['totals']['correct']==v['correct'] for v in r['versions'].values())]
+        result['strictSameOutput']=ui._effects(strict,ui.CLOCKS,draws)
+        result['identity']={v:identity_check.summarize(r['versions'][v]['strict'] for r in batch)
+                            for v in ui.VERSIONS}
+        result['unmatchedStatus']={v:dict(Counter(r['versions'][v]['status'] for r in batch if not r['matched']))
+                                   for v in ui.VERSIONS}
         return result
     by={s:summarize(batch) for s,batch in by_site(rows)}
     scan={s:{v:median(r['versions'][v]['scanMs'] for r in batch if r['previewPaired'])
@@ -95,14 +133,16 @@ def analyze(verify):
     time=isolated(COSTS,versions)
     panels={}
     students={}
+    browsers=set()
     for k in MARKETS:
-        rows=[score(ui,r,questions[r['page_id']],plan) for r in ui_sample(blank) if r['market']==k]
+        rows=[score(ui,r,questions[r['page_id']],plan,browsers) for r in ui_sample(blank) if r['market']==k]
         panels[k]=clocks(ui,rows)
         students[k]=costs(time,result['markets'][k]['rows'],questions,panels[k])
         t=panels[k]['scheduled']
         print(k,t['scheduled'],'scheduled',t['matched']['n'],'matched',
               t['sameInputOutputNoNewErrors']['n'],'same initial and output with no added errors')
-    identity=dict(baseline=OLD,candidate=versions[1],archives=plan['archives'],cold=digest(DEST),lock=digest(CLOSED))
+    identity=dict(baseline=OLD,candidate=versions[1],archives=plan['archives'],cold=digest(DEST),
+                  lock=digest(CLOSED),browsers=sorted(browsers))
     emit(OUT/'timing.json',identity|dict(markets=panels,method=plan['timing']|dict(
         change='Candidate minus baseline, negative is faster',
         primaryTime='Scan plus Fill action, same initial and resulting values, no added errors and at least one correct input.',

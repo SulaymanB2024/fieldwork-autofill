@@ -11,6 +11,7 @@ import contrast
 import crosscheck
 import study
 from grade import grade
+import identity_check
 
 DEST=OUT/'cold.json'
 
@@ -20,7 +21,7 @@ def identity(row):
         split='returning' if row['market']=='returning' else 'test',market=row['market'])
 
 
-def scored(blank,questions,version):
+def scored(blank,questions,version,approved):
     result=identity(blank)
     if questions is None:
         require(blank['status']!='application','Lost an eligible opening')
@@ -33,7 +34,8 @@ def scored(blank,questions,version):
     full=result|score|study.further_work(questions,score,raw)
     totals,errors,notes=crosscheck.inspect_trial(raw,questions,full)
     require(not errors,'Disagreement with independent rubric '+str(errors[:4]))
-    return full|dict(sha256=digest(path),crosscheck=dict(counts=dict(totals),notes=notes))
+    check=identity_check.assess(blank,questions,raw,score,approvals=approved)
+    return full|dict(sha256=digest(path),crosscheck=dict(counts=dict(totals),notes=notes),strict=check)
 
 
 def summarize(rows):
@@ -48,19 +50,24 @@ def summarize(rows):
     for key,n in output['totals'].items():
         require(sum(g['totals'].get(key,0) for g in by_site.values())==n,'Site mismatch '+key)
         require(totals[key]==n,'Second grader disagreement '+key)
-    return output|dict(bySite=by_site,independentTotals=dict(totals),warnings=dict(notes))
+    strict=identity_check.summarize(r['strict'] for r in rows if 'strict' in r)
+    require(strict['totals']['baseCorrect']==totals['correct'] and
+            strict['totals']['baseEndToEnd']==totals['endToEnd'],'Identity audit changed a denominator')
+    return output|dict(bySite=by_site,independentTotals=dict(totals),warnings=dict(notes),strict=strict)
 
 
 def compare(pairs,with_intervals=True):
     out=contrast.summarize(pairs)
     by_site={site:contrast.summarize(batch) for site,batch in study.by_site(pairs)}
     # Do not suggest precision for an empty/singleton experiment. Publish exact counts throughout.
-    return out|dict(bySite=by_site,changeCi95PP=(
-        contrast.intervals(pairs) if with_intervals and out['accessible']>=20 else None))
+    bounds=contrast.intervals(pairs) if with_intervals and out['accessible']>=20 else None
+    return out|dict(bySite=by_site,changeCi95PP={k:v if v[0]!=v[1] else None for k,v in bounds.items()}
+                    if bounds else None)
 
 
-def market(rows,questions,versions):
-    data={v:[scored(r,questions.get(r['page_id']),v) for r in rows] for v in versions}
+def market(rows,questions,versions,lock=None):
+    approvals=(lock or {}).get('approvedDefaults',{})
+    data={v:[scored(r,questions.get(r['page_id']),v,approvals.get(r['page_id'])) for r in rows] for v in versions}
     summaries={k:summarize(batch) for k,batch in data.items()}
     pairs=list(contrast.pairs(*(data[v] for v in versions)))
     joined=compare(pairs)
@@ -70,7 +77,9 @@ def market(rows,questions,versions):
         require(s['both']+s['lost']==a['totals'][k] and s['both']+s['gained']==b['totals'][k],
                 'Outcome mismatch '+k)
     require(joined['gained']-joined['lost']==b['totals']['correct']-a['totals']['correct'],'Field delta')
-    return dict(versions=summaries,comparison=joined,rows=data,pairs=pairs)
+    first={site:dict(Counter(lock['coldOrder'][r['page_id']][0] for r in batch if r['page_id'] in questions))
+           for site,batch in study.by_site(rows)} if lock else {}
+    return dict(versions=summaries,comparison=joined,firstBySite=first,rows=data,pairs=pairs)
 
 
 def cold_result():
@@ -78,7 +87,8 @@ def cold_result():
     blank,questions=seal(True)
     audit_order(plan,blank,questions,'cold',*start())
     versions=OLD,plan['candidate']
-    markets={k:market([r for r in blank if r['market']==k],questions,versions) for k in MARKETS}
+    lock=read(CLOSED)
+    markets={k:market([r for r in blank if r['market']==k],questions,versions,lock) for k in MARKETS}
     require(sum(v['comparison']['accessible'] for v in markets.values())==len(questions),'Population drift')
     return dict(baseline=OLD,candidate=versions[1],archives=plan['archives'],
                 plan=digest(REGISTRATION),inventory=digest(CLOSED),markets=markets,
@@ -86,7 +96,10 @@ def cold_result():
                     'Locally complete requires all mandatory controls, no unresolved errors, no unexpected changes, '
                     'and verified extension retention of any required résumé while offline. '
                     'A browser chooser fallback is counted separately. No server acceptance was tested.',
+                    strict='Require a stable control inventory and matching prompt metadata. The audited count '
+                    'also requires profile verification of every required prefilled answer.',
                     uncertainty='95% paired percentile intervals by employer within platform for 20 or more accessible employers. '
+                    'Omit collapsed intervals, including entirely concordant pairs. '
                     'No adjustment for different job requirements, changes over time, or grading errors.',
                     speed='Worker time excludes preview, review and file. Use same-output panel comparisons for UI speed.'))
 
