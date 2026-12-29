@@ -10,7 +10,7 @@ const generic = 'Check the academic question and its scope';
 const supported = ['text','textarea','number','month','select','radio','toggle','combo','radiogroup'];
 const subject = /\b(grade point|gpa|cgpa|graduat\w*|grad date|degree|major|field of study|discipline|school|university|college|institution|student|enrollment|enrolled|complete your studies)\b/;
 const protectedContext = /\b(parent|guardian|family|spouse|partner|relative|referr?\w*|reference\w*|emergency|supervisor|manager|colleague|employee|friend|other person|consent|signature|attest\w*|certif\w*|eligib\w*|visa|sponsor\w*|authori[sz]\w*|passport|nationality|citizen\w*|tax|password|username|ssn|social security|veteran|disability|gender|ethnic\w*|demographic\w*|legal|permission|background check|criminal|scholarship|phd|ph d|doctoral|doctorate|advisor|dissertation|employer|work history|work experience)\b/;
-const genericContext = /^(?:your |current )?(?:education(?:al)?|education history|educational background|academic (?:information|history|background|details)|school|university|college|degree|education (?:information|details)|application questions|additional questions|personal (?:information|details)|candidate information|application|basic information|additional information|custom questions)(?: \d+)?$/;
+const genericContext = /^(?:your |current )?(?:education(?:al)?(?: (?:information|background|details|and training|history))?|undergraduate education|academic (?:information|history|background|details|profile)|student information|graduation details|school|university|college|degree|application questions|additional questions|personal (?:information|details)|candidate information|application|basic information|additional information|custom questions)(?: \d+)?$/;
 const majorName = /^(?:(?:current|primary|academic|college|university) )?(?:major(?: (?:or )?field of study)?|discipline|field of study(?: (?:or )?major)?|course of study|subject studied|academic discipline)(?: name)?$/;
 const schoolName = /^(?:(?:current|most recent|current or most recent) )?(?:school|university|college|(?:college|school) (?:or )?university|university (?:or )?(?:college|school)|institution|educational institution|educational establishment|alma mater)(?: name)?$/;
 const attending = /^(?:(?:what|which) (?:school|university|college|college university|university college) (?:do you (?:currently )?attend|are you (?:currently )?(?:attending|studying at)(?: (?:or )?(?:did you graduate from|have most recently graduated from))?)|please re confirm the (?:school|university|college) you currently attend)$/;
@@ -58,14 +58,20 @@ function constrain(q,input,labels,help) {
   return {...q,academicContext:JSON.stringify([label,labels,notes,hint]),academicNotes:notes};
 }
 
+const bare = s=>s.replace(/^(?:optional|required) /,'').replace(/ (?:optional|required)$/,'');
+const digits = s=>({one:1,two:2,three:3,four:4})[s] ?? Number(s);
 function gradeQuestion(label) {
-  const s = clean(label.normalize('NFKC').toLowerCase()
-    .replace(/[*✱?():]/g,' ').replace(/\.$/,'').replace(/-point/g,' point'))
-    .replace(/^(?:(?:please )?(?:select|enter|indicate|provide|list)|what is) /,'')
-    .replace(/^your /,'');
-  const m = /^(?:(current(?: overall| cumulative)?|overall|cumulative|undergraduate) )?(?:cgpa|gpa|grade point average)(?: (undergraduate))?(?: (?:on (?:a |the )?|out of |\/ ?)?(\d{1,2}(?:\.\d{1,2})?)(?: point)?(?: scale)?)?$/.exec(s);
+  // Never parse a number after normalizing punctuation to spaces.
+  const s = bare(clean(label.normalize('NFKC').toLowerCase().replace(/['’]/g,'')
+    .replace(/[•—*✱?(),:]/g,' ').replace(/\.$/,'').replace(/grade-point/g,'grade point')
+    .replace(/-point/g,' point').replace(/\//g,' / ')))
+    .replace(/^(?:(?:please )?(?:select|enter|indicate|provide|list)|what is|whats) /,'')
+    .replace(/^your /,'').replace(/^grade point average gpa\b/,'gpa')
+    .replace(/\bgrade point average gpa\b/,'grade point average');
+  const m = /^(current |current overall |current cumulative |overall |cumulative |undergraduate |undergraduate cumulative |overall undergraduate |cumulative undergraduate )?(?:cgpa|gpa|grade point average)( undergraduate)?(?: (?:(?:on )?(?:a |the )?(?:scale of )?|out of |\/ |0(?:\.0+)?\s*[-–]\s*)(\d{1,2}(?:\.\d{1,2})?)(?: point)?(?: scale)?)?(?: (one|two|three|four|[1-4]) decimal places?)?$/.exec(s);
   if (!m || (m[3] && (+m[3] < 1 || +m[3] > 10))) return null;
-  return {scale:m[3] ? +m[3] : null,current:!!m[1]?.startsWith('current'),undergrad:m[1]==='undergraduate'||!!m[2]};
+  return {scale:m[3] ? +m[3] : null,current:!!m[1]?.startsWith('current'),undergrad:/\bundergraduate\b/.test(s),
+    ...(m[4]?{places:digits(m[4])}:{})};
 }
 
 function graduationQuestionInfo(q,label) {
@@ -90,7 +96,7 @@ function graduationQuestionInfo(q,label) {
 
 function classify(input,base = baseline(input)) {
   const {label='',hint='',group='',kind='',section=''} = input;
-  const t = norm(label), g = norm(group), s = norm(section);
+  const t = bare(norm(label)), g = bare(norm(group)), s = bare(norm(section));
   const watched = ['school','major','degree','degreeLevel','student','gpa','enrollmentAndField'].includes(base.key);
   if (!watched && !subject.test(t)) return null;
   if (base.key === 'schoolEmail' || ['essay','file','suggest'].includes(base.policy)) return null;
@@ -106,8 +112,7 @@ function classify(input,base = baseline(input)) {
     return /\b(and|or|major|gpa|cgpa|grade point|graduat\w*|degree)\b/.test(t) || /[&+\/]/.test(label) ? review(generic) : null;
   }
   if (base.key === 'endDate' && !/\b(grad|graduat\w*)\b/.test(t)) return null;
-  const q = t.replace(/ (optional|required)$/,'')
-    .replace(/^(?:(?:please )?(?:select|indicate|enter|provide|list|choose)|what is|what s) /,'')
+  const q = t.replace(/^(?:(?:please )?(?:select|indicate|enter|provide|list|choose)|what is|what s|whats) /,'')
     .replace(/^your /,'');
   const current = /\b(currently|current|pursuing|attend|attending|enrolled|studying)\b/.test(q) &&
     !/\b(most recent|graduate from|graduated from)\b/.test(q);
@@ -136,6 +141,7 @@ function classify(input,base = baseline(input)) {
       (kind==='month' && result.key!=='endDate')) return review(generic);
   if ((g && g!==t && !genericContext.test(g)) || (s && s!==t && !genericContext.test(s))) return review(generic);
   if (base.policy==='manual' && result.key!=='student' && result.key!=='gpa') return null;
+  if(s==='undergraduate education'||g==='undergraduate education')result.academic.undergrad=true;
   return result;
 }
 
@@ -170,16 +176,28 @@ function grade(a,r,f) {
   const max = +(s[1] || supplied) || null;
   if ((s[1] || supplied) && (!max || max<1 || max>10)) return denied(a,scaleWarning);
   let scale = a.scale;
-  const hints = [f.placeholder,f.e?.placeholder,f.e?.title,f.e?.getAttribute?.('aria-description')];
+  const places=(s[0].split('.')[1]||'').length;
+  if(a.places&&places!==a.places)return denied(a,scaleWarning);
+  const hints = new Set([f.placeholder,f.e?.placeholder,f.e?.title,f.e?.getAttribute?.('aria-description'),
+    ...f.academicNotes||[]]);
   for (const hint of hints) {
     if (!hint) continue;
-    if (/\b(?:weighted|unweighted|major|departmental|percent|percentage)\b|%/i.test(hint)) return denied(a,scaleWarning);
-    const marker = /(?:\bout of\s+|\/\s*|\bon a\s+)(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)[ -](?:point|scale)/i.exec(hint);
-    if (marker) {
+    const raw=lower(hint);
+    if (/\b(?:weighted|unweighted|major|department\w*|percent\w*|convert\w*|equivalent|semester|denominator|letter grade|rank|and scale|or|round\w*|truncate\w*)\b|%/i.test(raw)) return denied(a,scaleWarning);
+    const decimalCount=/\b(one|two|three|four|\d+) decimal (?:places?|digits?)\b/.exec(raw);
+    if(decimalCount){
+      const n=digits(decimalCount[1]);
+      if(/\b(maximum|up to|at most)\b/.test(raw)?places>n:places!==n)return denied(a,scaleWarning);
+    }else if(/\bdecimal\w*\b/.test(raw))return denied(a,scaleWarning);
+    const markers=raw.matchAll(/(?:\bout of\s+|\/\s*|\bon a\s+|\bscale of\s+|\bmax(?:imum)?(?: of)?\s+|\b0(?:\.0+)?\s*(?:to|[-–])\s*)(\d+(?:\.\d+)?)\b|(\d+(?:\.\d+)?)[ -](?:point|scale|max(?:imum)?)\b/g);
+    let found=false;
+    for (const marker of markers) {
       const implied = Number(marker[1] || marker[2]);
-      if (!implied || (scale && implied!==scale)) return denied(a,scaleWarning);
+      if (implied<1||implied>10||(scale && implied!==scale)) return denied(a,scaleWarning);
       scale = implied;
+      found=true;
     }
+    if(!found&&/\b(?:scale|out of|points?)\b/.test(raw.replace('grade point average','')))return denied(a,scaleWarning);
   }
   if (f.kind==='number' && f.e?.max) {
     if (!decimal.test(f.e.max) || (scale && +f.e.max!==scale)) return denied(a,scaleWarning);
@@ -187,6 +205,7 @@ function grade(a,r,f) {
   }
   if ((scale!=null && max!==scale) || +s[0]>(max || 10)) return denied(a,scaleWarning);
   if (a.undergrad && !['associate','bachelor'].includes(degreeLevel(r.degree))) return denied(a,ambiguity);
+  if (!validDateInput(f,s[0]))return denied(a,scaleWarning);
   return given({...a,profileScale:max,scale},s[0]);
 }
 
