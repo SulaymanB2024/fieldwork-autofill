@@ -8,6 +8,7 @@ import argparse
 import asyncio
 import base64
 import json
+import subprocess
 import sys
 import unicodedata
 from pathlib import Path
@@ -150,6 +151,10 @@ async def main():
         await browser.close()
         if errors:
             sys.exit('Page errors: ' + '; '.join(errors))
+    # The imported rows must keep the extension's record shape.
+    print(flush=True)
+    if subprocess.run(['node', str(HERE / 'check_record.cjs')]).returncode:
+        sys.exit('Record shape check failed')
 
 
 if __name__ == '__main__':

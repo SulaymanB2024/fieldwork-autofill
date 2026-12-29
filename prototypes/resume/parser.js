@@ -189,9 +189,23 @@ function majorAfter(rest){
   return {value:s,conf};
 }
 
+// The country is taken only from a place written in the entry, never from a school's name.
+const PROVINCE=/\p{L},\s*(ON|BC|QC|AB|MB|SK|NS|NB|NL|PE|Ontario|British Columbia|Quebec|Alberta|Manitoba|Saskatchewan|Nova Scotia|New Brunswick)(?![\p{L}.])/u;
+const US_NAMES=new Set([...US,...PLACES.slice(0,PLACES.indexOf('Wyoming')+1),'New York','New Jersey','New Hampshire','New Mexico','North Carolina','South Carolina','North Dakota','South Dakota','West Virginia','Rhode Island','D.C.','USA','United States']);
+function countryOf(text){
+  const plain=DEGREE.test(text),province=text.match(PROVINCE);
+  if(province&&!(plain&&province[1].length===2))return 'Canada';
+  const found=text.match(new RegExp(LOC_TAIL.source,'u'));
+  if(!found)return '';
+  const [city,region]=[found[1].slice(0,found[1].lastIndexOf(',')),found[1].slice(found[1].lastIndexOf(',')+1).trim()];
+  if(DEGREE.test(city))return '';
+  if(US_NAMES.has(region))return 'United States';
+  return /^(UK|England|Scotland)$/.test(region)?'United Kingdom':region;
+}
+const TERM=/(Spring|Summer|Fall|Autumn|Winter)\s+(20\d\d)(\s*\((expected|anticipated)\))?$/i;
 function education(lines,penalty){
   const entries=[];let cur=null;
-  const start=()=>{cur={schools:[],degrees:[],dates:[],gpa:[],major:null,bare:[],lines:[]};entries.push(cur)};
+  const start=()=>{cur={schools:[],degrees:[],dates:[],gpa:[],major:null,bare:[],lines:[],countries:[]};entries.push(cur)};
   for(const line of lines){
     const text=line.text,bullet=BULLET.test(text)||/^(relevant\s+)?(coursework|courses|activities|awards|thesis|hono[u]?rs|leadership|minor|concentration|societies|involvement|dean)/i.test(text);
     const d=dissect(line.segs,true);
@@ -222,6 +236,7 @@ function education(lines,penalty){
       if(major?.split&&!/ in /.test(degree.value))cur.degrees[cur.degrees.length-1].unsure=true;
     }
     if(d.date&&!bullet)cur.dates.push({...d.date,line});
+    if(!bullet)for(const seg of line.segs){const c=countryOf(seg.text);if(c)cur.countries.push({value:c,line})}
     for(const g of gpas(text))cur.gpa.push({value:g[0],scale:g[1],line});
     const tagged=text.match(/\bMajor\s*(?:in|:)\s*([A-Z][^|;,•·(]+)/)||text.match(/^([A-Z][A-Za-z& ]+?)\s+[Mm]ajor\b/);
     if(tagged&&!cur.major)cur.major={value:tagged[1].trim(),conf:0.9,line};
@@ -238,6 +253,7 @@ function education(lines,penalty){
     previous=school||previous;
     const r={};
     if(school)r.school=school;
+    if(new Set(e.countries.map(c=>c.value)).size===1)r.schoolCountry=field(e.countries[0].value,penalty*0.85,e.countries[0].line);
     if(e.degrees.length)r.degree=field(e.degrees[0].value,penalty*(e.degrees[0].unsure?0.6:0.95),e.degrees[0].line);
     if(e.major)r.major=field(e.major.value,penalty*e.major.conf,e.major.line);
     else if(e.degrees.length&&e.bare.length===1&&!/ of (Public|Business)/.test(e.degrees[0].value))r.major=field(e.bare[0].value,penalty*0.8,e.bare[0].line);
@@ -246,6 +262,8 @@ function education(lines,penalty){
     if(date){
       if(date.start)r.startDate=field(date.start,sure,date.line);
       if(date.end)r.endDate=field(date.end,sure,date.line);
+      const term=date.raw.match(TERM);
+      if(term)r.graduationTerm=field(term[1][0].toUpperCase()+term[1].slice(1).toLowerCase()+' '+term[2],sure,date.line);
     }
     const values=new Set(e.gpa.map(g=>+g.value));
     if(values.size===1){const g=e.gpa[0];r.gpa=field(g.value,penalty*0.97,g.line);if(g.scale)r.gpaScale=field(g.scale,penalty*0.97,g.line)}
@@ -410,10 +428,11 @@ async function read(doc,limit=5){
   return pages;
 }
 // Profile rows in the extension's shape, keeping only values at or above the threshold.
+const SHAPE={education:'school schoolCountry degree major startDate endDate graduationTerm gpa gpaScale',experience:'company jobTitle location startDate endDate current description'};
 function toProfile(result,threshold=PREFILL){
-  const rows=list=>list.map(r=>Object.fromEntries(Object.entries(r).filter(([,f])=>f.confidence>=threshold).map(([k,f])=>[k,f.value]))).filter(r=>r.school||r.company);
+  const rows=(list,shape)=>list.map(r=>Object.fromEntries(shape.split(' ').map(k=>[k,r[k]?.confidence>=threshold?r[k].value:k==='current'?false:'']))).filter(r=>r.school||r.company);
   const latest=list=>list.map((r,i)=>[r,i]).sort((a,b)=>(b[0].current?'9999':b[0].endDate||'').localeCompare(a[0].current?'9999':a[0].endDate||'')||a[1]-b[1]).map(x=>x[0]);
-  return {education:latest(rows(result.education)),experience:latest(rows(result.experience))};
+  return {education:latest(rows(result.education,SHAPE.education)),experience:latest(rows(result.experience,SHAPE.experience))};
 }
 const api={parse,read,toProfile,PREFILL};
 globalThis.FWResumeSections=api;

@@ -12,7 +12,7 @@ From the repository root:
 PLAYWRIGHT_BROWSERS_PATH=/Users/sulaymanbowles/Projects/fieldwork-autofill/.runtime/browsers /Users/sulaymanbowles/Projects/fieldwork-autofill/.venv/bin/python prototypes/resume/run.py
 ```
 
-`--diff dev|heldout|fresh` lists the misses. `--keep-pdf DIR` keeps the printed PDFs.
+It also runs `check_record.cjs`, which checks the row shape and feeds imported rows to `extension/student.js` (needs `node`). `--diff dev|heldout|fresh` lists the misses. `--keep-pdf DIR` keeps the printed PDFs.
 
 ## Scores (December 29, 2026)
 
@@ -70,17 +70,25 @@ Limits of the test:
 - All 56 résumés are invented HTML printed by Chromium. No Word, Google Docs or LaTeX producer PDF was tested.
 - One author wrote the parser and the development answers. A separate agent wrote both blind sets. Its one-line layout descriptions were visible to the author.
 - The held-out set is no longer blind. After the next fix, write a new one.
-- Fresh-set misses were read only after its score was recorded. The parser has not changed since.
+- Fresh-set misses were read only after its score was recorded. The only later parser change adds `schoolCountry` and `graduationTerm`; all set scores are unchanged.
+- The two new fields are checked by `check_record.cjs` only. Neither blind set scores them, so their real-world precision is unknown.
 
 ## Wiring it into the extension (for Codex)
 
-Checked against `origin/engineering/0.3.0` at `ca71e7a`.
+Checked against `origin/engineering/0.3.0` at `1f024a2`, which is merged into this branch.
+
+`toProfile` returns the extension's full row shapes: `school schoolCountry degree major startDate endDate graduationTerm gpa gpaScale` and `company jobTitle location startDate endDate current description`. Unknown values are `''`.
+
+- `schoolCountry` comes only from a place written in the education entry, never from the school's name.
+- `graduationTerm` is set only when the résumé names a term ("Spring 2028"). `endDate` stays blank then, so `student.js` derives no term answer until the student picks a month.
+- `degree` stays as written. `student.js` recognizes common forms only, and otherwise falls back to `degreeLevel`, which import does not set.
+- `student.js` treats a row with no dates as possibly current, and acts on the dates it has. A wrong end date can therefore change a screening answer. This is one more reason to make the student accept each row.
 
 1. Copy `parser.js` to `extension/resume_sections.js`, saved as UTF-8. It has no dependencies and no network calls. It sets `globalThis.FWResumeSections`.
 2. `panel.html`: load it before `resume.js`.
 3. `resume.js`, `extract()`: inside the existing `try`, keep the contact path and add `const sections=FWResumeSections.parse(await FWResumeSections.read(doc));`. Return `{facts:infer(text),sections}`. Keep the current PDF.js options, 12 s timeout and `destroy()`. `read` takes at most 5 pages.
 4. `panel.js`, `#pdf` change handler: fill contact facts as now (`facts`). Keep the name and revision staleness check.
-5. Do **not** write education or work rows into the editor automatically. Show a review list from `sections.education` and `sections.experience`: each value, its `source.text` and page, and one **Add** button per row. Values under `FWResumeSections.PREFILL` (0.8) start unchecked or visibly marked.
+5. Do **not** write education or work rows into the editor automatically. Show a review list from `sections.education` and `sections.experience`: each value, its `source.text` and page, and one **Add** button per row. Show `schoolCountry` and `graduationTerm` too. Values under `FWResumeSections.PREFILL` (0.8) start unchecked or visibly marked.
 6. **Add** appends through the existing `record(type,row,index)` renderer, sets `dirty`, and leaves saving to the student. Never merge into or overwrite an existing row. `toProfile(sections,threshold)` returns rows already in the profile's shape, latest first; it drops rows with no school or employer, so pass one row at a time if you use it.
 7. Escape every value with `esc()`. Résumé text is untrusted.
 8. Show `sections.warnings`.
