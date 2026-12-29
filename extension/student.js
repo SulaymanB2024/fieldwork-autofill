@@ -66,7 +66,7 @@ function inspect({label,hint='',kind,group='',section=''}){
   const binary=(type,extra={})=>({key:'studentCheck',policy:'fact',derivation:{type,...extra}});
   if(/^(?:are you (?:currently )?(?:a student|enrolled in (?:higher education|college|university|college or university|a degree program|a degree programme))|currently enrolled in higher education)$/.test(q))return binary('enrollment');
   const when=q.match(/^(?:will you (?:be graduating|graduate)|do you (?:expect|plan) to graduate|is your (?:expected |anticipated )?graduation (?:date|year)) (?:in )?(20\d{2})$/);
-  if(when)return binary('year',{year:Number(when[1])});
+  if(when)return binary('year',{year:Number(when[1]),expected:/^(?:do you expect|is your (?:anticipated|expected)) /.test(q)});
   const study=q.match(/^are you (?:currently )?(?:pursuing|enrolled in|studying for) (.+?)(?: in (the (?:us|u s|united states)|canada))?$/);
   if(study){
     const degree=program(study[1]);
@@ -86,10 +86,19 @@ function inspect({label,hint='',kind,group='',section=''}){
     return {key:'studyTerm',policy:'fact',derivation:{type:'term'}};
   return null;
 }
-function answer(f,p,now){
+function answer(f,p,now=new Date()){
   if(!f.derivation)return null;
   const {type,degree,year,region,subjects}=f.derivation;
   const missing={value:'',reason:'Confirm enrollment details in your profile'};
+  // An explicit expectation can be compared directly. Do not infer that
+  // this person is enrolled, will graduate, or will meet a deadline.
+  if(type==='year'&&f.derivation.expected&&p.student!==false&&p.student!==no&&
+      (p.education==null||Array.isArray(p.education)&&!p.education.length)&&
+      typeof p.expectedGraduation==='string'&&/^20\d{2}-(0[1-9]|1[0-2])$/.test(p.expectedGraduation)){
+    const end=monthCode(p.expectedGraduation);
+    if(end>=now.getFullYear()*12+now.getMonth())
+      return {value:Math.floor(end/12)===year?yes:no,reason:'Expected graduation · '+p.expectedGraduation};
+  }
   const s=enrollment(p,now);
   if(!s)return missing;
   const answerFor=(x,reason=s.why)=>({value:x,reason});

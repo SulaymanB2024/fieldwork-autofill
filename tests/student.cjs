@@ -66,6 +66,30 @@ for(const patch of [
 }
 assert.equal(solve(year,{...p,student:undefined}),'Yes');
 assert.equal(solve(year,p,new Date('2030-01-01')),'');
+const minimal={expectedGraduation:'2028-05'};
+for(const [text,expected] of [
+  ['Do you expect to graduate in 2028?', 'Yes'],
+  ['Is your expected graduation year 2028?', 'Yes'],
+  ['Is your anticipated graduation year 2029?', 'No'],
+  ['Will you be graduating in 2028?', ''],
+  ['Do you plan to graduate in 2028?', ''],
+  ['Do you expect to graduate by 2028?', ''],
+  ['Will you complete your degree before July 2028?', ''],
+  ['Are you currently enrolled?', ''],
+  ['Are you a student?', ''],
+  ['Do you expect to graduate in 2028 and not need sponsorship?', ''],
+  ['Is your anticipated graduation year 2028 or later?', ''],
+]){
+  assert.equal(solve(label(text),minimal),expected,text);count++;
+}
+const comparison=label('Do you expect to graduate in 2028?');
+assert.equal(solve(comparison,{...minimal,education:[]},new Date(2028,4,31)),'Yes');
+assert.equal(solve(comparison,minimal,new Date(2028,5,1)),'');
+for(const patch of [{student:false},{student:'No'},{education:[null]},{education:{}},
+  {expectedGraduation:'2028-13'},{expectedGraduation:'2028-00'},{expectedGraduation:'2028'},
+  {education:[{school:'Example',endDate:'2029-05'}]}]){
+  assert.equal(solve(comparison,{...minimal,...patch}),'');count++;
+}
 assert.equal(solve(label('Are you a student?'),{student:false}),'No');
 assert.equal(solve(label('Graduation semester','text'),{...p,education:[{...p.education[0],graduationTerm:'Spring 2028'}]}),'Spring 2028');
 assert.equal(solve(label('Graduation semester','text'),{...p,education:[{...p.education[0],graduationTerm:'Spring 2030'}]}),'');
