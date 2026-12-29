@@ -148,6 +148,41 @@ async def main():
                 for i,extra in enumerate(['',TRAP]):
                     await run('radio-'+str(i),RADIOS+extra,'b' if i else 'a',
                               read="document.querySelector(':checked').id",status='review' if i else 'filled')
+                first=dict(school='First Institute',degree='Bachelor of Arts',major='History',gpa='3.8')
+                second=dict(school='Second Institute',degree='Associate of Arts',major='Music',gpa='3.5')
+                one={**PROFILE,'education':[first]}
+                two={**PROFILE,'education':[first,second]}
+                qa=list(first.values())
+                qb=list(second.values())
+                def education(number,wrapped=False,anchor='',indexed=False):
+                    cells=[]
+                    for index,(label,attr) in enumerate(zip(['School','Degree','Major','GPA'],first)):
+                        name=f'education[{number}][{attr}]' if indexed else attr
+                        value=anchor if not index else ''
+                        cells.append(f'<label>{label}<input id="{attr}-{number+index}" name="{name}" value="{value}"></label>')
+                    block=''.join(cells)
+                    return f'<fieldset data-row="{number}"><legend>Education</legend>{block}</fieldset>' if wrapped else block
+                await run('random-ids',education(20),qa,profile=one)
+                await run('two-candidates',education(20),BLANK,profile=two)
+                await run('structured-names',education(0,indexed=True)+education(1,indexed=True),qa+qb,profile=two)
+                await run('out-of-order',education(1,indexed=True)+education(0,indexed=True),qb+qa,profile=two)
+                await run('reordered-anchors',education(0,True,second['school'])+education(1,True,first['school']),qb+qa,profile=two)
+                await run('two-groups',education(5,True)+education(12,True),qa+qb,profile=two)
+                await run('unknown-institution',education(0,True,'Not on file'),['Not on file','','',''],profile=two)
+                guest='''<div>
+                    <input type="text" id="guestFirstName" aria-label="First Name">
+                    <input type="text" id="guestLastName" aria-label="Last Name">
+                    <input type="text" id="guestEmail" name="Email" aria-label="Email">
+                    <input type="tel" id="login_view_phone" name="phone" aria-label="Mobile Number" autocomplete="tel">
+                    <button type="button">Continue</button></div>'''
+                identity=[PROFILE[k] for k in ['firstName','lastName','email']]
+                await run('guest-mobile',guest,[*identity,PROFILE['phone']])
+                await run('guest-wrong-label',guest.replace('Mobile Number','Mobile login code'),[*identity,''])
+                await run('login',guest+'<input type=password>',BLANK+[''])
+                await run('login-only','<input type=tel id=login_view_phone name=phone aria-label="Mobile Number" autocomplete=tel>', [''])
+                await run('guest-no-annotation',guest.replace('autocomplete="tel"',''),[*identity,''])
+                await run('guest-signin-button',guest.replace('Continue','Sign in'),[*identity,''])
+                await run('guest-missing-owner',guest.replace('guestFirstName','first'),[*identity,''])
                 result.update(attempts=0,offline=True)
             finally:
                 await ctx.close()

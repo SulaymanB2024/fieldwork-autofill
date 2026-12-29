@@ -93,6 +93,23 @@ function pdfCompatible(e){
   const types=attr(e,'accept').toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);
   return !e.multiple&&!e.webkitdirectory&&(!types.length||types.some(x=>['.pdf','application/pdf','application/*','*/*'].includes(x)));
 }
+function guestMobile(e,label){
+  // Some guest contact sections inherit the account view's ID prefix.
+  // A telephone label, input type, name and autocomplete must agree. The
+  // neighbouring identity fields must also identify this as guest entry.
+  if(e.type!=='tel'||attr(e,'autocomplete')!=='tel'||!/^login view (?:mobile|phone)$/.test(norm(e.id))||
+     !/^(?:phone|mobile|telephone)$/.test(norm(e.name))||!/^(?:mobile|phone|telephone) number$/.test(norm(label)))return false;
+  const box=e.parentElement;
+  if(!box||e.getRootNode().querySelector('input[type=password],input[autocomplete="one-time-code"],input[autocomplete=username]')||
+     /\b(login|sign in|log in|verify|verification|one time|password|passcode|account|authentication)\b/.test(norm([attr(box,'aria-label'),attr(e.form,'aria-label'),labelText(box)].join(' '))))return false;
+  if(all(e.form||box,'button,[type=submit],[role=button]').some(b=>
+    /\b(log ?in|sign ?in|sign ?up|register|verify|code|account|password|authenticate)\b/.test(
+      norm([text(b),b.value,attr(b,'aria-label')].join(' ')))))return false;
+  return ['FirstName','LastName','Email'].every(key=>{
+    const input=box.querySelector(':scope > #guest'+key);
+    return input&&input.form===e.form&&visible(input)&&!input.disabled&&norm(attr(input,'aria-label'))===norm(key);
+  });
+}
 function describe(e,peers){
   const input=tag(e)==='input';
   const kind=peers?(tag(e)==='button'?'toggle':'radio'):tag(e)==='select'?'select':attr(e,'role')==='combobox'||attr(e,'aria-autocomplete')==='list'?'combo':input?e.type:e.isContentEditable?'rich':tag(e);
@@ -139,7 +156,8 @@ function describe(e,peers){
     const heading=prompt?labelText(prompt):'';
     if(/\b(phd|ph d|doctoral|doctorate|postdoctoral|dissertation)\b/.test(norm(heading)))sec='Doctoral program';
   }
-  const prompt={label,hint,group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)};
+  const prompt={label,hint:guestMobile(e,label)?clean([e.name,attr(e,'data-automation-id')].join(' ')):hint,
+    group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)};
   const base=classify(prompt);
   let q=base.differentOwner?base:FWStudent.inspect(prompt)||FWAcademic.classify(prompt,base)||base;
   if(kind==='file'&&(!pdfCompatible(e)||upload?.existing))q={key:'',policy:'manual',reason:upload?.existing?'Document already present':'Choose this document on the site'};
@@ -247,21 +265,26 @@ function inPeriod(record,period){
   if(period==='current')return current&&!record.endDate;
   return !current&&(record.current===false||record.current==='No'||!!record.endDate);
 }
+function structuredIndex(e){
+  // education[1][school] is a row and field. A trailing ID like school-20
+  // is only a control counter. Never join the name and ID to find a row.
+  const syntax=/\b(?:education|experience|jobs|work|employment|schools?) (\d+) (?:school|institution|university|degree|major|discipline|gpa|company|employer|name|job|role|title|start|end|location|description|current)\b/;
+  return ghRow(e)||norm(e.name).match(syntax)||norm(e.id).match(syntax);
+}
 function assignRows(fields,p){
   const buckets={education:new Map(),experience:new Map()};
   const memberships=[],shapes={education:new Map(),experience:new Map()};
   for(const f of fields){
     if(f.policy!=='fact')continue;
     const type=rowType(f);if(!type)continue;
-    const workdayRow=FWWorkday.row(f.e);
-    const numbered=ghRow(f.e)||norm(f.e.name+' '+f.e.id).match(/(?:education|experience|jobs|work|employment|school) (\d+)\b/);
-    const explicit=workdayRow||f.e.closest('[data-row],[data-index]');
+    const explicit=FWWorkday.row(f.e);
+    const numbered=explicit?null:structuredIndex(f.e);
     const parents=[];
     // Field-level layout wrappers (including .row, .entry and role=group)
     // are common. A record boundary needs more evidence than a CSS name.
     if(!numbered&&!explicit){
       for(let box=f.e.parentElement;box&&box!==document.body&&box!==f.e.form;box=box.parentElement){
-        if(!box.matches('fieldset,section,article,li,tr,[role=group],.row,[class*="entry" i],[class*="record" i],[class*="experience" i],[class*="education" i]'))continue;
+        if(!box.matches('fieldset,section,article,li,tr,[data-row],[data-index],[role=group],.row,[class*="entry" i],[class*="record" i],[class*="experience" i],[class*="education" i]'))continue;
         parents.push(box);
         if(!shapes[type].has(box))shapes[type].set(box,new Map());
         const counts=shapes[type].get(box);
@@ -278,9 +301,9 @@ function assignRows(fields,p){
       // record. A two-column layout within one employer still binds once.
       if(['company','jobTitle','school'].some(k=>keys.get(k)>1))break;
       if(keys.size>1)box=ancestor;
-      if(box&&ancestor.matches('fieldset,article,li,tr'))break;
+      if(box&&ancestor.matches('fieldset,article,li,tr,[data-row],[data-index]'))break;
     }
-    if(type==='education'&&(numbered||explicit))f.academicRow=true;
+    if(type==='education'&&(numbered||explicit||box?.matches('[data-row],[data-index]')))f.academicRow=true;
     // One school can also have a separate summary GPA or graduation prompt.
     const singular=type==='education'&&p.education?.length===1&&
       ['endDate','gpa','major','school','degree','degreeLevel'].includes(f.key)&&
@@ -295,7 +318,12 @@ function assignRows(fields,p){
     if(map.has('summary')&&map.size===2&&map.has('n0')){
       map.get('n0').push(...map.get('summary'));map.delete('summary');
     }
-    const rows=Array.from(map.values());
+    const ordered=[...map.entries()];
+    // Explicitly numbered collection controls can be rendered out of order.
+    // Unnumbered sections retain document order. Existing values win below.
+    if(ordered.every(([k])=>/^n\d+$/.test(k)))
+      ordered.sort(([a],[b])=>Number(a.slice(1))-Number(b.slice(1)));
+    const rows=ordered.map(([,row])=>row);
     if(!records.length&&type!=='experience')continue;
     const used=new Set();
     const periods=rows.map(row=>type==='experience'?rolePeriod(row):'');
