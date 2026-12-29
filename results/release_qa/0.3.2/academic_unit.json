@@ -1,0 +1,6715 @@
+{
+  "description": "Synthetic resolver assertions, with both option orders and controlled profile variants. No DOM writes.",
+  "sources": {
+    "extension/academic.js": "cf3eaeb6f915fb9dbc6f6da1127eb5035e7298cd11a5f27db319ce74c886484e",
+    "bench/academic/check.cjs": "62c07ec4df515bee8b6435dcf8480a69d45436e55b44b58aaafc17d2fadaab5b"
+  },
+  "counts": {
+    "trials": 402,
+    "passed": 402,
+    "positive": 166,
+    "negative": 236
+  },
+  "results": [
+    {
+      "label": "When is your anticipated degree completion date?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "endDate",
+      "expected": "2028-05",
+      "actual": "2028-05",
+      "reason": ""
+    },
+    {
+      "label": "When are you expected to complete your studies?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "endDate",
+      "expected": "2028-05",
+      "actual": "2028-05",
+      "reason": ""
+    },
+    {
+      "label": "When will you complete your studies?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "endDate",
+      "expected": "2028-05",
+      "actual": "2028-05",
+      "reason": ""
+    },
+    {
+      "label": "Graduation month/year (or expected)",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028-05",
+      "actual": "2028-05",
+      "reason": ""
+    },
+    {
+      "label": "Please provide your university email address.",
+      "kind": "email",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "schoolEmail",
+      "key": "schoolEmail",
+      "expected": "delegated schoolEmail",
+      "actual": "delegated schoolEmail",
+      "reason": ""
+    },
+    {
+      "label": "What is your current university email address?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "schoolEmail",
+      "key": "schoolEmail",
+      "expected": "delegated schoolEmail",
+      "actual": "delegated schoolEmail",
+      "reason": ""
+    },
+    {
+      "label": "Please provide your university email address.",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Different person or purpose"
+    },
+    {
+      "label": "When are you expected to complete your studies abroad?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Expected graduation timeline",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Graduation date range",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Expected degree completion year",
+      "kind": "number",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "When do you expect to graduate?",
+      "kind": "month",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028-05",
+      "actual": "2028-05",
+      "reason": ""
+    },
+    {
+      "label": "When are you graduating? Please list the full month and year (e.g. December 2027).",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May 2028",
+      "actual": "May 2028",
+      "reason": ""
+    },
+    {
+      "label": "When do you expect to complete your current degree program? Please provide your expected graduation month and year (MM/YYYY).",
+      "kind": "textarea",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "05/2028",
+      "actual": "05/2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation month and year (MM/YYYY)",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "05/2028",
+      "actual": "05/2028",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "05-2028",
+      "actual": "05-2028",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "202805",
+      "actual": "202805",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "052028",
+      "actual": "052028",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date (YYYY)",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the calendar. A graduation month does not specify a day"
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the calendar. A graduation month does not specify a day"
+    },
+    {
+      "label": "Expected graduation month and year",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the graduation date and format"
+    },
+    {
+      "label": "Graduation month",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the graduation date and format"
+    },
+    {
+      "label": "Graduation year",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the graduation date and format"
+    },
+    {
+      "label": "Graduation year",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the calendar. A graduation month does not specify a day"
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the calendar. A graduation month does not specify a day"
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the calendar. A graduation month does not specify a day"
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the calendar. A graduation month does not specify a day"
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the calendar. A graduation month does not specify a day"
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028-05",
+      "actual": "2028-05",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028-05",
+      "actual": "2028-05",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028-01",
+      "actual": "2028-01",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028-03",
+      "actual": "2028-03",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028-12",
+      "actual": "2028-12",
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "number",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "Please select your graduation month",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "05",
+      "actual": "05",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the graduation date and format"
+    },
+    {
+      "label": "Graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the graduation date and format"
+    },
+    {
+      "label": "Graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Choose the correct education record"
+    },
+    {
+      "label": "Graduation date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the calendar. A graduation month does not specify a day"
+    },
+    {
+      "label": "Graduation date (MM/YYYY)",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the graduation date and format"
+    },
+    {
+      "label": "Graduation year",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the graduation date and format"
+    },
+    {
+      "label": "Graduation month",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the graduation date and format"
+    },
+    {
+      "label": "Graduation date",
+      "kind": "date",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "number",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the graduation date and format"
+    },
+    {
+      "label": "What year did you graduate?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Choose the correct education record"
+    },
+    {
+      "label": "What year did you graduate?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Choose the correct education record"
+    },
+    {
+      "label": "What year did you graduate?",
+      "kind": "text",
+      "asOf": [
+        2028,
+        5
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": "Choose the correct education record"
+    },
+    {
+      "label": "What year did you graduate?",
+      "kind": "text",
+      "asOf": [
+        2028,
+        6
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "What university do you currently attend?",
+      "kind": "text",
+      "asOf": [
+        2028,
+        6
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": "Your dates conflict with enrollment. Confirm the current program"
+    },
+    {
+      "label": "Are you a current student?",
+      "kind": "text",
+      "asOf": [
+        2028,
+        6
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": "Your dates conflict with enrollment. Confirm the current program"
+    },
+    {
+      "label": "Are you a current student?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": "Your dates conflict with enrollment. Confirm the current program"
+    },
+    {
+      "label": "Degree level",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": null,
+      "actual": null,
+      "reason": "Choose the correct education record"
+    },
+    {
+      "label": "What year are you expected to graduate?",
+      "kind": "textarea",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "What is your current overall GPA?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "CGPA",
+      "kind": "number",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "GPA (Undergraduate)",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "GPA (Undergraduate)",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": "Choose the correct education record"
+    },
+    {
+      "label": "GPA on a 4.0 scale",
+      "kind": "number",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "GPA on a 10-point scale",
+      "kind": "number",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the GPA and grading scale"
+    },
+    {
+      "label": "GPA on a 10-point scale",
+      "kind": "number",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "gpa",
+      "expected": "8.7",
+      "actual": "8.7",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "number",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the GPA and grading scale"
+    },
+    {
+      "label": "GPA",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the GPA and grading scale"
+    },
+    {
+      "label": "GPA",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the GPA and grading scale"
+    },
+    {
+      "label": "GPA out of 4.0",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the GPA and grading scale"
+    },
+    {
+      "label": "GPA out of 4.0",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.8",
+      "actual": "3.8",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the GPA and grading scale"
+    },
+    {
+      "label": "GPA",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the GPA and grading scale"
+    },
+    {
+      "label": "GPA",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm the GPA and grading scale"
+    },
+    {
+      "label": "GPA",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "0",
+      "actual": "0",
+      "reason": ""
+    },
+    {
+      "label": "What is your current GPA?",
+      "kind": "textarea",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm current enrollment first"
+    },
+    {
+      "label": "What is your GPA?",
+      "kind": "textarea",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "Which university/college do you attend?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": "Example University",
+      "actual": "Example University",
+      "reason": ""
+    },
+    {
+      "label": "What school do you currently attend?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": "Example University",
+      "actual": "Example University",
+      "reason": ""
+    },
+    {
+      "label": "What university are you currently studying at or have most recently graduated from?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "school",
+      "expected": "Example University",
+      "actual": "Example University",
+      "reason": ""
+    },
+    {
+      "label": "Please re-confirm the university you currently attend",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": "Example University",
+      "actual": "Example University",
+      "reason": ""
+    },
+    {
+      "label": "What university are you currently attending?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm current enrollment first"
+    },
+    {
+      "label": "University/School",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": "Example University",
+      "actual": "Example University",
+      "reason": ""
+    },
+    {
+      "label": "Major / Field of Study",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "major",
+      "key": "major",
+      "expected": "Computer Science",
+      "actual": "Computer Science",
+      "reason": ""
+    },
+    {
+      "label": "Major or field of study",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "major",
+      "key": "major",
+      "expected": "Computer Science",
+      "actual": "Computer Science",
+      "reason": ""
+    },
+    {
+      "label": "Field of study or major",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "major",
+      "key": "major",
+      "expected": "Computer Science",
+      "actual": "Computer Science",
+      "reason": ""
+    },
+    {
+      "label": "Major or minor",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "major",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "What course did you/are you currently studying at university?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "major",
+      "key": "major",
+      "expected": "Computer Science",
+      "actual": "Computer Science",
+      "reason": ""
+    },
+    {
+      "label": "What is your current level of study?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": "Bachelor's",
+      "actual": "Bachelor's",
+      "reason": ""
+    },
+    {
+      "label": "What degree are you pursuing?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": "Bachelor's",
+      "actual": "Bachelor's",
+      "reason": ""
+    },
+    {
+      "label": "What degree are you pursuing?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": null,
+      "actual": null,
+      "reason": "Confirm current enrollment first"
+    },
+    {
+      "label": "Degree",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "degree",
+      "expected": "Bachelor of Science",
+      "actual": "Bachelor of Science",
+      "reason": ""
+    },
+    {
+      "label": "Degree level",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": null,
+      "actual": null,
+      "reason": "Choose the correct education record"
+    },
+    {
+      "label": "Major",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "major",
+      "key": "major",
+      "expected": null,
+      "actual": null,
+      "reason": "Choose the correct education record"
+    },
+    {
+      "label": "School",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": "Choose the correct education record"
+    },
+    {
+      "label": "School",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": "Choose the correct education record"
+    },
+    {
+      "label": "School",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": "B",
+      "actual": "B",
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": "Missing reviewed academic value"
+    },
+    {
+      "label": "Are you currently enrolled in a college or university?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "student",
+      "key": "student",
+      "expected": "Yes",
+      "actual": "Yes",
+      "reason": ""
+    },
+    {
+      "label": "Are you presently a registered student?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "student",
+      "key": "student",
+      "expected": "No",
+      "actual": "No",
+      "reason": ""
+    },
+    {
+      "label": "Current student",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": "Missing reviewed academic value"
+    },
+    {
+      "label": "Enrollment status",
+      "kind": "checkbox",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Degree",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Program-specific academic information"
+    },
+    {
+      "label": "Graduation month",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Different person or purpose"
+    },
+    {
+      "label": "Degree",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Different person or purpose"
+    },
+    {
+      "label": "Current student",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "student",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "School",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Protected field"
+    },
+    {
+      "label": "When is your anticipated degree conferral date?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Degree date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Degree dates",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Official graduation date as shown on your diploma",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Date degree was awarded",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Degree start date",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Year you entered your degree",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Degree start and end dates",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Expected graduation date and major",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Multiple academic facts"
+    },
+    {
+      "label": "Current year of study and expected graduation date?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Multiple academic facts"
+    },
+    {
+      "label": "GPA and degree",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Email & GPA",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check who or what this question refers to"
+    },
+    {
+      "label": "Major and phone",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check who or what this question refers to"
+    },
+    {
+      "label": "University employer address",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Organization details require a separate fact"
+    },
+    {
+      "label": "Do you certify that your GPA exceeds 3.0?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Personal decision or declaration"
+    },
+    {
+      "label": "What is your major GPA?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "major",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Weighted GPA",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Unweighted GPA",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Grade point average as a percentage",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "GPA (graduate)",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Multiple academic facts"
+    },
+    {
+      "label": "Grades from the last two years",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree specialization",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "major",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Field of study and advisor",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "This may describe another person"
+    },
+    {
+      "label": "School address",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Organization details require a separate fact"
+    },
+    {
+      "label": "School phone number",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Organization details require a separate fact"
+    },
+    {
+      "label": "Degree of your manager",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Different person or purpose"
+    },
+    {
+      "label": "Emergency contact school",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Different person or purpose"
+    },
+    {
+      "label": "Are you currently enrolled in a degree program at a registered college or university?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Review manually"
+    },
+    {
+      "label": "Are you currently enrolled in a Bachelors or Masters program?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Review manually"
+    },
+    {
+      "label": "Are you pursuing a degree in accounting?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Review manually"
+    },
+    {
+      "label": "Are you a student in good standing?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Review manually"
+    },
+    {
+      "label": "Are you currently enrolled at an accredited university?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Review manually"
+    },
+    {
+      "label": "Are you a current student enrolled in a 4-year college or university?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Review manually"
+    },
+    {
+      "label": "Are you a full-time student?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Review manually"
+    },
+    {
+      "label": "Do you hold a valid student visa?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Personal decision or declaration"
+    },
+    {
+      "label": "Will you be a student in June 2028?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Review manually"
+    },
+    {
+      "label": "Graduation date for your second degree",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "What is your highest completed degree?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Highest degree obtained",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Level of education completed once you’ve graduated?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "University campus",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Desired major",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Context needed"
+    },
+    {
+      "label": "Will you graduate by May 2028?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Review manually"
+    },
+    {
+      "label": "Confirm you will graduate on time",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Are you eligible to graduate?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Personal decision or declaration"
+    },
+    {
+      "label": "GPA requirement met?",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Former university",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Context needed"
+    },
+    {
+      "label": "Tell us about your degree",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "essay",
+      "key": "essay",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Legal name on your degree certificate",
+      "kind": "text",
+      "asOf": [
+        2026,
+        12
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "",
+      "expected": null,
+      "actual": null,
+      "reason": "Personal decision or declaration"
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "May 2027"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May 2028",
+      "actual": "May 2028",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "May 2027"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May 2028",
+      "actual": "May 2028",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "May 2027"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May 2028",
+      "actual": "May 2028",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "May 2027"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May 2028",
+      "actual": "May 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027-05",
+        "05/2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "05/2028",
+      "actual": "05/2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027-05",
+        "05/2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "05/2028",
+      "actual": "05/2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027-05",
+        "05/2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "05/2028",
+      "actual": "05/2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027-05",
+        "05/2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "05/2028",
+      "actual": "05/2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "2028-05"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "2028-05"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "2028-05"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "2028-05"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Not listed",
+        "2027",
+        "2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Not listed",
+        "2027",
+        "2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Not listed",
+        "2027",
+        "2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Not listed",
+        "2027",
+        "2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation month and year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation month and year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation month and year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation month and year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Jan–May 2028",
+        "June - December 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "Jan–May 2028",
+      "actual": "Jan–May 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Jan–May 2028",
+        "June - December 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "Jan–May 2028",
+      "actual": "Jan–May 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Jan–May 2028",
+        "June - December 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "Jan–May 2028",
+      "actual": "Jan–May 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Jan–May 2028",
+        "June - December 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "Jan–May 2028",
+      "actual": "Jan–May 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Jan 2028 – Sept 2028",
+        "October – December 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "Jan 2028 – Sept 2028",
+      "actual": "Jan 2028 – Sept 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Jan 2028 – Sept 2028",
+        "October – December 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "Jan 2028 – Sept 2028",
+      "actual": "Jan 2028 – Sept 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Jan 2028 – Sept 2028",
+        "October – December 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "Jan 2028 – Sept 2028",
+      "actual": "Jan 2028 – Sept 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Jan 2028 – Sept 2028",
+        "October – December 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "Jan 2028 – Sept 2028",
+      "actual": "Jan 2028 – Sept 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028 – August 2028",
+        "Sept 2027 to May 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028 – August 2028",
+        "Sept 2027 to May 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028 – August 2028",
+        "Sept 2027 to May 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028 – August 2028",
+        "Sept 2027 to May 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "January 2028 to April 2028",
+        "May 2028 through September 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May 2028 through September 2028",
+      "actual": "May 2028 through September 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "January 2028 to April 2028",
+        "May 2028 through September 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May 2028 through September 2028",
+      "actual": "May 2028 through September 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "January 2028 to April 2028",
+        "May 2028 through September 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May 2028 through September 2028",
+      "actual": "May 2028 through September 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "January 2028 to April 2028",
+        "May 2028 through September 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May 2028 through September 2028",
+      "actual": "May 2028 through September 2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Spring 2028",
+        "Fall 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Spring 2028",
+        "Fall 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Spring 2028",
+        "Fall 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Spring 2028",
+        "Fall 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "Spring 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "Spring 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "Spring 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation date",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "Spring 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation month",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "March",
+        "May",
+        "June"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May",
+      "actual": "May",
+      "reason": ""
+    },
+    {
+      "label": "Graduation month",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "March",
+        "May",
+        "June"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May",
+      "actual": "May",
+      "reason": ""
+    },
+    {
+      "label": "Graduation month",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "March",
+        "May",
+        "June"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May",
+      "actual": "May",
+      "reason": ""
+    },
+    {
+      "label": "Graduation month",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "March",
+        "May",
+        "June"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May",
+      "actual": "May",
+      "reason": ""
+    },
+    {
+      "label": "Graduation month",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "5",
+        "May"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation month",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "5",
+        "May"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation month",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "5",
+        "May"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation month",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "5",
+        "May"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2026 – 2027",
+        "2028-2029"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028-2029",
+      "actual": "2028-2029",
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2026 – 2027",
+        "2028-2029"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028-2029",
+      "actual": "2028-2029",
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2026 – 2027",
+        "2028-2029"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028-2029",
+      "actual": "2028-2029",
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2026 – 2027",
+        "2028-2029"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028-2029",
+      "actual": "2028-2029",
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Before 2028",
+        "2028 or later"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028 or later",
+      "actual": "2028 or later",
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Before 2028",
+        "2028 or later"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028 or later",
+      "actual": "2028 or later",
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Before 2028",
+        "2028 or later"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028 or later",
+      "actual": "2028 or later",
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Before 2028",
+        "2028 or later"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028 or later",
+      "actual": "2028 or later",
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2028 or earlier",
+        "2028 or later"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2028 or earlier",
+        "2028 or later"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2028 or earlier",
+        "2028 or later"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2028 or earlier",
+        "2028 or later"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation timeline",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028",
+        "2029"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation timeline",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028",
+        "2029"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation timeline",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028",
+        "2029"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "Expected graduation timeline",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028",
+        "2029"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "What is your expected graduation timeline?",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "What is your expected graduation timeline?",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "What is your expected graduation timeline?",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "What is your expected graduation timeline?",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "When is your anticipated graduation date - please select a Graduation Date range:",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "March to June 2028",
+        "July to August 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "March to June 2028",
+      "actual": "March to June 2028",
+      "reason": ""
+    },
+    {
+      "label": "When is your anticipated graduation date - please select a Graduation Date range:",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "March to June 2028",
+        "July to August 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "March to June 2028",
+      "actual": "March to June 2028",
+      "reason": ""
+    },
+    {
+      "label": "When is your anticipated graduation date - please select a Graduation Date range:",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "March to June 2028",
+        "July to August 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "March to June 2028",
+      "actual": "March to June 2028",
+      "reason": ""
+    },
+    {
+      "label": "When is your anticipated graduation date - please select a Graduation Date range:",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "March to June 2028",
+        "July to August 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "March to June 2028",
+      "actual": "March to June 2028",
+      "reason": ""
+    },
+    {
+      "label": "When will you complete your studies?",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028",
+        "2029"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "When will you complete your studies?",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028",
+        "2029"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "When will you complete your studies?",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028",
+        "2029"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "When will you complete your studies?",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028",
+        "2029"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "endDate",
+      "expected": "2028",
+      "actual": "2028",
+      "reason": ""
+    },
+    {
+      "label": "Graduation month/year (or expected)",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation month/year (or expected)",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation month/year (or expected)",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation month/year (or expected)",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2027",
+        "2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2029-2028",
+        "2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2029-2028",
+        "2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2029-2028",
+        "2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "2029-2028",
+        "2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "July 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "July 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "July 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "May 2028",
+        "July 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        {
+          "label": "2028",
+          "value": "duplicate"
+        },
+        {
+          "label": "2027",
+          "value": "duplicate"
+        }
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        {
+          "label": "2028",
+          "value": "duplicate"
+        },
+        {
+          "label": "2027",
+          "value": "duplicate"
+        }
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        {
+          "label": "2028",
+          "value": "duplicate"
+        },
+        {
+          "label": "2027",
+          "value": "duplicate"
+        }
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        {
+          "label": "2028",
+          "value": "duplicate"
+        },
+        {
+          "label": "2027",
+          "value": "duplicate"
+        }
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        {
+          "label": "2028",
+          "disabled": true
+        },
+        "2027"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        {
+          "label": "2028",
+          "disabled": true
+        },
+        "2027"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        {
+          "label": "2028",
+          "disabled": true
+        },
+        "2027"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        {
+          "label": "2028",
+          "disabled": true
+        },
+        "2027"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "",
+        "2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "",
+        "2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "",
+        "2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Graduation year",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "",
+        "2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.7",
+        "3.80",
+        "3.9"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.7",
+        "3.80",
+        "3.9"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.7",
+        "3.80",
+        "3.9"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.7",
+        "3.80",
+        "3.9"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.7",
+        "3.8",
+        "3.80"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.7",
+        "3.8",
+        "3.80"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.7",
+        "3.8",
+        "3.80"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.7",
+        "3.8",
+        "3.80"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0.0 - 3.49",
+        "3.5–4.0"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.5–4.0",
+      "actual": "3.5–4.0",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0.0 - 3.49",
+        "3.5–4.0"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.5–4.0",
+      "actual": "3.5–4.0",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0.0 - 3.49",
+        "3.5–4.0"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.5–4.0",
+      "actual": "3.5–4.0",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0.0 - 3.49",
+        "3.5–4.0"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.5–4.0",
+      "actual": "3.5–4.0",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0.0-3.79",
+        "3.8-4.0"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.8-4.0",
+      "actual": "3.8-4.0",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0.0-3.79",
+        "3.8-4.0"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.8-4.0",
+      "actual": "3.8-4.0",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0.0-3.79",
+        "3.8-4.0"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.8-4.0",
+      "actual": "3.8-4.0",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0.0-3.79",
+        "3.8-4.0"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.8-4.0",
+      "actual": "3.8-4.0",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.5-3.8",
+        "3.8-4.0"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.5-3.8",
+        "3.8-4.0"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.5-3.8",
+        "3.8-4.0"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.5-3.8",
+        "3.8-4.0"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.5 - <3.8",
+        "3.8 to 4.0"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.8 to 4.0",
+      "actual": "3.8 to 4.0",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.5 - <3.8",
+        "3.8 to 4.0"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.8 to 4.0",
+      "actual": "3.8 to 4.0",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.5 - <3.8",
+        "3.8 to 4.0"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.8 to 4.0",
+      "actual": "3.8 to 4.0",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.5 - <3.8",
+        "3.8 to 4.0"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.8 to 4.0",
+      "actual": "3.8 to 4.0",
+      "reason": ""
+    },
+    {
+      "label": "GPA on a 4 point scale",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Under 3.5",
+        "3.5+"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "gpa",
+      "expected": "3.5+",
+      "actual": "3.5+",
+      "reason": ""
+    },
+    {
+      "label": "GPA on a 4 point scale",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Under 3.5",
+        "3.5+"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "gpa",
+      "expected": "3.5+",
+      "actual": "3.5+",
+      "reason": ""
+    },
+    {
+      "label": "GPA on a 4 point scale",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Under 3.5",
+        "3.5+"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "gpa",
+      "expected": "3.5+",
+      "actual": "3.5+",
+      "reason": ""
+    },
+    {
+      "label": "GPA on a 4 point scale",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Under 3.5",
+        "3.5+"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "gpa",
+      "expected": "3.5+",
+      "actual": "3.5+",
+      "reason": ""
+    },
+    {
+      "label": "GPA on a 4 point scale",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "<3.8",
+        "≥3.8"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "gpa",
+      "expected": "≥3.8",
+      "actual": "≥3.8",
+      "reason": ""
+    },
+    {
+      "label": "GPA on a 4 point scale",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "<3.8",
+        "≥3.8"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "gpa",
+      "expected": "≥3.8",
+      "actual": "≥3.8",
+      "reason": ""
+    },
+    {
+      "label": "GPA on a 4 point scale",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "<3.8",
+        "≥3.8"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "gpa",
+      "expected": "≥3.8",
+      "actual": "≥3.8",
+      "reason": ""
+    },
+    {
+      "label": "GPA on a 4 point scale",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "<3.8",
+        "≥3.8"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "gpa",
+      "expected": "≥3.8",
+      "actual": "≥3.8",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Under 3.5",
+        "3.5+"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Under 3.5",
+        "3.5+"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Under 3.5",
+        "3.5+"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Under 3.5",
+        "3.5+"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0 - 3.9",
+        "4.0 - 10"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0 - 3.9",
+        "4.0 - 10"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0 - 3.9",
+        "4.0 - 10"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0 - 3.9",
+        "4.0 - 10"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.80 / 4",
+        "3.90 / 4"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80 / 4",
+      "actual": "3.80 / 4",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.80 / 4",
+        "3.90 / 4"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80 / 4",
+      "actual": "3.80 / 4",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.80 / 4",
+        "3.90 / 4"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80 / 4",
+      "actual": "3.80 / 4",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.80 / 4",
+        "3.90 / 4"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80 / 4",
+      "actual": "3.80 / 4",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.80 / 10",
+        "3.90 / 10"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.80 / 10",
+        "3.90 / 10"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.80 / 10",
+        "3.90 / 10"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.80 / 10",
+        "3.90 / 10"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0-3.5",
+        "3.51-4.0"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0-3.5",
+        "3.51-4.0"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0-3.5",
+        "3.51-4.0"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0-3.5",
+        "3.51-4.0"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.7",
+        "3.80"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.7",
+        "3.80"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.7",
+        "3.80"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "3.7",
+        "3.80"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": "3.80",
+      "actual": "3.80",
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0–3.4",
+        "3.5–4"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0–3.4",
+        "3.5–4"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0–3.4",
+        "3.5–4"
+      ],
+      "reverse": false,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "GPA",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "0–3.4",
+        "3.5–4"
+      ],
+      "reverse": true,
+      "baseKey": "gpa",
+      "key": "gpa",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "What is your degree level?",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor’s degree",
+        "Master’s degree"
+      ],
+      "reverse": false,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": "Bachelor’s degree",
+      "actual": "Bachelor’s degree",
+      "reason": ""
+    },
+    {
+      "label": "What is your degree level?",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor’s degree",
+        "Master’s degree"
+      ],
+      "reverse": true,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": "Bachelor’s degree",
+      "actual": "Bachelor’s degree",
+      "reason": ""
+    },
+    {
+      "label": "What is your degree level?",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor’s degree",
+        "Master’s degree"
+      ],
+      "reverse": false,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": "Bachelor’s degree",
+      "actual": "Bachelor’s degree",
+      "reason": ""
+    },
+    {
+      "label": "What is your degree level?",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor’s degree",
+        "Master’s degree"
+      ],
+      "reverse": true,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": "Bachelor’s degree",
+      "actual": "Bachelor’s degree",
+      "reason": ""
+    },
+    {
+      "label": "Degree type",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor of Science",
+        "Bachelor of Arts"
+      ],
+      "reverse": false,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree type",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor of Science",
+        "Bachelor of Arts"
+      ],
+      "reverse": true,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree type",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor of Science",
+        "Bachelor of Arts"
+      ],
+      "reverse": false,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree type",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor of Science",
+        "Bachelor of Arts"
+      ],
+      "reverse": true,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor’s Degree",
+        "Master’s Degree"
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "degree",
+      "expected": "Bachelor’s Degree",
+      "actual": "Bachelor’s Degree",
+      "reason": ""
+    },
+    {
+      "label": "Degree",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor’s Degree",
+        "Master’s Degree"
+      ],
+      "reverse": true,
+      "baseKey": "degree",
+      "key": "degree",
+      "expected": "Bachelor’s Degree",
+      "actual": "Bachelor’s Degree",
+      "reason": ""
+    },
+    {
+      "label": "Degree",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor’s Degree",
+        "Master’s Degree"
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "degree",
+      "expected": "Bachelor’s Degree",
+      "actual": "Bachelor’s Degree",
+      "reason": ""
+    },
+    {
+      "label": "Degree",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor’s Degree",
+        "Master’s Degree"
+      ],
+      "reverse": true,
+      "baseKey": "degree",
+      "key": "degree",
+      "expected": "Bachelor’s Degree",
+      "actual": "Bachelor’s Degree",
+      "reason": ""
+    },
+    {
+      "label": "Degree",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor's",
+        "Bachelor of Science"
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "degree",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor's",
+        "Bachelor of Science"
+      ],
+      "reverse": true,
+      "baseKey": "degree",
+      "key": "degree",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor's",
+        "Bachelor of Science"
+      ],
+      "reverse": false,
+      "baseKey": "degree",
+      "key": "degree",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor's",
+        "Bachelor of Science"
+      ],
+      "reverse": true,
+      "baseKey": "degree",
+      "key": "degree",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree level",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor's",
+        "Bachelor’s degree"
+      ],
+      "reverse": false,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree level",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor's",
+        "Bachelor’s degree"
+      ],
+      "reverse": true,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree level",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor's",
+        "Bachelor’s degree"
+      ],
+      "reverse": false,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree level",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Bachelor's",
+        "Bachelor’s degree"
+      ],
+      "reverse": true,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Major",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Computer Science",
+        "Computer Engineering"
+      ],
+      "reverse": false,
+      "baseKey": "major",
+      "key": "major",
+      "expected": "Computer Science",
+      "actual": "Computer Science",
+      "reason": ""
+    },
+    {
+      "label": "Major",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Computer Science",
+        "Computer Engineering"
+      ],
+      "reverse": true,
+      "baseKey": "major",
+      "key": "major",
+      "expected": "Computer Science",
+      "actual": "Computer Science",
+      "reason": ""
+    },
+    {
+      "label": "Major",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Computer Science",
+        "Computer Engineering"
+      ],
+      "reverse": false,
+      "baseKey": "major",
+      "key": "major",
+      "expected": "Computer Science",
+      "actual": "Computer Science",
+      "reason": ""
+    },
+    {
+      "label": "Major",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Computer Science",
+        "Computer Engineering"
+      ],
+      "reverse": true,
+      "baseKey": "major",
+      "key": "major",
+      "expected": "Computer Science",
+      "actual": "Computer Science",
+      "reason": ""
+    },
+    {
+      "label": "Major",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Computer Science and Math",
+        "Engineering"
+      ],
+      "reverse": false,
+      "baseKey": "major",
+      "key": "major",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Major",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Computer Science and Math",
+        "Engineering"
+      ],
+      "reverse": true,
+      "baseKey": "major",
+      "key": "major",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Major",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Computer Science and Math",
+        "Engineering"
+      ],
+      "reverse": false,
+      "baseKey": "major",
+      "key": "major",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Major",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Computer Science and Math",
+        "Engineering"
+      ],
+      "reverse": true,
+      "baseKey": "major",
+      "key": "major",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example University",
+        "Other"
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": "Example University",
+      "actual": "Example University",
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example University",
+        "Other"
+      ],
+      "reverse": true,
+      "baseKey": "school",
+      "key": "school",
+      "expected": "Example University",
+      "actual": "Example University",
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example University",
+        "Other"
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": "Example University",
+      "actual": "Example University",
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example University",
+        "Other"
+      ],
+      "reverse": true,
+      "baseKey": "school",
+      "key": "school",
+      "expected": "Example University",
+      "actual": "Example University",
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example University – Main Campus",
+        "Example University – North Campus"
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example University – Main Campus",
+        "Example University – North Campus"
+      ],
+      "reverse": true,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example University – Main Campus",
+        "Example University – North Campus"
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example University – Main Campus",
+        "Example University – North Campus"
+      ],
+      "reverse": true,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example University",
+        "Example University"
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example University",
+        "Example University"
+      ],
+      "reverse": true,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example University",
+        "Example University"
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example University",
+        "Example University"
+      ],
+      "reverse": true,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example U",
+        "Other"
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example U",
+        "Other"
+      ],
+      "reverse": true,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example U",
+        "Other"
+      ],
+      "reverse": false,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "School",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Example U",
+        "Other"
+      ],
+      "reverse": true,
+      "baseKey": "school",
+      "key": "school",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Are you currently enrolled in an academic institution?",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Yes",
+      "actual": "Yes",
+      "reason": ""
+    },
+    {
+      "label": "Are you currently enrolled in an academic institution?",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Yes",
+      "actual": "Yes",
+      "reason": ""
+    },
+    {
+      "label": "Are you currently enrolled in an academic institution?",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Yes",
+      "actual": "Yes",
+      "reason": ""
+    },
+    {
+      "label": "Are you currently enrolled in an academic institution?",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Yes",
+      "actual": "Yes",
+      "reason": ""
+    },
+    {
+      "label": "Are you a student?",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "reverse": false,
+      "baseKey": "student",
+      "key": "student",
+      "expected": "No",
+      "actual": "No",
+      "reason": ""
+    },
+    {
+      "label": "Are you a student?",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "reverse": true,
+      "baseKey": "student",
+      "key": "student",
+      "expected": "No",
+      "actual": "No",
+      "reason": ""
+    },
+    {
+      "label": "Are you a student?",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "reverse": false,
+      "baseKey": "student",
+      "key": "student",
+      "expected": "No",
+      "actual": "No",
+      "reason": ""
+    },
+    {
+      "label": "Are you a student?",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "reverse": true,
+      "baseKey": "student",
+      "key": "student",
+      "expected": "No",
+      "actual": "No",
+      "reason": ""
+    },
+    {
+      "label": "Enrollment status",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Currently enrolled",
+        "Not currently enrolled"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Currently enrolled",
+      "actual": "Currently enrolled",
+      "reason": ""
+    },
+    {
+      "label": "Enrollment status",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Currently enrolled",
+        "Not currently enrolled"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Currently enrolled",
+      "actual": "Currently enrolled",
+      "reason": ""
+    },
+    {
+      "label": "Enrollment status",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Currently enrolled",
+        "Not currently enrolled"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Currently enrolled",
+      "actual": "Currently enrolled",
+      "reason": ""
+    },
+    {
+      "label": "Enrollment status",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Currently enrolled",
+        "Not currently enrolled"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Currently enrolled",
+      "actual": "Currently enrolled",
+      "reason": ""
+    },
+    {
+      "label": "Are you a current student?",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes, currently enrolled",
+        "No, not enrolled"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Yes, currently enrolled",
+      "actual": "Yes, currently enrolled",
+      "reason": ""
+    },
+    {
+      "label": "Are you a current student?",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes, currently enrolled",
+        "No, not enrolled"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Yes, currently enrolled",
+      "actual": "Yes, currently enrolled",
+      "reason": ""
+    },
+    {
+      "label": "Are you a current student?",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes, currently enrolled",
+        "No, not enrolled"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Yes, currently enrolled",
+      "actual": "Yes, currently enrolled",
+      "reason": ""
+    },
+    {
+      "label": "Are you a current student?",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes, currently enrolled",
+        "No, not enrolled"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Yes, currently enrolled",
+      "actual": "Yes, currently enrolled",
+      "reason": ""
+    },
+    {
+      "label": "Enrollment status",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Full time",
+        "Part time",
+        "No"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Enrollment status",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Full time",
+        "Part time",
+        "No"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Enrollment status",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Full time",
+        "Part time",
+        "No"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Enrollment status",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Full time",
+        "Part time",
+        "No"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Student status",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No",
+        "Yes"
+      ],
+      "reverse": false,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Student status",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No",
+        "Yes"
+      ],
+      "reverse": true,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Student status",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No",
+        "Yes"
+      ],
+      "reverse": false,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Student status",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No",
+        "Yes"
+      ],
+      "reverse": true,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Student status",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "Graduated"
+      ],
+      "reverse": false,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Student status",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "Graduated"
+      ],
+      "reverse": true,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Student status",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "Graduated"
+      ],
+      "reverse": false,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Student status",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "Graduated"
+      ],
+      "reverse": true,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Student status",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes, I have a visa",
+        "No"
+      ],
+      "reverse": false,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Student status",
+      "kind": "select",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes, I have a visa",
+        "No"
+      ],
+      "reverse": true,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Student status",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes, I have a visa",
+        "No"
+      ],
+      "reverse": false,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Student status",
+      "kind": "combo",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes, I have a visa",
+        "No"
+      ],
+      "reverse": true,
+      "baseKey": "student",
+      "key": "student",
+      "expected": null,
+      "actual": null,
+      "reason": ""
+    },
+    {
+      "label": "Degree Type",
+      "kind": "radio",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Master's degree",
+        "Bachelor's degree"
+      ],
+      "reverse": false,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": "Bachelor's degree",
+      "actual": "Bachelor's degree",
+      "reason": ""
+    },
+    {
+      "label": "Degree Type",
+      "kind": "radio",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Master's degree",
+        "Bachelor's degree"
+      ],
+      "reverse": true,
+      "baseKey": "degreeLevel",
+      "key": "degreeLevel",
+      "expected": "Bachelor's degree",
+      "actual": "Bachelor's degree",
+      "reason": ""
+    },
+    {
+      "label": "What is your expected month and year of graduation?",
+      "kind": "radio",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "April 2028",
+        "May 2028"
+      ],
+      "reverse": false,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May 2028",
+      "actual": "May 2028",
+      "reason": ""
+    },
+    {
+      "label": "What is your expected month and year of graduation?",
+      "kind": "radio",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "April 2028",
+        "May 2028"
+      ],
+      "reverse": true,
+      "baseKey": "endDate",
+      "key": "endDate",
+      "expected": "May 2028",
+      "actual": "May 2028",
+      "reason": ""
+    },
+    {
+      "label": "Are you currently enrolled in an academic institution?",
+      "kind": "toggle",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "reverse": false,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Yes",
+      "actual": "Yes",
+      "reason": ""
+    },
+    {
+      "label": "Are you currently enrolled in an academic institution?",
+      "kind": "toggle",
+      "asOf": [
+        2026,
+        12
+      ],
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "reverse": true,
+      "baseKey": "",
+      "key": "student",
+      "expected": "Yes",
+      "actual": "Yes",
+      "reason": ""
+    }
+  ]
+}
