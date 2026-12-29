@@ -21,7 +21,7 @@ const labels={
  schoolEmail:'Student email',student:'Currently a student',degreeLevel:'Degree level',expectedGraduation:'Expected graduation',email:'Personal email',phone:'Phone with calling code',phoneCode:'Calling code, e.g. +1',phoneCountry:'Phone country',
  location:'Location, e.g. Boston, MA',address:'Street address',address2:'Apartment or suite',city:'City',state:'State or province',postalCode:'Postal code',country:'Country',
  linkedin:'LinkedIn URL',github:'GitHub URL',website:'Website',portfolio:'Portfolio URL',
- company:'Company',jobTitle:'Job title',yearsExperience:'Years of experience',school:'School or university',degree:'Degree',major:'Field of study',gpa:'GPA',startDate:'Start month',endDate:'End month',current:'I currently work here',description:'Description'
+ company:'Company',jobTitle:'Job title',yearsExperience:'Years of experience',school:'School or university',degree:'Degree',major:'Field of study',gpa:'GPA',gpaScale:'GPA scale, e.g. 4.0',startDate:'Start month',endDate:'End month',current:'I currently work here',description:'Description'
 };
 const groups=[
  ['Identity & contact','firstName lastName preferredName middleName fullName email phone phoneCode phoneCountry'],
@@ -29,7 +29,7 @@ const groups=[
  ['Location','location country state city postalCode address address2'],
  ['Links','linkedin github website portfolio'],['Current role','company jobTitle yearsExperience']
 ];
-const rows={experience:'company jobTitle location startDate endDate current description',education:'school degree major startDate endDate gpa'};
+const rows={experience:'company jobTitle location startDate endDate current description',education:'school degree major startDate endDate gpa gpaScale'};
 function notify(msg,ms=4000){
   clearTimeout(notice);$('#notification').hidden=false;$('#notification').textContent=msg;
   notice=setTimeout(()=>$('#notification').hidden=true,ms);

@@ -135,7 +135,9 @@ function describe(e,peers){
     const heading=prompt?labelText(prompt):'';
     if(/\b(phd|ph d|doctoral|doctorate|postdoctoral|dissertation)\b/.test(norm(heading)))sec='Doctoral program';
   }
-  let q=classify({label,hint,group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)});
+  const prompt={label,hint,group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)};
+  const base=classify(prompt);
+  let q=FWAcademic.classify(prompt,base)||base;
   if(kind==='file'&&(!pdfCompatible(e)||upload?.existing))q={key:'',policy:'manual',reason:upload?.existing?'Document already present':'Choose this document on the site'};
   if(e.form?.querySelector('input[type=password]')||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
   const semantic=norm(label||e.name||e.id||'');
@@ -215,8 +217,10 @@ function assignRows(fields,p){
   for(const f of fields){
     if(f.policy!=='fact')continue;
     const type=rowType(f);if(!type)continue;
-    let box=FWWorkday.row(f.e)||f.e.closest('fieldset,[data-row],[data-index],[role=group],.row,[class*="entry"],[class*="record"],[data-automation-id*="workExperience"],[data-automation-id*="education-"]');
+    const workdayRow=FWWorkday.row(f.e);
+    const box=workdayRow||f.e.closest('fieldset,[data-row],[data-index],[role=group],.row,[class*="entry"],[class*="record"],[data-automation-id*="workExperience"],[data-automation-id*="education-"]');
     const numbered=ghRow(f.e)||norm(f.e.name+' '+f.e.id).match(/(?:education|experience|jobs|work|employment|school) (\d+)\b/);
+    if(type==='education'&&(numbered||workdayRow||box?.matches('[data-row],[data-index],[data-automation-id*="education-"]')))f.academicRow=true;
     // One school can also have a separate summary GPA or graduation prompt.
     const singular=type==='education'&&p.education?.length===1&&
       ['endDate','gpa','major','school','degree','degreeLevel'].includes(f.key)&&
@@ -256,6 +260,12 @@ function assignRows(fields,p){
   }
 }
 function fact(f,p){
+  const academic=FWAcademic.resolve(f,p);
+  if(academic){
+    f.academic=academic;
+    if(academic.reason)f.reason=academic.reason;
+    return academic.value;
+  }
   const r=f.record||p,k=f.key, label=norm(f.label);
   let v=r[k];
   if(k==='degreeLevel'&&!v)v=p.degreeLevel;
@@ -275,6 +285,16 @@ function fact(f,p){
   if(k==='phone'&&v){
     const digits=String(v).replace(/\D/g,'');
     const national=p.phoneCode&&String(v).startsWith(p.phoneCode)?digits.slice(String(p.phoneCode).replace(/\D/g,'').length):digits;
+    if(f.kind==='number'){
+      // Phone inputs implemented as numbers reject a leading plus and formatting.
+      // Keep the full calling code unless the page explicitly owns that prefix.
+      if(!/^\+?[\d .()-]+$/.test(String(v).trim()))return '';
+      const raw=f.e.closest('.iti')||/national|without country/.test(label)?national:digits;
+      if(!/^[1-9]\d{6,14}$/.test(raw))return '';
+      const check=f.e.cloneNode(false);
+      check.value=raw;
+      return check.value===raw&&check.validity.valid?raw:'';
+    }
     if(f.e.maxLength===national.length || f.e.closest('.iti') || /national|without country/.test(label))v=national;
     else if(f.e.maxLength>0&&f.e.maxLength<String(v).length&&digits.length<=f.e.maxLength)v=digits;
   }
@@ -320,7 +340,7 @@ function snapshot(p,memory=[],localSuggestions=false){
       f.value=p.phoneCountry||p.country||'';f.dial=p.phoneCode;
     }
     if(f.policy==='fact'&&(f.kind==='select'||f.kind==='radio'||f.kind==='radiogroup'||f.kind==='toggle')){
-      f.match=choose(f.options,f.value,f.matchKey||f.key);
+      f.match=FWAcademic.choose(f.options,f.value,f.matchKey||f.key,f);
       if(!f.match&&f.value)f.reason='No unique matching choice';
     }
   }
@@ -359,7 +379,7 @@ function locationMatch(opts,f){
   });
   return candidates.length===1?candidates[0]:null;
 }
-function optionFor(opts,f){return locationMatch(opts,f)||choose(opts,f.value,f.matchKey||f.key)}
+function optionFor(opts,f){return locationMatch(opts,f)||FWAcademic.choose(opts,f.value,f.matchKey||f.key,f)}
 async function combo(f,token){
   const e=f.e;
   if(e.matches('button:not([type="button"]),a')||e.closest('[role=link]'))return false;
