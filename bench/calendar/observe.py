@@ -32,16 +32,30 @@ SIGNALS=r"""()=>{
 }"""
 
 
-async def observe(browser,t):
+async def observe(browser,t,public_load):
     ctx=await browser.new_context(service_workers='block',accept_downloads=False,
                                   viewport={'width':1440,'height':1040})
     sealed=limited=False
     async def route(rt):
         req=rt.request
-        if sealed or limited or req.method!='GET' or req.resource_type in ('image','media','font'):
+        if sealed or limited or req.resource_type in ('image','media','font'):
             return await rt.abort()
-        if req.resource_type=='document' and req.url!=t['url']:
+        if req.resource_type=='document' and (req.method!='GET' or req.url!=t['url']):
             return await rt.abort()
+        # Optional public-page hydration. No extension, user data, focus or input.
+        if req.method!='GET':
+            if not public_load or req.method!='POST' or req.resource_type not in ('xhr','fetch'):
+                return await rt.abort()
+            try:
+                from urllib.parse import urlsplit
+                url=urlsplit(req.url)
+                body=req.post_data_json
+                ok=(url.scheme=='https' and url.netloc=='jobs.ashbyhq.com' and
+                    url.path=='/api/non-user-graphql' and req.redirected_from is None and
+                    isinstance(body,dict) and body.get('query','').lstrip().startswith('query '))
+            except Exception:
+                ok=False
+            if not ok:return await rt.abort()
         await rt.continue_()
     def status(r):
         nonlocal limited
@@ -67,7 +81,7 @@ async def observe(browser,t):
         await ctx.close()
 
 
-async def run(path):
+async def run(path,public_load):
     if not __debug__ or path.exists():
         raise ValueError('Use normal Python and a fresh path')
     _,keys=frozen(True)
@@ -81,13 +95,13 @@ async def run(path):
         try:
             rows=[]
             for t in cases:
-                r=await observe(browser,t)
+                r=await observe(browser,t,public_load)
                 rows.append(r)
                 print(r,flush=True)
                 if r['limited']:
                     break
             dump(path,dict(script=digest_file(Path(__file__)),browser=browser.version,
-                           extension=False,enteredData=False,observations=rows))
+                           publicLoad=public_load,extension=False,enteredData=False,observations=rows))
         finally:
             await browser.close()
 
@@ -95,4 +109,6 @@ async def run(path):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('out',type=Path)
-    asyncio.run(run(parser.parse_args().out))
+    parser.add_argument('--public-load',action='store_true')
+    args=parser.parse_args()
+    asyncio.run(run(args.out,args.public_load))
