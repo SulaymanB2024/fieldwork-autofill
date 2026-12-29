@@ -99,7 +99,7 @@ def summary(label, results):
 
 async def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--diff', choices=['dev', 'heldout'], help='list misses for one set (heldout ends its blindness)')
+    parser.add_argument('--diff', choices=['dev', 'heldout', 'fresh'], help='list misses for one set (heldout ends its blindness)')
     parser.add_argument('--keep-pdf', type=Path, help='also write the generated PDFs to this folder')
     args = parser.parse_args()
     async with async_playwright() as pw:
@@ -123,7 +123,7 @@ async def main():
         await reader.goto(ORIGIN + '/')
         print(f'Score = (correct − {WRONG_COST} × wrong) / stated fields. 1 is perfect, 0 is importing nothing.')
         threshold = await reader.evaluate('FWResumeSections.PREFILL')
-        for name in ('dev', 'heldout'):
+        for name in ('dev', 'heldout', 'fresh'):
             cases = sorted((HERE / 'cases' / name).glob('*.html'))
             if not cases:
                 sys.exit(f'No cases in cases/{name}')
