@@ -1,0 +1,23 @@
+# Empty-page control
+
+This diagnostic checks whether a guarded submit signal can occur on a blank Greenhouse page with no extension and no applicant actions. Scores and existing evidence remain unchanged.
+
+Run the synthetic tests from the repository root with Python and Node.js installed.
+
+    python -B -m unittest -v bench.idle.test_check
+
+After baseline collection finishes, list the selected IDs offline. A plan made during collection reflects only files already present. Plan and observation both recompute selection.
+
+    python -B bench/idle/check.py --plan --controls 6
+
+Use the following command only for an approved live observation. It prints one JSON object per visit to standard output. No diagnostic files are written.
+
+    python -B bench/idle/check.py --observe --controls 6
+
+Selection uses Greenhouse IDs in v0.2.4. Include every guard_failure and each invalid_run with a positive attempt counter. The latter can include events during or after extension work. A guard_failure can lack final counters and may reflect a changed page. Include up to six completed runs with zero initial and final guard counters, ordered by minimum numeric ID distance to any case and then by ID. Proximity is a convenience control. It does not match form content. Each visit uses a new isolated context in a single serial browser. A 429 closes the network gate and ends the series.
+
+Only a direct HTTPS board document and static Greenhouse scripts and styles can load via GET. Redirects, mutations, websockets, service workers, frames, and application connections are blocked. The HTTP response carries a form-action restriction before any page script executes. The original shared guard runs at document creation. Preflight reads the blank page to establish status and discards the inventory. Once that check returns, the observer goes offline and waits ten seconds. It never fills, clicks, dispatches events, navigates further or uploads.
+
+Times are milliseconds from document time origin. The load interval ends at the first guard read after the network closes. The idle interval follows it. DOM listeners retain metadata only for events confirmed by the guard. Visibility refers to the form's layout box. An application marker or combined file and email controls suggest an application form. A search marker suggests another form. Guard-only calls, including direct guarded submit methods, have no event target. Their timestamps are upper bounds at first detection, usually within a 25 ms polling interval when the page is responsive.
+
+Compare event counts separately by phase and baseline status. Count only application rows with complete observations as observed blank applications. A signal shows that a blocked event can occur without filling under these conditions. It does not establish what caused an earlier event, that an application was submitted, or that any original error should be reclassified. Silence is inconclusive because the stricter network policy, timing and changes to the site can suppress startup behavior.
