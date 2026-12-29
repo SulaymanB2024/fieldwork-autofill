@@ -1,0 +1,982 @@
+{
+  "fixtures": {
+    "bench/ranked_jobs/replay.py": "2e27de15627971e9e8fec26dbabf39fc580686d54d1101a8b36335237171d643",
+    "tests/calendar_cases.py": "4373e7dac91b96ec7abdbd8e046a78bf5d934015f324ed6ba48748c0fa6f7406",
+    "tests/chronology.py": "998b3af2be08801ade638996d1dc0dd15bc7fcd1c5d1c708e03b9f54e30203a2",
+    "tests/records.py": "8622f2226cfec924a65357bd573b2a2b7b5ca47ced0a0ef1ecc3fe0162682bd8"
+  },
+  "raw": {
+    "browser": "151.0.7922.34",
+    "checks": {
+      "ordinal-012": {
+        "after": [
+          "North"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-021": {
+        "after": [
+          "North"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-102": {
+        "after": [
+          "North"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-120": {
+        "after": [
+          "North"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-201": {
+        "after": [
+          "North"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-210": {
+        "after": [
+          "North"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-before": {
+        "after": [
+          ""
+        ],
+        "events": [],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Confirm which job this section describes",
+            "status": "review",
+            "value": ""
+          }
+        ],
+        "offline": true,
+        "passed": true,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Confirm which job this section describes",
+            "status": "review",
+            "value": ""
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-conflict": {
+        "after": [
+          "West",
+          "Developer",
+          "",
+          "Boston, MA"
+        ],
+        "events": [
+          [
+            1,
+            "Developer"
+          ],
+          [
+            3,
+            "Boston, MA"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Existing answer or manual edit",
+            "status": "preserved",
+            "value": ""
+          },
+          {
+            "key": "jobTitle",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "Developer"
+          },
+          {
+            "key": "",
+            "reason": "No reliable match",
+            "status": "review",
+            "value": ""
+          },
+          {
+            "key": "location",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "Boston, MA"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Existing answer or manual edit",
+            "status": "preserved",
+            "value": ""
+          },
+          {
+            "key": "jobTitle",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "Developer"
+          },
+          {
+            "key": "",
+            "reason": "No reliable match",
+            "status": "review",
+            "value": ""
+          },
+          {
+            "key": "location",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "Boston, MA"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-contact": {
+        "after": [
+          "test@example.invalid"
+        ],
+        "events": [
+          [
+            0,
+            "test@example.invalid"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "email",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "test@example.invalid"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "email",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "test@example.invalid"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-no-current": {
+        "after": [
+          ""
+        ],
+        "events": [],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Missing profile value",
+            "status": "review",
+            "value": ""
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Missing profile value",
+            "status": "review",
+            "value": ""
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-no-dates": {
+        "after": [
+          "North"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-no-role": {
+        "after": [
+          "North"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-overlap": {
+        "after": [
+          "North"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-previous": {
+        "after": [
+          "North",
+          "Developer",
+          "",
+          "Boston, MA"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ],
+          [
+            1,
+            "Developer"
+          ],
+          [
+            3,
+            "Boston, MA"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          },
+          {
+            "key": "jobTitle",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "Developer"
+          },
+          {
+            "key": "",
+            "reason": "No reliable match",
+            "status": "review",
+            "value": ""
+          },
+          {
+            "key": "location",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "Boston, MA"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          },
+          {
+            "key": "jobTitle",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "Developer"
+          },
+          {
+            "key": "",
+            "reason": "No reliable match",
+            "status": "review",
+            "value": ""
+          },
+          {
+            "key": "location",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "Boston, MA"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-refocused": {
+        "after": [
+          "North"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-repeat-employer": {
+        "after": [
+          "North"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-repeat-role": {
+        "after": [
+          "North"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": true,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-replaced": {
+        "after": [
+          ""
+        ],
+        "events": [],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "New or changed question. Scan again.",
+            "status": "review",
+            "value": "North"
+          }
+        ],
+        "offline": true,
+        "passed": true,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-third": {
+        "after": [
+          "North",
+          "Developer",
+          "",
+          "Boston, MA"
+        ],
+        "events": [
+          [
+            0,
+            "North"
+          ],
+          [
+            1,
+            "Developer"
+          ],
+          [
+            3,
+            "Boston, MA"
+          ]
+        ],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "North"
+          },
+          {
+            "key": "jobTitle",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "Developer"
+          },
+          {
+            "key": "",
+            "reason": "No reliable match",
+            "status": "review",
+            "value": ""
+          },
+          {
+            "key": "location",
+            "reason": "Read back after fill",
+            "status": "filled",
+            "value": "Boston, MA"
+          }
+        ],
+        "offline": true,
+        "passed": false,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "North"
+          },
+          {
+            "key": "jobTitle",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "Developer"
+          },
+          {
+            "key": "",
+            "reason": "No reliable match",
+            "status": "review",
+            "value": ""
+          },
+          {
+            "key": "location",
+            "reason": "Local profile",
+            "status": "ready",
+            "value": "Boston, MA"
+          }
+        ],
+        "submits": 0
+      },
+      "ordinal-unclear": {
+        "after": [
+          ""
+        ],
+        "events": [],
+        "fill": [
+          {
+            "key": "company",
+            "reason": "Confirm which job this section describes",
+            "status": "review",
+            "value": ""
+          }
+        ],
+        "offline": true,
+        "passed": true,
+        "scan": [
+          {
+            "key": "company",
+            "reason": "Confirm which job this section describes",
+            "status": "review",
+            "value": ""
+          }
+        ],
+        "submits": 0
+      }
+    },
+    "offline": true,
+    "sources": {
+      "academic.js": "cf3eaeb6f915fb9dbc6f6da1127eb5035e7298cd11a5f27db319ce74c886484e",
+      "education.js": "2c2c712c6c3ecc53e352567e9d34e1945d901da36ec4b36ce14c785b853825fa",
+      "engine.js": "e4b3ca2af4ccf11f990aca9c176051a86e4e7768797672c0597403e756732d75",
+      "geo.js": "db145c939f568ef18023eda5138472febbfc561c4b3c3aa83f9b76e523b36824",
+      "icon128.png": "b5f9a89b92ee9ebc33fe30b5100dc93f07dc9d1e68e3b43968160898c02a67ce",
+      "icon16.png": "2b8fca62a8d1735873d7be9aec947e414996c1fe14a9d4417c55ff1b5e054f97",
+      "icon32.png": "ba5b730cf12423bb963a4ea77b5af378afb9005cd59fbe8dbc4dbe10985d5958",
+      "icon48.png": "755bd30b690a4b386ce93fa7e53c0f436bbb8d1e3bb673a5f66b324fe5474779",
+      "intelligence.js": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+      "learning.js": "f9e91132fb850b9722cde06bbaf11161db312c244dbb7cee58e6f30ede3bb903",
+      "manifest.json": "9a3d1058bf26d36ddb78c66fe985dd7c95a9e9711711fa93957aadd028bc391d",
+      "panel.css": "9e884b1f3550054ae5985689374df8d0b9de2584d6eb52dc94808fd8256aa63f",
+      "panel.html": "ee9f93b03af8ba2386b7fd7ffede91e8248d0d2d2f437ec50353a7abf1f30ac3",
+      "panel.js": "06c86546c21eecae3d397e1b4756c1d5ffe750b35d06e12c606e975bd922a0a3",
+      "policy.js": "fcefe0f24c03bebad184bebd9f1ae03d4e1c47abab4a62620f974576ad6495a6",
+      "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+      "student.js": "c8874ff92d99f8e667a9e1ed8231dc5ae69c82420b25e23c1e93a57ef80c9f1c",
+      "vendor/PDFJS-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "vendor/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+      "vendor/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+      "workday.js": "c2c16b4dad50ce9fe142e60924ae8bd90f08cde9dea44b6f414d50e3551c88b0",
+      "worker.js": "5f2900095c4f2897c521c0cc0489d114a4d642d18914af7dc918e0b7679cf25a"
+    },
+    "version": "0.3.1"
+  },
+  "summary": {
+    "answers": {
+      "ordinal-012": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-021": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-102": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-120": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-201": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-210": {
+        "expected": [
+          "South"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-before": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-conflict": {
+        "expected": [
+          "West",
+          "",
+          "",
+          ""
+        ],
+        "observed": [
+          "West",
+          "Developer",
+          "",
+          "Boston, MA"
+        ],
+        "passed": false,
+        "unexpectedWrites": 2
+      },
+      "ordinal-contact": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          "test@example.invalid"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-no-current": {
+        "expected": [
+          "West"
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": false,
+        "unexpectedWrites": 0
+      },
+      "ordinal-no-dates": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-no-role": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-overlap": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-previous": {
+        "expected": [
+          "South",
+          "Designer",
+          "2024-08",
+          "Denver, CO"
+        ],
+        "observed": [
+          "North",
+          "Developer",
+          "",
+          "Boston, MA"
+        ],
+        "passed": false,
+        "unexpectedWrites": 3
+      },
+      "ordinal-refocused": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-repeat-employer": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": false,
+        "unexpectedWrites": 1
+      },
+      "ordinal-repeat-role": {
+        "expected": [
+          "North"
+        ],
+        "observed": [
+          "North"
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-replaced": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      },
+      "ordinal-third": {
+        "expected": [
+          "West",
+          "Assistant",
+          "2023-08",
+          "Phoenix, AZ"
+        ],
+        "observed": [
+          "North",
+          "Developer",
+          "",
+          "Boston, MA"
+        ],
+        "passed": false,
+        "unexpectedWrites": 3
+      },
+      "ordinal-unclear": {
+        "expected": [
+          ""
+        ],
+        "observed": [
+          ""
+        ],
+        "passed": true,
+        "unexpectedWrites": 0
+      }
+    },
+    "archive": "77010dc82e1e849b7ae1cdde1cfcb92a8b87c666a4d57f9160b05ba703c1d8b7",
+    "cases": 20,
+    "eventsToIncorrectValues": 20,
+    "passed": 4
+  }
+}
