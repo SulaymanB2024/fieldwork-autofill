@@ -16,6 +16,15 @@ $('#settings').innerHTML=svg('settings',21);
 $('#globe').innerHTML=svg('globe',16);
 $('#rescan').innerHTML=svg('reload');
 let stopEpoch=-1,resumeRevision=null,localSuggestions=false,resumeName=null,profile={},memory=[],tab=null,data=null,filter='all',busy=false,route='app',dirty=false,notice,epoch=0,problem='',lastAction='';
+let editingBase='',pendingPdf=null,readingPdf=false,pdfSequence=0,ownSave='',saving=false;
+// Object order in chrome.storage can differ from the editor. Compare all saved
+// values before dispatch and before replacing an older draft from another panel.
+const snapshot=value=>JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
+  ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+const identityFields=['email','firstName','lastName','fullName','schoolEmail'];
+const sameOwner=(a,b)=>identityFields.every(k=>String(a[k]||'').trim().toLowerCase()===String(b[k]||'').trim().toLowerCase());
+const noDocument={resume:null,resumeName:null,resumeRevision:null};
+const lockedEdit=fn=>navigator.locks.request('fieldwork-profile-edit',fn);
 const labels={
  firstName:'First name',lastName:'Last name',preferredName:'Preferred name',middleName:'Middle name',fullName:'Full legal name override',
  schoolEmail:'Student email',student:'Currently a student',degreeLevel:'Degree level',expectedGraduation:'Expected graduation',email:'Personal email',phone:'Phone with calling code',phoneCode:'Calling code, e.g. +1',phoneCountry:'Phone country',
@@ -49,6 +58,7 @@ function record(type,r,index){
   return `<div class="stack named" data-record="${type}"><div class="spaced"><b>${type==='experience'?'Role':'School'} ${index+1}</b>${btn('remove','Remove','textButton')}</div>${rows[type].split(' ').map(k=>inp(k,r[k])).join('')}</div>`;
 }
 function editor(p){
+  editingBase=snapshot(profile);
   $('#editor').innerHTML=groups.map(([title,keys],i)=>`<details ${i===0?'open':''}><summary>${title}</summary><div class="stack">${keys.split(' ').map(k=>inp(k,p[k])).join('')}</div></details>`).join('')+
   Object.keys(rows).map(type=>`<details><summary>${type==='experience'?'Work history':'Education'}</summary><div class="stack"><div class="sub">Add the latest record first. Add missing rows on the application before filling.</div><div data-rows="${type}">${Array.isArray(p[type])?p[type].map((r,i)=>record(type,r||{},i)).join(''):''}</div>${btn('add:'+type,'+ Add '+(type==='experience'?'role':'school'),'secondary')}</div></details>`).join('');
 }
@@ -71,7 +81,7 @@ function navigate(to){
   $('#fillTab').setAttribute('aria-pressed',to==='app');$('#profileTab').setAttribute('aria-pressed',to==='profile');
   if(to==='profile'){
     if(!dirty)editor(profile);showResume();
-    foot(btn('save','Save profile '+svg('go')),'Stored locally in this browser');
+    foot(btn('discard','Reload saved','secondary')+btn('save','Save profile '+svg('go')),'Changing your name or email clears the previous PDF and saved answers.');
   }else if(to==='manage'){
     foot(btn('back','Back to application','secondary'));
     $('#localSuggestions').checked=localSuggestions;
@@ -82,17 +92,37 @@ function navigate(to){
   } else render();
   window.scrollTo(0,0);
 }
-function saveProfile(){
+async function saveProfile(){
+  if(saving)return;
+  if(readingPdf)return notify('Wait for the PDF check before saving.');
   for(const e of $$('#editor [data-prop]')){
     if(!e.checkValidity()){e.closest('details').open=true;e.focus();e.reportValidity();return}
   }
   const next=collect();if(!Object.keys(next).length)return notify('Add a name or another fact before saving.');
-  const switched=profile.email!==next.email||profile.firstName!==next.firstName||profile.lastName!==next.lastName;
-  const retained=switched?[]:FWIntelligence.forget(memory,next);
-  return chrome.storage.local.set({profile:next,memory:retained}).then(async()=>{
-    memory=retained;
-    dirty=false;profile=next;data=null;navigate('app');notify('Profile saved on this device.',1800);await inspect();
-  });
+  if(pendingPdf&&!sameOwner(next,pendingPdf.owner))return notify('Identity changed. Choose the PDF again or remove it before saving.',7000);
+  const pending=pendingPdf;
+  saving=true;
+  try{
+    const switched=await lockedEdit(async()=>{
+      const saved=await chrome.storage.local.get(['profile','memory','resumeRevision']);
+      if(snapshot(saved.profile||{})!==editingBase||(saved.resumeRevision||null)!==resumeRevision)
+        throw Error('Another panel changed the profile or PDF. Reload saved details before editing.');
+      const changed=!sameOwner(saved.profile||{},next);
+      const retained=changed?[]:FWIntelligence.forget(saved.memory||[],next);
+      const doc=pending?{resume:pending.file,resumeName:pending.file.name,resumeRevision:pending.revision}
+        :changed?noDocument:{};
+      ownSave=snapshot(next);
+      // One storage change. A different profile can never inherit the previous
+      // file, even briefly between a profile update and a separate removal.
+      await chrome.storage.local.set({profile:next,memory:retained,...doc});
+      if('resumeName' in doc){resumeName=doc.resumeName;resumeRevision=doc.resumeRevision}
+      memory=retained;profile=next;editingBase=snapshot(profile);
+      return changed;
+    });
+    pendingPdf=null;dirty=false;data=null;navigate('app');
+    notify(switched&&!resumeName?'Profile saved. Choose a PDF for this profile when ready.':'Profile saved on this device.',2500);
+    await inspect();
+  }finally{saving=false;ownSave=''}
 }
 const statuses={ready:'Ready',filled:'Filled',suggested:'Confirm first',essay:'Writing',preserved:'Kept',review:'Review',file:'Attachment',undone:'Undone'};
 const pending=f=>['suggested','review','file'].includes(f.status);
@@ -133,8 +163,9 @@ function uniqueResume(result){
   return matches.length===1&&f.status==='file'&&f.required&&f.frameId===0&&f.documentId?f:null;
 }
 async function savedPdf(){
-  const {resume,resumeRevision:revision}=await chrome.storage.local.get(['resume','resumeRevision']);
-  if(!resume||resume.name!==resumeName||(revision||null)!==resumeRevision)throw Error('Saved PDF changed. Reopen Fieldwork.');
+  const {resume,resumeRevision:revision,profile:saved}=await chrome.storage.local.get(['resume','resumeRevision','profile']);
+  if(!resume||!resumeRevision||resume.name!==resumeName||revision!==resumeRevision||snapshot(saved||{})!==snapshot(profile))
+    throw Error('Profile or PDF changed. Reopen Fieldwork and review the selected file.');
   return resume;
 }
 function render(){
@@ -189,8 +220,15 @@ async function current(){return (await chrome.tabs.query({active:true,currentWin
 async function send(options,withProfile=true){
   if(!tab?.id)throw Error('Choose an application tab first.');
   const bound=tab,requestEpoch=epoch;
-  const target=await current();
+  const expected=snapshot(profile);
+  const [target,saved]=await Promise.all([current(),withProfile?
+    chrome.storage.local.get(['profile','memory','localSuggestions']):null]);
   if(tab!==bound||requestEpoch!==epoch||bound.id!==target?.id||bound.url!==target?.url)throw Error('Tab changed. Scan again.');
+  if(saved&&(expected!==snapshot(saved.profile||{})||expected!==snapshot(profile)))throw Error('Profile changed. Scan again.');
+  if(saved){
+    memory=FWLearn.prune(saved.memory||[]);
+    localSuggestions=!!saved.localSuggestions;
+  }
   const r=await chrome.runtime.sendMessage({op:'run',tabId:tab.id,profile:withProfile?profile:{},options:{targetURL:tab.url,memory:withProfile?memory:[],localSuggestions:withProfile&&localSuggestions,...options}});
   if(!r||r.error)throw Error(r?.error||'Open the toolbar extension again to reconnect.');
   return r;
@@ -341,6 +379,11 @@ async function act(k,el){
     case 'setup':navigate('profile');break;
     case 'back':navigate('app');break;
     case 'save':return saveProfile();
+    case 'discard':
+      if(dirty&&!confirm('Discard unsaved edits and reload your saved profile?'))return;
+      ++pdfSequence;readingPdf=false;pendingPdf=null;dirty=false;
+      ({profile={},resumeName=null,resumeRevision=null}=await chrome.storage.local.get(['profile','resumeName','resumeRevision']));
+      navigate('profile');return;
     case 'add':{
       const target=$('[data-rows="'+arg+'"]');
       target.insertAdjacentHTML('beforeend',record(arg,{},target.children.length));target.lastElementChild.querySelector('input').focus();dirty=true;break;
@@ -396,6 +439,7 @@ $('#forget').onclick=handle(async()=>{
 });
 $('#reset').onclick=handle(async()=>{
   if(!confirm('Delete your local profile, PDF and all saved suggestions?'))return;
+  ++pdfSequence;readingPdf=false;pendingPdf=null;
   localSuggestions=false;resumeRevision=null;resumeName=null;profile={};memory=[];data=null;dirty=false;editor({});await chrome.storage.local.remove(['profile','memory','resume','resumeName','resumeRevision','localSuggestions']);navigate('app');
 });
 $('#download').onclick=()=>{
@@ -409,13 +453,37 @@ $('#json').onchange=handle(async()=>{
   const obj=JSON.parse(await f.text());
   if(!obj||Array.isArray(obj)||typeof obj!=='object'||!Object.keys(obj).some(k=>k in labels||Object.hasOwn(rows,k)))throw Error('Select a Fieldwork profile JSON.');
   if(dirty&&!confirm('Replace the unsaved edits in this form?'))return;
-  editor(obj);dirty=true;notify('Imported into the editor. Review, then save.');
+  ++pdfSequence;readingPdf=false;pendingPdf=null;
+  editor(obj);showResume();dirty=true;notify('Imported into the editor. Review, then save.');
 });
+function stopPreviousTab(){
+  if(!busy||!tab?.id)return;
+  stopEpoch=epoch;
+  chrome.runtime.sendMessage({op:'run',tabId:tab.id,profile:{},options:{mode:'cancel',targetURL:tab.url}}).catch(()=>{});
+}
 async function tabChange(){
+  stopPreviousTab();
   ++epoch;busy=false;data=null;lastAction='';problem='';tab=await current();
   if(route==='app')render();
 }
-chrome.tabs.onActivated.addListener(handle(tabChange));
+chrome.tabs.onActivated.addListener(handle(async event=>{
+  if(tab?.windowId==null||tab.windowId===event.windowId)await tabChange();
+}));
+chrome.storage.onChanged.addListener(handle((changes,area)=>{
+  if(area!=='local')return;
+  if(changes.memory)memory=FWLearn.prune(changes.memory.newValue||[]);
+  if(changes.localSuggestions)localSuggestions=!!changes.localSuggestions.newValue;
+  if(!changes.profile)return;
+  const next=changes.profile.newValue||{};
+  if(snapshot(next)===ownSave||snapshot(next)===snapshot(profile))return;
+  stopPreviousTab();++epoch;++pdfSequence;readingPdf=false;pendingPdf=null;
+  busy=false;data=null;profile=next;problem='';lastAction='';
+  // An open panel must never combine a previous selection with a new identity.
+  resumeName=null;resumeRevision=null;
+  if(route==='app')render();
+  if(route==='profile'){if(!dirty)editor(profile);showResume()}
+  notify('Profile changed in another window. Reload saved details or scan again.',7000);
+}));
 chrome.tabs.onUpdated.addListener((id,change)=>{if(tab?.id===id&&(change.status==='loading'||change.url))handle(tabChange)()});
 handle(async()=>{
   ({profile={},memory=[],resumeName=null,resumeRevision=null,localSuggestions=false}=await chrome.storage.local.get(['profile','memory','resumeName','resumeRevision','localSuggestions']));
@@ -424,26 +492,40 @@ handle(async()=>{
 })();
 
 function showResume(){
- $('#resumeName').textContent=resumeName||'No PDF stored';$('#removeResume').hidden=!resumeName;
+ $('#resumeName').textContent=pendingPdf?pendingPdf.file.name+' · Save profile to use':resumeName||'No PDF stored';
+ $('#removeResume').hidden=!(pendingPdf||resumeName);
+ $('#removeResume').textContent=pendingPdf?'Discard selection':'Remove';
 }
-$('#removeResume').onclick=handle(async()=>{await chrome.storage.local.remove(['resume','resumeName','resumeRevision']);resumeName=null;resumeRevision=null;showResume();notify('Saved PDF removed. Review the profile fields separately.')});
+$('#removeResume').onclick=handle(async()=>{
+  if(saving)return;
+  ++pdfSequence;readingPdf=false;
+  if(pendingPdf){pendingPdf=null;showResume();return}
+  await lockedEdit(async()=>{
+    const saved=await chrome.storage.local.get('resumeRevision');
+    if((saved.resumeRevision||null)!==resumeRevision)throw Error('PDF changed. Reload saved details.');
+    await chrome.storage.local.remove(['resume','resumeName','resumeRevision']);
+  });
+  resumeName=null;resumeRevision=null;showResume();notify('Saved PDF removed. Review the profile fields separately.');
+});
 $('#pdf').onchange=handle(async()=>{
  const file=$('#pdf').files[0];$('#pdf').value='';if(!file)return;
- const resume=await FWResume.pack(file);
- const revision=crypto.randomUUID();
- await chrome.storage.local.set({resume,resumeName:resume.name,resumeRevision:revision});
- resumeRevision=revision;resumeName=resume.name;showResume();
+ if(saving)return;
+ const sequence=++pdfSequence;
+ readingPdf=true;pendingPdf=null;
  notify('Reading contact information on this device…');
  try{
-   const facts=await FWResume.extract(file);
-   if(resumeName!==file.name||resumeRevision!==revision)return;
+   const before=collect(),resume=await FWResume.pack(file);
+   const facts=await FWResume.extract(file).catch(()=>({}));
+   if(sequence!==pdfSequence)return;
+   if(!sameOwner(before,collect()))throw Error('Identity changed during import. Choose the PDF again.');
    let count=0;
    for(const [key,val] of Object.entries(facts)){
      const e=$('#editor [data-prop="'+key+'"]');
      if(e&&!e.value.trim()){e.value=val;e.closest('details').open=true;dirty=true;count++}
    }
-   notify(count?count+' blank fields populated. Review and save your profile.':'PDF saved. No additional unambiguous contact fields found.');
- }catch{notify('PDF saved. Could not extract selectable text. Enter details manually.')}
+   pendingPdf={file:resume,revision:crypto.randomUUID(),owner:collect()};dirty=true;
+   notify(count?count+' blank fields populated. Review and save your profile.':'PDF selected. Review and save your profile.');
+ }finally{if(sequence===pdfSequence){readingPdf=false;showResume()}}
 });
 $('#review').addEventListener('change',e=>{
  const card=e.target.closest('article');if(!card)return;
