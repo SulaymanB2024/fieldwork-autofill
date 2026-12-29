@@ -53,14 +53,16 @@ function nearby(e,group=false){
   return '';
 }
 function section(e){
+  let fallback='';
   for(let p=e.parentElement,i=0;p&&i<7&&p!==document.body;p=p.parentElement,i++){
     const t=text(p.querySelector(':scope > :is(legend,h2,h3,h4,h5,[role=heading],.section-title)'));
-    if(t&&t.length<95&&/experience|employment|work history|work record|education|reference|emergency|academic|demographic|previous job|supervisor|employment history|contact details|personal information|work entry|job \d|employer \d|school \d/.test(norm(t)))return t;
+    if(t&&t.length<95&&/experience|employment|work history|work record|education|reference|emergency|academic|demographic|(?:current|previous|prior|former|past) (?:job|role|employer)|supervisor|employment history|contact details|personal information|work entry|job \d|employer \d|school \d|professor|landlord|parent|guardian|mother|father|next of kin/.test(norm(t)))return t;
     const mark=norm([p.className,p.id,attr(p,'data-automation-id')].join(' '));
-    if(/\b(education|experience|employment|work history|reference|emergency)\b/.test(mark)&&p!==e.form)return mark;
+    if(/\b(reference|emergency|supervisor|professor|landlord|guardian)\b/.test(mark)&&p!==e.form)return mark;
+    if(!fallback&&/\b(education|experience|employment|work history)\b/.test(mark)&&p!==e.form)fallback=mark;
     if(p===e.form)break;
   }
-  return '';
+  return fallback;
 }
 // A visible, accessible single-document upload group can legitimately own a
 // visually hidden native input. Never surface a bare hidden input or traverse
@@ -137,7 +139,7 @@ function describe(e,peers){
   }
   const prompt={label,hint,group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)};
   const base=classify(prompt);
-  let q=FWStudent.inspect(prompt)||FWAcademic.classify(prompt,base)||base;
+  let q=base.differentOwner?base:FWStudent.inspect(prompt)||FWAcademic.classify(prompt,base)||base;
   if(kind==='file'&&(!pdfCompatible(e)||upload?.existing))q={key:'',policy:'manual',reason:upload?.existing?'Document already present':'Choose this document on the site'};
   if(e.form?.querySelector('input[type=password]')||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
   const semantic=norm(label||e.name||e.id||'');
