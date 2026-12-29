@@ -1,0 +1,51 @@
+{
+  "version": "0.3.0",
+  "sources": {
+    "academic.js": "07fa246183f6e292e711e4aeba5bdcebd788d32f629d8a3cd59a5edb4581745f",
+    "education.js": "2c2c712c6c3ecc53e352567e9d34e1945d901da36ec4b36ce14c785b853825fa",
+    "engine.js": "cca36b71736a53648fe6a2f04072b7351460538735925085a4dff8c938386188",
+    "geo.js": "db145c939f568ef18023eda5138472febbfc561c4b3c3aa83f9b76e523b36824",
+    "icon128.png": "b5f9a89b92ee9ebc33fe30b5100dc93f07dc9d1e68e3b43968160898c02a67ce",
+    "icon16.png": "2b8fca62a8d1735873d7be9aec947e414996c1fe14a9d4417c55ff1b5e054f97",
+    "icon32.png": "ba5b730cf12423bb963a4ea77b5af378afb9005cd59fbe8dbc4dbe10985d5958",
+    "icon48.png": "755bd30b690a4b386ce93fa7e53c0f436bbb8d1e3bb673a5f66b324fe5474779",
+    "intelligence.js": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+    "learning.js": "5a2bb21df5882b8a9dfc45bf57afb68ae52e374287c3382178393122c52f7357",
+    "manifest.json": "4d29175603bcc79427c17dcf918aafa08737e94ab392aaa4ce5f7670e5fdf5fc",
+    "panel.css": "9e884b1f3550054ae5985689374df8d0b9de2584d6eb52dc94808fd8256aa63f",
+    "panel.html": "cd85458c38dedd4236ed45dc3e4a38d935bba47401561bf8c71b96f9b7b70be5",
+    "panel.js": "3bd4fd0864c5d0aababa3b9116d69f4b8fa29a4af76e78430c4ee04c5cfdabe3",
+    "policy.js": "4dd6628406816a97485e1b3332bf94dbe968485b9379851553e9ab7eabc880ff",
+    "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+    "student.js": "2ef2cd705bc39d4c9654d4a7db346c987c7c5a327f95c8e63fc91fdd01d9db5c",
+    "vendor/PDFJS-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "vendor/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+    "vendor/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+    "workday.js": "daac82d6371de9732930ed90dfe68bd9570299153fcae85a2e2c6e3d2b8c9b76",
+    "worker.js": "6ac5421af0fbfd4b27646188607179386eff16a6d604baac5f7191169c726aad"
+  },
+  "tests": {
+    "tests/run_candidate.py": "7956dde38f5a42adb0ba0ab4d11b6f97ed3640c677c84bacf44d3c7fdf019542",
+    "tests/power.py": "e006137b0f778545903ebc682668cb6780f48df3ee81ae4954424404a2174890",
+    "tests/documents.py": "5548398dd15f38aaf88b01c3445a196fde6f1c04138fdbaf4744f7077c23fc57",
+    "tests/suggestions.py": "149e10b6b7f5b139289b93ac5295c3f8e2a16e55f426d44852c1a18ee08ef490",
+    "tests/records.py": "8622f2226cfec924a65357bd573b2a2b7b5ca47ced0a0ef1ecc3fe0162682bd8",
+    "tests/student_forms.py": "dbdfa4d266b9e626a3b569b626c01876d4dbcc687096cf00d92161aa776d06d1",
+    "tests/guided.py": "e94b74584fa4cea5f33d34a7970f5eb6f907500227cfb0e13b6b52e1fbdb0b5f",
+    "bench/academic/browser.py": "a8997d78fe0a52e357ee9f3ea7cc1b5e7d0653227e0b1d23e35fa1059f7a6515",
+    "bench/academic/check.cjs": "676ff75a516877f88b663e417e6a543337675bac132f4e3135b9e098ae63d86d",
+    "bench/scale/Morgan_Testwell_Resume.pdf": "1b81344c86d998138f5623397a8f93e7cba833e020ad8ba506a013593190705c"
+  },
+  "startedUTC": "2026-12-29T20:37:40.844816+00:00",
+  "reports": {
+    "power.json": "a57b5dfafbd381180a9cd573a591eb165c8baa5e941489120110b9757aa4d279",
+    "documents.json": "7617d16dd695dec7473ff188fa354e246425647f54fbaad26447011af3b3a6b5",
+    "suggestions.json": "054d78a21b68b19fa14cd3c2d10526935c50ad81c428ae7a2c4ef5b08832274f",
+    "records.json": "0c0f1cbfcf4f2579bb60b347d6613d2de7c7e7a01fa2ba0be060b9579d0fe3d4",
+    "student_forms.json": "93b49eb0df9fd8d5cf0c4158b8187194ed5c0434791e5c1299aacf1bd770d059",
+    "guided.json": "8faa1b440397c2c5105011a8c9ee67f2f30f1821e324a63a0d41b2647e74fbbb",
+    "academic.json": "f1582f16de55027bda46e5240612aa23bc36bf10783e4ef3a014cd6a8a376d34",
+    "academic_unit.json": "30cf4c49314fbf76d4e2aeb5f1aa8f0efb5ff9464caa478f99f7df57cd251cb8"
+  },
+  "finishedUTC": "2026-12-29T20:42:39.745702+00:00"
+}

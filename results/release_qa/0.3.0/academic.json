@@ -1,0 +1,200 @@
+{
+  "version": "0.3.0",
+  "sources": {
+    "academic.js": "07fa246183f6e292e711e4aeba5bdcebd788d32f629d8a3cd59a5edb4581745f",
+    "education.js": "2c2c712c6c3ecc53e352567e9d34e1945d901da36ec4b36ce14c785b853825fa",
+    "engine.js": "cca36b71736a53648fe6a2f04072b7351460538735925085a4dff8c938386188",
+    "geo.js": "db145c939f568ef18023eda5138472febbfc561c4b3c3aa83f9b76e523b36824",
+    "intelligence.js": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+    "learning.js": "5a2bb21df5882b8a9dfc45bf57afb68ae52e374287c3382178393122c52f7357",
+    "panel.js": "3bd4fd0864c5d0aababa3b9116d69f4b8fa29a4af76e78430c4ee04c5cfdabe3",
+    "policy.js": "4dd6628406816a97485e1b3332bf94dbe968485b9379851553e9ab7eabc880ff",
+    "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+    "student.js": "2ef2cd705bc39d4c9654d4a7db346c987c7c5a327f95c8e63fc91fdd01d9db5c",
+    "workday.js": "daac82d6371de9732930ed90dfe68bd9570299153fcae85a2e2c6e3d2b8c9b76",
+    "worker.js": "6ac5421af0fbfd4b27646188607179386eff16a6d604baac5f7191169c726aad"
+  },
+  "chromium": "151.0.7922.34",
+  "offline": true,
+  "pageRequestsBlocked": [],
+  "previewSize": 19,
+  "after": {
+    "fields": {
+      "completion": "2028-05",
+      "school": "Example University",
+      "phone": "12025550148",
+      "gradYear": "y8",
+      "level": "b",
+      "major": "cs",
+      "grade": "high",
+      "dateMenu": "May 2028",
+      "gradeMenu": "3.50 or higher",
+      "wrongScale": "",
+      "overlap": "",
+      "conferral": "",
+      "combined": "",
+      "campus": "",
+      "existing": "3.6",
+      "manual": "3.70",
+      "stale": "",
+      "student": "affirmative",
+      "registered": ""
+    },
+    "audit": {
+      "submit": 0,
+      "decoy": 0,
+      "committed": {
+        "dateMenu": "correct",
+        "gradeMenu": "upper"
+      }
+    }
+  },
+  "afterUndo": {
+    "fields": {
+      "completion": "",
+      "school": "",
+      "phone": "12025550111",
+      "gradYear": "",
+      "level": "",
+      "major": "",
+      "grade": "",
+      "dateMenu": "May 2028",
+      "gradeMenu": "3.50 or higher",
+      "wrongScale": "",
+      "overlap": "",
+      "conferral": "",
+      "combined": "",
+      "campus": "",
+      "existing": "3.6",
+      "manual": "3.70",
+      "stale": "",
+      "student": "",
+      "registered": ""
+    },
+    "audit": {
+      "submit": 0,
+      "decoy": 0,
+      "committed": {
+        "dateMenu": "correct",
+        "gradeMenu": "upper"
+      }
+    }
+  },
+  "reverted": 7,
+  "workerRows": [
+    {
+      "label": "When is your anticipated degree completion date?",
+      "status": "filled",
+      "key": "endDate",
+      "reason": "Read back after fill"
+    },
+    {
+      "label": "Which university/college do you attend?",
+      "status": "filled",
+      "key": "school",
+      "reason": "Read back after fill"
+    },
+    {
+      "label": "Phone",
+      "status": "filled",
+      "key": "phone",
+      "reason": "Read back after fill"
+    },
+    {
+      "label": "Expected graduation year",
+      "status": "filled",
+      "key": "endDate",
+      "reason": "Read back after fill"
+    },
+    {
+      "label": "What is your degree level?",
+      "status": "filled",
+      "key": "degreeLevel",
+      "reason": "Read back after fill"
+    },
+    {
+      "label": "Major",
+      "status": "filled",
+      "key": "major",
+      "reason": "Read back after fill"
+    },
+    {
+      "label": "GPA",
+      "status": "filled",
+      "key": "gpa",
+      "reason": "Read back after fill"
+    },
+    {
+      "label": "Expected graduation month and year",
+      "status": "filled",
+      "key": "endDate",
+      "reason": "Read back after fill"
+    },
+    {
+      "label": "GPA on a 4.0 scale",
+      "status": "filled",
+      "key": "gpa",
+      "reason": "Read back after fill"
+    },
+    {
+      "label": "GPA on a 10-point scale",
+      "status": "review",
+      "key": "gpa",
+      "reason": "Confirm the GPA and grading scale"
+    },
+    {
+      "label": "What is your cumulative GPA?",
+      "status": "review",
+      "key": "gpa",
+      "reason": "No unique matching choice"
+    },
+    {
+      "label": "When is your anticipated degree conferral date?",
+      "status": "review",
+      "key": "",
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "Degree and major",
+      "status": "review",
+      "key": "",
+      "reason": "Check the academic question and its scope"
+    },
+    {
+      "label": "University",
+      "status": "review",
+      "key": "school",
+      "reason": "No unique matching choice"
+    },
+    {
+      "label": "GPA",
+      "status": "preserved",
+      "key": "gpa",
+      "reason": "Existing answer or manual edit"
+    },
+    {
+      "label": "Grade point average",
+      "status": "preserved",
+      "key": "gpa",
+      "reason": "Existing answer or manual edit"
+    },
+    {
+      "label": "Graduation and eligibility",
+      "status": "review",
+      "key": "",
+      "reason": "New or changed question. Scan again."
+    },
+    {
+      "label": "Are you currently enrolled in an academic institution?",
+      "status": "filled",
+      "key": "student",
+      "reason": "Read back after fill"
+    },
+    {
+      "label": "Are you currently enrolled in a degree program at a registered college or university?",
+      "status": "review",
+      "key": "",
+      "reason": "Review manually"
+    }
+  ]
+}

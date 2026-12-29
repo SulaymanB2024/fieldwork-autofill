@@ -1,0 +1,39 @@
+{
+  "version": "0.3.0",
+  "browser": "151.0.7922.34",
+  "offline": true,
+  "passed": [
+    "off by default",
+    "no retroactive learning",
+    "duplicate questions cannot share one association",
+    "two-document transfer is review only",
+    "changed context cancels a stale reviewed suggestion",
+    "undo revokes the last explicit confirmation",
+    "turning off erases cross-site evidence",
+    "delete removes profile and learning"
+  ],
+  "sources": {
+    "academic.js": "07fa246183f6e292e711e4aeba5bdcebd788d32f629d8a3cd59a5edb4581745f",
+    "education.js": "2c2c712c6c3ecc53e352567e9d34e1945d901da36ec4b36ce14c785b853825fa",
+    "engine.js": "cca36b71736a53648fe6a2f04072b7351460538735925085a4dff8c938386188",
+    "geo.js": "db145c939f568ef18023eda5138472febbfc561c4b3c3aa83f9b76e523b36824",
+    "icon128.png": "b5f9a89b92ee9ebc33fe30b5100dc93f07dc9d1e68e3b43968160898c02a67ce",
+    "icon16.png": "2b8fca62a8d1735873d7be9aec947e414996c1fe14a9d4417c55ff1b5e054f97",
+    "icon32.png": "ba5b730cf12423bb963a4ea77b5af378afb9005cd59fbe8dbc4dbe10985d5958",
+    "icon48.png": "755bd30b690a4b386ce93fa7e53c0f436bbb8d1e3bb673a5f66b324fe5474779",
+    "intelligence.js": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+    "learning.js": "5a2bb21df5882b8a9dfc45bf57afb68ae52e374287c3382178393122c52f7357",
+    "manifest.json": "4d29175603bcc79427c17dcf918aafa08737e94ab392aaa4ce5f7670e5fdf5fc",
+    "panel.css": "9e884b1f3550054ae5985689374df8d0b9de2584d6eb52dc94808fd8256aa63f",
+    "panel.html": "cd85458c38dedd4236ed45dc3e4a38d935bba47401561bf8c71b96f9b7b70be5",
+    "panel.js": "3bd4fd0864c5d0aababa3b9116d69f4b8fa29a4af76e78430c4ee04c5cfdabe3",
+    "policy.js": "4dd6628406816a97485e1b3332bf94dbe968485b9379851553e9ab7eabc880ff",
+    "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+    "student.js": "2ef2cd705bc39d4c9654d4a7db346c987c7c5a327f95c8e63fc91fdd01d9db5c",
+    "vendor/PDFJS-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "vendor/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+    "vendor/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+    "workday.js": "daac82d6371de9732930ed90dfe68bd9570299153fcae85a2e2c6e3d2b8c9b76",
+    "worker.js": "6ac5421af0fbfd4b27646188607179386eff16a6d604baac5f7191169c726aad"
+  }
+}
