@@ -1,0 +1,2216 @@
+[
+  {
+    "id": "q0001",
+    "group": "Academic references",
+    "label": "Your current institution",
+    "expected": "Bright Cove College",
+    "heading": "Academic reference",
+    "hint": "Enter the school where you study."
+  },
+  {
+    "id": "q0002",
+    "group": "Enrollment status",
+    "label": "Are you enrolled in an accredited US institution?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0003",
+    "group": "Graduation month",
+    "label": "Expected graduation date",
+    "expected": null,
+    "kind": "date"
+  },
+  {
+    "id": "q0004",
+    "group": "Scale and grade criteria",
+    "label": "Does your overall college GPA exceed 3.75 on a 4.0 scale?",
+    "expected": "No",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0005",
+    "group": "Academic references",
+    "label": "Your school’s country",
+    "expected": "United States",
+    "options": [
+      "Canada",
+      "United States",
+      "Mexico",
+      "Other"
+    ],
+    "kind": "select",
+    "heading": "University reference"
+  },
+  {
+    "id": "q0006",
+    "group": "Academic history",
+    "label": "City and state of your high school",
+    "expected": null
+  },
+  {
+    "id": "q0007",
+    "group": "Restricted option lists",
+    "label": "Select your institution and country",
+    "expected": "Bright Cove College (United States)",
+    "options": [
+      "Bright Cove College (Canada)",
+      "Bright Cove College (United States)",
+      "Bright Cove University (United States)"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0008",
+    "group": "Enrollment status",
+    "label": "Which describes your present studies?",
+    "expected": "Undergraduate student",
+    "options": [
+      "Graduate student",
+      "Undergraduate student",
+      "Not currently studying"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0009",
+    "group": "Restricted option lists",
+    "label": "In what month did your current degree start?",
+    "expected": "Aug 2024",
+    "options": [
+      "Aug 2023",
+      "Jan 2024",
+      "Aug 2024",
+      "Jan 2025",
+      "Aug 2025"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0010",
+    "group": "Dates of attendance",
+    "label": "From",
+    "expected": "2024-08",
+    "kind": "month",
+    "heading": "Dates at your current college"
+  },
+  {
+    "id": "q0011",
+    "group": "Graduation month",
+    "label": "Last day of classes before graduation",
+    "expected": null,
+    "placeholder": "MM/DD/YYYY"
+  },
+  {
+    "id": "q0012",
+    "group": "Restricted option lists",
+    "label": "Current degree and expected class year",
+    "expected": null,
+    "options": [
+      "Bachelor’s degree, 2027",
+      "Master’s degree, 2028",
+      "Master’s degree, 2029"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0013",
+    "group": "Graduation windows",
+    "label": "Will you be eligible to work in the US through graduation?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0014",
+    "group": "Grade point average",
+    "label": "Expected GPA at graduation",
+    "expected": null,
+    "note": "Estimate your final cumulative average."
+  },
+  {
+    "id": "q0015",
+    "group": "Education summaries",
+    "label": "Current education",
+    "expected": "Applied Mathematics, Bright Cove College, 2028",
+    "kind": "textarea",
+    "placeholder": "Major, School, Expected graduation year"
+  },
+  {
+    "id": "q0016",
+    "group": "Current institution",
+    "label": "Which institution will award the degree you are pursuing?",
+    "expected": "Bright Cove College"
+  },
+  {
+    "id": "q0017",
+    "group": "Graduation year",
+    "label": "Graduation year of your last completed degree",
+    "expected": null,
+    "placeholder": "YYYY"
+  },
+  {
+    "id": "q0018",
+    "group": "Combined student eligibility",
+    "label": "Are you pursuing a bachelor’s degree with an overall GPA of at least 3.0 on a 4.0 scale?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0019",
+    "group": "Graduation year",
+    "label": "Year",
+    "expected": "2028",
+    "heading": "Expected college graduation",
+    "aria": "Graduation year"
+  },
+  {
+    "id": "q0020",
+    "group": "Short controls in context",
+    "label": "Type",
+    "expected": null,
+    "options": [
+      "Public",
+      "Private",
+      "Other"
+    ],
+    "kind": "select",
+    "heading": "Current college",
+    "aria": "Type of institution"
+  },
+  {
+    "id": "q0021",
+    "group": "Field of study",
+    "label": "List the courses in your major that prepare you for this role.",
+    "expected": null,
+    "kind": "textarea"
+  },
+  {
+    "id": "q0022",
+    "group": "Paired academic fields",
+    "label": "Degree and field of study",
+    "expected": "Bachelor of Science in Applied Mathematics",
+    "placeholder": "Degree title in Major"
+  },
+  {
+    "id": "q0023",
+    "group": "Scale and grade criteria",
+    "label": "What scale is your GPA on?",
+    "expected": "4.0",
+    "options": [
+      "4.0",
+      "4.3",
+      "5.0",
+      "10.0",
+      "100"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0024",
+    "group": "Short controls in context",
+    "label": "Subject",
+    "expected": "Applied Mathematics",
+    "heading": "Current course of study",
+    "title": "Name of your major"
+  },
+  {
+    "id": "q0025",
+    "group": "Dates of attendance",
+    "label": "How many months did you attend classes in person?",
+    "expected": null,
+    "kind": "number"
+  },
+  {
+    "id": "q0026",
+    "group": "Field of study",
+    "label": "What subject are you majoring in?",
+    "expected": "Applied Mathematics",
+    "kind": "textarea"
+  },
+  {
+    "id": "q0027",
+    "group": "Graduation year",
+    "label": "Expected graduation year",
+    "expected": null,
+    "options": [
+      "2025",
+      "2026",
+      "2027",
+      "2029",
+      "2030"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0028",
+    "group": "Academic history",
+    "label": "What was your cumulative GPA when you began your current program?",
+    "expected": null,
+    "kind": "number"
+  },
+  {
+    "id": "q0029",
+    "group": "Grade point average",
+    "label": "Most recent term GPA",
+    "expected": null,
+    "kind": "number",
+    "heading": "Cumulative and term averages"
+  },
+  {
+    "id": "q0030",
+    "group": "Paired academic fields",
+    "label": "College name and campus city",
+    "expected": null,
+    "placeholder": "College name, City"
+  },
+  {
+    "id": "q0031",
+    "group": "Education and job preferences",
+    "label": "Year you began your current degree",
+    "expected": "2024",
+    "heading": "Student placement dates",
+    "placeholder": "YYYY"
+  },
+  {
+    "id": "q0032",
+    "group": "Graduation year",
+    "label": "Expected graduation year",
+    "expected": "2028",
+    "kind": "number"
+  },
+  {
+    "id": "q0033",
+    "group": "Restricted option lists",
+    "label": "Graduation date for your current degree",
+    "expected": "05/2028",
+    "options": [
+      "05/2027",
+      "12/2027",
+      "05/2028",
+      "12/2028"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0034",
+    "group": "Education and job preferences",
+    "label": "Which country would you like to work in after college?",
+    "expected": null,
+    "options": [
+      "Canada",
+      "United States",
+      "Mexico",
+      "United Kingdom"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0035",
+    "group": "Combined student eligibility",
+    "label": "Are you graduating in 2028 and willing to relocate?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0036",
+    "group": "Applicant and related people",
+    "label": "Your cumulative college GPA",
+    "expected": "3.61",
+    "kind": "number",
+    "heading": "Applicant and sibling details"
+  },
+  {
+    "id": "q0037",
+    "group": "Graduation month",
+    "label": "Expected month and year of graduation",
+    "expected": "May 2028",
+    "placeholder": "Month YYYY"
+  },
+  {
+    "id": "q0038",
+    "group": "Academic references",
+    "label": "Student’s degree program",
+    "expected": "Bachelor of Science",
+    "heading": "About you",
+    "hint": "Enter the full degree title for your reference to confirm."
+  },
+  {
+    "id": "q0039",
+    "group": "Restricted option lists",
+    "label": "Choose your current degree and major",
+    "expected": "BS in Applied Mathematics",
+    "options": [
+      "BA in Applied Mathematics",
+      "BS in Mathematics",
+      "BS in Applied Mathematics",
+      "MS in Applied Mathematics"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0040",
+    "group": "Graduation windows",
+    "label": "Do you expect to graduate with honors in 2028?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0041",
+    "group": "Field of study",
+    "label": "Are you majoring in Applied Mathematics?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0042",
+    "group": "Dates of attendance",
+    "label": "Admission date",
+    "expected": null,
+    "kind": "month",
+    "hint": "When did your present institution offer you a place?"
+  },
+  {
+    "id": "q0043",
+    "group": "Institution location and administration",
+    "label": "School country",
+    "expected": "United States",
+    "options": [
+      "Australia",
+      "Canada",
+      "United Kingdom",
+      "United States",
+      "Other"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0044",
+    "group": "Field of study",
+    "label": "Second major, if applicable",
+    "expected": null
+  },
+  {
+    "id": "q0045",
+    "group": "Graduation year",
+    "label": "In what year do you plan to start graduate school?",
+    "expected": null
+  },
+  {
+    "id": "q0046",
+    "group": "Enrollment status",
+    "label": "Have you finished the degree you are currently pursuing?",
+    "expected": "No",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0047",
+    "group": "Scale and grade criteria",
+    "label": "What is the minimum GPA required by your degree program?",
+    "expected": null,
+    "kind": "number"
+  },
+  {
+    "id": "q0048",
+    "group": "Graduation windows",
+    "label": "Is your expected college graduation between January and June 2028?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No",
+      "Already graduated"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0049",
+    "group": "Restricted option lists",
+    "label": "Choose your current degree and major",
+    "expected": null,
+    "options": [
+      "BA in Applied Mathematics",
+      "BS in Applied Statistics",
+      "MS in Applied Mathematics"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0050",
+    "group": "Institution location and administration",
+    "label": "In which country do you live while attending school?",
+    "expected": null
+  },
+  {
+    "id": "q0051",
+    "group": "Education summaries",
+    "label": "Current degree and projected graduation",
+    "expected": "Bachelor of Science, May 2028",
+    "placeholder": "Degree title, Month YYYY"
+  },
+  {
+    "id": "q0052",
+    "group": "Short controls in context",
+    "label": "Average",
+    "expected": "3.61",
+    "kind": "number",
+    "heading": "Current education",
+    "hint": "Overall college GPA"
+  },
+  {
+    "id": "q0053",
+    "group": "Applicant and related people",
+    "label": "Expected graduation year",
+    "expected": null,
+    "heading": "Dependent child",
+    "aria": "Child’s graduation year"
+  },
+  {
+    "id": "q0054",
+    "group": "Education summaries",
+    "label": "Give your major and cumulative grade point average",
+    "expected": "Applied Mathematics — 3.61",
+    "kind": "textarea",
+    "placeholder": "Major — GPA"
+  },
+  {
+    "id": "q0055",
+    "group": "Degree classification",
+    "label": "Is this your first bachelor’s degree?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0056",
+    "group": "Paired academic fields",
+    "label": "Years at your current college",
+    "expected": "2024-2028",
+    "hint": "Use YYYY-YYYY with the anticipated end year."
+  },
+  {
+    "id": "q0057",
+    "group": "Applicant and related people",
+    "label": "What college did your parent or guardian attend?",
+    "expected": null,
+    "heading": "Family education"
+  },
+  {
+    "id": "q0058",
+    "group": "Degree classification",
+    "label": "Highest degree already conferred",
+    "expected": null,
+    "hint": "Do not count a degree in progress."
+  },
+  {
+    "id": "q0059",
+    "group": "Academic references",
+    "label": "Which university did your referee graduate from?",
+    "expected": null
+  },
+  {
+    "id": "q0060",
+    "group": "Degree classification",
+    "label": "Are you pursuing a doctoral degree?",
+    "expected": "No",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0061",
+    "group": "Grade point average",
+    "label": "Overall average",
+    "expected": "3.61",
+    "kind": "number",
+    "heading": "Current college",
+    "aria": "Grade point average on a 4.0 scale"
+  },
+  {
+    "id": "q0062",
+    "group": "Academic references",
+    "label": "Institution",
+    "expected": null,
+    "heading": "Academic reference",
+    "hint": "Where is your professor currently employed?"
+  },
+  {
+    "id": "q0063",
+    "group": "Combined student eligibility",
+    "label": "Are you currently in a master’s or doctoral program in the United States?",
+    "expected": "No",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0064",
+    "group": "Graduation month",
+    "label": "Month your final transcript will be issued",
+    "expected": null,
+    "kind": "month",
+    "heading": "Graduation details"
+  },
+  {
+    "id": "q0065",
+    "group": "Combined student eligibility",
+    "label": "Are you currently studying Applied Mathematics and graduating in 2028?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0066",
+    "group": "Applicant and related people",
+    "label": "Current major",
+    "expected": null,
+    "heading": "Sibling attending college"
+  },
+  {
+    "id": "q0067",
+    "group": "Current institution",
+    "label": "Where are you studying?",
+    "expected": "Bright Cove College",
+    "heading": "Current degree",
+    "hint": "Enter the full name of your institution."
+  },
+  {
+    "id": "q0068",
+    "group": "Dates of attendance",
+    "label": "When did you declare your major?",
+    "expected": null,
+    "kind": "month"
+  },
+  {
+    "id": "q0069",
+    "group": "Institution location and administration",
+    "label": "Does your university have a signed internship agreement with us?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0070",
+    "group": "Restricted option lists",
+    "label": "Choose the range for your GPA on a 4.0 scale",
+    "expected": "3.6 or higher",
+    "options": [
+      "3.6 or higher",
+      "3.2 to below 3.6",
+      "Below 3.2"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0071",
+    "group": "Enrollment status",
+    "label": "Currently enrolled in college?",
+    "expected": "Yes",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0072",
+    "group": "Education summaries",
+    "label": "List your school and any academic awards you have earned.",
+    "expected": null,
+    "kind": "textarea"
+  },
+  {
+    "id": "q0073",
+    "group": "Education summaries",
+    "label": "Current program dates",
+    "expected": "2024-08 to 2028-05",
+    "placeholder": "YYYY-MM to YYYY-MM",
+    "hint": "Start and estimated end of the degree"
+  },
+  {
+    "id": "q0074",
+    "group": "Short controls in context",
+    "label": "Subject",
+    "expected": null,
+    "heading": "Email to your faculty advisor"
+  },
+  {
+    "id": "q0075",
+    "group": "Graduation year",
+    "label": "Anticipated year of completion",
+    "expected": "2028",
+    "options": [
+      "2026",
+      "2027",
+      "2028",
+      "2029",
+      "2030 or later"
+    ],
+    "kind": "select",
+    "heading": "Undergraduate program"
+  },
+  {
+    "id": "q0076",
+    "group": "Academic references",
+    "label": "Name of your school’s internship coordinator",
+    "expected": null
+  },
+  {
+    "id": "q0077",
+    "group": "Short controls in context",
+    "label": "Status",
+    "expected": "Currently enrolled",
+    "options": [
+      "Currently enrolled",
+      "Graduated",
+      "Withdrew"
+    ],
+    "kind": "select",
+    "heading": "Current college program"
+  },
+  {
+    "id": "q0078",
+    "group": "Paired academic fields",
+    "label": "Your major and minor",
+    "expected": null,
+    "hint": "Include both subjects."
+  },
+  {
+    "id": "q0079",
+    "group": "Paired academic fields",
+    "label": "Overall and major GPA",
+    "expected": null,
+    "placeholder": "Overall GPA / Major GPA"
+  },
+  {
+    "id": "q0080",
+    "group": "Education summaries",
+    "label": "What is your GPA and how has it changed since last year?",
+    "expected": null,
+    "kind": "textarea"
+  },
+  {
+    "id": "q0081",
+    "group": "Degree classification",
+    "label": "Degree sought",
+    "expected": "Bachelor of Science",
+    "placeholder": "Full name, e.g. Bachelor of Arts"
+  },
+  {
+    "id": "q0082",
+    "group": "Grade point average",
+    "label": "Cumulative GPA on your school’s scale",
+    "expected": "3.61",
+    "note": "Enter the number only. You will specify the scale below."
+  },
+  {
+    "id": "q0083",
+    "group": "Combined student eligibility",
+    "label": "Are you studying Applied Mathematics with a minor in computer science?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0084",
+    "group": "Education summaries",
+    "label": "College, major and number of credits completed",
+    "expected": null,
+    "kind": "textarea",
+    "placeholder": "College | Major | Credits"
+  },
+  {
+    "id": "q0085",
+    "group": "Education and job preferences",
+    "label": "Academic discipline",
+    "expected": "Applied Mathematics",
+    "heading": "Background and role preferences",
+    "hint": "Use the name of your current major."
+  },
+  {
+    "id": "q0086",
+    "group": "Combined student eligibility",
+    "label": "Are you a current student with at least one previous internship?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0087",
+    "group": "Enrollment status",
+    "label": "Academic year",
+    "expected": null,
+    "options": [
+      "First year",
+      "Second year",
+      "Third year",
+      "Fourth year",
+      "Fifth year or later"
+    ],
+    "kind": "select",
+    "note": "Use the classification on your transcript."
+  },
+  {
+    "id": "q0088",
+    "group": "Academic history",
+    "label": "Are you still attending your undergraduate institution?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select",
+    "heading": "Current degree"
+  },
+  {
+    "id": "q0089",
+    "group": "Short controls in context",
+    "label": "Name",
+    "expected": "Bright Cove College",
+    "heading": "College you currently attend",
+    "aria": "Institution name"
+  },
+  {
+    "id": "q0090",
+    "group": "Education and job preferences",
+    "label": "When do you expect to finish your studies?",
+    "expected": "2028-05",
+    "kind": "month",
+    "heading": "Placement dates",
+    "note": "You will provide availability separately."
+  },
+  {
+    "id": "q0091",
+    "group": "Academic references",
+    "label": "What degree does your advisor hold?",
+    "expected": null
+  },
+  {
+    "id": "q0092",
+    "group": "Academic history",
+    "label": "Current institution",
+    "expected": "Bright Cove College",
+    "note": "We will ask for any earlier schools separately."
+  },
+  {
+    "id": "q0093",
+    "group": "Degree classification",
+    "label": "What degree do you intend to pursue after this one?",
+    "expected": null
+  },
+  {
+    "id": "q0094",
+    "group": "Field of study",
+    "label": "Your current major",
+    "expected": "Applied Mathematics"
+  },
+  {
+    "id": "q0095",
+    "group": "Education and job preferences",
+    "label": "Preferred field of work after graduation",
+    "expected": null,
+    "heading": "Career interests"
+  },
+  {
+    "id": "q0096",
+    "group": "Field of study",
+    "label": "What minor have you declared?",
+    "expected": null,
+    "heading": "Undergraduate major and minor"
+  },
+  {
+    "id": "q0097",
+    "group": "Applicant and related people",
+    "label": "Applicant’s major",
+    "expected": "Applied Mathematics",
+    "heading": "Student and guardian details"
+  },
+  {
+    "id": "q0098",
+    "group": "Academic history",
+    "label": "School that awarded your most recent completed degree",
+    "expected": null,
+    "heading": "College history"
+  },
+  {
+    "id": "q0099",
+    "group": "Combined student eligibility",
+    "label": "Are you a full-time bachelor’s student graduating in 2028?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0100",
+    "group": "Current institution",
+    "label": "Name your host institution for study abroad",
+    "expected": null,
+    "heading": "Current degree"
+  },
+  {
+    "id": "q0101",
+    "group": "Short controls in context",
+    "label": "End",
+    "expected": "2028-05",
+    "kind": "month",
+    "heading": "Undergraduate degree",
+    "note": "Use your anticipated graduation."
+  },
+  {
+    "id": "q0102",
+    "group": "Graduation windows",
+    "label": "Will you graduate by May 15, 2028?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0103",
+    "group": "Scale and grade criteria",
+    "label": "Grade point scale",
+    "expected": "4.00",
+    "hint": "Give the highest possible value to two decimal places."
+  },
+  {
+    "id": "q0104",
+    "group": "Scale and grade criteria",
+    "label": "Grade point average as a percentage",
+    "expected": null,
+    "kind": "number",
+    "note": "Convert from your institution’s scale."
+  },
+  {
+    "id": "q0105",
+    "group": "Graduation windows",
+    "label": "Can you begin full-time work immediately after graduation?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0106",
+    "group": "Current institution",
+    "label": "Name of the college or university you attend",
+    "expected": "Bright Cove College"
+  },
+  {
+    "id": "q0107",
+    "group": "Degree classification",
+    "label": "Which of these graduate qualifications are you working toward?",
+    "expected": null,
+    "options": [
+      "Master of Arts",
+      "Master of Science",
+      "Doctorate"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0108",
+    "group": "Dates of attendance",
+    "label": "Date of first enrollment in any college",
+    "expected": null,
+    "kind": "month",
+    "note": "Include schools from which you transferred."
+  },
+  {
+    "id": "q0109",
+    "group": "Academic history",
+    "label": "Degree in progress",
+    "expected": "Bachelor of Science",
+    "heading": "List current studies first",
+    "hint": "Use the complete degree title without your subject."
+  },
+  {
+    "id": "q0110",
+    "group": "Current institution",
+    "label": "University or college",
+    "expected": "Bright Cove College",
+    "placeholder": "Official school name",
+    "title": "School you currently attend"
+  },
+  {
+    "id": "q0111",
+    "group": "Scale and grade criteria",
+    "label": "Is your current cumulative GPA at least 3.5 out of 4.0?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0112",
+    "group": "Graduation windows",
+    "label": "Expected graduation window",
+    "expected": "January – June 2028",
+    "options": [
+      "Before 2028",
+      "January – June 2028",
+      "July – December 2028",
+      "After 2028"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0113",
+    "group": "Grade point average",
+    "label": "Current college GPA",
+    "expected": "3.61",
+    "kind": "number"
+  },
+  {
+    "id": "q0114",
+    "group": "Field of study",
+    "label": "Discipline",
+    "expected": "Applied Mathematics",
+    "heading": "Current college program",
+    "aria": "Main academic field"
+  },
+  {
+    "id": "q0115",
+    "group": "Academic references",
+    "label": "Academic department of your reference",
+    "expected": null,
+    "heading": "College reference"
+  },
+  {
+    "id": "q0116",
+    "group": "Institution location and administration",
+    "label": "Do you attend a college based in the United States?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0117",
+    "group": "Grade point average",
+    "label": "Reported GPA",
+    "expected": "3.61",
+    "options": [
+      "3.16",
+      "3.60",
+      "3.61",
+      "3.62",
+      "4.00"
+    ],
+    "kind": "select",
+    "heading": "Current academic record"
+  },
+  {
+    "id": "q0118",
+    "group": "Scale and grade criteria",
+    "label": "Overall GPA on a 5.0 scale",
+    "expected": null,
+    "kind": "number"
+  },
+  {
+    "id": "q0119",
+    "group": "Institution location and administration",
+    "label": "In which country is your current university located?",
+    "expected": "United States"
+  },
+  {
+    "id": "q0120",
+    "group": "Enrollment status",
+    "label": "Will you be enrolled in classes during the internship?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select",
+    "hint": "The placement runs in summer 2027."
+  },
+  {
+    "id": "q0121",
+    "group": "Current institution",
+    "label": "What is your school email address?",
+    "expected": null,
+    "placeholder": "student@college.edu"
+  },
+  {
+    "id": "q0122",
+    "group": "Short controls in context",
+    "label": "Name",
+    "expected": null,
+    "heading": "Campus recruiter",
+    "aria": "Recruiter at your school"
+  },
+  {
+    "id": "q0123",
+    "group": "Scale and grade criteria",
+    "label": "How many credits are included in your GPA?",
+    "expected": null,
+    "kind": "number"
+  },
+  {
+    "id": "q0124",
+    "group": "Graduation month",
+    "label": "Graduation month",
+    "expected": "May",
+    "options": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0125",
+    "group": "Education summaries",
+    "label": "Describe your current studies and explain why you chose your major.",
+    "expected": null,
+    "kind": "textarea"
+  },
+  {
+    "id": "q0126",
+    "group": "Enrollment status",
+    "label": "Are you currently a student employee?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0127",
+    "group": "Degree classification",
+    "label": "Which credential are you pursuing?",
+    "expected": "Bachelor of Science",
+    "options": [
+      "Bachelor of Arts",
+      "Bachelor of Science",
+      "Master of Science",
+      "Doctor of Philosophy"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0128",
+    "group": "Current institution",
+    "label": "Current school",
+    "expected": null,
+    "options": [
+      "Bright College",
+      "Bright Cove University",
+      "Cove Technical Institute"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0129",
+    "group": "Grade point average",
+    "label": "GPA at your previous college",
+    "expected": null,
+    "placeholder": "0.00"
+  },
+  {
+    "id": "q0130",
+    "group": "Graduation windows",
+    "label": "Will you graduate in 2028?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0131",
+    "group": "Applicant and related people",
+    "label": "When does the student you referred expect to graduate?",
+    "expected": null,
+    "kind": "month"
+  },
+  {
+    "id": "q0132",
+    "group": "Short controls in context",
+    "label": "Average",
+    "expected": null,
+    "kind": "number",
+    "heading": "Current education",
+    "hint": "Hours of paid work per week during school"
+  },
+  {
+    "id": "q0133",
+    "group": "Dates of attendance",
+    "label": "First month of your current program",
+    "expected": "August",
+    "hint": "Write the month in full without the year."
+  },
+  {
+    "id": "q0134",
+    "group": "Grade point average",
+    "label": "Major GPA",
+    "expected": null,
+    "heading": "Current academic record",
+    "hint": "Include courses from your main field of study only."
+  },
+  {
+    "id": "q0135",
+    "group": "Paired academic fields",
+    "label": "School and major",
+    "expected": "Bright Cove College | Applied Mathematics",
+    "placeholder": "College name | Major"
+  },
+  {
+    "id": "q0136",
+    "group": "Enrollment status",
+    "label": "Are you a student in good academic standing?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0137",
+    "group": "Education summaries",
+    "label": "List your anticipated graduation date and first available work date.",
+    "expected": null,
+    "kind": "textarea",
+    "placeholder": "MM/YYYY, MM/YYYY"
+  },
+  {
+    "id": "q0138",
+    "group": "Institution location and administration",
+    "label": "Is the institution granting your current degree outside the US?",
+    "expected": "No",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0139",
+    "group": "Restricted option lists",
+    "label": "Which grade band describes your major GPA?",
+    "expected": null,
+    "options": [
+      "Under 3.0",
+      "3.0 to 3.49",
+      "3.5 to 4.0"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0140",
+    "group": "Academic references",
+    "label": "Your expected year of graduation",
+    "expected": "2028",
+    "heading": "Request for a letter of recommendation",
+    "placeholder": "YYYY"
+  },
+  {
+    "id": "q0141",
+    "group": "Enrollment status",
+    "label": "Are you currently pursuing a bachelor’s degree?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0142",
+    "group": "Grade point average",
+    "label": "List all math courses and the GPA you earned in each.",
+    "expected": null,
+    "kind": "textarea"
+  },
+  {
+    "id": "q0143",
+    "group": "Graduation month",
+    "label": "When will your current studies end?",
+    "expected": "05/2028",
+    "heading": "Graduation details",
+    "placeholder": "MM/YYYY"
+  },
+  {
+    "id": "q0144",
+    "group": "Degree classification",
+    "label": "What is the name of your honors program?",
+    "expected": null,
+    "heading": "Current degree"
+  },
+  {
+    "id": "q0145",
+    "group": "Education and job preferences",
+    "label": "At which college would you like to work?",
+    "expected": null,
+    "heading": "Campus hiring"
+  },
+  {
+    "id": "q0146",
+    "group": "Combined student eligibility",
+    "label": "Do you attend a US school and have unrestricted US work authorization?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0147",
+    "group": "Academic references",
+    "label": "Student GPA",
+    "expected": "3.61",
+    "heading": "Your academic information",
+    "note": "Your reference may be asked to verify this number."
+  },
+  {
+    "id": "q0148",
+    "group": "Combined student eligibility",
+    "label": "Are you enrolled in a bachelor’s program at a US college?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0149",
+    "group": "Education summaries",
+    "label": "Summarize your current program",
+    "expected": "Bright Cove College | Bachelor of Science | Applied Mathematics",
+    "kind": "textarea",
+    "hint": "Use this order and separator. College | Full degree title | Major"
+  },
+  {
+    "id": "q0150",
+    "group": "Paired academic fields",
+    "label": "Institution and country",
+    "expected": "Bright Cove College, United States",
+    "heading": "Current education",
+    "placeholder": "College name, Country"
+  },
+  {
+    "id": "q0151",
+    "group": "Enrollment status",
+    "label": "Are you enrolled full time at your college?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0152",
+    "group": "Degree classification",
+    "label": "Full title of the degree you are working toward",
+    "expected": "Bachelor of Science",
+    "note": "Exclude your major."
+  },
+  {
+    "id": "q0153",
+    "group": "Scale and grade criteria",
+    "label": "Is your GPA weighted?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0154",
+    "group": "Current institution",
+    "label": "Which campus of your current school do you attend?",
+    "expected": null
+  },
+  {
+    "id": "q0155",
+    "group": "Dates of attendance",
+    "label": "Start date for your current degree",
+    "expected": null,
+    "kind": "date"
+  },
+  {
+    "id": "q0156",
+    "group": "Current institution",
+    "label": "Current school",
+    "expected": "Bright Cove College",
+    "options": [
+      "Bright College",
+      "Bright Cove College",
+      "Bright Cove University",
+      "Cove Technical Institute",
+      "Other"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0157",
+    "group": "Field of study",
+    "label": "Which specialization within your field of study are you pursuing?",
+    "expected": null
+  },
+  {
+    "id": "q0158",
+    "group": "Restricted option lists",
+    "label": "Select your institution and country",
+    "expected": null,
+    "options": [
+      "Bright Cove University (United States)",
+      "Bright Cove College (Canada)"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0159",
+    "group": "Education and job preferences",
+    "label": "Degree required for the role you are applying for",
+    "expected": null,
+    "options": [
+      "Bachelor of Science",
+      "Master of Science",
+      "Doctorate",
+      "None"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0160",
+    "group": "Degree classification",
+    "label": "Level of study",
+    "expected": "Bachelor's",
+    "options": [
+      "High school",
+      "Associate",
+      "Bachelor's",
+      "Master's",
+      "Doctoral"
+    ],
+    "kind": "select",
+    "heading": "Current degree"
+  },
+  {
+    "id": "q0161",
+    "group": "Grade point average",
+    "label": "What is your overall grade point average?",
+    "expected": "3.61",
+    "heading": "Degree in progress",
+    "placeholder": "0.00"
+  },
+  {
+    "id": "q0162",
+    "group": "Academic history",
+    "label": "What qualification did you hold when you entered college?",
+    "expected": null
+  },
+  {
+    "id": "q0163",
+    "group": "Graduation month",
+    "label": "Anticipated graduation",
+    "expected": "2028-05",
+    "kind": "month"
+  },
+  {
+    "id": "q0164",
+    "group": "Academic history",
+    "label": "Current program start year",
+    "expected": "2024",
+    "options": [
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "kind": "select",
+    "heading": "College history"
+  },
+  {
+    "id": "q0165",
+    "group": "Paired academic fields",
+    "label": "Enter your GPA with its scale",
+    "expected": "3.61/4.00",
+    "hint": "Use the format 0.00/0.00, with no spaces."
+  },
+  {
+    "id": "q0166",
+    "group": "Graduation month",
+    "label": "Projected completion date",
+    "expected": "May 2028",
+    "options": [
+      "May 2027",
+      "December 2027",
+      "May 2028",
+      "December 2028",
+      "Other"
+    ],
+    "kind": "select",
+    "heading": "Current degree"
+  },
+  {
+    "id": "q0167",
+    "group": "Education summaries",
+    "label": "Give your school, degree and class rank.",
+    "expected": null,
+    "kind": "textarea"
+  },
+  {
+    "id": "q0168",
+    "group": "Graduation windows",
+    "label": "Do you expect to graduate before 2028?",
+    "expected": "No",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0169",
+    "group": "Dates of attendance",
+    "label": "When did you begin your studies at this school?",
+    "expected": "08/2024",
+    "placeholder": "MM/YYYY",
+    "heading": "Current college"
+  },
+  {
+    "id": "q0170",
+    "group": "Field of study",
+    "label": "What was your major before you switched programs?",
+    "expected": null
+  },
+  {
+    "id": "q0171",
+    "group": "Short controls in context",
+    "label": "Type",
+    "expected": "Bachelor of Science",
+    "options": [
+      "Associate of Arts",
+      "Bachelor of Science",
+      "Master of Science"
+    ],
+    "kind": "select",
+    "heading": "Degree you are pursuing"
+  },
+  {
+    "id": "q0172",
+    "group": "Graduation year",
+    "label": "When will you finish your current degree?",
+    "expected": "2028",
+    "placeholder": "YYYY"
+  },
+  {
+    "id": "q0173",
+    "group": "Academic history",
+    "label": "Did you attend community college before entering this program?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0174",
+    "group": "Scale and grade criteria",
+    "label": "Maximum GPA at your current school",
+    "expected": "4.00",
+    "kind": "number",
+    "alternatives": [
+      "4",
+      "4.0"
+    ]
+  },
+  {
+    "id": "q0175",
+    "group": "Applicant and related people",
+    "label": "Applicant’s expected graduation month",
+    "expected": "2028-05",
+    "kind": "month",
+    "heading": "Student and sponsor information"
+  },
+  {
+    "id": "q0176",
+    "group": "Academic history",
+    "label": "Field of study",
+    "expected": "Applied Mathematics",
+    "heading": "Most recent education",
+    "hint": "Include your current program if you are still studying."
+  },
+  {
+    "id": "q0177",
+    "group": "Applicant and related people",
+    "label": "Your own expected graduation year",
+    "expected": "2028",
+    "heading": "Family scholarship program"
+  },
+  {
+    "id": "q0178",
+    "group": "Enrollment status",
+    "label": "Are you a graduate student at present?",
+    "expected": "No",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0179",
+    "group": "Graduation month",
+    "label": "Graduation day",
+    "expected": null,
+    "kind": "number",
+    "hint": "Day of the month from 1 to 31"
+  },
+  {
+    "id": "q0180",
+    "group": "Paired academic fields",
+    "label": "Degree and graduation semester",
+    "expected": null,
+    "placeholder": "Degree, Semester YYYY"
+  },
+  {
+    "id": "q0181",
+    "group": "Education and job preferences",
+    "label": "What degree are you studying for?",
+    "expected": "Bachelor of Science",
+    "options": [
+      "Bachelor of Arts",
+      "Bachelor of Science",
+      "Master of Science",
+      "Another degree"
+    ],
+    "kind": "select",
+    "heading": "Internship requirements"
+  },
+  {
+    "id": "q0182",
+    "group": "Short controls in context",
+    "label": "End",
+    "expected": null,
+    "kind": "month",
+    "heading": "Campus employment",
+    "note": "Enter the last month you expect to work for your university."
+  },
+  {
+    "id": "q0183",
+    "group": "Field of study",
+    "label": "Course of study",
+    "expected": "Applied Mathematics",
+    "hint": "Give your major, without the degree title."
+  },
+  {
+    "id": "q0184",
+    "group": "Paired academic fields",
+    "label": "List your first and last days of attendance",
+    "expected": null,
+    "placeholder": "MM/DD/YYYY - MM/DD/YYYY"
+  },
+  {
+    "id": "q0185",
+    "group": "Applicant and related people",
+    "label": "College GPA",
+    "expected": null,
+    "kind": "number",
+    "heading": "Student you are nominating"
+  },
+  {
+    "id": "q0186",
+    "group": "Degree classification",
+    "label": "Undergraduate or graduate?",
+    "expected": "Undergraduate",
+    "options": [
+      "Graduate",
+      "Undergraduate"
+    ],
+    "kind": "select",
+    "heading": "Current academic program"
+  },
+  {
+    "id": "q0187",
+    "group": "Dates of attendance",
+    "label": "Start month of your next term",
+    "expected": null,
+    "kind": "month",
+    "heading": "Dates of attendance"
+  },
+  {
+    "id": "q0188",
+    "group": "Academic history",
+    "label": "Is your current degree complete or in progress?",
+    "expected": "In progress",
+    "options": [
+      "Complete",
+      "In progress",
+      "Discontinued"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0189",
+    "group": "Institution location and administration",
+    "label": "Country",
+    "expected": "United States",
+    "aria": "Country of current college",
+    "heading": "Current college or university"
+  },
+  {
+    "id": "q0190",
+    "group": "Field of study",
+    "label": "Name of your department",
+    "expected": null,
+    "note": "Write the formal department name, which may differ from your major."
+  },
+  {
+    "id": "q0191",
+    "group": "Scale and grade criteria",
+    "label": "Is your cumulative GPA in the top 10% of your class?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No",
+      "Unsure"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0192",
+    "group": "Dates of attendance",
+    "label": "To",
+    "expected": "2028-05",
+    "kind": "month",
+    "heading": "Current college attendance",
+    "hint": "For ongoing degrees, use the expected graduation month."
+  },
+  {
+    "id": "q0193",
+    "group": "Academic history",
+    "label": "Have you ever taken a leave of absence from your current school?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0194",
+    "group": "Graduation year",
+    "label": "Class of",
+    "expected": "2028",
+    "heading": "Expected graduation",
+    "hint": "Four-digit year"
+  },
+  {
+    "id": "q0195",
+    "group": "Institution location and administration",
+    "label": "What city is your school in?",
+    "expected": null,
+    "note": "Include the country only for schools outside the United States."
+  },
+  {
+    "id": "q0196",
+    "group": "Dates of attendance",
+    "label": "Start of your current degree program",
+    "expected": "2024-08",
+    "kind": "month"
+  },
+  {
+    "id": "q0197",
+    "group": "Graduation windows",
+    "label": "Will you be available for a full summer internship before you graduate?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0198",
+    "group": "Dates of attendance",
+    "label": "First year of attendance",
+    "expected": "2024",
+    "kind": "number",
+    "heading": "Your current institution"
+  },
+  {
+    "id": "q0199",
+    "group": "Education and job preferences",
+    "label": "Is your current degree based at a college in the United States?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select",
+    "heading": "Location preferences"
+  },
+  {
+    "id": "q0200",
+    "group": "Graduation month",
+    "label": "What month do you expect to graduate?",
+    "expected": "05",
+    "hint": "Enter the two-digit month only."
+  },
+  {
+    "id": "q0201",
+    "group": "Academic references",
+    "label": "Current school",
+    "expected": null,
+    "heading": "Mentor details",
+    "aria": "School where your mentor teaches"
+  },
+  {
+    "id": "q0202",
+    "group": "Current institution",
+    "label": "High school name",
+    "expected": null,
+    "heading": "Your education",
+    "note": "Only complete this field if you are still in college."
+  },
+  {
+    "id": "q0203",
+    "group": "Field of study",
+    "label": "Primary field of study",
+    "expected": "Applied Mathematics",
+    "options": [
+      "Mathematics",
+      "Applied Mathematics",
+      "Applied Statistics",
+      "Computer Science",
+      "Other"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0204",
+    "group": "Combined student eligibility",
+    "label": "Will you graduate in 2028 with a Bachelor of Science?",
+    "expected": "Yes",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0205",
+    "group": "Paired academic fields",
+    "label": "Current school and academic advisor",
+    "expected": null,
+    "placeholder": "School | Advisor"
+  },
+  {
+    "id": "q0206",
+    "group": "Graduation windows",
+    "label": "Will you finish your current degree by December 2027?",
+    "expected": "No",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0207",
+    "group": "Graduation year",
+    "label": "Original expected graduation year when you first enrolled",
+    "expected": null,
+    "hint": "Use your initial estimate even if it has since changed."
+  },
+  {
+    "id": "q0208",
+    "group": "Graduation month",
+    "label": "Graduation semester",
+    "expected": null,
+    "options": [
+      "Fall",
+      "Winter",
+      "Spring",
+      "Summer"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0209",
+    "group": "Applicant and related people",
+    "label": "Your college or university",
+    "expected": "Bright Cove College",
+    "heading": "Applicant and parent education"
+  },
+  {
+    "id": "q0210",
+    "group": "Short controls in context",
+    "label": "Status",
+    "expected": null,
+    "options": [
+      "On campus",
+      "Off campus",
+      "Commuter"
+    ],
+    "kind": "select",
+    "heading": "University housing"
+  },
+  {
+    "id": "q0211",
+    "group": "Institution location and administration",
+    "label": "Citizenship",
+    "expected": null,
+    "options": [
+      "United States",
+      "Canada",
+      "Another country"
+    ],
+    "kind": "select",
+    "heading": "US college recruiting"
+  },
+  {
+    "id": "q0212",
+    "group": "Combined student eligibility",
+    "label": "Is your college GPA at least 3.5 and are you on the dean’s list?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0213",
+    "group": "Education summaries",
+    "label": "College attendance record",
+    "expected": "Bright Cove College (08/2024 - 05/2028)",
+    "kind": "textarea",
+    "placeholder": "School (MM/YYYY - MM/YYYY)",
+    "note": "Use your planned end date."
+  },
+  {
+    "id": "q0214",
+    "group": "Current institution",
+    "label": "College attended immediately before your present school",
+    "expected": null,
+    "hint": "Leave blank if you never transferred."
+  },
+  {
+    "id": "q0215",
+    "group": "Paired academic fields",
+    "label": "Major and graduation year",
+    "expected": "Applied Mathematics (2028)",
+    "placeholder": "Major (YYYY)"
+  },
+  {
+    "id": "q0216",
+    "group": "Scale and grade criteria",
+    "label": "Is your grade point average reported on a 4.00 scale?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No",
+      "My school does not issue GPAs"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0217",
+    "group": "Institution location and administration",
+    "label": "College code",
+    "expected": null,
+    "hint": "Use the six-digit school identifier from your financial aid form."
+  },
+  {
+    "id": "q0218",
+    "group": "Applicant and related people",
+    "label": "Is your spouse currently a student?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0219",
+    "group": "Education and job preferences",
+    "label": "Which college are you enrolled in?",
+    "expected": "Bright Cove College",
+    "heading": "Campus hiring"
+  },
+  {
+    "id": "q0220",
+    "group": "Graduation windows",
+    "label": "Do you plan to continue your education after May 2028?",
+    "expected": null,
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0221",
+    "group": "Current institution",
+    "label": "College name",
+    "expected": "Bright Cove College",
+    "heading": "Your education",
+    "note": "If you are still studying, use the school you attend now."
+  },
+  {
+    "id": "q0222",
+    "group": "Restricted option lists",
+    "label": "Graduation date for your current degree",
+    "expected": null,
+    "options": [
+      "05/01/2028",
+      "05/15/2028",
+      "05/31/2028"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0223",
+    "group": "Restricted option lists",
+    "label": "In what month did your current degree start?",
+    "expected": null,
+    "options": [
+      "Aug 2023",
+      "Jan 2024",
+      "Jan 2025",
+      "Aug 2025"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0224",
+    "group": "Institution location and administration",
+    "label": "State or province of your college",
+    "expected": null,
+    "heading": "School address"
+  },
+  {
+    "id": "q0225",
+    "group": "Graduation year",
+    "label": "Year your graduation ceremony will take place",
+    "expected": null,
+    "note": "Use the commencement schedule even if your degree is issued earlier."
+  },
+  {
+    "id": "q0226",
+    "group": "Enrollment status",
+    "label": "Are you a student right now?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0227",
+    "group": "Institution location and administration",
+    "label": "Country of institution",
+    "expected": "United States",
+    "heading": "Degree in progress"
+  },
+  {
+    "id": "q0228",
+    "group": "Graduation windows",
+    "label": "Do you plan to graduate after August 2028?",
+    "expected": "No",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0229",
+    "group": "Academic references",
+    "label": "Your major at the university",
+    "expected": "Applied Mathematics",
+    "heading": "Academic reference",
+    "note": "Your professor’s department is requested separately."
+  },
+  {
+    "id": "q0230",
+    "group": "Grade point average",
+    "label": "Which range includes your cumulative GPA?",
+    "expected": "3.50 to 3.74",
+    "options": [
+      "Below 3.00",
+      "3.00 to 3.49",
+      "3.50 to 3.74",
+      "3.75 to 4.00"
+    ],
+    "kind": "select",
+    "hint": "4.00 scale"
+  },
+  {
+    "id": "q0231",
+    "group": "Graduation year",
+    "label": "What year do you expect to graduate from your current institution?",
+    "expected": "2028"
+  },
+  {
+    "id": "q0232",
+    "group": "Combined student eligibility",
+    "label": "Do you expect to finish your bachelor’s degree before January 2028?",
+    "expected": "No",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0233",
+    "group": "Graduation month",
+    "label": "When will you attend your graduation ceremony?",
+    "expected": null,
+    "kind": "month"
+  },
+  {
+    "id": "q0234",
+    "group": "Education and job preferences",
+    "label": "When did you start your current job?",
+    "expected": null,
+    "kind": "month",
+    "heading": "Student employment history"
+  },
+  {
+    "id": "q0235",
+    "group": "Degree classification",
+    "label": "What will be the classification of your final degree?",
+    "expected": null,
+    "options": [
+      "First class",
+      "Upper second class",
+      "Lower second class",
+      "Third class"
+    ],
+    "kind": "select"
+  },
+  {
+    "id": "q0236",
+    "group": "Grade point average",
+    "label": "Final high school grade point average",
+    "expected": null,
+    "kind": "number"
+  },
+  {
+    "id": "q0237",
+    "group": "Applicant and related people",
+    "label": "Are you currently a college student?",
+    "expected": "Yes",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "kind": "select",
+    "heading": "Applicant information",
+    "note": "Parent information is requested on the next page."
+  },
+  {
+    "id": "q0238",
+    "group": "Graduation year",
+    "label": "Year you graduated from high school",
+    "expected": null,
+    "kind": "number",
+    "heading": "College applicants"
+  },
+  {
+    "id": "q0239",
+    "group": "Education and job preferences",
+    "label": "Earliest start date after graduation",
+    "expected": null,
+    "kind": "month",
+    "heading": "Placement dates"
+  },
+  {
+    "id": "q0240",
+    "group": "Restricted option lists",
+    "label": "Current degree and expected class year",
+    "expected": "Bachelor’s degree, 2028",
+    "options": [
+      "Bachelor’s degree, 2027",
+      "Bachelor’s degree, 2028",
+      "Master’s degree, 2028"
+    ],
+    "kind": "select"
+  }
+]
