@@ -50,7 +50,7 @@ function jobHeading(title){
   return /^(?:employment|experience|employer|company)$/.test(title)||
     /\b(work (?:experience|history|entry|record)|employment (?:history|record|details|experience)|experience \d+|job \d+|employer \d+)\b/.test(title)||
     /\b(?:job|role|employer|company|position|employment|experience)\b/.test(title)&&
-    /\b(?:current|present|previous|last|earlier|former|prior|past|before|after|preceding|following|next|recent|latest|oldest|earliest|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\d+(?:st|nd|rd|th))\b/.test(title);
+    /\b(?:current|present|previous|last|earlier|former|prior|past|before|after|preceding|following|next|recent|latest|oldest|earliest|penultimate|antepenultimate|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\d+(?:st|nd|rd|th))\b/.test(title);
 }
 function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   const t=norm(label), h=norm(hint), g=norm(group), s=norm(section);

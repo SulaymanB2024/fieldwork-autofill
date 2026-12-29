@@ -324,6 +324,8 @@ function rowType(f){
 function jobConstraint(title){
   const s=norm(title).replace(/^(?:your|the) /,'').replace(/ (?:details|information)$/,'');
   if(!FWPolicy.jobHeading(s))return '';
+  const ordinal=/^(penultimate|antepenultimate) (?:position|job|role|employment|employer|company)$/.exec(s);
+  if(ordinal)return ordinal[1]==='penultimate'?2:3;
   const ranked=/^(?:(first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th) )?most recent (?:position|job|role|employment|employer|company)$/.exec(s);
   if(ranked){
     const n=ranked[1]||'first';
@@ -439,7 +441,12 @@ function assignRows(fields,p){
       const request=periods[idx];
       if(request==='before'||typeof request==='number'){
         const role=request==='before'?(orderedDates[0]?.current?orderedDates[1]:null):orderedDates[request-1];
-        if(!role||!fits(records[role.index])){
+        // A promotion can create two job records at the same employer.
+        // Employer rank is then ambiguous even with unambiguous role dates.
+        const companies=typeof request==='number'&&request>1&&row.some(f=>
+          [f.section,f.group].some(s=>/\b(?:employer|company)\b/.test(norm(s))))?
+          orderedDates.slice(0,request).map(r=>norm(records[r.index].company)):[];
+        if(!role||companies.some(c=>!c)||new Set(companies).size!==companies.length||!fits(records[role.index])){
           row.forEach(f=>{f.reason='Check the order and dates of these jobs'});
           periods[idx]='review';
           return null;
