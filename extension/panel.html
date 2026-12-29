@@ -22,19 +22,25 @@
  <section id="profile" hidden>
    <div class="heading"><h1>My profile</h1><button class="textButton" id="import">Import JSON</button><input hidden type="file" accept=".json,application/json" id="json"></div>
    <p class="hint">Only add facts you want to share. Your profile stays in this browser until you choose to fill a form.</p>
+   <div class="card stack" id="resumeCard">
+    <div class="spaced"><h3>Résumé</h3><button class="textButton" id="removeResume" hidden>Remove</button></div>
+    <div id="resumeName" class="sub">No PDF stored</div>
+    <label class="secondary filepicker">Choose a PDF<input type="file" id="pdf" accept=".pdf,application/pdf"></label>
+    <div class="sub">Saved locally when you choose a file. Up to 5 MB. Contact details go into blank profile fields for review. Attachment always needs your click.</div>
+   </div>
    <form id="editor" autocomplete="off"></form>
  </section>
  <section id="manage" hidden>
   <h1>Data &amp; privacy</h1>
   <p>Profiles and approved answer preferences live in this Chrome profile. Fieldwork has no cloud service. Websites may save answers immediately, even before submission.</p>
   <h2>Answer preferences</h2>
-  <p class="hint">Answers expire after 30 days. Matches require the same site, question and choices. Undo affects the form only.</p>
+  <p class="hint">Only approved answers are remembered. After two confirmations in separate documents, an opted-in link can fill an identical question using the same profile value. Other saved responses stay suggestions. Rules expire after 30 days.</p>
   <div id="saved"></div>
   <h2>Local data</h2>
   <div class="stack">
    <button id="download" class="secondary">Export profile JSON</button>
    <button id="forget" class="secondary">Clear saved answers</button>
-   <button id="reset" class="danger">Delete local profile and answers</button>
+   <button id="reset" class="danger">Delete profile, PDF and answers</button>
   </div>
   <p>Undo history stays in the current document until it closes or reloads. Undo covers unchanged native controls and cannot retract website saves or uploads.</p>
   <p>Open a cross-origin application frame in its own tab, then click the extension again. For private application portals, sign in directly on the site first.</p>
@@ -42,6 +48,6 @@
 </main>
 <div id="notification" role="status" aria-live="polite" hidden></div>
 <footer id="actions"></footer>
-<script src="panel.js"></script>
+<script src="learning.js"></script><script src="resume.js"></script><script src="panel.js"></script>
 </body>
 </html>

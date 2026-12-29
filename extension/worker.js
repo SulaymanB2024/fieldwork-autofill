@@ -13,7 +13,7 @@ async function fieldworkRun(tabId, profile = {}, opts = {}) {
     if (opts.targetURL && tab.url !== opts.targetURL) throw Error('The page changed. Scan again.');
     const start = Date.now();
     let frames;
-    const inject = allFrames => chrome.scripting.executeScript({target:{tabId,allFrames},files:['policy.js','engine.js']});
+    const inject = allFrames => chrome.scripting.executeScript({target:{tabId,allFrames},files:['policy.js','learning.js','workday.js','geo.js','engine.js']});
     try {frames = await inject(true)} catch {frames = await inject(false)}
     if (!frames?.length) throw Error('Page unavailable. Open the application in its own tab and try again.');
     const results = await Promise.all(frames.map(async frame=>{
@@ -40,6 +40,7 @@ async function fieldworkRun(tabId, profile = {}, opts = {}) {
     if(!ok.length) throw Error('This document has changed. Scan it again.');
     if(ok.every(f=>f.error)) throw Error(ok[0].error);
     return {
+      timing:ok.map(x=>x.timing).filter(Boolean),
       fields:ok.flatMap(f=>f.fields.map(x=>({...x,documentId:f.documentId,frameId:f.frameId}))),
       errors:ok.map(f=>f.error).filter(Boolean),frames:ok.length,elapsedMs:Date.now()-start,
       undos:ok.reduce((n,f)=>n+(f.undos||0),0),reverted:ok.reduce((n,f)=>n+(f.reverted||0),0),

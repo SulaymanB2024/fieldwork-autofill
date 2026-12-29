@@ -9,12 +9,18 @@ const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
 const states='AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming|DC District of Columbia'.split('|').map(s=>[s.slice(0,2),s.slice(3)]);
 const countries=[['us','usa','u s','u s a','united states','united states of america'],['ca','canada'],['uk','gb','great britain','united kingdom'],['de','germany','deutschland'],['fr','france'],['in','india'],['ie','ireland'],['au','australia'],['br','brazil','brasil'],['sg','singapore'],['es','spain','españa'],['nl','netherlands'],['it','italy','italia'],['jp','japan'],['mx','mexico','méxico']];
 const months='January February March April May June July August September October November December'.split(' ');
+const groupLookup=new Map();
 function aliases(value,key){
   const n=norm(value);
   if(!n)return [];
   const sets=key==='state'?states:key==='country'?countries:key==='month'?months.map((m,i)=>[m,m.slice(0,3),String(i+1),String(i+1).padStart(2,'0')]):[];
-  const group=sets.map(g=>g.map(norm)).find(g=>g.includes(n));
-  return group || [n];
+  if(!sets.length)return [n];
+  if(!groupLookup.has(key)){
+    const table=new Map();
+    for(const g of sets){const names=g.map(norm);for(const v of names)table.set(v,names)}
+    groupLookup.set(key,table);
+  }
+  return groupLookup.get(key).get(n)||[n];
 }
 function matches(label,value,key){
   let s=clean(label);
@@ -24,7 +30,13 @@ function matches(label,value,key){
 }
 // Never pick by position, similarity threshold or opaque option ID alone.
 function choose(list,value,key){
-  const hits=list.filter(x=>matches(x.label,value,key));
+  const hits=[];
+  if(['country','state','month'].includes(key)){
+    for(const x of list){if(matches(x.label,value,key))hits.push(x);if(hits.length>1)return null}
+  }else{
+    const target=norm(value);if(!target)return null;
+    for(const x of list){if(norm(x.label)===target)hits.push(x);if(hits.length>1)return null}
+  }
   if(hits.length===1)return hits[0];
   if(!hits.length&&['country','state','month'].includes(key)){
     const code=list.filter(x=>aliases(value,key).includes(norm(x.value)) && !norm(x.label));
@@ -44,9 +56,14 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/\b(offer|certify|attest|i agree|privacy|acknowledge|authorization|consent|declaration|legal statement)\b/.test(safety))return skip('Personal decision or declaration');
   if(/\b(family|relative|relatives|related to|relacionado|familiares|spouse|immediate family)\b/.test(safety) && /\b(employ\w*|work\w*|employé|current|former|company|trabaja\w*)\b/.test(safety) && !/\b(not|never|none|confirm|certify|disclose|explain|list|name of|friends|do you have no|no relatives|no family)\b/.test(safety))return result('family','suggest');
   if(/\b(consent|acknowledge\w*|agree|accept|certif\w*|permission|terms|declaration|attest|privacy|demographic|disability|disabled|protected veteran|veteran|ethnic\w*|race|racial|sex|gender|orientation|religion|pronouns|nationality|citizen\w*|criminal|convict\w*|background check|sponsor\w*|visa|eligib\w*|authori[zs]\w*|legally allowed|work permit|right to work|salary|compensation|military|political|indigenous|opt in|opt out|i understand|conflict of interest)\b/.test(safety+' '+s))return skip('Personal decision or declaration');
+  if(q!=='school email'&&/^(your |current )?(school|university|college|student|academic|edu) (e ?mail|email address)( address)?$/.test(q)&&!/\b(reference|manager|emergency|supervisor)\b/.test(g+' '+s))return result('schoolEmail');
   if(/\b(refer\w*|referr\w*|recommend\w*|recruiter|supervisor|emergency|parent|guardian|manager|colleague|friend|family(?! name)|relative|partner|other person|contact person|employee who|hiring team|mentor|counselor|recommender|previous employer|employers|company email|work email|business email|school email|alternate|alternative|secondary|backup|additional email|email 2|other email|preferred contact method|email domain|email opt|notification|receive|sms|whatsapp)\b/.test(safety+' '+s+' '+h)) return skip('Different person or purpose');
   if(kind!=="select"&&!/how you heard|how did you hear/.test(q)&&/\b(why|what interests|tell us|describe|explain|motivation|cover letter|writing sample|essay|in your own words|personal statement|introduce yourself|what excites|additional information|anything else|elaborate|give an example|share an example)\b/.test(q)&&!/(what is your|tell us your) (full name|email|phone)/.test(q))return result('essay','essay');
   if(/\b(if different|if you selected|if applicable|if yes|if no|only if|conditional|previous|former|prior|past|second choice|desired|willing|relocat\w*|target|office preference|where would|where do you want|prefer to work|job location|travel|preferred location|currently applying|how did|which countries|which country would|most recent application)\b/.test(q))return skip('Context needed');
+  if(/^(are you (currently )?(a )?(college |university )?student|are you (currently )?enrolled (in|at) (a |an )?(college|university|college or university)|currently enrolled|current student|student status)$/.test(q))return result('student');
+  if(/\b(enrolled|student)\b/.test(q)&&/\b(university|college|school)\b/.test(q)&&/\b(field of study|major)\b/.test(q)&&!/grade|graduate|location|gpa|years|abroad|full time/.test(q)&&kind==='textarea')return result('enrollmentAndField');
+  if(/^(what is |what |your |current |please select )*(degree level|level of degree|level of study|level of education|degree type|degree currently pursuing|degree are you pursuing)( you are pursuing)?$/.test(q))return result('degreeLevel');
+  if(/^(when (do you |will you |are you |is your )(expect to )?(graduate|graduating|graduation)|month of graduation|expected grad date|anticipated graduation)$/.test(q))return result('endDate');
   if(/^(are|do|did|can|could|would|will|have|has|is|should|may|does)\b/.test(q) && !/^(what|where)/.test(q))return skip();
   if(/\b(graduation|graduating|graduate) (year|month|date)\b|\byear (of |you )(graduation|graduated)\b/.test(q))return result('endDate');
   if(/\b(years of|how many years).*\b(experience|work)\b/.test(q)&&/\b(specific|relevant|post college|post graduate|post graduation|in the|with|managing|as a|related|using)\b/.test(q))return skip('Specialized experience needs your confirmation');
@@ -55,7 +72,14 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
     /\b(where|located|based|headquartered|offices?|contact|street|address|phone|headcount|employees|revenue|mailing|industry|description|sector|industry|headquarters|hiring|founded|fax|postal|zip|email|location|website|url|country|city|province|size|relationship|reason|leave|leaving)\b/.test(q))return skip('Organization details require a separate fact');
   if(/\b(company|school|organization|employer|university) (street |contact |mailing )?(address|phone|email|web site|website|url|city|location|postal code|zip)\b/.test(q))return skip('Institution contact details');
   if(/\b(office|your preferred|work|job|preferred work) (address|country|city|location|state)\b/.test(q))return skip('Confirm your preferred workplace');
+  if(/^(prenom|prénom|nombre|voornaam|nome proprio|first legal name)$/.test(q))return result('firstName');
+  if(/^(nom|achternaam|last legal name)$/.test(q))return result('lastName');
+  if(/^(pays|pais|land|country of residence)$/.test(q))return result('country');
+  if(/^(lieu|localisation|ubicacion|localização|localização atual|emplacement)( ville)?$/.test(q))return result(kind==='combo'?'location':'city');
+  if(/^(adresse e mail|adresse email|courriel|correo electronico|correo electrónico|e mail adresse)$/.test(q))return result('email');
+  if(/^(numéro de téléphone|téléphone|teléfono|telefone|telefono|rufnummer)$/.test(q))return result('phone');
   if(/\b(country (phone |calling |dial )?code|dial(ing)? code|phone prefix|calling code)\b/.test(q))return result('phoneCode');
+  if(/\b(location|country|city|state|province|address)\b/.test(q)&&/\b(prefer|preference|interested|open to|commute|office|available to|working from|payroll|job posting|applying|onsite|work site|willing|move to|prospective|preferred|look for|relocation|selection|start work|other)\b/.test(q))return skip('Job-specific location needs review');
   if(/\b(linked ?in|linkedinurl)\b/.test(q))return /\b(website|twitter|github|portfolio|blog)\b/.test(q)?skip('Multiple link types'):result('linkedin');
   if(/\b(git ?hub|githuburl)\b/.test(q))return result('github');
   if(/\b(portfolio|work samples)\b/.test(q)&&kind!=='textarea')return result('portfolio');

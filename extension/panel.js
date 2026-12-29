@@ -15,16 +15,17 @@ const svg=(name,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24
 $('#settings').innerHTML=svg('settings',21);
 $('#globe').innerHTML=svg('globe',16);
 $('#rescan').innerHTML=svg('reload');
-let profile={},memory=[],tab=null,data=null,filter='all',busy=false,route='app',dirty=false,notice,epoch=0,problem='',lastAction='';
+let resumeName=null,profile={},memory=[],tab=null,data=null,filter='all',busy=false,route='app',dirty=false,notice,epoch=0,problem='',lastAction='';
 const labels={
  firstName:'First name',lastName:'Last name',preferredName:'Preferred name',middleName:'Middle name',fullName:'Full legal name override',
- email:'Personal email',phone:'Phone with calling code',phoneCode:'Calling code, e.g. +1',phoneCountry:'Phone country',
+ schoolEmail:'Student email',student:'Currently a student',degreeLevel:'Degree level',expectedGraduation:'Expected graduation',email:'Personal email',phone:'Phone with calling code',phoneCode:'Calling code, e.g. +1',phoneCountry:'Phone country',
  location:'Location, e.g. Boston, MA',address:'Street address',address2:'Apartment or suite',city:'City',state:'State or province',postalCode:'Postal code',country:'Country',
  linkedin:'LinkedIn URL',github:'GitHub URL',website:'Website',portfolio:'Portfolio URL',
  company:'Company',jobTitle:'Job title',yearsExperience:'Years of experience',school:'School or university',degree:'Degree',major:'Field of study',gpa:'GPA',startDate:'Start month',endDate:'End month',current:'I currently work here',description:'Description'
 };
 const groups=[
  ['Identity & contact','firstName lastName preferredName middleName fullName email phone phoneCode phoneCountry'],
+ ['Academic details','schoolEmail student degreeLevel expectedGraduation'],
  ['Location','location country state city postalCode address address2'],
  ['Links','linkedin github website portfolio'],['Current role','company jobTitle yearsExperience']
 ];
@@ -39,8 +40,9 @@ function foot(html,caption=''){
 }
 function inp(key,val=''){
   const label=labels[key],attr=`data-prop="${key}"`,v=esc(val);
+  if(key==='student')return `<label>${label}<select ${attr}><option value="">Unspecified</option><option ${val===true||val==='Yes'?'selected':''}>Yes</option><option ${val===false||val==='No'?'selected':''}>No</option></select></label>`;
   if(key==='current')return `<label class="check"><input type="checkbox" ${attr} ${val===true?'checked':''}>${label}</label>`;
-  const type=({email:'email',phone:'tel',yearsExperience:'number',linkedin:'url',website:'url',github:'url',portfolio:'url',startDate:'month',endDate:'month'})[key]||'text';
+  const type=({schoolEmail:'email',expectedGraduation:'month',email:'email',phone:'tel',yearsExperience:'number',linkedin:'url',website:'url',github:'url',portfolio:'url',startDate:'month',endDate:'month'})[key]||'text';
   return `<label>${label}${key==='description'?`<textarea rows="3" maxlength="3000" ${attr}>${v}</textarea>`:`<input type="${type}" value="${v}" maxlength="300" ${key==='yearsExperience'?'min="0" max="100" step="any"':''} ${attr}>`}</label>`;
 }
 function record(type,r,index){
@@ -54,7 +56,7 @@ function collect(){
   const p={};
   const get=(e,obj)=>{
     const val=e.type==='checkbox'?e.checked:e.value.trim();
-    if(val!=='')obj[e.dataset.prop]=val;
+    if(val!=='')obj[e.dataset.prop]=e.dataset.prop==='student'?val==='Yes':val;
   };
   for(const e of $$('#editor [data-prop]'))if(!e.closest('[data-record]'))get(e,p);
   for(const type of Object.keys(rows)){
@@ -68,11 +70,11 @@ function navigate(to){
   route=to;for(const id of ['app','profile','manage'])$('#'+id).hidden=id!==to;
   $('#fillTab').setAttribute('aria-pressed',to==='app');$('#profileTab').setAttribute('aria-pressed',to==='profile');
   if(to==='profile'){
-    if(!dirty)editor(profile);
+    if(!dirty)editor(profile);showResume();
     foot(btn('save','Save profile '+svg('go')),'Stored locally in this browser');
   }else if(to==='manage'){
     foot(btn('back','Back to application','secondary'));
-    $('#saved').innerHTML=memory.map((x,i)=>`<div class="card"><div class="sub">${esc(x.scope)}</div><h3>${esc(x.label)}</h3><div class="row"><span>${esc(x.value)}</span>${btn('delete:'+i,'Forget','textButton')}</div></div>`).join('')||'<div class="card sub">No saved answers.</div>';
+    $('#saved').innerHTML=memory.map((x,i)=>`<div class="card"><div class="sub">${esc(x.scope)}</div><h3>${esc(x.label)}</h3>${x.link?'<p class="sub">'+esc(labels[x.link])+' · '+Number(x.votes)+'/2 confirmations · '+(x.auto&&x.votes>=2?'Linked':'Review')+'</p>':''}<div class="row"><span>${esc(x.value)}</span>${btn('delete:'+i,'Forget','textButton')}</div></div>`).join('')||'<div class="card sub">No saved answers.</div>';
   } else render();
   window.scrollTo(0,0);
 }
@@ -82,6 +84,9 @@ function saveProfile(){
   }
   const next=collect();if(!Object.keys(next).length)return notify('Add a name or another fact before saving.');
   return chrome.storage.local.set({profile:next}).then(async()=>{
+    if(profile.email!==next.email||profile.firstName!==next.firstName||profile.lastName!==next.lastName){
+      memory=[];await chrome.storage.local.remove('memory');
+    }
     dirty=false;profile=next;data=null;navigate('app');notify('Profile saved on this device.',1800);await inspect();
   });
 }
@@ -92,10 +97,11 @@ function fieldCard(f,i){
   let html=`<div class="qhead"><div><span class="status ${esc(f.status)}">${statuses[f.status]||'Review'}${f.required?' · Required':''}</span><h3>${esc(f.label)}</h3></div>${btn('focus:'+i,svg('aim'),'icon','aria-label="Show field on page" title="Show on page"')}</div>`;
   if(f.value&&f.status!=='suggested')html+=`<div class="value">${esc(f.value)}</div>`;
   html+=`<div class="sub">${esc(f.reason)}${f.record!=null&&f.record>=0?' · Record '+(f.record+1):''}</div>`;
-  if(f.status==='file')html+=`<div class="answer stack"><div class="sub">The website can receive your file immediately. PDF only, up to 5 MB.</div><label>Résumé<input type="file" accept=".pdf,application/pdf" data-file></label>${btn('attach:'+i,'Attach to this page','secondary')}</div>`;
+  if(f.status==='file')html+=`<div class="answer stack"><div class="sub">The website can receive your file immediately. PDF only, up to 5 MB.</div>${resumeName?'<div class="sub">Saved · '+esc(resumeName)+'</div>':''}<label>${resumeName?'Or choose another PDF':'Résumé'}<input type="file" accept=".pdf,application/pdf" data-file></label>${btn('attach:'+i,'Attach to this page','secondary')}</div>`;
   if((family||f.policy==='unknown')&&pending(f)&&!['checkbox','file','combo','rich','radiogroup'].includes(f.kind)){
     const answer=f.options?.length?`<select data-value><option value="">Choose…</option>${f.options.map(x=>`<option ${x===f.value?'selected':''} value="${esc(x)}">${esc(x)}</option>`).join('')}</select>`:`<input maxlength="500" data-value value="${esc(f.value)}">`;
-    const c=`<div class="answer stack"><label>${family?'Suggested answer':'Your answer'}${answer}</label>
+    const link=f.learnable?.length?`<label>Link to profile<select data-link><option value="">Manual answer</option>${f.learnable.map(k=>`<option value="${esc(k)}" ${f.link===k?'selected':''}>${esc(labels[k])}</option>`).join('')}</select></label><label class="check"><input type="checkbox" data-auto>Autofill this exact question after two confirmations on this site</label>`:'';
+    const c=`<div class="answer stack">${link}<label>${family?'Suggested answer':'Your answer'}${answer}</label>
     <label class="check"><input type="checkbox" data-remember ${saved?'checked':''}>Remember suggestion on this site for 30 days</label>
     ${btn('apply:'+i,'Confirm and fill','secondary')}</div>`;
     html+=family||saved?c:`<details class="answer"><summary>Answer here</summary>${c}</details>`;
@@ -167,15 +173,23 @@ async function operate(mode,f=null,card=null){
   }
   if(mode==='attach'){
     const file=card.querySelector('[data-file]').files[0];
-    if(!file||file.size>5*1024*1024||!file.name.toLowerCase().endsWith('.pdf'))return notify('Choose a PDF up to 5 MB.');
-    const url=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
-    opts.file={name:file.name,data:url.split(',')[1]};
+    if(file)opts.file=await FWResume.pack(file);
+    else if(resumeName){
+      const stored=(await chrome.storage.local.get('resume')).resume;
+      if(!stored||stored.name!==resumeName)return notify('The saved résumé changed. Reopen Fieldwork.');
+      opts.file=stored;
+    }else return notify('Choose a PDF up to 5 MB.');
+
   }
   busy=true;foot(btn('cancel','Stop','secondary'),'Checking this page…');
   try{
     const result=await send(opts);
     if(run!==epoch)return;
     let message='';
+    if(mode==='undo'||mode==='fill'){
+      const demote=new Set(result.fields.filter(x=>x.learned&&(mode==='undo'||x.status==='review')).map(x=>x.memoryId));
+      if(demote.size){memory=FWLearn.revoke(memory,demote);await chrome.storage.local.set({memory})}
+    }
     if(mode==='undo'){
       message='Reverted '+result.reverted+' native fields. Check for later edits.';
       data=await send({mode:'scan'});
@@ -185,7 +199,9 @@ async function operate(mode,f=null,card=null){
       if(mode==='apply'&&row?.status==='filled'){
         const prior=memory.filter(x=>x.id!==f.memoryId);
         if(card.querySelector('[data-remember]').checked){
-          prior.unshift({id:f.memoryId,value:opts.value,scope:f.scope,label:f.label,expires:Date.now()+30*86400000});
+          const ref=card.querySelector('[data-link]')?.value;
+          const link=ref&&profile[ref]===opts.value?ref:'';
+          prior.unshift(FWLearn.vote(f,opts.value,link,card.querySelector('[data-auto]')?.checked,memory.find(x=>x.id===f.memoryId)));
         }
         memory=prior.slice(0,100);await chrome.storage.local.set({memory});
       }
@@ -237,8 +253,8 @@ $('#forget').onclick=handle(async()=>{
   memory=[];data=null;await chrome.storage.local.remove('memory');navigate('manage');
 });
 $('#reset').onclick=handle(async()=>{
-  if(!confirm('Delete your local profile and all saved suggestions?'))return;
-  profile={};memory=[];data=null;dirty=false;editor({});await chrome.storage.local.remove(['profile','memory']);navigate('app');
+  if(!confirm('Delete your local profile, PDF and all saved suggestions?'))return;
+  resumeName=null;profile={};memory=[];data=null;dirty=false;editor({});await chrome.storage.local.remove(['profile','memory','resume','resumeName']);navigate('app');
 });
 $('#download').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(profile,null,2)],{type:'application/json'}));a.download='fieldwork-profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
@@ -260,7 +276,35 @@ async function tabChange(){
 chrome.tabs.onActivated.addListener(handle(tabChange));
 chrome.tabs.onUpdated.addListener((id,change)=>{if(tab?.id===id&&(change.status==='loading'||change.url))handle(tabChange)()});
 handle(async()=>{
-  ({profile={},memory=[]}=await chrome.storage.local.get(['profile','memory']));
+  ({profile={},memory=[],resumeName=null}=await chrome.storage.local.get(['profile','memory','resumeName']));
   const live=memory.filter(x=>x.expires>Date.now());if(live.length!==memory.length){memory=live;await chrome.storage.local.set({memory})}
   tab=await current();navigate('app');await inspect();
 })();
+
+function showResume(){
+ $('#resumeName').textContent=resumeName||'No PDF stored';$('#removeResume').hidden=!resumeName;
+}
+$('#removeResume').onclick=handle(async()=>{await chrome.storage.local.remove(['resume','resumeName']);resumeName=null;showResume();notify('Saved PDF removed. Review the profile fields separately.')});
+$('#pdf').onchange=handle(async()=>{
+ const file=$('#pdf').files[0];$('#pdf').value='';if(!file)return;
+ const resume=await FWResume.pack(file);
+ await chrome.storage.local.set({resume,resumeName:resume.name});resumeName=resume.name;showResume();
+ notify('Reading contact information on this device…');
+ try{
+   const facts=await FWResume.extract(file);
+   if(resumeName!==file.name)return;
+   let count=0;
+   for(const [key,val] of Object.entries(facts)){
+     const e=$('#editor [data-prop="'+key+'"]');
+     if(e&&!e.value.trim()){e.value=val;e.closest('details').open=true;dirty=true;count++}
+   }
+   notify(count?count+' blank fields populated. Review and save your profile.':'PDF saved. No additional unambiguous contact fields found.');
+ }catch{notify('PDF saved. Could not extract selectable text. Enter details manually.')}
+});
+$('#review').addEventListener('change',e=>{
+ const card=e.target.closest('article');if(!card)return;
+ if(e.target.matches('[data-link]')&&e.target.value){
+   card.querySelector('[data-value]').value=profile[e.target.value];card.querySelector('[data-remember]').checked=true;
+ }
+ if(e.target.matches('[data-auto]')&&e.target.checked)card.querySelector('[data-remember]').checked=true;
+});

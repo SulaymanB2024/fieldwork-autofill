@@ -9,7 +9,7 @@ const attr=(e,k)=>e?.getAttribute(k)||'';
 const tag=e=>e?.tagName?.toLowerCase();
 const text=e=>clean(e?.innerText||e?.textContent||'').slice(0,350);
 const refs=(e,attribute='aria-labelledby')=>attr(e,attribute).split(/\s+/).filter(Boolean).map(id=>text(e.getRootNode().getElementById(id))).filter(Boolean).join(' ');
-const selector='input:not([type=hidden],[type=button],[type=submit],[type=reset],[type=image],[type=range],[type=color],[type=password],[type=search]),select,textarea,[role=combobox]:not(input),[role=radiogroup]:not(:has(input)),[contenteditable=true][role=textbox]';
+const selector='input:not([type=hidden],[type=button],[type=submit],[type=reset],[type=image],[type=range],[type=color],[type=password],[type=search]),select,textarea,[role=combobox]:not(input),[role=radiogroup]:not(:has(input)),[contenteditable=true][role=textbox],button[type="button"][aria-haspopup="listbox"]:is([id*="address--countryRegion"],[id*="address--state"]),[data-automation-id*="address--countryRegion"] button[type="button"][aria-haspopup="listbox"]';
 const ids=new WeakMap(), changed=new WeakSet(), rootsSeen=new WeakSet(), tx=[], signatures=new Map();
 let uid=1, active=null;
 function id(e){if(!ids.has(e))ids.set(e,String(uid++));return ids.get(e)}
@@ -28,9 +28,15 @@ function visible(e){
 }
 function labelText(e){
   if(!e)return '';
-  const c=e.cloneNode(true);
-  c.querySelectorAll('input,textarea,select,button,script,style,svg,[role=option],[role=combobox],[aria-hidden=true],.error,[role=alert]').forEach(x=>x.remove());
-  return clean(c.textContent).slice(0,330);
+  const parts=[];let size=0;
+  function collect(n){
+    if(size>480)return;
+    if(n.nodeType===3){parts.push(n.data);size+=n.length;return}
+    if(n.nodeType!==1||n.matches('input,textarea,select,button,script,style,svg,[role=option],[role=combobox],[aria-hidden=true],.error,[role=alert]'))return;
+    for(const c of n.childNodes)collect(c);
+  }
+  collect(e);
+  return clean(parts.join(' ')).slice(0,330);
 }
 function nearby(e,group=false){
   for(let p=e.parentElement,i=0;p&&i<4&&p!==document.body;p=p.parentElement,i++){
@@ -74,7 +80,8 @@ function describe(e,peers){
   if(kind==='file'&&/resume|cover.letter/i.test(hint))label=hint+' '+label;
   let group=legend;
   if(!label&&legend)label=legend;
-  const sec=section(e);
+  let sec=section(e);
+  ({label,section:sec,group}=FWWorkday.describe(e,{label,section:sec,group}));
   let q=classify({label,hint,group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)});
   if(e.form?.querySelector('input[type=password]')||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
   const semantic=norm(label||e.name||e.id||'');
@@ -118,6 +125,7 @@ function comboText(e){
 }
 function read(f){
   const {e,kind}=f;
+  if(FWWorkday.handles(f))return FWWorkday.read(f);
   if(kind==='toggle')return list(f).find(o=>attr(o.e,'aria-pressed')==='true')?.value||'';
   if(f.peers)return f.peers.find(o=>o.checked)?.value??'';
   if(kind==='radiogroup')return list(f).find(o=>attr(o.e,'aria-checked')==='true')?.value||'';
@@ -128,8 +136,8 @@ function read(f){
   if(kind==='file')return e.files?.[0]?.name||'';
   return e.value??'';
 }
-function signature(f){
-  return JSON.stringify([f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,list(f).map(o=>[o.label,o.value])]);
+function signature(f,options){
+  return JSON.stringify([f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,(options||list(f)).map(o=>[o.label,o.value])]);
 }
 function scope(){
   const parts=location.pathname.split('/').filter(Boolean);
@@ -148,7 +156,7 @@ function assignRows(fields,p){
   for(const f of fields){
     if(f.policy!=='fact')continue;
     const type=rowType(f);if(!type)continue;
-    let box=f.e.closest('fieldset,[data-row],[data-index],[role=group],.row,[class*="entry"],[class*="record"],[data-automation-id*="workExperience"],[data-automation-id*="education-"]');
+    let box=FWWorkday.row(f.e)||f.e.closest('fieldset,[data-row],[data-index],[role=group],.row,[class*="entry"],[class*="record"],[data-automation-id*="workExperience"],[data-automation-id*="education-"]');
     const numbered=norm(f.e.name+' '+f.e.id).match(/(?:education|experience|jobs|work|employment|school) (\d+)\b/);
     const key=numbered?'n'+numbered[1]:box?id(box):f.section||'single';
     const map=buckets[type];if(!map.has(key))map.set(key,[]);
@@ -184,6 +192,11 @@ function assignRows(fields,p){
 function fact(f,p){
   const r=f.record||p,k=f.key, label=norm(f.label);
   let v=r[k];
+  if(k==='degreeLevel'&&!v)v=p.degreeLevel;
+  if(k==='enrollmentAndField')v=p.student===true&&p.education?.[0]?.school&&p.education[0].major?['Yes',p.education[0].school,p.education[0].major].join(', '):'';
+  if(k==='degree'&&f.kind==='combo'&&p.degreeLevel)v=p.degreeLevel;
+  if(k==='student')v=p.student===true||p.student==='Yes'?'Yes':p.student===false||p.student==='No'?'No':'';
+  if(k==='endDate'&&/graduat/.test(label)&&!v)v=p.expectedGraduation;
   if(k==='fullName')v=p.fullName||[p.firstName,p.lastName].filter(Boolean).join(' ');
   if(k==='preferredFullName'){
     const preferred=clean(p.preferredName);
@@ -200,10 +213,10 @@ function fact(f,p){
   }
   if(/Date$/.test(k)&&v){
     const [y,m]=String(v).split('-');
-    if(label.includes('year'))v=y;
-    else if(label.includes('month')){v=m;f.matchKey='month'}
+    if(label.includes('year')&&!label.includes('month'))v=y;
+    else if(label.includes('month')&&!label.includes('year')){v=m;f.matchKey='month'}
     else if(f.kind==='month')v=y+'-'+m;
-    else if(/mm.yyyy/i.test(f.e.placeholder))v=m+'/'+y;
+    else if(/mm.yyyy/i.test(f.e.placeholder)||/month (and )?year/.test(label))v=m+'/'+y;
     else if(f.kind==='date'&&String(v).length!==10)return '';
   }
   if(k==='state'&&v&&f.e.maxLength===2)v=aliases(v,k)[0].toUpperCase();
@@ -214,21 +227,28 @@ function snapshot(p,memory=[]){
   const here=scope();
   for(const f of fields){
     f.before=read(f);
-    f.options=list(f); f.signature=signature(f);
+    if(f.kind==='combo'&&f.key==='country'&&f.e.id==='country'&&/greenhouse\.io$/.test(location.hostname))f.phoneMenu=true;
+    f.options=list(f); f.signature=signature(f,f.options);
     f.source='profile'; f.value=fact(f,p);
-    if(f.kind==='combo'&&['location','city'].includes(f.key))f.geo={city:p.city,state:p.state,country:p.country};
-    const memoryId=JSON.stringify([here,f.semantic,f.group,f.kind,f.options.map(x=>[x.label,x.value])]);
+    if((f.kind==='combo'||FWGeo.handles(f))&&['location','city'].includes(f.key))f.geo={city:p.city,state:p.state,country:p.country};
+    const memoryId=['unknown','suggest'].includes(f.policy)?JSON.stringify([here,f.semantic,f.group,f.kind,f.options.map(x=>[x.label,x.value])]):'';
     f.memoryId=memoryId;
     if(f.policy==='suggest'){
       f.value=choose(f.options,'No','family')?.label||'No'; f.source='suggestion'; f.reason='Unconfirmed default. Check this employer before choosing.';
       if(!['radio','select','radiogroup','toggle'].includes(f.kind)||!choose(f.options,'No','family')||!choose(f.options,'Yes','family')){f.policy='manual';f.value='';f.reason='No unambiguous Yes and No options'}
     }
     if(f.policy==='suggest'||f.policy==='unknown'){
-      const saved=memory.find(x=>x.id===memoryId&&x.expires>Date.now());
-      if(saved&&saved.value&&f.semantic){f.value=saved.value;f.source='saved';f.reason='Saved for this question and site. Confirm before filling.'}
+      const plan=FWLearn.plan(f,p,memory);
+      f.learnable=plan.opts;f.link=plan.link;f.votes=plan.votes;
+      if(plan.suggestion&&f.semantic){
+        f.value=plan.suggestion;f.source='saved';f.reason='Saved for this question and site. Confirm before filling.';
+        if(plan.verified&&f.policy==='unknown'){
+          f.policy='fact';f.learned=true;f.source='learned';f.reason='Two or more confirmations on this site';
+        }
+      }
     }
     if(!['suggest','fact','unknown'].includes(f.policy))f.value='';
-    if(f.kind==='combo'&&f.key==='country'&&f.e.id==='country'&&/greenhouse\.io$/.test(location.hostname)){
+    if(f.phoneMenu){
       f.value=p.phoneCountry||p.country||'';f.dial=p.phoneCode;
     }
     if(f.policy==='fact'&&(f.kind==='select'||f.kind==='radio'||f.kind==='radiogroup'||f.kind==='toggle')){
@@ -288,7 +308,7 @@ async function combo(f,token){
   }
   let typed=false, picked=false;
   try{
-    for(let i=0;i<10;i++){
+    for(let i=0;i<(f.key==='school'?18:10);i++){
       await pause(i<2?45:85);
       if(!connected(f)||token.cancelled||location.href!==token.url)return false;
       const opts=openOptions(f);
@@ -322,16 +342,19 @@ async function combo(f,token){
 }
 function allowed(f){
   if(f.policy!=='fact'||!f.value||f.before!==''||!connected(f))return false;
+  if(FWWorkday.handles(f))return true;
   if(f.kind==='checkbox')return f.key==='current'&&f.value==='true';
   if(f.kind==='select'||f.kind==='radio'||f.kind==='radiogroup'||f.kind==='toggle')return !!f.match&&!f.e.multiple;
   if(!['text','email','tel','url','number','date','month','textarea','combo'].includes(f.kind))return false;
-  if(f.kind==='email'&&f.key!=='email'||f.kind==='tel'&&f.key!=='phone'&&f.key!=='phoneCode')return false;
+  if(f.kind==='email'&&f.key!=='email'&&f.key!=='schoolEmail'||f.kind==='tel'&&f.key!=='phone'&&f.key!=='phoneCode')return false;
   if(f.kind==='url'&&!['website','linkedin','github','portfolio'].includes(f.key))return false;
   if(f.kind==='number'&&!/^[-+]?(?:\d*\.)?\d+$/.test(f.value))return false;
   if(f.kind==='combo'&&f.e.isContentEditable)return false;
   return f.e.maxLength==null||f.e.maxLength<0||f.e.maxLength>=f.value.length;
 }
 function testValue(f){
+  if(FWWorkday.handles(f))return FWWorkday.verified(f);
+  if(FWGeo.handles(f))return FWGeo.verified(f);
   const after=read(f);
   if(f.kind==='combo'){
     if(!f.chosen||attr(f.e,'aria-expanded')==='true')return false;
@@ -362,6 +385,8 @@ function validate(f){
 async function write(f,token){
   const {kind,e,match,value}=f;
   if(!connected(f)||token.cancelled||read(f)!==f.before||location.href!==token.url||signature(f)!==f.signature)return false;
+  if(FWWorkday.handles(f))return await FWWorkday.write(f,token,()=>connected(f));
+  if(FWGeo.handles(f))return await FWGeo.pick(f,token,()=>connected(f));
   if(kind==='combo')return await combo(f,token);
   if(kind==='radio'||kind==='radiogroup'||kind==='toggle'||kind==='checkbox'){
     const target=match?.e||e;
@@ -389,7 +414,8 @@ async function write(f,token){
 function info(f,status,reason){
   const item={id:f.id,label:f.label,key:f.key,status,kind:f.kind,required:f.required,
     value:f.value||'',source:f.source,policy:f.policy,reason:reason||'',scope:scope()};
-  if(f.policy==='unknown'||f.policy==='suggest'){
+  if(f.policy==='unknown'||f.policy==='suggest'||f.learned){
+    Object.assign(item,{learnable:f.learnable,link:f.link,votes:f.votes,section:f.section,learned:f.learned});
     item.options=f.options.map(x=>x.label).slice(0,150);item.memoryId=f.memoryId;
   }
   if(f.record)item.record=f.row;
@@ -401,12 +427,12 @@ function disposition(f){
   if(f.policy==='suggest')return info(f,'suggested',f.reason);
   if(f.policy==='file')return info(f,'file','Choose a PDF to attach');
   if(f.policy==='manual')return info(f,'review',f.reason);
-  if(allowed(f))return info(f,'ready','Local profile');
+  if(allowed(f))return info(f,'ready',f.learned?'Learned from '+f.votes+' confirmations · '+f.link:'Local profile');
   return info(f,'review',f.reason||(!f.key?'No reliable match':f.value?'Check this input and its options':'Missing profile value'));
 }
 function remember(f,batch){
   const entry={f,after:read(f),index:f.kind==='select'?f.e.selectedIndex:null};
-  if(entry.after!==f.before&& !['combo','file','radiogroup','toggle'].includes(f.kind))batch.push(entry);
+  if(entry.after!==f.before&&!FWWorkday.handles(f)&&!FWGeo.handles(f)&& !['combo','file','radiogroup','toggle'].includes(f.kind))batch.push(entry);
 }
 function undo(){
   let reverted=0;const fields=[];
@@ -426,17 +452,18 @@ function undo(){
 }
 // Portal menus can isolate the accessibility tree. Resolve plain facts before opening
 // these pickers. Country and state are earlier because they invalidate dependents.
-const rank=f=>f.kind==='combo'&&['location','city'].includes(f.key)?20:({country:1,phoneCode:1,state:2,school:2,company:2,current:3,degree:4,major:5}[f.key]||10);
+const rank=f=>(f.kind==='combo'||FWGeo.handles(f))&&['location','city'].includes(f.key)?20:({country:1,phoneCode:1,state:2,school:2,company:2,current:3,degree:4,major:5}[f.key]||10);
 async function run(p,o={}){
   const mode=o.mode||'scan';
   if(mode==='cancel'){if(active)active.cancelled=true;return {fields:[],cancelled:true}}
   if(active)throw Error('The current form is already being processed.');
   if(mode==='undo')return undo();
   const token=active={url:location.href,cancelled:false,file:o.file,started:performance.now()};
+  const timing={discoveryMs:0,writeMs:0,geoMs:0,readbackMs:0,passes:0};
   const batch=[],out=new Map(),attempted=new Set(),written=new Map();
   try{
     const bound=signatures.get(o.id);
-    const first=snapshot(p,o.memory);
+    const first=snapshot(p,o.memory);timing.discoveryMs=Math.round(performance.now()-token.started);
     const excluded=new Set();
     if(mode==='fill'&&o.preview){
       const approved=new Set(o.preview);
@@ -469,14 +496,14 @@ async function run(p,o={}){
     }
     const blocked=all(document,'iframe').filter(e=>visible(e)&&e.src&&/ashbyhq|greenhouse|lever\.co|workday|icims|smartrecruiters|jobs|apply|career/.test(e.src)).flatMap(e=>{try{return new URL(e.src).origin!==location.origin?[new URL(e.src).origin]:[]}catch{return []}});
     let fields=first, passes=0;
-    const stop=()=>token.cancelled||location.href!==token.url||performance.now()-token.started>18000;
+    const stop=()=>token.cancelled||location.href!==token.url||performance.now()-token.started>24000;
     while(mode==='fill'&&passes++<4&&!stop()){
       const queue=fields.filter(f=>allowed(f)&&!attempted.has(f.id)&&!excluded.has(f.id)).sort((a,b)=>rank(a)-rank(b));
       if(!queue.length)break;
-      let changes=0;
+      let changes=0;timing.passes++;
       for(const f of queue){
         if(stop())break;
-        if(!connected(f)||read(f)!==''||!allowed(f))continue;
+        if(!connected(f)||read(f)!=='')continue;
         const fresh=describe(f.e,f.peers);
         if(fresh.key!==f.key||fresh.semantic!==f.semantic||fresh.policy!==f.policy||fresh.section!==f.section)continue;
         if(f.e===document.activeElement&&changed.has(f.e))continue;
@@ -486,17 +513,29 @@ async function run(p,o={}){
         const duplicate=[...written.values()].find(w=>!w.e.isConnected&&w.signature===f.signature&&w.row===f.row);
         if(duplicate){out.set(f.id,info(f,'review','Replaced control. Check the new value'));continue}
         try{
-          if(!await write(f,token)){out.set(f.id,info(f,'review',f.kind==='combo'?'Menu needs a unique selection on the page':'Page changed during fill'));continue}
+          const startWrite=performance.now();
+          const done=await write(f,token);
+          timing[rank(f)===20?'geoMs':'writeMs']+=Math.round(performance.now()-startWrite);
+          if(!done){out.set(f.id,info(f,'review',f.kind==='combo'?'Menu needs a unique selection on the page':'Page changed during fill'));continue}
           remember(f,batch);written.set(f.id,f);changes++;
-          if(rank(f)<10||f.kind==='select')await pause(90);
-          else await pause(12);
+          if(rank(f)<10||f.kind==='select')await pause(44);
+          else if(changes%4===0)await pause(0);
         }catch(e){out.set(f.id,info(f,'review','Control unavailable'))}
       }
-      await pause(changes?180:35);
+      await pause(changes?78:22);
       fields=snapshot(p,o.memory);
       if(!changes)break;
     }
-    if(mode==='fill'){await pause(320);fields=snapshot(p,o.memory)}
+    if(mode==='fill'){
+      const check=performance.now();
+      // Slow conditional sections get another pass, static pages avoid a full extra scan.
+      let touched=false;
+      const observer=new MutationObserver(()=>{touched=true});
+      observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-invalid','disabled','required','aria-hidden','value']});
+      await pause(125);observer.disconnect();
+      if(touched)fields=snapshot(p,o.memory);
+      timing.readbackMs=Math.round(performance.now()-check);
+    }
     // Report disappeared and modal-obscured fields too. Never infer completion from absence.
     const stillHere=new Set(fields.map(f=>f.id));
     for(const f of first)if(!stillHere.has(f.id)&&!out.has(f.id)&&!written.has(f.id))
@@ -510,7 +549,7 @@ async function run(p,o={}){
       const problem=validate(f);
       out.set(f.id,info(f,problem?'review':'filled',problem||'Read back after fill'));
     }
-    return {fields:[...out.values()],undos:tx.length+Number(batch.length>0),blocked:[...new Set(blocked)],cancelled:stop()};
+    return {timing,fields:[...out.values()],undos:tx.length+Number(batch.length>0),blocked:[...new Set(blocked)],cancelled:stop()};
   } finally {if(batch.length){tx.push(batch);if(tx.length>12)tx.shift()}active=null}
 }
 globalThis.fieldwork={run};
