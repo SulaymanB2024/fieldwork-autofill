@@ -137,7 +137,7 @@ function boundaries(values){
 function effort(group,version,model){
   const section=$('effort'),explain=$('assumptions'),scenario=$('workflow').value;
   const parent=scenario.startsWith('power')?'power':scenario.startsWith('fast')?'fast':'ordinary';
-  const values=group.effort[version]?.[scenario],op=model.operators[parent];
+  const comparison=group.effort[version],values=comparison?.base[scenario],op=model.operators[parent];
   section.replaceChildren();
   explain.replaceChildren(text(model.scope),text(model.strategies[parent]),
     text('This scenario allows '+op.keyMs+' ms per key, '+op.clickMs+' ms per aimed click, '+
@@ -170,6 +170,15 @@ function effort(group,version,model){
       'The model gives '+version+' a net saving on '+number(b.positive)+' of '+number(b.n)+
       ' forms, a loss on '+number(b.negative)+' and a tie on '+number(b.neutral)+'.'),
     text('Modeled average. Students were not timed. '+boundaries(gain.normal95Ms)));
+  const flow=comparison.transitions,changed=flow.manualDemandChanged[parent];
+  const cleanup=comparison.adjusted[scenario].additional;
+  explain.append(text('The candidate completed fewer verified entries on '+number(flow.fewerCredited)+
+    ' forms and more on '+number(flow.moreCredited)+'. The cost of manual entry changed on '+
+    number(changed)+' forms. A change in the work can also change the estimate.'),
+    text('Only '+old+' was measurable on '+number(flow.measured['10']||0)+' forms. Only '+
+      version+' was measurable on '+number(flow.measured['01']||0)+'.'),
+    text('After allowing for clearing text that would be left blank and counting a confirmed misplaced file only once, the average difference is '+
+      signed(cleanup.meanMs)+' vs '+old+'.'));
 }
 function topic(title,count,total,good){
   const line=node('div','topic'+(good?' ok':''));
@@ -256,6 +265,7 @@ function clocks(a,b,v,ui){
     if(t.ci95?.reductionPct&&g.n>=20){
       s.append(text('Paired 95% interval for mean time reduction, '+t.ci95.reductionPct.map(p=>p.toFixed(1)+'%').join(' to ')+'.'));
     }
+    if(g.singletonStrata)s.append(text(number(g.singletonStrata)+' platform and build-order groups contain one pair each. Each such pair stays fixed in resampling.'));
   }
   const k=ui.tradeoffs;
   s.append(note(number(k.fasterWithLoss)+' faster pairs lost a field',

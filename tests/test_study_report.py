@@ -49,7 +49,11 @@ def fixture():
     delta=dict(n=1,positive=1,negative=0,neutral=0,meanMs=2000,normal95Ms=None)
     gains={a:delta|dict(meanMs=-900,positive=0,negative=1),b:delta|dict(meanMs=1100),'additional':delta}
     workflows=dict(allEligible=dict.fromkeys(report.WORKFLOWS,gains))
-    costs={b:dict(accessible=1,cold=dict(workflows=workflows,bySite={'Greenhouse':workflows}))}
+    changes=dict(starts={'11':1},measured={'11':1},moreCredited=0,fewerCredited=0,
+                 manualDemandChanged=dict(ordinary=0,fast=0,power=0),cleanup={a:{},b:{}})
+    costs={b:dict(accessible=1,cold=dict(workflows=workflows,bySite={'Greenhouse':workflows},
+        cleanupSensitivity=workflows,bySiteCleanup={'Greenhouse':workflows},
+        transitions=changes,bySiteTransitions={'Greenhouse':changes}))}
     block=report.strata('pooled',{a:data,b:data},{a:ref,b:ref},costs,{})
     wd=dict(draw=3,name='Test survey',access=dict(login_required=3),versions={})
     return dict(schema='test',cohorts=[block],costModel=assumptions(),workday=[wd],archives={},
@@ -79,6 +83,27 @@ class Tests(unittest.TestCase):
         for batch in ([r,r],[],[r|dict(board='Lever')]):
             with self.assertRaises(ValueError):
                 report.validate_versions({report.OLD:[r],report.NEW:batch})
+
+    def test_mixed_builds_or_unobserved_cleanups(self):
+        entry=fixture()['cohorts'][0]['sites']['all']['effort'][report.FIX]
+        def source():
+            return dict(workflows=dict(allEligible=deepcopy(entry['base'])),
+                        cleanupSensitivity=dict(allEligible=deepcopy(entry['adjusted'])),
+                        transitions=deepcopy(entry['transitions']))
+        for k in ['workflows','cleanupSensitivity']:
+            for v in [report.OLD,'additional',report.FIX]:
+                data=source()
+                stats=data[k]['allEligible']['ordinary']
+                stats['other']=stats.pop(v)
+                with self.assertRaises(ValueError):
+                    report.model_view(data,'all',1,report.FIX)
+        data=source()
+        data['transitions']['measured']['00']=1
+        with self.assertRaises(ValueError):
+            report.model_view(data,'all',1,report.FIX)
+
+    def test_reference_must_agree_with_openings(self):
+        r=report.footprint(*trial())
         ref=reference([r])
         for update in (dict(accessible=0),dict(knownByKey={}),dict(endToEndPages=[]),dict(status={})):
             with self.assertRaises(ValueError):
@@ -106,13 +131,24 @@ class Tests(unittest.TestCase):
         self.assertEqual(rec['reasons']['uncertainMenu'],1)
 
     def test_no_impossible_speedups(self):
-        t=dict(n=2,machineMs=dict(baselineMs=dict(n=2),candidateMs=dict(n=2),faster=1,tied=1,slower=0),
+        t=dict(n=2,singletonStrata=0,machineMs=dict(baselineMs=dict(n=2),candidateMs=dict(n=2),faster=1,tied=1,slower=0),
                scanMs={},panelActionMs={})
         self.assertEqual(report.effect(t)['n'],2)
         self.assertEqual(report.effect(None),{'n':0})
         t['machineMs']['faster']=2
         with self.assertRaises(ValueError):
             report.effect(t)
+
+    def test_suppress_degenerate_or_sparse_timing_intervals(self):
+        for n in (3,22):
+            t=dict(n=n,singletonStrata=1,scanMs={},panelActionMs={},
+                   machineMs=dict(baselineMs=dict(n=n),candidateMs=dict(n=n),faster=n,tied=0,slower=0,
+                                  ci95=dict(reductionPct=[15,15],meanDeltaMs=[-200,-100])))
+            result=report.effect(t)
+            self.assertEqual(result['singletonStrata'],1)
+            self.assertIsNone(result['machineMs']['ci95']['reductionPct'])
+            self.assertEqual(result['machineMs']['ci95']['meanDeltaMs'],None if n<20 else [-200,-100])
+            self.assertEqual(t['machineMs']['ci95']['reductionPct'],[15,15])
 
     def test_offline_integrity_and_payload_escaping(self):
         data=fixture()|dict(odd='</script>@@DATA@@<script>unlikely()')

@@ -155,18 +155,48 @@ def summarize(rows,ref):
                                       'knownByKey','requiredResume','rates')})
 
 
-def model_view(source,site,n):
+def model_view(source,site,n,candidate):
     if source is None:
         return None
     workflows=source['workflows'] if site=='all' else source['bySite'].get(site)
     if workflows is None:
         need(n==0,'Missing nonempty site model')
         return None
-    table=workflows['allEligible']
-    for name in WORKFLOWS:
-        for row in table[name].values():
-            need(row['n']==n==row['negative']+row['positive']+row['neutral'],'Incomplete effort estimate')
-    return {name:table[name] for name in WORKFLOWS}
+    adjusted=source['cleanupSensitivity'] if site=='all' else source['bySiteCleanup'][site]
+    changes=source['transitions'] if site=='all' else source['bySiteTransitions'][site]
+    for step in ('starts','measured'):
+        flow=changes[step]
+        need(set(flow)<={'00','01','10','11'} and sum(flow.values())==n and
+             all(type(x) is int and x>0 for x in flow.values()),'Invalid paired transitions')
+    for k in ('fewerCredited','moreCredited'):
+        need(0<=changes[k]<=n,'Invalid change in credited facts')
+    need(set(changes['cleanup'])=={OLD,candidate},'Wrong cleanup arms')
+    def validate(obj):
+        table=obj['allEligible']
+        need(set(table)==set(WORKFLOWS),'Unexpected student workflow')
+        for name in WORKFLOWS:
+            need(set(table[name])=={OLD,candidate,'additional'},'Wrong effort arms')
+            for row in table[name].values():
+                need(row['n']==n==row['negative']+row['positive']+row['neutral'],'Incomplete effort estimate')
+        return table
+    return dict(base=validate(workflows),adjusted=validate(adjusted),transitions=changes)
+
+
+def linked_costs(src,candidate):
+    path='results/value/handoff-'+candidate+'.json'
+    doc=src.read(path)
+    need(doc['baseline']==OLD and doc['candidate']==candidate,'Cost report names another build')
+    for filename,checksum in doc['inputs'].items():
+        if filename not in src.digests:
+            src.bytes(filename)
+        need(src.digests[filename]==checksum,'Cost input drift')
+    return doc['cohorts']
+
+
+def builds(src,candidate,archives):
+    need(set(archives)=={OLD,candidate},'Mislabeled archives')
+    for v,digest in archives.items():
+        need(signature(src.bytes('versions/'+v+'.zip'))==digest,'Wrong extension digest')
 
 
 def effect(data):
@@ -175,7 +205,18 @@ def effect(data):
     clock=data['machineMs']
     need(data['n']==clock['baselineMs']['n']==clock['candidateMs']['n']==
          sum(clock[k] for k in ('faster','tied','slower')),'Invalid paired timing')
-    return dict(n=data['n'],machineMs=clock,scanMs=data['scanMs'],panelActionMs=data['panelActionMs'])
+    singleton=data['singletonStrata']
+    need(0<=singleton<=data['n'],'Impossible number of singleton timing strata')
+    def filtered(t):
+        # Fixed singleton strata never vary in the historical bootstrap.
+        # Preserve the original reports, suppress misleading intervals here.
+        def bounds(values):
+            if values and data['n']>=20 and values[0]<values[1]:
+                return values
+            return None
+        return t|dict(ci95={k:bounds(x) for k,x in t.get('ci95',{}).items()})
+    return dict(n=data['n'],singletonStrata=singleton,machineMs=filtered(clock),
+                scanMs=filtered(data['scanMs']),panelActionMs=filtered(data['panelActionMs']))
 
 
 def panel_view(group,strict):
@@ -202,7 +243,7 @@ def strata(key,versions,references,models,panels):
         times={}
         for v,model in models.items():
             need(model['accessible']==grades[OLD]['accessible'] if site=='all' else True,'Effort population drift')
-            t=model_view(model['cold'],site,n)
+            t=model_view(model['cold'],site,n,v)
             if t:
                 times[v]=t
         panel={}
@@ -239,8 +280,13 @@ def historical(src):
         strict={r['page_id']:r.get('strict') for r in audit[v]['rows']}
         need(len(strict)==len(raw[v])==584,'Changed historical draw')
         data[v]=[footprint(r,strict[r['page_id']]) for r in raw[v]]
-    costs={v:src.read('results/value/handoff-'+v+'.json')['cohorts'] for v in (FAST,FIX)}
+    costs={v:linked_costs(src,v) for v in (FAST,FIX)}
     panels={FAST:src.read('results/panel_time/summary.json'),FIX:src.read('results/recheck/panel/summary.json')}
+    primary={r['page_id'] for r in raw[OLD] if r['cohort']=='primary' and 'totals' in r}
+    for v,p in panels.items():
+        need((p['baseline'],p['candidate'])==(OLD,v) and
+             {r['page_id'] for r in p['pairs']}<=primary,'Historical panel mismatch')
+        builds(src,v,p['provenance']['archives'])
     views=[]
     for k in ('pooled','primary','primary_test','repeat'):
         part,_,split=k.partition('_')
@@ -256,10 +302,11 @@ def historical(src):
 def confirmation(src):
     cold=src.read('results/confirm/cold.json')
     timing=src.read('results/confirm/timing.json')
-    costs=src.read('results/value/handoff-'+NEW+'.json')
-    need(cold['candidate']==timing['candidate']==costs['candidate']==NEW and
-         cold['baseline']==timing['baseline']==costs['baseline']==OLD and
-         src.digests['results/confirm/cold.json']==timing['cold'],'Wrong fresh confirmation')
+    costs=linked_costs(src,NEW)
+    need(cold['candidate']==timing['candidate']==NEW and cold['baseline']==timing['baseline']==OLD and
+         src.digests['results/confirm/cold.json']==timing['cold'] and
+         cold['inventory']==timing['lock'] and cold['archives']==timing['archives'],'Wrong fresh confirmation')
+    builds(src,NEW,timing['archives'])
     views=[]
     rows=[]
     dates=[]
@@ -267,7 +314,7 @@ def confirmation(src):
         result=cold['markets'][k]
         raw=result['rows']
         data={v:[footprint(r,r.get('strict')) for r in raw[v]] for v in (OLD,NEW)}
-        views.append(strata(k,data,result['versions'],{NEW:costs['cohorts'][k]},{NEW:timing['markets'][k]}))
+        views.append(strata(k,data,result['versions'],{NEW:costs[k]},{NEW:timing['markets'][k]}))
         rows.extend(by_assignment(data,k,raw))
         dates.extend(r['finishedUTC'] for r in raw[NEW] if 'totals' in r)
     return views,rows,max(dates)
