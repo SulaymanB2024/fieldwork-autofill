@@ -17,19 +17,35 @@
 
 ## Trial on real forms (December 29)
 - Sulayman asked in chat for submissions without asking first ("Submit without asking"). Limits kept: no new accounts, CAPTCHAs or verification codes, ID numbers, signatures or terms acknowledgements; no guessed facts.
-- Two Greenhouse forms, extension only: 28 fields right, 0 wrong, 21 left blank. Confirmed submissions: 0.
-- Both forms answered Submit with HTTP 428 and an emailed code "to confirm you're a human". Greenhouse refuses the headless browser; do not work around it.
-- Blank misses sent to Codex: school dropdown with a differently punctuated campus name; MM/YYYY graduation date.
-- Employers, answers, harness (`run.py`) and open questions: `.private/trial/`.
+- **Submissions: 0 confirmed.** Every system tried stopped at a human check; do not work around them.
+
+| System | Real forms tried | Extension, real profile (right / wrong) | What blocked Submit |
+|---|---|---|---|
+| Greenhouse | 2 | 28 / 0 (21 blank) | HTTP 428 and an emailed code |
+| Lever | 1 | 8 / 0 | hCaptcha picture challenge |
+| Ashby | 1 | 5 / 0 | picture CAPTCHA |
+
+- **Fill-only, 10 real forms, made-up profile, never sent** (non-GET requests aborted after load): 72 right, 0 wrong, 90 blank.
+
+| System | Forms | Right | Wrong | Blank |
+|---|---|---|---|---|
+| Greenhouse | 4 | 34 | 0 | 56 |
+| Lever | 3 | 24 | 0 | 15 |
+| Ashby | 3 | 14 | 0 | 19 |
+
+- "Blank" includes essays, demographic and other questions the profile cannot answer. The send block also stops Greenhouse résumé uploads and Ashby location lookups, so those blanks say nothing about the extension. Workable and BambooHR listings returned 403 from this Mac and were not tried.
+- New findings, sent to Codex with synthetic reproductions (relay 43): after "Attach to this page" an empty required dropdown leaves Review; employer, city-and-state and country-of-residence wordings are left blank although the profile has them.
+- The August 2024 university start date used on the Greenhouse forms is inferred; Sulayman has been asked. Skip submissions that need it until they answer.
+- Employers, answers, harness (`form.py`) and open questions: `.private/trial/`.
 
 ## Open decisions, all Sulayman's
-1. Run further trials in Sulayman's own Chrome, with Sulayman clicking Submit. Recommended.
+1. Run submissions in Sulayman's own Chrome, with Sulayman passing any human check and clicking Submit. Recommended.
 2. Give the résumé work another 250k tokens for Word, Google Docs and LaTeX résumés.
 3. Merge or publish any build. Nobody has approved this.
 4. SAP SuccessFactors is the best next system (97 employers), but its form sits behind an account he must create.
 
 ## Next test
-Fill one of the two prepared forms in ordinary Chrome and see whether Sulayman can submit it. Then check Codex's next build with wordings it has not seen; earlier fixes twice covered only the words reported.
+Fill one prepared form in ordinary Chrome and see whether Sulayman can submit it. Then check Codex's next build with wordings it has not seen, including the attach-then-Review case; earlier fixes twice covered only the words reported.
 
 ## How to check a build
 - Put the commit in a temporary worktree and activate `.venv` with `PLAYWRIGHT_BROWSERS_PATH=.runtime/browsers` (absolute path).
