@@ -29,17 +29,17 @@ PROFILE=dict(student=True,expectedGraduation='2028-05',
 CASES=[
     ('exact',SCHOOL),('alias',MATCH),('reversed',MATCH),('different',''),('duplicate',''),
     ('same-campus-duplicate',''),('changed-campus',''),('late-duplicate',''),('filter',MATCH),
-    ('plain-date','05/2028'),('pattern','05/2028'),('escaped-pattern','05/2028'),('iso','2028-05'),
+    ('invalid-search',SCHOOL),('plain-date','05/2028'),('pattern','05/2028'),('escaped-pattern','05/2028'),('iso','2028-05'),
     ('day',''),('conflict',''),('unmarked',''),('calendar',''),('focus-day',''),('shortened','')]
-SCHOOLS={name for name,_ in CASES[:9]}
+SCHOOLS={name for name,_ in CASES[:10]}
 FORM='''<!doctype html><meta charset="utf-8"><form><fieldset><legend>Education</legend>'''
 END='''</fieldset></form><script>
 window.trace={picked:[],submits:0,queries:0,typed:[]};
 addEventListener('submit',e=>{e.preventDefault();trace.submits++},true);
 </script>'''
 MENU="""<label for="school--0">School</label><div class="select__control">
-<input required id="school--0" class="select__input" role="combobox" aria-expanded="false" aria-controls="campuses">
-</div><div role="listbox" id="campuses" hidden></div>"""
+<input aria-required="true" id="school--0" class="select__input" role="combobox" aria-expanded="false" aria-controls="campuses">
+</div><input type=hidden id=choice name=selectedSchool><div role="listbox" id="campuses" hidden></div>"""
 MENU_JS="""<script>
  const box=document.querySelector('[role=listbox]'),e=document.querySelector('input');
  function display(rows){
@@ -50,6 +50,7 @@ MENU_JS="""<script>
      option.onmousedown=ev=>{
        ev.preventDefault();
        trace.picked.push([name,i]);
+       document.querySelector('#choice').value='fixture-'+i;
        const node=document.createElement('span');
        node.className='select__single-value';node.textContent=name;e.parentNode.prepend(node);
        e.value='';e.setAttribute('aria-expanded','false');box.hidden=true;
@@ -74,7 +75,7 @@ FIRE="""async ({profile,mode,url,preview})=>{
 }"""
 READ="""()=>({...trace,
   answer:document.querySelector('.select__single-value')?.textContent||document.querySelector('input').value,
-  valid:!!document.querySelector('.select__single-value')||document.querySelector('input').validity.valid,
+  valid:document.querySelector('input').validity.valid,stored:document.querySelector('#choice')?.value||'',
   offline:!navigator.onLine})"""
 digest=lambda f:sha256(f.read_bytes()).hexdigest()
 
@@ -86,9 +87,11 @@ def need(ok,why):
 
 def markup(mode):
     if mode in SCHOOLS:
-        rows={'different':[DECOY,OTHER], 'exact':[SCHOOL,OTHER],'reversed':[MATCH,OTHER,DECOY],
+        rows={'different':[DECOY,OTHER], 'exact':[SCHOOL,OTHER],'invalid-search':[SCHOOL,OTHER],'reversed':[MATCH,OTHER,DECOY],
               'duplicate':[DECOY,MATCH,MATCH],'same-campus-duplicate':[MATCH,SCHOOL,OTHER]}.get(mode,[DECOY,MATCH,OTHER])
-        return FORM+MENU+END+'<script>const rows='+json.dumps(rows)+',mode='+json.dumps(mode)+'</script>'+MENU_JS
+        # Keep the first pilot's invalid, natively required search box as a separate negative.
+        menu=MENU.replace('<input aria-required','<input required aria-required') if mode=='invalid-search' else MENU
+        return FORM+menu+END+'<script>const rows='+json.dumps(rows)+',mode='+json.dumps(mode)+'</script>'+MENU_JS
     label={'iso':'Expected graduation date (YYYY-MM)','unmarked':'Expected graduation date'}.get(mode,DATE)
     attrs={'day':'pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" placeholder="MM/DD/YYYY"',
            'plain-date':'','conflict':f'pattern="{PATTERN}" placeholder="YYYY-MM"',
@@ -129,16 +132,30 @@ def summarize(rows):
     order=[(m,a) for i,(m,_) in enumerate(CASES)
            for a in (('frozen','candidate') if i%2==0 else ('candidate','frozen'))]
     need([(r['task'],r['arm']) for r in rows]==order,'Wrong assignment')
-    counts={k:dict(correct=0,missed=0,unexpected=0,invalidVerified=0,queries=0) for k in ('frozen','candidate')}
+    counts={k:dict(correct=0,missed=0,unexpected=0,invalidVerified=0,validationStops=0,queries=0) for k in ('frozen','candidate')}
     for r in rows:
         task,arm=r['task'],r['arm']
         expected=dict(CASES)[task]
         before,after,late=(r[k] for k in ('before','after','late'))
         need(all(x['offline'] and x['submits']==0 for x in (before,after,late)),'Outside guard')
-        need(r['healthy'] and r['samePage'] and not before['answer'] and not before['picked'] and
+        need(r['healthy'] and r['samePage'] and not before['answer'] and not before['stored'] and not before['picked'] and
              not before['typed'] and before['queries']==0 and late==after,'Unstable or incomplete trial')
         d=counts[arm]
         d['queries']+=late['queries']
+        receipt=any(x['status']=='filled' for x in r['filled'])
+        if task in SCHOOLS:
+            # Require agreement between label, the exact row and the surrogate local form value.
+            index=0 if task in ('exact','reversed','invalid-search') else 1
+            if late['answer']:
+                need(late['picked']==[[late['answer'],index]] and late['stored']=='fixture-'+str(index),'Wrong row ID')
+            else:
+                need(not late['picked'] and not late['stored'],'Unexpected school write')
+        if task=='invalid-search':
+            need(not late['valid'] and late['answer']==expected and not receipt and
+                 any(x['status']=='review' and x['reason']=='Form validation failed' for x in r['filled']),
+                 'Visible school escaped native validation')
+            d['validationStops']+=1
+            continue
         if late['answer']!=expected:
             d['unexpected' if late['answer'] else 'missed']+=1
         elif expected and not late['valid']:
@@ -146,7 +163,6 @@ def summarize(rows):
         else:
             d['correct']+=1
         edits=[x[0] for x in late['picked']] if task in SCHOOLS else late['typed']
-        receipt=any(x['status']=='filled' for x in r['filled'])
         if receipt!=bool(late['answer']) or edits!=([late['answer']] if late['answer'] else []):
             d['invalidVerified']+=1
         if arm=='candidate':

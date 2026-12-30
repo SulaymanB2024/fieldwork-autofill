@@ -21,3 +21,9 @@ node bench/education_precision/check.cjs extension
 python -B scripts/reap.py python -B bench/education_precision/installed.py --out .tmp/precision.json
 python -B bench/education_precision/installed.py --verify .tmp/precision.json
 ```
+
+### Native validation and the stored row
+
+An initial pilot exposed an invalid fixture. It marked the ephemeral search input as natively required, then cleared it on selection. The choice appeared on screen while the browser still reported a missing value. The extension correctly left this for review. The installed comparison retains that precise condition as `invalid-search`. It must produce a validation stop, which never counts as a completed answer.
+
+The separate valid widget marks its purpose with `aria-required`. Its option handler fills a local hidden selection field. The observer requires the exact displayed campus, clicked option index and stored identifier to agree at both readbacks. The fixture owns this identifier. The extension operates the visible menu. This exercises a local widget under controlled conditions. A real site's interpretation of its own identifier is outside these checks.
