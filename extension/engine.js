@@ -92,7 +92,7 @@ function nearby(e,group=false){
   }
   return '';
 }
-function section(e){
+function section(e,placeHeadings=[]){
   let fallback='',nearest='';
   for(let branch=e,p=e.parentElement,i=0;p&&i<7&&p!==document.body;branch=p,p=p.parentElement,i++){
     // Adjacent records can share a parent. A preceding heading at the
@@ -101,6 +101,7 @@ function section(e){
     const heading=headings.reverse().find(h=>h===branch||(h.compareDocumentPosition(branch)&Node.DOCUMENT_POSITION_FOLLOWING));
     const t=text(heading),title=norm(t);
     if(t&&FWAcademic.otherScope?.(title))return t;
+    if(t&&/\b(?:relocat\w*|address|location|city|state|province|region|office)\b/.test(title))placeHeadings.push(t);
     if(!nearest&&t&&t.length<180&&(FWPolicy.jobHeading(title)||/experience|employment|work history|work record|education|reference|emergency|academic|demographic|supervisor|contact details|personal information|work entry|school \d|professor|landlord|parent|guardian|mother|father|next of kin/.test(title)))nearest=t;
     const mark=norm([p.className,p.id,attr(p,'data-automation-id')].join(' '));
     if((FWAcademic.otherScope?.(mark)||/\b(reference|emergency|supervisor|professor|landlord|guardian)\b/.test(mark))&&p!==e.form)return mark;
@@ -207,7 +208,8 @@ function describe(e,peers,checking=false){
   }
   let group=legend;
   if(!label&&legend)label=legend;
-  let sec=section(e);
+  const placeHeadings=[];
+  let sec=section(e,placeHeadings);
   ({label,section:sec,group}=FWWorkday.describe(e,{label,section:sec,group}));
   if(ghRow(e)&&!FWAcademic.otherScope?.(norm(sec)))sec='Education';
   const entry=e.closest('.ashby-application-form-field-entry');
@@ -217,6 +219,7 @@ function describe(e,peers,checking=false){
     if(/\b(phd|ph d|doctoral|doctorate|postdoctoral|dissertation)\b/.test(norm(heading)))sec='Doctoral program';
   }
   const prompt={label,hint:guestMobile(e,label)?clean([e.name,attr(e,'data-automation-id')].join(' ')):hint,
+    get placeContext(){return [...placeHeadings,attr(e,'title'),attr(e,'placeholder'),attr(e,'aria-description'),refs(e,'aria-describedby')].join(' ')},
     group,kind,section:sec,autocomplete:attr(e,'autocomplete').split(' ').at(-1)};
   const base=classify(prompt);
   let q=base.differentOwner?base:FWStudent.inspect(prompt)||FWAcademic.classify(prompt,base)||base;
@@ -324,7 +327,7 @@ function read(f){
 function signature(f,options){
   const doc=f.kind==='file'?[f.e.id,attr(f.e,'accept'),pdfCompatible(f.e),fileOwner(f.e)?.label,!!f.required]:null;
   const date=f.academic?.key==='endDate'?FWAcademic.dateHint(f):null;
-  return JSON.stringify([doc,date,f.academicContext,f.phoneFormat,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,
+  return JSON.stringify([doc,date,f.academicContext,f.phoneFormat,f.stateFormat,f.addressCountry,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,
     f.collection,f.row,f.recordGroup,(options||list(f)).map(o=>[o.label,o.value])]);
 }
 function viewKey(f){
@@ -566,8 +569,8 @@ function fact(f,p){
     return academic.value;
   }
   const r=f.record||p,k=f.key, label=norm(f.label);
-  if(!f.record&&rowType(f)==='experience'&&
-     ['company','jobTitle','location','city','state','country','postalCode','address','address2'].includes(k))return '';
+  if(!f.record&&['company','jobTitle'].includes(k)&&rowType(f)==='experience')return '';
+  if(FWPolicy.addressKeys.has(k)&&(!f.record&&rowType(f)||f.addressCountry&&!matches(r.country,f.addressCountry,'country')))return '';
   if((k==='student'||k==='enrollmentAndField')&&(p.student===true||p.student==='Yes')&&FWAcademic.conflictsWithCurrent(p)){
     f.reason='Confirm current enrollment and study dates';return '';
   }
@@ -631,7 +634,8 @@ function fact(f,p){
     else if(/mm.yyyy/i.test(f.e.placeholder)||/month (and )?year/.test(label))v=m+'/'+y;
     else if(f.kind==='date'&&String(v).length!==10)return '';
   }
-  if(k==='state'&&v&&f.e.maxLength===2)v=aliases(v,k)[0].toUpperCase();
+  if(k==='state'&&v&&f.stateFormat)return matches(r.country,'US','country')?FWPolicy.usState(v,f.stateFormat):'';
+  if(k==='state'&&v&&f.e.maxLength===2)v=(aliases(v,k)[0]||'').toUpperCase();
   return v===0?'0':v===true?'true':v===false?'false':String(v??'').trim();
 }
 function snapshot(p,memory=[],localSuggestions=false){
@@ -642,7 +646,9 @@ function snapshot(p,memory=[],localSuggestions=false){
     if(f.kind==='combo'&&f.key==='country'&&f.e.id==='country'&&/greenhouse\.io$/.test(location.hostname))f.phoneMenu=true;
     f.options=list(f); f.signature=signature(f,f.options);
     f.source='profile'; f.value=fact(f,p);
-    if((f.kind==='combo'||FWGeo.handles(f))&&['location','city'].includes(f.key)){
+    // Do not type a derived string into a widget that requires a native selection.
+    if(['cityAndState','cityAndCountry','residence'].includes(f.key)&&FWGeo.handles({key:'location',e:f.e}))f.value='';
+    if((f.kind==='combo'||f.kind==='select'||FWGeo.handles(f))&&['location','city','cityAndState'].includes(f.key)){
       // The home address is never a fallback for a school or workplace.
       const owner=f.record||p;
       const parts=f.key==='location'?clean(f.value).split(/\s*,\s*/):[];
@@ -652,7 +658,7 @@ function snapshot(p,memory=[],localSuggestions=false){
       }
       if(f.value&&region.city&&region.state&&(norm(f.value)===norm(region.city)||FWGeo.exact(f.value,region)))
         f.geo=region;
-      else if(FWGeo.handles(f)){
+      else if(f.kind!=='select'||f.key!=='city'){
         f.value='';f.reason='Check the city and region for this location';
       }
     }
@@ -678,7 +684,8 @@ function snapshot(p,memory=[],localSuggestions=false){
       f.value=p.phoneCountry||p.country||'';f.dial=p.phoneCode;
     }
     if(f.policy==='fact'&&f.before===''&&(f.kind==='select'||f.kind==='radio'||f.kind==='radiogroup'||f.kind==='toggle')){
-      f.match=FWAcademic.choose(f.options,f.value,f.matchKey||f.key,f);
+      f.match=optionFor(f.options,f);
+      if(f.kind==='select'&&f.match&&FWPolicy.addressKeys.has(f.key)&&f.options.some(o=>o!==f.match&&o.value===f.match.value))f.match=null;
       if(!f.match&&f.value)f.reason='No unique matching choice';
     }
   }
@@ -759,9 +766,12 @@ function menuWatch(token,e,box){
   }
   return {next,empty,reset};
 }
+function sameFormat(live,f){
+  return live.phoneFormat===f.phoneFormat&&live.stateFormat===f.stateFormat&&live.addressCountry===f.addressCountry;
+}
 function sameQuestion(f){
   const live=describe(f.e,f.peers,true);
-  return live.key===f.key&&live.phoneFormat===f.phoneFormat&&live.semantic===f.semantic&&live.kind===f.kind&&
+  return live.key===f.key&&sameFormat(live,f)&&live.semantic===f.semantic&&live.kind===f.kind&&
     live.policy===f.policy&&live.section===f.section&&live.group===f.group&&live.academicContext===f.academicContext;
 }
 function sameGraduation(f){
@@ -790,30 +800,31 @@ function openOptions(box,f){
   }
   return options;
 }
-function locationMatch(opts,f){
-  if(!f.geo?.city||!f.geo?.state)return null;
-  const candidates=opts.filter(o=>{
-    const parts=o.label.split(/,\s*/);
-    return parts.length>=2&&parts.length<=3&&norm(parts[0])===norm(f.geo.city)&&
-      matches(parts[1],f.geo.state,'state')&&(parts.length<3||matches(parts[2],f.geo.country,'country'));
-  });
-  return candidates.length===1?candidates[0]:null;
+function optionFor(opts,f){
+  // Never break a geographic tie by falling back to one literal spelling.
+  const qualified=f.key==='location'||f.key==='cityAndState'||f.key==='city'&&
+    (f.kind==='combo'||opts.some(o=>o.label.includes(',')));
+  if(!qualified)return FWAcademic.choose(opts,f.value,f.matchKey||f.key,f);
+  const hits=opts.filter(o=>FWGeo.exact(o.label,f.geo));
+  return hits.length===1?hits[0]:null;
 }
-function optionFor(opts,f){return locationMatch(opts,f)||FWAcademic.choose(opts,f.value,f.matchKey||f.key,f)}
 async function combo(f,token){
   const e=f.e,root=e.getRootNode();
   if(e.matches('button:not([type="button"]),a')||e.closest('[role=link]'))return false;
   const existing=new Set(all(root,'[role=listbox]').filter(visible));
   const box=()=>comboBox(e,existing);
   const watch=menuWatch(token,e,box);
-  let typed=false,picked=false;
+  let typed=false,picked=false,ambiguous=false;
   const focused=()=>root.activeElement===e||!e.matches('input,button,[tabindex]')&&
     (!root.activeElement||root.activeElement===e.ownerDocument.body);
   const current=()=>connected(f)&&!token.cancelled&&location.href===token.url&&
     focused()&&read(f)===(typed?f.value:'')&&sameGraduation(f);
   const choice=()=>{
     if(attr(e,'aria-expanded')==='false')return null;
-    const hit=optionFor(openOptions(box(),f),f);
+    const opts=openOptions(box(),f),hit=optionFor(opts,f);
+    // Filtering a tie can hide one of two equivalent labels. Stop before typing.
+    if(!hit&&(f.geo||f.key==='state'||f.key==='country')&&opts.some(o=>
+      matches(o.label||o.value,f.value,f.key)||f.geo&&FWGeo.exact(o.label,f.geo)))ambiguous=true;
     if(f.dial&&hit&&hit.label.includes('+')&&!hit.label.replace(/\s/g,'').includes(f.dial))return null;
     return hit;
   };
@@ -834,6 +845,7 @@ async function combo(f,token){
     const searchAt=changedAt+90,end=searchAt+(f.key==='school'?1440:750);
     while(current()&&performance.now()<end){
       const hit=choice();
+      if(ambiguous)break;
       if(hit){
         const old=hit.e,owner=box();
         await pause(Math.max(50,Math.ceil(changedAt+105-performance.now())));
@@ -940,7 +952,7 @@ function testValue(f){
       return !!got?.classList.contains(f.flag);
     }
     if(['location','city'].includes(f.key))
-      return matches(after,f.value,f.key)||!!f.geo&&FWGeo.exact(after,f.geo)&&norm(after)===norm(f.chosen);
+      return !!f.geo&&FWGeo.exact(after,f.geo)&&norm(after)===norm(f.chosen);
     return matches(after,f.value,f.key)||norm(after)===norm(f.chosen);
   }
   if(f.kind==='file')return after===f.value;
@@ -1091,7 +1103,7 @@ function sameNativeQuestion(f,checking=false){
      f.kind==='select'&&e.multiple)return false;
   const live=describe(e,f.peers,checking);
   return viewKey(live)===f.undoView&&live.key===f.key&&live.policy===(f.learned?'unknown':f.policy)&&
-    live.phoneFormat===f.phoneFormat&&live.academicContext===f.academicContext;
+    sameFormat(live,f)&&live.academicContext===f.academicContext;
 }
 function sameUndoTarget(f){
   if(!sameNativeQuestion(f))return false;

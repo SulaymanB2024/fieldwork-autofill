@@ -26,7 +26,10 @@ function matches(label,value,key){
   let s=clean(label);
   if(key==='country')s=s.replace(/\s*\(?\+\d[\d -]*\)?$/,'');
   const a=aliases(value,key);
-  return a.includes(norm(s))|| (key==='state'&&a.includes(norm(s.split(/\s[-–]\s/)[0]))&&a.includes(norm(s.split(/\s[-–]\s/).at(-1))));
+  if(a.includes(norm(s)))return true;
+  // A code and a name must identify the same state, with no third qualifier.
+  const pair=key==='state'&&a.length===2&&s.match(/^([a-z ]+?)(?: *[-–—] *([a-z ]+)| *\(([a-z ]+)\))$/i);
+  return !!pair&&a.every(part=>[norm(pair[1]),norm(pair[2]||pair[3])].includes(part));
 }
 // Never pick by position, similarity threshold or opaque option ID alone.
 function choose(list,value,key){
@@ -38,7 +41,7 @@ function choose(list,value,key){
     for(const x of list){if(norm(x.label)===target)hits.push(x);if(hits.length>1)return null}
   }
   if(hits.length===1)return hits[0];
-  if(!hits.length&&['country','state','month'].includes(key)){
+  if(!hits.length&&key==='month'){
     const code=list.filter(x=>aliases(value,key).includes(norm(x.value)) && !norm(x.label));
     if(code.length===1)return code[0];
   }
@@ -192,17 +195,23 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/\b(location|country|city|state|province|address)\b/.test(q)&&/\b(prefer|preference|interested|open to|commute|office|available to|working from|payroll|job posting|applying|onsite|work site|willing|move to|prospective|preferred|look for|relocation|selection|start work|other)\b/.test(q))return skip('Job-specific location needs review');
   if(/\b(social (media )?(url|link|profile|account)s?|twitter|instagram)\b/.test(q)&&/\b(website|portfolio|github|linked ?in)\b/.test(q))return skip('Multiple link types');
   // Never reduce a multi-part geography prompt to a state, country or postcode.
-  if(kind==='text'){
-    const place=q.replace(/^(?:what is |please (?:list|enter|provide) )?(?:your )?/,'');
+  if(/\b(?:zip|zipcode|postal code|postcode|post code)\b/.test(q)&&/\b(?:city|town|state|province|region|location|country|street|address)\b/.test(q))
+    return skip('Check all parts of the address');
+  if(['text','textarea','select'].includes(kind)){
+    const place=q.replace(/^(?:(?:please )?(?:confirm|list|enter|provide|indicate|specify)|what is|what|which) /,'')
+      .replace(/^(?:your|the) /,'').replace(/ (?:required|optional)$/,'')
+      .replace(/^(?:current location|where are you (?:currently )?(?:based|located)|where do you (?:currently )?(?:live|reside)) (?:including )?/,'current ')
+      .replace(/\bstate (?:or )?province(?: region)?\b/,'state');
+    if(/^(?:current |location )?(?:city|town) (?:and )?(?:state|province|region)(?: of residence| (?:where|that) you (?:are )?(?:currently )?(?:live|reside|located|based)(?: in)?(?: today)?| do you (?:currently )?(?:live|reside) in| are you (?:currently )?(?:located|based) in)?$/.test(place))return result('cityAndState');
+    if(kind==='select'&&/\bcountry\b/.test(place)&&/\b(?:city|town)\b/.test(place))return skip('Check all parts of the address');
     if(/^(?:current )?country of residence (?:including |with )?(?:state(?: province)?(?: region)?|province|region) (?:and )?(?:city|town)$/.test(place)||
        /^current (?:city|town) (?:state|region|province) (?:and )?country(?: of residence)?$/.test(place))return result('residence');
     if(/^(?:current )?(?:city|town) (?:and )?country of residence$/.test(place)||
        /^current (?:city|town) (?:and )?country$/.test(place))return result('cityAndCountry');
   }
-  if(/\b(country|country of residence)\b/.test(q)&&/\b(?:state|province|region|city|town|postal|zip)\b/.test(q)&&kind==='text'&&q!=='country region')
+  if(/\bcountry\b/.test(q)&&/\b(?:state|province|region|city|town|postal|zip)\b/.test(q)&&q!=='country region')
     return skip('Check all parts of the address');
-  if(/\b(city|town) (and )?(state|province|region)\b/.test(q)){
-    if(kind==='text'&&/^(please )?(confirm |list |provide |enter |what is )?(your |the )?(current )?(city|town) (and )?(state|province|region)( province)?( of residence| (where|that) you (currently |are )?(live|reside|located)( in)?( today)?)?$/.test(q))return result('cityAndState');
+  if(/\b(?:city|town)\b/.test(q)&&/\b(?:state|province|region)\b/.test(q)){
     return skip('Check all parts of the location');
   }
   if(/\b(linked ?in|linkedinurl)\b/.test(q))return /\b(website|twitter|github|portfolio|blog)\b/.test(q)?skip('Multiple link types'):result('linkedin');
@@ -267,9 +276,29 @@ const nameWords=new Set((commonWords+' name names legal first middle last family
 const personalName=new Set(['firstName','lastName','fullName','preferredFullName','preferredName','middleName','middleInitial']);
 const personalContact=new Set(['email','schoolEmail','phone','phoneCode']);
 const personalResidence=new Set(['city','state','location','country','cityAndState','cityAndCountry','residence']);
+const addressKeys=new Set([...personalResidence,'address','address2','postalCode']);
+const differentPlace=/\b(?:relocat\w*|prefer\w*|desired|foreign|overseas|international|permanent|outside|future|campus|destination|commute|workplace|if|supervisor|emergency|reference|family|(?:work|job|office|employer|school|previous|prior|former|alternate|other) (?:site|location|address|city|country|state|province|region|postal|zip))\b/;
+function usState(value,part){
+  const code=aliases(value,'state')[0]?.toUpperCase();
+  return states.find(row=>row[0]===code)?.[part==='code'?0:1]||'';
+}
 function ownedFact(input){
   const answer=classify(input);
   if(answer.policy!=='fact')return answer;
+  if(addressKeys.has(answer.key)){
+    const raw=[input.label,input.group,input.section,input.hint,input.placeContext].join(' '),scope=norm(raw);
+    const ca=/\b(?:canada|canadian)\b/.test(scope),us=/\b(?:u s|usa|united states)\b/.test(scope)||/\bUS\b/.test(raw);
+    if(differentPlace.test(scope)||ca&&us)
+      return {key:'',policy:'manual',differentOwner:true,reason:'Check which address is requested'};
+    if(ca||us)answer.addressCountry=ca?'Canada':'United States';
+    if(answer.key==='state'&&['text','textarea'].includes(input.kind)){
+      const place=norm(input.label).replace(/^(?:your )?(?:current )?(?:us |u s |united states )?/,'').replace(/ (?:required|optional)$/,'');
+      if(/^(?:full state name|state full name|state name)$/.test(place))return {...answer,stateFormat:'name'};
+      if(/^state (?:(?:or )?province )?(?:2|two) letters?$/.test(place)||
+         /^(?:(?:(?:2|two) letter )?state (?:abbreviation|code)|state (?:2|two) letter (?:abbreviation|code))$/.test(place))
+        return {...answer,stateFormat:'code'};
+    }
+  }
   const words=personalContact.has(answer.key)?contactWords:personalResidence.has(answer.key)?residenceWords:
     personalName.has(answer.key)?nameWords:null;
   if(!words)return answer;
@@ -283,5 +312,5 @@ function ownedFact(input){
     return {key:'',policy:'manual',reason:'Check who or what this question refers to',differentOwner:true};
   return answer;
 }
-globalThis.FWPolicy={norm,clean,matches,choose,classify:ownedFact,aliases,reviewChoice,jobHeading};
+globalThis.FWPolicy={norm,clean,matches,choose,classify:ownedFact,aliases,reviewChoice,jobHeading,addressKeys,usState};
 })();

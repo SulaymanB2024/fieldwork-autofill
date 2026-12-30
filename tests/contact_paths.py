@@ -97,6 +97,36 @@ def examples():
                        ('aria','aria-disabled="true"')]:
         prior={'yes':False,'no':True}
         yield 'existing-radio-'+slug,case(radios('checked '+attrs),prior,prior,events=[])
+    for slug,label,expected in [
+        ('city-and-state','Current location (city, state)','Cambridge, MA'),
+        ('state-name','State (full name)','Massachusetts'),
+        ('state-code','State abbreviation','MA'),
+        ('canadian','Canadian province',''),
+        ('postal','Please enter your city and postal code',''),
+        ('other-country','State and country',''),
+        ('office','Preferred office location','')]:
+        yield 'place-'+slug,case(text('f1',label),dict(f1=expected),events=['f1'] if expected else [])
+    yield 'place-heading',case('<section><h3>Relocation</h3>'+text('f1','City')+'</section>',dict(f1=''),events=[])
+    yield 'place-help',case(text('f1','City',attrs='aria-describedby="purpose"')+
+        '<small id="purpose">Choose a preferred office city</small>',dict(f1=''),events=[])
+    yield 'place-changed-region',case(text('f1','State'),dict(f1=''),events=[],
+        setup="focusTarget.onfocus=()=>focusTarget.setAttribute('aria-description','Canadian province')")
+    for slug,label,opts,expected in [
+        ('city-region','City',['Cambridge, MA','Cambridge, UK'],'a'),
+        ('same-name','City',['Cambridge, ON, Canada','Cambridge, Massachusetts, US'],'b'),
+        ('unqualified','City',['Cambridge','Cambridge, ME'],''),
+        ('tie','Location',['Cambridge, Massachusetts','Cambridge, MA, USA'],''),
+        ('province-conflict','Location',['Cambridge, MA, Canada','Cambridge, ON'],''),
+        ('combined','City and state',['Cambridge, ME','Cambridge, MA'],'b'),
+        ('state-menu','State',['Maryland (MD)','Massachusetts (MA)'],'b'),
+        ('state-conflict','State',['MA (Maine)','GA'],''),
+        ('state-tie','State',['Massachusetts','MA'],''),
+        ('state-code-collision','State',['Massachusetts','Maine'],'')]:
+        keys=['a','a' if slug=='state-code-collision' else 'b']
+        choices=''.join(f'<option value="{k}">{escape(v)}</option>' for k,v in zip(keys,opts,strict=True))
+        menu=(f'<label for="f1">{escape(label)}</label><select data-k="f1" id="f1">'
+              f'<option value="">Select</option>{choices}</select>')
+        yield 'place-'+slug,case(menu,dict(f1=expected),events=['f1'] if expected else [])
 
 
 CASES=dict(examples())

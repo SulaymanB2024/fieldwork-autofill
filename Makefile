@@ -24,6 +24,7 @@ unit:
 	node bench/intelligence/check.cjs
 	node bench/performance/dispatch.cjs extension
 	node tests/geo_match.cjs
+	node bench/location_context/checks.cjs
 	node tests/edu_match.cjs
 	python -B tests/geo_gate_checks.py
 	python -B tests/expanded_gate_checks.py
