@@ -12,21 +12,27 @@
 - On `c78c43f`: `check.sh` 60 of 60, review 59 cases with 0 wrong, panel, misses and choices_ui pass.
 
 **Uncertain**
-- Nobody has checked the 18 wrong and 13 "should be left" answers. Some may be label or scoring mistakes. Do this first: precision fell.
+- Nobody has checked the 18 wrong and 13 "should be left" answers. Some may be label or scoring mistakes.
 - records and documents passed just before a one-line guard in `selectedText()`. power, suggestions, student_forms, academic_context, drafts and guided passed on earlier code. Rerun these eight. `reader` and `study_browser` need files this checkout lacks. `verify_release.py` not checked separately.
 - Browser tests time out when the Mac is very busy (load over 100); rerun two at a time before suspecting the code.
 - Scan speed was only measured with other jobs running (median 65 to 126 ms).
 
-**Next, in order**
-1. Have one helper judge those disputed answers blind, then fix the real mistakes using `tune` rows only.
-2. Leftovers from the first list: Databricks "What is your graduation date?" (stops with "New or changed question": its `signature()` or `before` differs between scan and fill), its degree-programme menu and checkbox groups; Airbnb French fluency "None"; Ashby radios that show an option as the question (not confirmed live); résumé boxes inside embedded frames (not looked at).
-3. Compare on `unseen`: rules, a small model or embeddings trained on `tune`, nearest question in an answer bank, and rules first with one of those as fallback. Score coverage, wrong answers, speed, student time. Build the winner in, with before/after.
-4. Local log of every field decision (no personal values, sent nowhere) and one dashboard, opened in Sulayman's browser.
-5. Workday: about five sign-up pages in `open.sh --real`, email filled, for one sitting. Sulayman does passwords, terms and codes. Ask once.
+**Next, in order: Sulayman's new priorities (December 30) come first.** Full wording: `~/Library/Application Support/Claude/side-session-notes/local_a733f1a0-f40a-468d-9642-3db27fe587b7/priorities-from-sulayman.md`. "Whenever there's a decision, tell me."
+1. **Persona:** `load_person` in `tools/lab/open.py` returns early once a résumé is saved. Always load a complete made-up profile: usual answers confirmed, identity set, fake website and GitHub. Never invent links for real students.
+2. **Answers (`extension/bank.js`):** source is Internships.com, else the job board or "Other" option with Internships.com in the follow-up; never another named site. Referral is No, with one ask-once "Do you know someone who works there?". Work permission for a "stated location" uses the job's place; none given means the student's own country, listed in "Check these"; a foreign or unrecognised place goes to the student. Then judge the 18 wrong and 13 "should be left" answers blind and fix real mistakes from `tune` rows.
+3. **Popup:** appears by itself on known job systems only (Sulayman chose "Known job sites"); toolbar button elsewhere. One card, one button that fills everything with the résumé, progress, a short check list. Dismissible, shadow root, never over the site's submit button.
+4. **Redesign** popup and side panel together: `sully-design`, three logged references, 390/1440 before/after.
+5. **Speed:** measure Brex and two others first, then one Sonnet helper as the only writer of `extension/engine.js`. Seconds before and after, review suite still 0 wrong.
+6. **Cover letter:** drafted on the device from real facts only, quick edit, PDF, attached. No server or paid AI.
+**Done means:** Brex opens with the popup unprompted, one press fills it with résumé and cover letter, seconds and pictures before/after, all checks pass, new recording sent to Sulayman. Nothing here has been started.
+
+**Paused until then**
+- Leftover misses: Databricks "What is your graduation date?" ("New or changed question": `signature()` or `before` differs between scan and fill), its degree-programme menu and checkbox groups; Airbnb French fluency "None"; Ashby radios that show an option as the question; résumé boxes in embedded frames (not looked at).
+- Compare rules, a small model or embeddings trained on `tune`, and an answer bank on `unseen`; build in the winner. Then a local decision log and dashboard. Then about five Workday sign-up pages in `open.sh --real` for one sitting; Sulayman does passwords, terms and codes.
 
 **Tools:** `tools/lab/replay.py tune|unseen --tag NAME` (about 15 s when the Mac is quiet), `score.py TAG...`. In `.runtime/lab/scratch`: `ready.py NEW OLD WIDTH` (changed `tune` answers), `miss.py`, `bt.sh NAMES` (browser tests) and `one.sh TAG URL` (live form); the last two still call helpers and folders in `/tmp`. Python: `.venv/bin/python`.
 
-**Limits:** never guess an answer; identity is asked, never assumed. Read only `tune` rows; `unseen` is for scoring. Never touch passwords, human checks or codes. Never type an application in by hand. Rippling returned 403: leave it. No GitHub Actions. All three helpers this job allows were used: continue one, or work without. The job's budget was 300k tokens; what is left was not measured.
+**Limits:** never guess an answer; identity is asked, never assumed. Read only `tune` rows; `unseen` is for scoring. Never touch passwords, human checks or codes. Never type an application in by hand. Rippling returned 403: leave it. No GitHub Actions. Three helpers were used; the speed engineer Sulayman asked for may be a fourth (global cap five). The job's budget was 300k tokens; what is left was not measured.
 **Open decision, Sulayman's:** merge and publish. **Running:** the visible demo browser only, reloaded on `c78c43f`. No timers or mail role.
 
 **Goal, in Sulayman's words:** "We're going to be testing the browser extension, and having you work on engineering and improvements + R&D". Later: **"Codex is off, it's only you"**, so Claude now owns fixes to `extension/`.
