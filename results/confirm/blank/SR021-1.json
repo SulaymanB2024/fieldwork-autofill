@@ -1,0 +1,272 @@
+{
+ "site": "Lever",
+ "board": "simberobotics",
+ "employer": "Simbe Robotics",
+ "title": "Data Analytics & Data Science Intern",
+ "listing_id": "78f2f6fd-9234-4b7c-a26c-189023b24ca7",
+ "url": "https://jobs.lever.co/SimbeRobotics/96ee45fb-f094-4751-a43d-3e376f32667f/apply",
+ "employer_id": "Uf367b73477c91e64",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR021",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:10:15.692457+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Twitter URL",
+   "id": "urls[Twitter]",
+   "label": "Twitter URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Simbe Robotics",
+   "id": "urls[Other]",
+   "label": "Simbe Robotics",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Which internship term are you interested in?",
+   "id": "cards[825824fd-3bec-4c53-a809-724d86554a8b][field0]",
+   "label": "Which internship term are you interested in? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Spring 2027",
+    "Summer 2027",
+    "Both"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "radio|Are you able to work onsite at Simbe’s Burlingame, CA headquarters for the duration of the internship? (12 weeks)",
+   "id": "cards[825824fd-3bec-4c53-a809-724d86554a8b][field1]",
+   "label": "Are you able to work onsite at Simbe’s Burlingame, CA headquarters for the duration of the internship? (12 weeks) ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Are you authorized to work with any employers in the US now?",
+   "id": "cards[825824fd-3bec-4c53-a809-724d86554a8b][field2]",
+   "label": "Are you authorized to work with any employers in the US now? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|Do you need work visa sponsorship now or any time in the future? (if yes, please provide details)",
+   "id": "cards[825824fd-3bec-4c53-a809-724d86554a8b][field3]",
+   "label": "Do you need work visa sponsorship now or any time in the future? (if yes, please provide details) ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1042,
+ "loadMs": 2190,
+ "resolved": "https://jobs.lever.co/SimbeRobotics/96ee45fb-f094-4751-a43d-3e376f32667f/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:10:18.296117+00:00"
+}

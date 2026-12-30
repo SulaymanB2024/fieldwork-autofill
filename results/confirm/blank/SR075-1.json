@@ -1,0 +1,587 @@
+{
+ "site": "Lever",
+ "board": "matchgroup",
+ "employer": "Tinder",
+ "title": "iOS Engineer Intern",
+ "listing_id": "2a9865db-8f3e-40ac-a2fb-b90b64595d1e",
+ "url": "https://jobs.lever.co/matchgroup/cda906dd-c02a-4bbc-b533-1636d58958ef/apply",
+ "employer_id": "U601db9d1551af8c7",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR075",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:10:00.537728+00:00",
+ "status": "guard_failure",
+ "fields": [
+  {
+   "uid": "select-one|Which location are you applying for?",
+   "id": "opportunityLocationId",
+   "label": "Which location are you applying for? ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Los Angeles, California",
+    "Palo Alto, California"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Pronouns",
+   "id": "pronouns",
+   "label": "Pronouns",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "He/him",
+    "She/her",
+    "They/them",
+    "Xe/xem",
+    "Ze/hir",
+    "Ey/em",
+    "Hir/hir",
+    "Fae/faer",
+    "Hu/hu",
+    "Use name only",
+    "Custom"
+   ],
+   "options": 11
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Other website",
+   "id": "urls[Other]",
+   "label": "Other website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|Where did you first hear about this job?",
+   "id": "cards[0e0cf60a-07b7-43d8-a591-369dcbbf9154][field0]",
+   "label": "Where did you first hear about this job? ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Award Annoucement",
+    "LinkedIn - Job Posting",
+    "LinkedIn - Company Post",
+    "LinkedIn - Employee Post",
+    "Glassdoor",
+    "Indeed",
+    "Google",
+    "BuiltIn",
+    "Tinder Tech Blog",
+    "Women Impact Tech",
+    "Top Workplaces Award"
+   ],
+   "options": 16
+  },
+  {
+   "uid": "radio|Will you require a reasonable accommodation to complete the hiring process which may include technical testing, virtual and in-person style interviews?",
+   "id": "cards[a4f9ffeb-49d1-41fc-804e-3fe2a6057d65][field0]",
+   "label": "Will you require a reasonable accommodation to complete the hiring process which may include technical testing, virtual and in-person style interviews?",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Are you authorized to work in the United States?",
+   "id": "cards[6313411a-2152-49df-86d5-2dcb03916e62][field0]",
+   "label": "Are you authorized to work in the United States? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "select-one|Will you now or in the future require our company to file a petition or application for employment - based immigration status on your behalf to begin or continue employment with our company?",
+   "id": "cards[6313411a-2152-49df-86d5-2dcb03916e62][field1]",
+   "label": "Will you now or in the future require our company to file a petition or application for employment - based immigration status on your behalf to begin or continue employment with our company? If you currently have nonimmigrant status, for example F-1 or H-1, your answer to this qu",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Yes",
+    "No"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "textarea|What is your preferred name?",
+   "id": "cards[dba93b9e-e704-4852-a6f6-c6c9892b1913][field0]",
+   "label": "What is your preferred name?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|What are your pronouns?",
+   "id": "cards[dba93b9e-e704-4852-a6f6-c6c9892b1913][field1]",
+   "label": "What are your pronouns?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Are you available for the entire duration of the internship? (June 1st to August 31st)",
+   "id": "cards[dba93b9e-e704-4852-a6f6-c6c9892b1913][field2]",
+   "label": "Are you available for the entire duration of the internship? (June 1st to August 31st) ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "checkbox|What best describes the type of opportunities you're interested in:",
+   "id": "cards[dba93b9e-e704-4852-a6f6-c6c9892b1913][field3]",
+   "label": "What best describes the type of opportunities you're interested in: ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "iOS",
+    "Backend",
+    "Cloud infrastructure",
+    "Android",
+    "Machine Learning",
+    "Data Science",
+    "Product",
+    "Product Design",
+    "Product Marketing",
+    "Comms & Brand Partnerships"
+   ],
+   "options": 10
+  },
+  {
+   "uid": "radio|Are you currently enrolled in a college or university?",
+   "id": "cards[dba93b9e-e704-4852-a6f6-c6c9892b1913][field4]",
+   "label": "Are you currently enrolled in a college or university? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "select-one|Level of education completed once you’ve graduated?",
+   "id": "cards[dba93b9e-e704-4852-a6f6-c6c9892b1913][field6]",
+   "label": "Level of education completed once you’ve graduated? ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select the best option or equivalent",
+    "GED or High School",
+    "Bachelor",
+    "Masters",
+    "MBA",
+    "Doctorate"
+   ],
+   "options": 6
+  },
+  {
+   "uid": "select-one|What is your anticipated graduation year?",
+   "id": "cards[dba93b9e-e704-4852-a6f6-c6c9892b1913][field7]",
+   "label": "What is your anticipated graduation year? ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "2032",
+    "2033",
+    "2034",
+    "2035",
+    "2026"
+   ],
+   "options": 11
+  },
+  {
+   "uid": "text|What are your salary expectations? (Hourly rate)",
+   "id": "cards[dba93b9e-e704-4852-a6f6-c6c9892b1913][field8]",
+   "label": "What are your salary expectations? (Hourly rate) ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Where did you hear about this internship?",
+   "id": "cards[dba93b9e-e704-4852-a6f6-c6c9892b1913][field9]",
+   "label": "Where did you hear about this internship? ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|At Match Group, our ERGs and EAGs are employee-led communities that bring people together around shared identities, experiences, and interests, and they are open to everyone. Which would you",
+   "id": "cards[3fb69ed0-7974-428a-a67a-f35f38d88e0e][field0]",
+   "label": "At Match Group, our ERGs and EAGs are employee-led communities that bring people together around shared identities, experiences, and interests, and they are open to everyone. Which would you like to learn more about? This is optional, it’s only a way for you to learn more about o",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Asians ERG",
+    "Black Collective ERG",
+    "Enabled ERG (accessibility and neurodiversity)",
+    "Families EAG (parents and caregivers)",
+    "Gen-Z EAG",
+    "Raices ERG (Latino/a/e and Hispanic)",
+    "Pride ERG",
+    "Women ERG",
+    "None"
+   ],
+   "options": 9
+  },
+  {
+   "uid": "checkbox|This internship is hybrid. Are you able to work in our office 3 days/week throughout the internship? Select the best office location option below. (Please note that we will not provide reloc",
+   "id": "cards[24bbc88a-94c4-4a62-844b-94e6f1130620][field0]",
+   "label": "This internship is hybrid. Are you able to work in our office 3 days/week throughout the internship? Select the best office location option below. (Please note that we will not provide relocation support or housing assistance, and ask that our interns reside in the office locatio",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Los Angeles",
+    "None of these"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "select-one|Have you used Swift to build or contribute to an iOS application using SwiftUI? Experience through coursework, personal projects, or internships qualifies.",
+   "id": "cards[fe8db7ef-5c06-4861-a5bf-57ae8d57d111][field0]",
+   "label": "Have you used Swift to build or contribute to an iOS application using SwiftUI? Experience through coursework, personal projects, or internships qualifies. ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Yes",
+    "No",
+    "Not Sure"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "checkbox|I consent to the retention of my personal data for the purpose of considering me for employment for an additional 2 years (i.e. 4 years total). I understand I may withdraw my consent at any ",
+   "id": "consent[marketing]",
+   "label": "I consent to the retention of my personal data for the purpose of considering me for employment for an additional 2 years (i.e. 4 years total). I understand I may withdraw my consent at any time.",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I consent to the retention of my personal data for the purpose of considering me for employment for an additio"
+   ],
+   "options": 1
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 2083,
+ "loadMs": 3597,
+ "resolved": "https://jobs.lever.co/matchgroup/cda906dd-c02a-4bbc-b533-1636d58958ef/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 1,
+ "finishedUTC": "2026-12-30T02:10:04.848107+00:00"
+}

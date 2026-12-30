@@ -1,0 +1,253 @@
+{
+ "employer": "Kikoff",
+ "title": "Product Manager - Retention & Monetization",
+ "board": "kikoff",
+ "site": "Greenhouse",
+ "listing_id": "2d82eac7-1903-473d-8ae7-53561c77688c",
+ "url": "https://job-boards.greenhouse.io/kikoff/jobs/4458616009",
+ "employer_id": "U597a3c735bb750f7",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC074",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:10:23.600538+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "preferred_name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_8064490009",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Website",
+   "id": "question_8064491009",
+   "label": "Website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|This is a hybrid position and requires being in the San Francisco, CA office three times a week. Are you willing and able to commute to the San Francisco, CA office or would you be willing t",
+   "id": "question_8064492009",
+   "label": "This is a hybrid position and requires being in the San Francisco, CA office three times a week. Are you willing and able to commute to the San Francisco, CA office or would you be willing to relocate?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Do you have any particular salary expectations?",
+   "id": "question_8064493009",
+   "label": "Do you have any particular salary expectations?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Are you currently eligible to work in the United States of America?",
+   "id": "question_8064494009",
+   "label": "Are you currently eligible to work in the United States of America?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Do you now or in the future require visa sponsorship to continue working in the United States?",
+   "id": "question_8064495009",
+   "label": "Do you now or in the future require visa sponsorship to continue working in the United States?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 974,
+ "loadMs": 2435,
+ "resolved": "https://job-boards.greenhouse.io/kikoff/jobs/4458616009",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:10:27.081362+00:00"
+}

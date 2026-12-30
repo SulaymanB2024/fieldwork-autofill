@@ -1,0 +1,382 @@
+{
+ "employer": "Solace Health",
+ "title": "Associate Product Manager",
+ "board": "solace",
+ "site": "Ashby",
+ "listing_id": "486661c3-e797-48f7-baad-dcdb88e75608",
+ "url": "https://jobs.ashbyhq.com/solace/ee8ee239-ad20-4c1e-868d-3357799589ea/application",
+ "employer_id": "Ue604931e4495aeb4",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC053",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:10:53.031230+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "url|LinkedIn Profile",
+   "id": "7d4fcd95-961f-49ad-b30b-4248a7fb0be5",
+   "label": "LinkedIn Profile",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Are you authorized to work in the United States?",
+   "id": "",
+   "label": "Are you authorized to work in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Will you require Solace to sponsor you for a work permit, either now or in the future, to work in the United States?",
+   "id": "",
+   "label": "Will you require Solace to sponsor you for a work permit, either now or in the future, to work in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|Education History",
+   "id": "",
+   "label": "Education History",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Education History#2",
+   "id": "_systemfield_education_history-degree",
+   "label": "Education History",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "subLabel": "Degree"
+  },
+  {
+   "uid": "text|Education History#3",
+   "id": "_systemfield_education_history-major",
+   "label": "Education History",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "subLabel": "Field of Study"
+  },
+  {
+   "uid": "select-one|Education History",
+   "id": "",
+   "label": "Education History",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Month...",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November"
+   ],
+   "options": 13
+  },
+  {
+   "uid": "select-one|Education History#2",
+   "id": "",
+   "label": "Education History",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Year...",
+    "2027",
+    "2026",
+    "2025",
+    "2024",
+    "2023",
+    "2022",
+    "2021",
+    "2020",
+    "2019",
+    "2018",
+    "2017"
+   ],
+   "options": 121
+  },
+  {
+   "uid": "select-one|Education History#3",
+   "id": "",
+   "label": "Education History",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Month...",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November"
+   ],
+   "options": 13
+  },
+  {
+   "uid": "select-one|Education History#4",
+   "id": "",
+   "label": "Education History",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Year...",
+    "2027",
+    "2026",
+    "2025",
+    "2024",
+    "2023",
+    "2022",
+    "2021",
+    "2020",
+    "2019",
+    "2018",
+    "2017"
+   ],
+   "options": 121
+  },
+  {
+   "uid": "checkbox|Education History",
+   "id": "_systemfield_education_history-isCurrent",
+   "label": "Education History",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Still Student?"
+   ],
+   "subLabel": "Still Student?",
+   "options": 1
+  },
+  {
+   "uid": "textarea|Why does Solace's mission resonate with you?",
+   "id": "ec979da4-93b4-464e-b684-2ce18e0f2681",
+   "label": "Why does Solace's mission resonate with you?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Describe a personal project where you applied skills relevant to this role. What did you build and what was your approach?",
+   "id": "4ac01181-a43f-43fa-8be8-13678ba816b6",
+   "label": "Describe a personal project where you applied skills relevant to this role. What did you build and what was your approach?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "url|Record a video describing why you're the best person for this position. Keep the length under one minute and include a link in your answer below.",
+   "id": "357cc8f7-53c3-4fae-81d7-2294372f831d",
+   "label": "Record a video describing why you're the best person for this position. Keep the length under one minute and include a link in your answer below.",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Career Fair",
+   "id": "e865a7dc-c2e5-4445-9ff8-51b469d8fd37_df5bda20-97da-4b42-aa6c-b1244b7c8ab8-labeled-radio-0",
+   "label": "Career Fair",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Career Fair",
+    "Handshake",
+    "LinkedIn",
+    "Indeed",
+    "On-Campus Speaking Event",
+    "Other"
+   ],
+   "options": 6
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1200,
+ "loadMs": 5457,
+ "resolved": "https://jobs.ashbyhq.com/solace/ee8ee239-ad20-4c1e-868d-3357799589ea/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:10:59.186397+00:00"
+}

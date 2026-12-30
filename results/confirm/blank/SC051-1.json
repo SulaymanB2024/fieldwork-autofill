@@ -1,0 +1,233 @@
+{
+ "employer": "Osmo",
+ "title": "Contract Sensory Panelist - Fragrance",
+ "board": "osmo",
+ "site": "Ashby",
+ "listing_id": "189939a5-677d-49db-b869-65cd42c66924",
+ "url": "https://jobs.ashbyhq.com/osmo/b4c3d221-9539-447e-b916-799060abb346/application",
+ "employer_id": "U88bd4b63301834d2",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC051",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:11:27.234539+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Full Name",
+   "id": "_systemfield_name",
+   "label": "Full Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone Number",
+   "id": "e0f928b5-09b6-466c-9dff-3db2d0d3e966",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Phone Number",
+   "id": "communicationConsent",
+   "label": "Phone Number",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes - I consent to receiving text messages",
+    "No - I do not consent to receiving text messages"
+   ],
+   "subLabel": "Yes - I consent to receiving text messages",
+   "options": 2
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "url|LinkedIn Profile",
+   "id": "b04e6ce2-bd51-4a1b-ae1c-041efdde9199",
+   "label": "LinkedIn Profile",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current Location",
+   "id": "",
+   "label": "Current Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "toggle|This role requires 5 days/week (M/Tu/W/Th/F) in our Elizabeth, NJ office. Can you commit to that schedule?",
+   "id": "",
+   "label": "This role requires 5 days/week (M/Tu/W/Th/F) in our Elizabeth, NJ office. Can you commit to that schedule?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Are you legally authorized to work in the United States?",
+   "id": "",
+   "label": "Are you legally authorized to work in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|If hired by Osmo, will you now or in the future require visa sponsorship for employment? (e.g., H-1B, H-1B1, TN, E-3, L-1, O-1, J-1, F-1, or green card/PERM sponsorship)",
+   "id": "",
+   "label": "If hired by Osmo, will you now or in the future require visa sponsorship for employment? (e.g., H-1B, H-1B1, TN, E-3, L-1, O-1, J-1, F-1, or green card/PERM sponsorship)",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|How did you hear about Osmo?",
+   "id": "4c84c0a2-2a2a-4cb7-9934-48f8d14cc1c5",
+   "label": "How did you hear about Osmo?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|What are your hourly pay expectations?",
+   "id": "2ef7b600-f1f3-41af-93d7-30d47329b3f8",
+   "label": "What are your hourly pay expectations?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1234,
+ "loadMs": 5098,
+ "resolved": "https://jobs.ashbyhq.com/osmo/b4c3d221-9539-447e-b916-799060abb346/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:11:33.413950+00:00"
+}

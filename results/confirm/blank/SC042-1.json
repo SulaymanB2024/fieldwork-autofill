@@ -1,0 +1,302 @@
+{
+ "employer": "E-Space",
+ "title": "DSP Software Engineer",
+ "board": "espace",
+ "site": "Lever",
+ "listing_id": "cf0528a8-6879-4132-9ee3-77417f4aeec2",
+ "url": "https://jobs.lever.co/espace/134f3928-5b13-41dd-af7e-83a5436a10be/apply",
+ "employer_id": "Uce9b5c1ceeca004a",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC042",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:10:20.407938+00:00",
+ "status": "guard_failure",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Twitter URL",
+   "id": "urls[Twitter]",
+   "label": "Twitter URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|Are you currently legally authorized to work in the US?",
+   "id": "cards[2c7ffe9f-f0ab-4bdf-ba84-f62d4a92747a][field0]",
+   "label": "Are you currently legally authorized to work in the US? ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Yes",
+    "No"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "select-one|Do you now or will you in the future require sponsorship from E-Space to work in the US?",
+   "id": "cards[2c7ffe9f-f0ab-4bdf-ba84-f62d4a92747a][field1]",
+   "label": "Do you now or will you in the future require sponsorship from E-Space to work in the US? ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Yes",
+    "No"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "radio|Race Hispanic or Latino A person of Cuban, Mexican, Puerto Rican, South or Central American, or other Spanish culture or origin regardless of race. White (Not Hispanic or Latino) A person ha",
+   "id": "eeo[race]",
+   "label": "Race Hispanic or Latino A person of Cuban, Mexican, Puerto Rican, South or Central American, or other Spanish culture or origin regardless of race. White (Not Hispanic or Latino) A person having origins in any of the original peoples of Europe, the Middle East, or North Africa. B",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Race Hispanic or Latino A person of Cuban, Mexican, Puerto Rican, South or Central American, or other Spanish ",
+    "White (Not Hispanic or Latino) A person having origins in any of the original peoples of Europe, the Middle Ea",
+    "Black or African American (Not Hispanic or Latino) A person having origins in any of the black racial groups o",
+    "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) A person having origins in any of the peopl",
+    "Asian (Not Hispanic or Latino) A person having origins in any of the original peoples of the Far East, Southea",
+    "American Indian or Alaska Native (Not Hispanic or Latino) A person having origins in any of the original peopl",
+    "Two or More Races (Not Hispanic or Latino) All persons who identify with more than one of the above five races",
+    "Decline to self-identify"
+   ],
+   "options": 8
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran sta",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran status",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "I identify as one or more of the classifications of protected veteran listed above",
+    "I am not a protected veteran",
+    "I decline to self-identify for protected veteran status"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|Disability status Select ... Yes, I have a disability, or have had one in the past No, I do not have a disability and have not had one in the past I do not want to answer",
+   "id": "disabilitySelectElement",
+   "label": "Disability status Select ... Yes, I have a disability, or have had one in the past No, I do not have a disability and have not had one in the past I do not want to answer",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Yes, I have a disability, or have had one in the past",
+    "No, I do not have a disability and have not had one in the past",
+    "I do not want to answer"
+   ],
+   "options": 4
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1355,
+ "loadMs": 2702,
+ "resolved": "https://jobs.lever.co/espace/134f3928-5b13-41dd-af7e-83a5436a10be/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 1,
+ "finishedUTC": "2026-12-30T02:10:23.598006+00:00"
+}

@@ -1,0 +1,402 @@
+{
+ "employer": "Torc Robotics",
+ "title": "Data Annotator",
+ "board": "torcrobotics",
+ "site": "Greenhouse",
+ "listing_id": "b16dfbb4-b8ae-4434-8189-f507ecd86983",
+ "url": "https://job-boards.greenhouse.io/torcrobotics/jobs/8916771002",
+ "employer_id": "U67d08cc3f1dfc0af",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC123",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:10:04.851102+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Prénom",
+   "id": "first_name",
+   "label": "Prénom*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Nom",
+   "id": "last_name",
+   "label": "Nom*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Adresse e-mail",
+   "id": "email",
+   "label": "Adresse e-mail*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Pays",
+   "id": "country",
+   "label": "Pays*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "tel|Téléphone",
+   "id": "phone",
+   "label": "Téléphone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Localisation (ville)",
+   "id": "candidate-location",
+   "label": "Localisation (ville)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "file|CV",
+   "id": "resume",
+   "label": "CV",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Lettre de motivation",
+   "id": "cover_letter",
+   "label": "Lettre de motivation",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|Êtes-vous basé(e) à Montréal, Canada?",
+   "id": "question_38999854002",
+   "label": "Êtes-vous basé(e) à Montréal, Canada?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Dans quelle province êtes-vous situé(e) ?",
+   "id": "question_38999855002",
+   "label": "Dans quelle province êtes-vous situé(e) ?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Comment avez-vous entendu parler de ce poste? Veuillez indiquer le site, l’événement ou la personne qui vous a référé(e).",
+   "id": "question_38999856002",
+   "label": "Comment avez-vous entendu parler de ce poste? Veuillez indiquer le site, l’événement ou la personne qui vous a référé(e).*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Quelle est votre disponibilité ou votre date de début souhaitée?",
+   "id": "question_38999857002",
+   "label": "Quelle est votre disponibilité ou votre date de début souhaitée?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Quelles sont vos attentes salariales?",
+   "id": "question_38999858002",
+   "label": "Quelles sont vos attentes salariales? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Êtes-vous légalement autorisé(e) à travailler au Canada pour Torc Robotics?",
+   "id": "question_38999859002",
+   "label": "Êtes-vous légalement autorisé(e) à travailler au Canada pour Torc Robotics? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Avez-vous besoin ou aurez-vous besoin d’un parrainage de visa pour pouvoir travailler légalement au Canada pour TORC Robotics?",
+   "id": "question_38999860002",
+   "label": "Avez-vous besoin ou aurez-vous besoin d’un parrainage de visa pour pouvoir travailler légalement au Canada pour TORC Robotics?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Exigences en matière de contrôle à l’exportation des États-Unis – Êtes-vous citoyen(ne) ou résident(e) de l’un des pays ou régions suivants? Cochez toutes les réponses applicables:",
+   "id": "question_38999861002[]_257043515002",
+   "label": "Exigences en matière de contrôle à l’exportation des États-Unis – Êtes-vous citoyen(ne) ou résident(e) de l’un des pays ou régions suivants? Cochez toutes les réponses applicables: *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Cuba",
+    "Iran",
+    "Corée du Nord",
+    "Les régions contestées de Crimée Donetsk ou Louhansk en Ukraine",
+    "Aucun/Non applicable"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "checkbox|Si vous avez coché une case autre que « Aucun / Non applicable », veuillez fournir des informations supplémentaires concernant votre statut. Cochez toutes les réponses applicables:",
+   "id": "question_38999862002[]_257043520002",
+   "label": "Si vous avez coché une case autre que « Aucun / Non applicable », veuillez fournir des informations supplémentaires concernant votre statut. Cochez toutes les réponses applicables: *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Je suis citoyen(ne) Américain(e) ou résident(e) permanent(e) légal(e).",
+    "Je suis citoyen(ne) ou résident(e) permanent(e) légal(e) d’un autre pays.",
+    "Je réside dans un autre pays et je possède un visa de travail valide dans ce pays.",
+    "Je réside à Cuba, en Iran, en Corée du Nord, en Syrie, ou dans les régions contestées de Crimée, Donetsk ou Lo",
+    "Aucun / Non applicable"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "text|Dans quel(s) pays avez-vous actuellement ou avez-vous déjà eu la citoyenneté ou la double citoyenneté?",
+   "id": "question_38999863002",
+   "label": "Dans quel(s) pays avez-vous actuellement ou avez-vous déjà eu la citoyenneté ou la double citoyenneté?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Avez-vous un accord avec votre employeur actuel ou ancien qui pourrait limiter votre capacité à accepter cette offre d'emploi chez Torc ou restreindre le travail que vous pourriez effectuer ",
+   "id": "question_38999864002",
+   "label": "Avez-vous un accord avec votre employeur actuel ou ancien qui pourrait limiter votre capacité à accepter cette offre d'emploi chez Torc ou restreindre le travail que vous pourriez effectuer pour Torc?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Avez-vous des proches ou des membres de votre famille actuellement employés chez Torc Robotics?",
+   "id": "question_38999865002",
+   "label": "Avez-vous des proches ou des membres de votre famille actuellement employés chez Torc Robotics? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Profil LinkedIn",
+   "id": "question_38999866002",
+   "label": "Profil LinkedIn",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Site Web / Portfolio",
+   "id": "question_38999867002",
+   "label": "Site Web / Portfolio",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Y a-t-il d’autres informations que vous aimeriez que nous prenions en compte lors de l’évaluation de votre candidature? Veuillez les fournir ci-dessous.",
+   "id": "question_38999868002",
+   "label": "Y a-t-il d’autres informations que vous aimeriez que nous prenions en compte lors de l’évaluation de votre candidature? Veuillez les fournir ci-dessous.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1740,
+ "loadMs": 3508,
+ "resolved": "https://job-boards.greenhouse.io/torcrobotics/jobs/8916771002",
+ "submitLabel": "Envoyer ma candidature",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:10:09.538523+00:00"
+}

@@ -1,0 +1,313 @@
+{
+ "employer": "Sunday Robotics",
+ "title": "Memory Developer - In-house - PM Shift",
+ "board": "sunday",
+ "site": "Ashby",
+ "listing_id": "10f2d7ca-1d2b-4654-a856-6e71168cdd7d",
+ "url": "https://jobs.ashbyhq.com/sunday/41d7bd17-a739-46a5-8d5f-e8c85daa541d/application",
+ "employer_id": "U2f0c1c4d5e55dbce",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC116",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:10:42.243292+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Full Name",
+   "id": "_systemfield_name",
+   "label": "Full Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred Name",
+   "id": "99a7a680-a37b-4207-9872-932b8a7763f4",
+   "label": "Preferred Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Location",
+   "id": "",
+   "label": "Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "radio|Probably not",
+   "id": "ab4c65de-a68f-4712-934e-129d80f12c83_debbfbef-6d83-4637-be19-8cd50c9e5486-labeled-radio-0",
+   "label": "Probably not",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Probably not",
+    "Definitely",
+    "Half-heartedly",
+    "Not",
+    "Pretend to",
+    "Ponder deeply over whether to"
+   ],
+   "options": 6
+  },
+  {
+   "uid": "radio|4 km eastward",
+   "id": "ab4c65de-a68f-4712-934e-129d80f12c83_c32813d9-9506-4879-8019-d27e3d4623a7-labeled-radio-0",
+   "label": "4 km eastward",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "4 km eastward",
+    "<1 km northward",
+    ">30km away north-westerly",
+    "30 km northward",
+    ">30 km away north-easterly",
+    "5 km+ eastward"
+   ],
+   "options": 6
+  },
+  {
+   "uid": "textarea|Briefly explain how you arrived at your answer (1-2 sentences)",
+   "id": "beef2bc0-d90a-47e5-8eb4-eaf05962d1ca",
+   "label": "Briefly explain how you arrived at your answer (1-2 sentences)",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Fremont",
+   "id": "ab4c65de-a68f-4712-934e-129d80f12c83_8b587cdb-889a-4b3e-944d-8f360dda73d2-labeled-radio-0",
+   "label": "Fremont",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Fremont",
+    "Sunnyvale",
+    "San Mateo",
+    "Hayward",
+    "Santa Cruz"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "radio|Every recording that meets quality standards receives five stars.",
+   "id": "ab4c65de-a68f-4712-934e-129d80f12c83_d2f53d03-1d2b-4162-a04f-14b96b698551-labeled-radio-0",
+   "label": "Every recording that meets quality standards receives five stars.",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Every recording that meets quality standards receives five stars.",
+    "Recordings that receive four stars do not meet quality standards.",
+    "Some four-star recordings meet all required quality standards.",
+    "Every five-star recording is better than every four-star recording."
+   ],
+   "options": 4
+  },
+  {
+   "uid": "radio|The recording is unacceptable because it exceeds three minutes.",
+   "id": "ab4c65de-a68f-4712-934e-129d80f12c83_2348b329-a21a-4960-b638-29012834c91c-labeled-radio-0",
+   "label": "The recording is unacceptable because it exceeds three minutes.",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "The recording is unacceptable because it exceeds three minutes.",
+    "The recording is unacceptable because the developer made a mistake.",
+    "The recording is unacceptable because another person’s face appeared.",
+    "The recording is acceptable because the activity was completed naturally."
+   ],
+   "options": 4
+  },
+  {
+   "uid": "textarea|You’re working on a Windows computer and need to copy text from one document and paste it into another.",
+   "id": "501923e7-a356-4639-89e2-d12d77c45c36",
+   "label": "You’re working on a Windows computer and need to copy text from one document and paste it into another.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Follow the instructions below exactly:",
+   "id": "4c4a8c8b-4a97-4dd3-b388-f5b401d8b4ad",
+   "label": "Follow the instructions below exactly:",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "url|LinkedIn or Personal Website:",
+   "id": "bab72481-a5e6-4023-9e5a-ac774c68a7ba",
+   "label": "LinkedIn or Personal Website:",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|If you were referred, please provide the first and last name of who referred you:",
+   "id": "f5a24d22-68ba-499f-9a32-f39941b82787",
+   "label": "If you were referred, please provide the first and last name of who referred you:",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|US Work Authorization",
+   "id": "",
+   "label": "US Work Authorization",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Yes",
+   "id": "ab4c65de-a68f-4712-934e-129d80f12c83_9ad762cb-cca5-4ff8-907c-a0531d0f46c5-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No",
+    "Unsure"
+   ],
+   "options": 3
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 873,
+ "loadMs": 4860,
+ "resolved": "https://jobs.ashbyhq.com/sunday/41d7bd17-a739-46a5-8d5f-e8c85daa541d/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:10:47.688122+00:00"
+}

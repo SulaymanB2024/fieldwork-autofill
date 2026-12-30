@@ -1,0 +1,377 @@
+{
+ "employer": "Lightcast",
+ "title": "Associate Applied Machine Learning Scientist",
+ "board": "economicmodeling",
+ "site": "Lever",
+ "listing_id": "04eb3a23-ce51-4cd6-98d8-d07da555aff7",
+ "url": "https://jobs.lever.co/economicmodeling/ac72eba1-48f4-46e5-b0c6-93b6780b2618/apply",
+ "employer_id": "Uf4d25d6b5435ef37",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC107",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:09:34.416282+00:00",
+ "status": "guard_failure",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Portfolio / Other URL",
+   "id": "urls[Portfolio / Other]",
+   "label": "Portfolio / Other URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|What are your salary requirements?",
+   "id": "cards[dca84ecc-aa87-4f48-ab4f-c74df3090f40][field0]",
+   "label": "What are your salary requirements? ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Will you now or in the future (1-4+ yrs) require employer-sponsored immigration support (such as an H-1B, TN, E-3, O-1, OPT, visa, or employment-based green card) in order to work in the Uni",
+   "id": "cards[dca84ecc-aa87-4f48-ab4f-c74df3090f40][field2]",
+   "label": "Will you now or in the future (1-4+ yrs) require employer-sponsored immigration support (such as an H-1B, TN, E-3, O-1, OPT, visa, or employment-based green card) in order to work in the United States? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "No — I am a U.S. citizen, permanent resident (green card holder), or otherwise authorized to work in the U.S. ",
+    "Yes — I will NOW need employer-sponsored immigration support to work in the U.S.",
+    "Yes — I will need FUTURE employer-sponsored immigration support to work in the U.S. in the next 1-4 years"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "radio|Are you currently within commuting distance to our Moscow, ID office (within 50 miles)? Please answer based on where you currently reside, not your willingness to relocate. If you do not cur",
+   "id": "cards[dca84ecc-aa87-4f48-ab4f-c74df3090f40][field3]",
+   "label": "Are you currently within commuting distance to our Moscow, ID office (within 50 miles)? Please answer based on where you currently reside, not your willingness to relocate. If you do not currently live in Moscow, ID or within 50 miles of Moscow, please select “No.” ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|If not, are you available for relocation?",
+   "id": "cards[dca84ecc-aa87-4f48-ab4f-c74df3090f40][field4]",
+   "label": "If not, are you available for relocation? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|Please list your home address",
+   "id": "cards[dca84ecc-aa87-4f48-ab4f-c74df3090f40][field5]",
+   "label": "Please list your home address ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Do you reside in one of the following states: Alaska, Arkansas, California, Delaware, Mississippi, Montana, Nebraska, New Mexico, North Dakota, Rhode Island, South Dakota, Vermont, West Virg",
+   "id": "cards[dca84ecc-aa87-4f48-ab4f-c74df3090f40][field7]",
+   "label": "Do you reside in one of the following states: Alaska, Arkansas, California, Delaware, Mississippi, Montana, Nebraska, New Mexico, North Dakota, Rhode Island, South Dakota, Vermont, West Virginia or Wyoming? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Were you referred by, or do you personally know, a current Lightcast employee? If yes, please provide the employee’s name. If you do not have a specific employee name to provide, please sele",
+   "id": "cards[dca84ecc-aa87-4f48-ab4f-c74df3090f40][field8]",
+   "label": "Were you referred by, or do you personally know, a current Lightcast employee? If yes, please provide the employee’s name. If you do not have a specific employee name to provide, please select No. ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "options": 2
+  },
+  {
+   "uid": "textarea|If so, please list their name here:",
+   "id": "cards[dca84ecc-aa87-4f48-ab4f-c74df3090f40][field9]",
+   "label": "If so, please list their name here:",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian ",
+   "id": "eeo[race]",
+   "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian (Not Hispanic or Latino) American Indian or Alaska Native (Not Hispanic or Latino) Two or ",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Hispanic or Latino",
+    "White (Not Hispanic or Latino)",
+    "Black or African American (Not Hispanic or Latino)",
+    "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "Asian (Not Hispanic or Latino)",
+    "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "Two or More Races (Not Hispanic or Latino)",
+    "Decline to self-identify"
+   ],
+   "options": 9
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "I am a veteran",
+    "I am not a veteran",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 5307,
+ "loadMs": 6671,
+ "resolved": "https://jobs.lever.co/economicmodeling/ac72eba1-48f4-46e5-b0c6-93b6780b2618/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 1,
+ "finishedUTC": "2026-12-30T02:09:41.636988+00:00"
+}

@@ -1,0 +1,314 @@
+{
+ "employer": "Perplexity AI",
+ "title": "Member of Technical Staff - Software Engineer, AI Policy and Strategic Initiatives",
+ "board": "perplexity",
+ "site": "Ashby",
+ "listing_id": "6239fc69-2809-4147-b669-18f77755d8b9",
+ "url": "https://jobs.ashbyhq.com/perplexity/7e730968-12e8-44b6-a8d6-2b9dbfeff725/application",
+ "employer_id": "U68640e6a81935b3f",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC028",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:09:41.639561+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone Number",
+   "id": "0b8f5c1e-6039-4e3e-9029-bf406dd89f5d",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "url|LinkedIn URL",
+   "id": "71d4326f-9b8f-466a-9fa4-63eb8ea02894",
+   "label": "LinkedIn URL",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current Location",
+   "id": "",
+   "label": "Current Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Will you now or in the future require sponsorship for employment visa status in the United States?",
+   "id": "",
+   "label": "Will you now or in the future require sponsorship for employment visa status in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Are you able to come into the office four days per week?",
+   "id": "",
+   "label": "Are you able to come into the office four days per week?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|Motivations",
+   "id": "aeae1026-c5b8-48a0-9519-0c8315c52a38",
+   "label": "Motivations",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Evidence of Exceptional Talent",
+   "id": "ed4ac37a-1ceb-4506-a23d-a3e115dfaba4",
+   "label": "Evidence of Exceptional Talent",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Evidence of Exceptional Drive",
+   "id": "e85107e3-c94e-4a13-82ef-794ed17b2f39",
+   "label": "Evidence of Exceptional Drive",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Writing Sample A (Required): PDF File",
+   "id": "acd4fda3-3d84-462a-bc76-7635058cd513",
+   "label": "Writing Sample A (Required): PDF File",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "other",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|Writing Sample A (Required): Supplemental Information",
+   "id": "f2e02dbd-926f-44b4-bbd2-ec5d113b8162",
+   "label": "Writing Sample A (Required): Supplemental Information",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Writing Sample B (Optional): PDF File",
+   "id": "68d2a285-2299-49bc-b098-9c53da71c7b7",
+   "label": "Writing Sample B (Optional): PDF File",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "other",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|Writing Sample B (Optional): Supplemental Information",
+   "id": "e8892175-a763-4d43-ba40-8d1dd25a35b9",
+   "label": "Writing Sample B (Optional): Supplemental Information",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?",
+   "id": "1fe0780a-7f10-4c47-842a-a1a42303fe86",
+   "label": "How do you use AI in your day-to-day work? What are some of the underappreciated benefits and/or pain points of your favorite AI tools?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Is there anything else you'd like to tell us?",
+   "id": "18307bcd-30db-4acc-a6b5-fd081a10b02e",
+   "label": "Is there anything else you'd like to tell us?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|I agree",
+   "id": "cee2492e-8937-4d13-9e4c-657252b91336__systemfield_data_consent_ack-labeled-radio-0",
+   "label": "I agree",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I agree",
+    "No, I do not agree"
+   ],
+   "options": 2
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 863,
+ "loadMs": 5854,
+ "resolved": "https://jobs.ashbyhq.com/perplexity/7e730968-12e8-44b6-a8d6-2b9dbfeff725/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:09:47.985493+00:00"
+}

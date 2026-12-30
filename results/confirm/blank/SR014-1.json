@@ -1,0 +1,286 @@
+{
+ "site": "Ashby",
+ "board": "mistralai",
+ "employer": "Mistral AI",
+ "title": "Applied Scientist Intern",
+ "listing_id": "a5968f64-0370-4af4-bd95-bf605c8acdb7",
+ "url": "https://jobs.ashbyhq.com/mistral.ai/5aad1970-d552-4de6-a677-4ecee946508e/application",
+ "employer_id": "U2e4b891339a42744",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR014",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:10:32.029914+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "da400262-1876-49ee-817a-be777384c491",
+   "label": "Phone",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Current Location",
+   "id": "f1162b90-a4b6-4f29-9318-65d00da8df28",
+   "label": "Current Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Will you be authorized to work in the US for the full duration of the internship?",
+   "id": "66156c2e-f8bf-4630-a5f7-e32d4e117753",
+   "label": "Will you be authorized to work in the US for the full duration of the internship?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn",
+   "id": "84d9a5dc-b677-43f0-af50-c9c89a61ada4",
+   "label": "LinkedIn",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Twitter",
+   "id": "6a1171e2-23e2-4e8b-854a-4069beb2e74b",
+   "label": "Twitter",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|GitHub",
+   "id": "933d76f2-86d8-44f3-b621-bbb5c1c108c8",
+   "label": "GitHub",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Google Scholar",
+   "id": "9b002748-3db3-4abb-a8cb-ccff809dec90",
+   "label": "Google Scholar",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Design Portfolio",
+   "id": "649d4c22-4d67-4791-b59f-1c5fd9af8338",
+   "label": "Design Portfolio",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|How long are you available for the internship?",
+   "id": "de6dda50-d626-40cb-8428-32cbd4da81ff",
+   "label": "How long are you available for the internship?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|When can you start your internship?",
+   "id": "0ab0f2ea-6d1f-47a7-885a-d2f5bc362415",
+   "label": "When can you start your internship?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Would you be available to join Mistral AI in a full-time, permanent position within 3 months of completing your internship?",
+   "id": "",
+   "label": "Would you be available to join Mistral AI in a full-time, permanent position within 3 months of completing your internship?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|What is your earliest possible full-time start date, should everything go well?",
+   "id": "",
+   "label": "What is your earliest possible full-time start date, should everything go well?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Anything you would like to share with us?",
+   "id": "b11346c8-1c9e-4d85-81df-4a63c01ba4e2",
+   "label": "Anything you would like to share with us?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Man",
+   "id": "7ccf7e15-c177-4cbc-9c6c-21ad992e4156_8d7dcc65-3a0b-476a-b679-574b869780bb-labeled-radio-0",
+   "label": "Man",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Man",
+    "Woman",
+    "Non - Binary",
+    "I prefer not to answer"
+   ],
+   "options": 4
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 881,
+ "loadMs": 3922,
+ "resolved": "https://jobs.ashbyhq.com/mistral.ai/5aad1970-d552-4de6-a677-4ecee946508e/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:10:36.666548+00:00"
+}

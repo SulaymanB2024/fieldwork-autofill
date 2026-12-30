@@ -1,0 +1,517 @@
+{
+ "site": "Greenhouse",
+ "board": "studentinternships",
+ "employer": "ISO New England",
+ "title": "AI Assisted Modeling of Energy Storage Intern",
+ "listing_id": "3c8c3856-7047-4705-ade0-3ea8d8c50c86",
+ "url": "https://job-boards.greenhouse.io/studentinternships/jobs/4456494009",
+ "employer_id": "Uec0f638d8549bf93",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR056",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:11:25.802737+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "preferred_name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|How did you hear about this position?",
+   "id": "question_8044710009",
+   "label": "How did you hear about this position?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|If you said \"Other\" - please describe in comments.",
+   "id": "question_8044711009",
+   "label": "If you said \"Other\" - please describe in comments.",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|If you said \"employee Referral\" - please type the name of the person.",
+   "id": "question_8044712009",
+   "label": "If you said \"employee Referral\" - please type the name of the person.",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|On what date would you be available for work?",
+   "id": "question_8044713009",
+   "label": "On what date would you be available for work? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_8044714009",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|What is your full permanent address (including city, state, and zip code)?",
+   "id": "question_8044715009",
+   "label": "What is your full permanent address (including city, state, and zip code)?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|How long have you been at your current address?",
+   "id": "question_8044716009",
+   "label": "How long have you been at your current address?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Will you now or in the future require sponsorship for an immigration related employment benefit? For purposes of this question “sponsorship for an immigration related employment benefit” mea",
+   "id": "question_8044717009",
+   "label": "Will you now or in the future require sponsorship for an immigration related employment benefit? For purposes of this question “sponsorship for an immigration related employment benefit” means “an H-1B petition, an O-1 petition, an E-3 petition/visa, TN status and ‘job flexibilit",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Do you or your immediate family members have any personal, financial, or business relations with any company that does business in the wholesale power markets ISO New England oversees? A lis",
+   "id": "question_8044718009",
+   "label": "Do you or your immediate family members have any personal, financial, or business relations with any company that does business in the wholesale power markets ISO New England oversees? A list of Market Participants can be found online at www.iso-ne.com. If yes, provide company na",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|If you selected \"yes\" please provide the name(s) of the company",
+   "id": "question_8044719009",
+   "label": "If you selected \"yes\" please provide the name(s) of the company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Do you have any known personal, financial, or business relations with any of ISO New England's vendors?",
+   "id": "question_8044720009",
+   "label": "Do you have any known personal, financial, or business relations with any of ISO New England's vendors?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|If yes, please provide name(s) of the person, financial, or business relationship you have",
+   "id": "question_8044721009",
+   "label": "If yes, please provide name(s) of the person, financial, or business relationship you have",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Are you acquainted with or related to any employee(s) of the company?",
+   "id": "question_8044722009",
+   "label": "Are you acquainted with or related to any employee(s) of the company?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|If yes, identify name and relationship",
+   "id": "question_8044723009",
+   "label": "If yes, identify name and relationship",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Have you filed an application here before?",
+   "id": "question_8044724009",
+   "label": "Have you filed an application here before? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|If yes, give date.",
+   "id": "question_8044725009",
+   "label": "If yes, give date.",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Do you have reliable transportation to meet the schedule requirements of the role?",
+   "id": "question_8044726009",
+   "label": "Do you have reliable transportation to meet the schedule requirements of the role?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|If under 18 years of age, can you furnish a work permit to authorize your employment",
+   "id": "question_8044727009",
+   "label": "If under 18 years of age, can you furnish a work permit to authorize your employment *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Have you ever worked at ISO New England as an employee, intern, contractor, or temp?",
+   "id": "question_8044728009",
+   "label": "Have you ever worked at ISO New England as an employee, intern, contractor, or temp?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|If yes, please provide details",
+   "id": "question_8044729009",
+   "label": "If yes, please provide details",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|AGREEMENT: I certify that the information in this application is true, complete and correct. I am aware that any offer of employment will be contingent upon satisfactory completion of a back",
+   "id": "question_8044730009",
+   "label": "AGREEMENT: I certify that the information in this application is true, complete and correct. I am aware that any offer of employment will be contingent upon satisfactory completion of a background check and all other pre-hire requirements, including but not limited to investigati",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|ACKNOWLEDGEMENT: It is unlawful in Massachusetts to require or administer a lie detector test as a condition of employment or continued employment. An employer who violates this law shall be",
+   "id": "question_8044731009",
+   "label": "ACKNOWLEDGEMENT: It is unlawful in Massachusetts to require or administer a lie detector test as a condition of employment or continued employment. An employer who violates this law shall be subject to criminal penalties and civil liability. It is my understanding that this emplo",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|What is your Race/Ethnicity?",
+   "id": "4015065009",
+   "label": "What is your Race/Ethnicity?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|What is your Gender?",
+   "id": "4015066009",
+   "label": "What is your Gender?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1299,
+ "loadMs": 2715,
+ "resolved": "https://job-boards.greenhouse.io/studentinternships/jobs/4456494009",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:11:29.477130+00:00"
+}

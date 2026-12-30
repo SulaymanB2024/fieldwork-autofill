@@ -1,0 +1,596 @@
+{
+ "site": "Lever",
+ "board": "hermeus",
+ "employer": "Hermeus",
+ "title": "Software Engineer Intern - Command & Control",
+ "listing_id": "7509a79d-1085-4918-bdcc-6c82b44b486b",
+ "url": "https://jobs.lever.co/hermeus/5b08e2df-c9db-4831-aece-67d89e744796/apply",
+ "employer_id": "Uf6c34ab252169fc0",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR088",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:09:42.601071+00:00",
+ "status": "guard_failure",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Other website",
+   "id": "urls[Other]",
+   "label": "Other website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Legal First Name",
+   "id": "cards[c6cebbb8-69f4-49e4-b460-65e8a2086404][field0]",
+   "label": "Legal First Name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Legal Last Name",
+   "id": "cards[c6cebbb8-69f4-49e4-b460-65e8a2086404][field1]",
+   "label": "Legal Last Name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "cards[c6cebbb8-69f4-49e4-b460-65e8a2086404][field2]",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Nick Name",
+   "id": "cards[c6cebbb8-69f4-49e4-b460-65e8a2086404][field3]",
+   "label": "Nick Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Are you legally authorized to work for any employer in the United States?",
+   "id": "cards[cdf06b7e-13f0-4749-b44d-c07b4c177ad2][field0]",
+   "label": "Are you legally authorized to work for any employer in the United States? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Will you now or will you in the future require employment visa sponsorship?",
+   "id": "cards[cdf06b7e-13f0-4749-b44d-c07b4c177ad2][field1]",
+   "label": "Will you now or will you in the future require employment visa sponsorship? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "select-one|The person hired will have access to information and items subject to U.S. export controls, and therefore, must either be a “U.S. person” as defined by 22 C.F.R. § 120.62 or otherwise eligib",
+   "id": "cards[c19e0aef-8b7f-4d63-a7e9-b583eefcadfe][field0]",
+   "label": "The person hired will have access to information and items subject to U.S. export controls, and therefore, must either be a “U.S. person” as defined by 22 C.F.R. § 120.62 or otherwise eligible for deemed export licensing. To assist Hermeus in assessing its export compliance oblig",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "U.S. person. This status includes U.S. citizens, U.S. nationals, lawful permanent residents (green card holder",
+    "Foreign person. This ITAR/EAR status includes anyone who is not a U.S. person (see above)."
+   ],
+   "options": 3
+  },
+  {
+   "uid": "radio|Select One",
+   "id": "cards[73621184-c538-4979-b0ff-adda453dcd30][field0]",
+   "label": "Select One ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Company Website",
+    "LinkedIn",
+    "YouTube",
+    "X (formerly Twitter)",
+    "University – Career Services",
+    "Facebook",
+    "Glassdoor",
+    "Indeed",
+    "Built In",
+    "Event – Recruiting",
+    "Event – Industry",
+    "Referral"
+   ],
+   "options": 14
+  },
+  {
+   "uid": "textarea|Other",
+   "id": "cards[73621184-c538-4979-b0ff-adda453dcd30][field1]",
+   "label": "Other",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Which semester(s) are you interested in?",
+   "id": "cards[ebe4611a-6cd0-4599-a7ce-99283222989f][field0]",
+   "label": "Which semester(s) are you interested in?",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Spring 2027",
+    "Summer 2027",
+    "Fall 2027"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "radio|Have you completed at least one previous internship?",
+   "id": "cards[ebaebe01-2bfb-4932-9a01-0582fdb9b10e][field0]",
+   "label": "Have you completed at least one previous internship? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No",
+    "Other - Research",
+    "Other - Job"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "radio|Have you completed your junior year of study (i.e., are you entering your senior year) or are you a graduate student?",
+   "id": "cards[ebaebe01-2bfb-4932-9a01-0582fdb9b10e][field1]",
+   "label": "Have you completed your junior year of study (i.e., are you entering your senior year) or are you a graduate student? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "select-one|When do you expect to graduate?",
+   "id": "cards[753c3d92-b631-45c9-bd3a-41062ef4e62d][field0]",
+   "label": "When do you expect to graduate?",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select your expected graduation date",
+    "Fall 2026",
+    "Spring 2027",
+    "Summer 2027",
+    "Fall 2027",
+    "Spring 2028",
+    "Summer 2028",
+    "Fall 2028",
+    "Spring 2029",
+    "Summer 2029",
+    "Fall 2029"
+   ],
+   "options": 11
+  },
+  {
+   "uid": "select-one|What degree are you pursuing?",
+   "id": "cards[753c3d92-b631-45c9-bd3a-41062ef4e62d][field1]",
+   "label": "What degree are you pursuing?",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select your degree type",
+    "Associate’s",
+    "Bachelor’s",
+    "Master’s",
+    "Ph.D",
+    "Trade or Technical Program",
+    "Other"
+   ],
+   "options": 7
+  },
+  {
+   "uid": "textarea|What about our mission excites you?",
+   "id": "cards[7b0bf114-ea08-4483-8f21-6906f3ac87b7][field0]",
+   "label": "What about our mission excites you? ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|What is your experience with human-machine interaction programs?",
+   "id": "cards[90697961-9f2c-498f-8738-0b02379d3dba][field0]",
+   "label": "What is your experience with human-machine interaction programs? ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Do you have experience in the following (check all that apply):",
+   "id": "cards[90697961-9f2c-498f-8738-0b02379d3dba][field1]",
+   "label": "Do you have experience in the following (check all that apply): ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "JavaScript",
+    "TypeScript",
+    "C",
+    "C++",
+    "Python",
+    "Java",
+    "Backend Development",
+    "UI",
+    "Simulation"
+   ],
+   "options": 9
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian ",
+   "id": "eeo[race]",
+   "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian (Not Hispanic or Latino) American Indian or Alaska Native (Not Hispanic or Latino) Two or ",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Hispanic or Latino",
+    "White (Not Hispanic or Latino)",
+    "Black or African American (Not Hispanic or Latino)",
+    "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "Asian (Not Hispanic or Latino)",
+    "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "Two or More Races (Not Hispanic or Latino)",
+    "Decline to self-identify"
+   ],
+   "options": 9
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran sta",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran status",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "I identify as one or more of the classifications of protected veteran listed above",
+    "I am not a protected veteran",
+    "I decline to self-identify for protected veteran status"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|Disability status Select ... Yes, I have a disability, or have had one in the past No, I do not have a disability and have not had one in the past I do not want to answer",
+   "id": "disabilitySelectElement",
+   "label": "Disability status Select ... Yes, I have a disability, or have had one in the past No, I do not have a disability and have not had one in the past I do not want to answer",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Yes, I have a disability, or have had one in the past",
+    "No, I do not have a disability and have not had one in the past",
+    "I do not want to answer"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|What is your location? Select... Afghanistan Albania Algeria American Samoa Andorra Angola Anguilla Antarctica Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahama",
+   "id": "",
+   "label": "What is your location? Select... Afghanistan Albania Algeria American Samoa Andorra Angola Anguilla Antarctica Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahamas Bahrain Bangladesh Barbados Belarus Belgium Belize Benin Bermuda Bhutan Bolivia Bonaire,",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Afghanistan",
+    "Albania",
+    "Algeria",
+    "American Samoa",
+    "Andorra",
+    "Angola",
+    "Anguilla",
+    "Antarctica",
+    "Antigua and Barbuda",
+    "Argentina",
+    "Armenia"
+   ],
+   "options": 251
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 2233,
+ "loadMs": 4113,
+ "resolved": "https://jobs.lever.co/hermeus/5b08e2df-c9db-4831-aece-67d89e744796/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 1,
+ "finishedUTC": "2026-12-30T02:09:47.031887+00:00"
+}
