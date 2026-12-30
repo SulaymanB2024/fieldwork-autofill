@@ -89,7 +89,8 @@ def enrollment(candidate):
            HERE.parent/'panel_time/panel_trials.py',HERE.parent/'panel_time/analyze.py',
            HERE.parent/'scale/student_time.py',HERE.parent/'time_saved/model.py',HERE.parent/'coverage/topics.py',
            HERE.parent/'scale/key.py',answers.BASE,HERE.parent/'scale/crosscheck.py',
-           HERE.parent/'scale/study.py',HERE.parent/'scale/contrast.py']
+           HERE.parent/'scale/study.py',HERE.parent/'scale/contrast.py',
+           HERE.parent/'value/handoff.py',HERE.parent/'value/strategy_costs.py']
     return dict(baseline=OLD,candidate=candidate,archives={v:d['archive'] for v,d in builds.items()},
                 inventory=access.RULE|dict(sample_sha256=cold.gold(rows)),protocol=cold.protocol(),
                 files={p.relative_to(ROOT).as_posix():digest(p) for p in files},
