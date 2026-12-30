@@ -102,8 +102,18 @@ function read(raw,ctx){
   return '';
 }
 const show=(end,part)=>{const y=Math.floor((end-1)/12),m=(end-1)%12;return part==='year'?String(y):part==='month'?title(months[m]):title(months[m])+' '+y};
+// "Website or GitHub", "Portfolio / LinkedIn": any one of the named links answers it. First named, first used.
+function links(raw,p){
+  const q=norm(raw).replace(/\b(?:url|urls|link|links|profile|page|personal|your|professional|please|share|provide|a|the|to|optional|etc)\b/g,' ').replace(/\s+/g,' ').trim();
+  if(!/^(?:(?:web ?site|git ?hub|portfolio|linked ?in|blog|or|and|other)(?: |$)){1,8}$/.test(q))return '';
+  const named=[...q.matchAll(/web ?site|git ?hub|portfolio|linked ?in/g)].map(m=>m[0].replace(' ',''));
+  if(named.length<2)return /^other web ?site$/.test(q)&&p.portfolio!==p.website?p.portfolio||'':'';
+  return named.map(k=>p[k]).find(Boolean)||'';
+}
 function resolve(raw,p,ctx={}){
   if(!p?.answers?.confirmed)return null;
+  const link=['text','url',''].includes(ctx.kind||'')&&links(raw,p);
+  if(link)return {concept:'link',value:link,basis:'One of the links you saved',check:false};
   const c=read(raw,ctx),kind=ctx.kind||'',s=study(p);
   if(!c)return null;
   const yes=(v,basis)=>v==null?null:{concept:c,value:v?'Yes':'No',basis,check:true};

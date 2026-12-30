@@ -99,6 +99,8 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
     const evidence=role+' '+h.replace(/_/g,' ');
     const standalone=/\b(resume|cv|curriculum vitae|lebenslauf|curriculo)\b/.test(role);
     const mixed=/\b(cover|letter|additional|other|supporting|evidence|transcripts?|grades?|diploma|recommendation|portfolio|samples?|references?|photo|photograph|passport|certificates?|certifications?|consent|signature|statement|combined|combine|merge|merged|supplemental|extra|motivation|motivacion|lettre|carta|anschreiben|zeugnisse?|writing|presentation|degree|video|essay|artwork|visa|proposal|signed|both)\b/.test(evidence);
+    // Only a box that asks for a cover letter and nothing else.
+    if(!standalone&&/^(?:please )?(?:(?:attach|upload|add|submit|include) )?(?:(?:a|an|your) )?(?:cover letter|motivation letter|letter of motivation)(?: (?:optional|required|pdf|file|upload|attachment))*$/.test(role.replace(/[^a-z ]/gi,' ').replace(/\b(?:attach|upload)\b/g,' ').replace(/\s+/g,' ').trim().replace(/^(.+) \1$/,'$1')))return result('coverLetter','file');
     return standalone&&!mixed?result('resume','file'):skip('Choose the document manually');
   }
   if(/\b(password|username|captcha|one time|passcode|security code|verification code|login|sign in|search jobs|subscribe|newsletter|social security|ssn|passport|credit card|bank account|tax id|date of birth|birth date|signature|initials)\b/.test(safety+' '+h+' '+s))return skip('Protected field');

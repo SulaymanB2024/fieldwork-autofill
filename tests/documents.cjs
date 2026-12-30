@@ -7,7 +7,7 @@ for(const s of ['Résumé','CV','Resume / CV*','Please attach your curriculum vi
 for(const s of ['Resume plus portfolio','CV / Cover letter','Résumé et lettre de motivation',
  'CV & transcripts','Combined CV and samples','CV and references','Resume plus certification',
  'Additional Resume','Other CV','Resume and photograph','Resume or writing sample','Resume plus passport',
- 'CV y carta de presentación','Visa with resume','Resume and separate statement','Cover letter','Transcript',
+ 'CV y carta de presentación','Visa with resume','Resume and separate statement','Transcript',
  'Upload','', 'Resume or proposal','CV including motivation letter','Certificate with résumé']){
   assert.equal(file(s),'manual',s);
 }

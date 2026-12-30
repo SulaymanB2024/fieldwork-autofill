@@ -14,14 +14,13 @@ const asks=[
   {key:'onsite',label:'Will work from the office',options:yn,value:'Yes',group:'work'},
   {key:'relocate',label:'Will relocate for a role',options:yn,value:'Yes',group:'work'},
   {key:'languages',label:'Languages you speak well',hint:'Separated by commas.',text:true,value:'English',group:'work'},
-  {key:'source',label:'How you usually find roles',options:['Company website','LinkedIn','Handshake','Job board','University'],value:'Company website',group:'work'},
   {key:'familyEmployers',label:'Where your parents and close family work',hint:'Company names, separated by commas. Leave blank if none would matter.',text:true,group:'family'},
   {key:'conflicts',label:'Side business or other conflict of interest',options:yn,value:'No',group:'declare'},
   {key:'government',label:'You or close family are government officials',options:yn,value:'No',group:'declare'},
   {key:'nonCompete',label:'Bound by a non-compete',options:yn,value:'No',group:'declare'},
   {key:'criminal',label:'Criminal convictions',options:yn,value:'No',group:'declare'},
   {key:'applied',label:'Usually applied to the company before',options:yn,value:'No',group:'declare'},
-  {key:'referred',label:'Usually referred by an employee',options:yn,value:'No',group:'declare'},
+  {key:'referred',label:'Do you know someone who works there?',options:yn,value:'No',group:'declare'},
   {key:'accommodation',label:'Need interview accommodations',options:yn,value:'No',group:'declare'},
   {key:'notices',label:'Accept routine privacy and AI-use notices',options:yn,value:'Yes',group:'declare'},
   {key:'citizenship',label:'Citizenship or status',options:['Citizen','Permanent resident','Work visa','Student visa',skip],group:'personal'},
@@ -38,6 +37,8 @@ const asks=[
   {key:'startDate',label:'Earliest start date',date:true,group:'optional'},
   {key:'salary',label:'Pay you ask for',text:true,group:'optional'}
 ];
+// Students reach these forms from Internships.com, so that is where they heard about the job.
+const home='Internships.com';
 const byKey=Object.fromEntries(asks.map(a=>[a.key,a]));
 const personal=new Set(asks.filter(a=>a.group==='personal').map(a=>a.key));
 const nations=[
@@ -83,6 +84,8 @@ function followUp(raw){
   const t=norm(raw);
   if(/^(?:if (?:yes|so|you (?:answered|selected|responded|chose|checked|indicated|said) yes|you did|you do|any)|please (?:explain|describe|provide|specify|elaborate|share).{0,60}\bif (?:yes|so|you (?:answered|selected|responded) yes))\b/.test(t)||
      /\b(?:answered|selected|responded|answer (?:is|was)) yes\b/.test(t)&&/\b(?:explain|describe|provide|specify|detail|details|list|elaborate|share|name)\b/.test(t))return 'yes';
+  if(/^if you(?:re| are) not (?:currently |legally )?(?:authori[sz]ed|eligible|able) to work\b/.test(t))return 'no';
+  if(/^if you (?:currently |have )(?:previously |ever )?work(?:ed)?\b.{0,160}\b(?:provide|share|enter|list)\b/.test(t))return 'yes';
   if(/^if (?:no|you (?:answered|selected|responded|chose) no)\b/.test(t)&&/\b(?:explain|provide|specify|details?|share|why|context)\b/.test(t))return 'no';
   if(/^if (?:other|you (?:selected|answered|chose) other|others)\b|^if (?:your|the|latest)\b.{0,50}\bnot listed\b/.test(t)||/^other please (?:specify|explain)/.test(t))return 'other';
   return '';
@@ -104,6 +107,8 @@ function read(raw,ctx){
   const all=norm(raw),q=norm(core(raw)),opts=(ctx.options||[]).map(o=>norm(o.label));
   if(!all||all.length>2600)return '';
   if(/^(?:why|describe|tell (?:us|me)|walk (?:us|me)|share (?:an|a|something)|what (?:interests|excites|about|motivates|are you|do you (?:like|hope|want))|how (?:do|have|would|are) you (?:use|using|approach|think))\b/.test(q))return '';
+  // "If you were referred, who by?" A lone name or ID box, not the question itself.
+  if(all.length<260&&!opts.length&&/\b(?:referr(?:ed|al|er|ing)|referee)\b/.test(all)&&/\b(?:name|names|who|whom|email|id|employee)\b/.test(all)&&(/^(?:if|please|who|whom|name|employee|referr\w*|the name)\b/.test(all))&&!/\b(?:program|references?|preferred)\b/.test(all)&&!/^(?:were|was|are|have|has|did) /.test(q))return 'referrer';
   if(followUp(raw))return '';
   const short=q.length<130;
   if(short&&/\blanguages?\b/.test(q)&&!/\b(?:program\w*|coding|query|scripting|model\w*)\b/.test(q)&&opts.filter(o=>new RegExp('^(?:'+tongues+')\\b').test(o)).length>2)return 'languages';
@@ -170,6 +175,7 @@ function read(raw,ctx){
   if(/\bconvict\w*|\bfelon\w*|\bmisdemeanou?rs?\b|\bcriminal\b/.test(q)&&!/\bbackground check\b|\bcriminal justice\b/.test(q)&&yours)return 'criminal';
   if(/\bbackground (?:check|screen\w*|investigation)\b|\bdrug (?:test|screen)\w*\b/.test(q)&&/\b(?:willing|agree|consent|able|comfortable|submit|undergo|pass)\b/.test(q)&&!oath)return 'background';
   if(/\bhow did you (?:first |initially |originally )?(?:hear|learn|find|discover|come across|become aware|get to know)\b|\bhow (?:have you )?(?:first )?(?:heard|learned)\b|\bwhere did you (?:first )?(?:hear|find|learn|see|discover)\b|^(?:referral|application|candidate|lead|job) source\b|^source$|\bhow you heard\b|\bhow did you connect with\b/.test(q))return 'source';
+  if(/^do you (?:personally )?know (?:any|some)(?:one|body)?\b.{0,60}\b(?:work\w*|employees?|team members?)\b/.test(q))return 'referred';
   if(/\b(?:referred|referral)\b/.test(q)&&!/\bprogram\b/.test(q))return /\b(?:were|are|have|has|did|was|is) (?:you|a|an|any|anyone|someone)\b/.test(q)?'referred':'';
   if(/\b(?:applied|interviewed|application)\b/.test(q)&&/\b(?:before|previously|past|ever|prior|last|already)\b/.test(q)&&/\b(?:have|did) you\b/.test(q)&&!/\b(?:applied (?:to|for) (?:a )?(?:grants?|patents?)|applied (?:machine|knowledge|research|statistic\w*))\b/.test(q))return 'applied';
   if(!/\brelocat|\bstill\b|\bdo you know\b|\blocated\b/.test(q)&&/\b(?:work(?:ed|ing|s)?|employed|employee|employment|contractor|contracted|intern(?:ed)?)\b/.test(q)&&/\b(?:previous(?:ly)?|ever|currently|in the past|former(?:ly)?|before|prior|past|current)\b/.test(q)&&/\b(?:have|are|were|do|did) you\b|\byou have\b/.test(q)){
@@ -184,7 +190,7 @@ function read(raw,ctx){
   const place=/\b(?:on ?site|in ?office|in ?person|offices?|hybrid|commut\w*|work location)\b/;
   if(willing&&(has(place,q)||has(place,all)&&/\b(?:this|requirement|accommodate|schedule|arrangement)\b/.test(q))&&!/\b(?:unable|not able|cannot|microsoft office|office (?:suite|manager|365)|remote only|interview\w* in ?person)\b/.test(q)&&!/\b(?:do|are) you (?:currently )?(?:live|reside|based|located)\b/.test(q))return 'onsite';
   if(willing&&/\btravel\b/.test(q)&&!/\bexperience\b/.test(q))return 'travel';
-  if(willing&&/\b(?:intern(?:ship)?|full ?time|40 hours|duration|weeks?|summer|months?|shifts?|weekends?|hours)\b/.test(q)&&/\b(?:commit|available|able to (?:work|start|commit|attend|complete)|willing to work|work full)\b/.test(q)&&!/\bwhen\b|\bwhat\b|\bhow many\b|\bvisa\b/.test(q))return 'available';
+  if(willing&&/\b(?:intern(?:ship)?|full ?time|40 hours|duration|weeks?|summer|months?|shifts?|weekends?|hours)\b/.test(q)&&/\b(?:commit|available|able to (?:work|start|commit|attend|complete)|willing to work|work full)\b/.test(q)&&!/\bwhen\b|\bwhat\b|\bhow many\b|\bvisa\b/.test(q))return /\bare you (?:currently |already |now )?(?:live|living|reside|residing|based|located)\b/.test(all)?'':'available';
   if(/\b(?:sms|text messages?|texts?|whatsapp)\b/.test(q)&&/\b(?:consent|agree|receive|opt)\b/.test(q))return 'texts';
   if(!oath&&(/\bprivacy\b|\bgdpr\b|\bdata (?:consent|protection|processing|policy)\b|\bprocess\w*\b.{0,40}\b(?:personal )?(?:data|information)\b|\bcandidate (?:notice|statement)\b/.test(all)||
      /\b(?:ai|artificial intelligence)\b/.test(all)&&/\b(?:policy|guidelines?|attestation|assistance|tools?|usage|use)\b/.test(all)&&/\b(?:acknowledge|agree|attest\w*|confirm|understand|comply|read|adhere|abide)\b/.test(all)&&!/\bhow\b/.test(q)))
@@ -213,10 +219,14 @@ function answer(c,p,ctx={}){
     if(named.length)return named.length>1||!home||named[0]!==home;
     if(job.length)return !job.includes(home);
     // "The country where this job is" can't be answered until the page says which country.
-    return !!clean(ctx.place)||/\b(?:country|location|jurisdiction|office)\b.{0,40}\b(?:job|role|position|located|based|applying|apply)\b/.test(norm(ctx.raw));
+    // A page that never gives a place is taken to be hiring at home, and the student checks it.
+    return !home||!!clean(ctx.place);
   };
+  const placed=()=>!!(nationsIn(ctx.raw||'').length||jobNations(ctx.place).length);
   switch(c){
-    case 'workAuthorized':case 'sponsorship':return abroad()?null:own(a[c]);
+    case 'workAuthorized':case 'sponsorship':return abroad()?null:placed()?own(a[c]):guess(a[c],'No place given, so your own country is assumed');
+    case 'source':return guess(home,'Where you found this job');
+    case 'referrer':return a.referred==='Yes'?null:{...guess('N/A','You said nobody referred you'),spare:true};
     case 'authorizedAlone':return abroad()||!a.workAuthorized||!a.sponsorship?null:guess(a.workAuthorized==='Yes'&&a.sponsorship==='No'?'Yes':'No','From your work permission answers');
     case 'citizen':case 'residentOrCitizen':case 'status':{
       const s=a.citizenship;if(!s||s===skip||abroad())return null;
@@ -272,8 +282,6 @@ const words={
   race:{Asian:/^asian\b/,'Black or African American':/^black\b|^african american\b/,White:/^(?:white|caucasian)\b/,'Native American or Alaska Native':/^(?:american indian|native american|indigenous|alaska)/,
     'Native Hawaiian or Pacific Islander':/^(?:native hawaiian|pacific islander|hawaiian)/,'Middle Eastern or North African':/^middle eastern|^north african|^mena\b/,'Two or more races':/^(?:two or more|multi ?racial|mixed|2 or more|biracial)/,'Hispanic or Latino':/^(?:hispanic|latin)/},
   orientation:{Straight:/\b(?:straight|heterosexual)\b/,Gay:/^gay\b/,Lesbian:/\blesbian\b/,Bisexual:/^bisexual\b/,Queer:/^queer\b/,Asexual:/^asexual\b/},
-  source:{'Company website':/\b(?:career\w*|company|corporate|our)\b.{0,20}\b(?:web ?site|site|page)\b|^(?:web ?site|careers?(?: page)?)$|\bweb ?site\b(?!.*\bother\b)|\bcareers? (?:page|site)\b/,LinkedIn:/\blinked ?in\b/,Handshake:/\bhandshake\b/,
-    'Job board':/\bjob ?(?:board|site)s?\b|\bindeed\b|\bglassdoor\b/,University:/\b(?:university|campus|school|college)\b/},
   status:{Citizen:/\bcitizen\b|\bi am a u ?s person\b/,'Permanent resident':/\bpermanent resident\b|\bgreen card\b|\bi am a u ?s person\b/,'Work visa':/\bh ?1 ?b\b|\bwork visa\b/,'Student visa':/\bf ?1\b|\bstudent visa\b|\bopt\b/}
 };
 const only=list=>list.length===1?list[0]:null;
@@ -283,19 +291,18 @@ function pick(options,c,value,p){
   if(!opts.length||!value)return null;
   const take=list=>only(list)?.o||null;
   if(value===skip)return take(opts.filter(x=>x.k==='decline'));
+  if(c==='source'){
+    // Internships.com, then a plain "job board", then "Other". Naming any other site would be untrue.
+    const rival=/\b(?:linked ?in|indeed|glassdoor|handshake|zip ?recruiter|monster|built ?in|google|wellfound|angel ?list|simplify|ripple ?match|way ?up|otta|the muse|company|career|our)\b/;
+    const campus=/\b(?<!non )(?:school|university|college|campus|alumni|diversity|internal|company|career center)\b/;
+    return take(opts.filter(x=>/\binternships? ?com\b|\bchegg\b/.test(x.n)))||opts.find(x=>!campus.test(x.n)&&/\bjob ?(?:board|site|search site|posting site|listing|portal)s?\b/.test(x.n)&&(!rival.test(x.n)||/^(?:(?:online|external|other|third party) )?job ?(?:board|site|portal)s?\b/.test(x.n)&&/\b(?:e ?g|such as|etc|or|like|example)\b/.test(x.n)))?.o||
+      opts.find(x=>/^(?:other|not listed|none of the above)$/.test(x.n))?.o||opts.find(x=>/^other\b/.test(x.n)&&!/\b(?:employee|referr|conference|event|social|school|university|company)/.test(x.n))?.o||null;
+  }
   if(words[c]){
     const re=words[c][value];
     if(!re)return null;
     if(c==='status')return take(opts.filter(x=>re.test(x.n)&&!/\bnot a\b|\bneither\b|\bnone of\b|\b(?:different|another|other) country\b|\bcuba\b/.test(x.n)));
     const hits=opts.filter(x=>x.k!=='decline'&&re.test(x.n));
-    if(c==='source'&&hits.length!==1){
-      // Every list is different. Fall back to the usual places, never to a person or an event.
-      for(const alt of ['Company website','LinkedIn','Job board']){
-        const more=opts.filter(x=>words.source[alt].test(x.n)&&!/\b(?:referr\w*|employee|recruiter)\b/.test(x.n));
-        if(more.length)return more[0].o;
-      }
-      return hits[0]?.o||null;
-    }
     return take(hits);
   }
   if(c==='fluency')return value==='Fluent'?opts.find(x=>/^(?:native|bilingual|mother)\b/.test(x.n))?.o||opts.find(x=>/^c2\b/.test(x.n))?.o||opts.find(x=>/^(?:fully |completely )?fluent\b|\bnative (?:or|level|speaker)\b/.test(x.n))?.o||null:
@@ -359,5 +366,5 @@ function resolve(raw,p,ctx={}){
   return {concept:c,...got};
 }
 const defaults=()=>Object.fromEntries(asks.filter(a=>a.value).map(a=>[a.key,a.value]));
-globalThis.FWBank={core,asks,skip,personal,concept,followUp,answer,pick,resolve,defaults,names,squash,kindOf,nationsIn,jobNations};
+globalThis.FWBank={core,asks,skip,personal,home,concept,followUp,answer,pick,resolve,defaults,names,squash,kindOf,nationsIn,jobNations};
 })();

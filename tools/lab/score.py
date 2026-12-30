@@ -10,6 +10,8 @@ WEIGHT = {int(k): v for k, v in json.loads((LAB / 'gold/weights.json').read_text
 def right(said, gold, r):
     """The same entry, allowing for the case, punctuation and extra detail of free text."""
     got = norm(said)
+    # Since December 30, 2026 the source is always Internships.com, or "Other"/a job board when the menu lacks it.
+    if re.search(r'\b(hear|heard|learn|find out|found out)\b.{0,30}\b(about|of)\b', r['label'].lower()) and re.match(r'internships com$|other\b|(online |external |third party )?job ?(board|site|portal)', got): return True
     for a in gold['accept']:
         parts = [norm(x) for x in str(a).split(' + ')]
         if got == norm(a) or sorted(norm(x) for x in str(said).split(' | ')) == sorted(parts): return True
