@@ -1,30 +1,33 @@
 # Handoff, December 30, 2026 (lead Claude)
 
-## START HERE: handoff, December 30, 2026 (lead chat recycled at its limit)
-**Goal, in Sulayman's words:** "You need to be testing and sampling more stuff on the real world, logging ample telemetry so you can keep continuously improving." "Just ask the student once... auto-declare no and then allow the student to check it at the end." Use their answers on every site. "Stop hedging. Take bets. Actually, make a good product."
+## START HERE: handoff, December 30, 2026 (second lead chat recycled at its limit)
+**Goal, in Sulayman's words:** "You need to be testing and sampling more stuff on the real world, logging ample telemetry so you can keep continuously improving." "Just ask the student once... auto-declare no and then allow the student to check it at the end." "Stop hedging. Take bets. Actually, make a good product."
 
-**Branch:** `claude/fw-lab-53c8d4`, commit `e664728`, pushed. Worktree `.claude/worktrees/fw-lab-53c8d4`. Not merged or published. Local results: `.runtime/lab`. Helpers' notes: `~/Library/Application Support/Claude/side-session-notes/local_2955e608-bb9f-4166-9f23-2b54987f075e`.
+**Branch:** `claude/fw-lab-53c8d4`, commit `c78c43f`, pushed. Worktree `.claude/worktrees/fw-lab-53c8d4`. Not merged or published. Helpers' notes: `~/Library/Application Support/Claude/side-session-notes/local_a733f1a0-f40a-468d-9642-3db27fe587b7`.
 
 **Done, with proof**
-- Ask-once answers for every site (`extension/bank.js`), "Check these N" list, and a "Fill N + résumé" button that waits for the upload.
-- Left for the student, same form, old build `5211abb` to new: Robinhood intern 14 to 0 (job since closed), Brex 17 to 5, Cloudflare 19 to 9, Palantir Paris 44 to 8, Perplexity 7 to 5, Neighbor 3 to 0. Résumé confirmed on Greenhouse, Lever and Ashby.
-- `tools/lab/check.sh` 58 of 58 on `e664728`. On `d97e9ac` (same extension code): documents, panel, profile safety 27 pass, review 59 cases with 0 wrong.
-- `tools/lab/open.sh` opens or refreshes the visible test browser (tested twice). `tools/lab/record.py` makes `.runtime/lab/fill.mp4` (22 s, Brex).
+- Sample: 9,366 questions from 505 real forms (324 `tune`, 181 `unseen`), rebuilt as local pages. 420 `unseen` questions labelled blind before scoring, in `.runtime/lab/gold`. Do not rerun `gold.py`; it replaces them.
+- New `extension/facts.js` answers school, graduation, degree, GPA, home and similar questions from saved facts. Unseen score, `e664728` to `c78c43f`: right 169 to 190, missed 86 to 64, wrong 15 to 18, answered but should be left 8 to 13. Coverage 62.6% to 69.9%; precision 88.0% to 86.0%.
+- Live forms, made-up student, sending blocked: School fills on Affirm, Airbnb, Coinbase and Databricks. Left for the student: Databricks 25 to 8, Affirm 6 to 3, Abridge 6 to 3.
+- On `c78c43f`: `check.sh` 60 of 60, review 59 cases with 0 wrong, panel, misses and choices_ui pass.
 
 **Uncertain**
-- These forms were used while building, so this is not an unseen score. Filled answers were read by eye, not scored independently.
-- Not run on this build: the other browser tests (records, power, suggestions, academic_context, choices_ui, misses) and `verify_release.py`.
-- An already-open `--real` browser needs `--restart` to load new code. That path is untested.
+- Nobody has checked the 18 wrong and 13 "should be left" answers. Some may be label or scoring mistakes. Do this first: precision fell.
+- records and documents passed just before a one-line guard in `selectedText()`. power, suggestions, student_forms, academic_context, drafts and guided passed on earlier code. Rerun these eight. `reader` and `study_browser` need files this checkout lacks. `verify_release.py` not checked separately.
+- Browser tests time out when the Mac is very busy (load over 100); rerun two at a time before suspecting the code.
+- Scan speed was only measured with other jobs running (median 65 to 126 ms).
 
 **Next, in order**
-1. Fix the top misses: School menu "needs a unique selection" (Ohio State; Airbnb, Affirm, Coinbase, Databricks); graduation, degree, enrolment and start dates; work permission when the place is a "stated location" or a list; state of residence; preferred name; Ashby radios that show an option as the question; Databricks checkbox groups; résumé boxes inside embedded frames. Rerun with `tools/lab/try.py URL --before`; URLs in `.runtime/lab/sites.txt` and `more.txt`.
-2. Sampler `tools/lab/sample.py`: use `x.get('label')` for Workable; refetch the cut-off `lever/veeva` and `ashby/notion` lists. Target 300+ questions, 50+ employers, 5+ systems. Read only `tune` rows; `unseen` is for scoring.
-3. Compare three approaches on `unseen`: current rules, small model or embeddings, the answer bank. Label questions independently first. Score coverage, wrong answers, speed and student time. Build the winner in, with before/after.
+1. Have one helper judge those disputed answers blind, then fix the real mistakes using `tune` rows only.
+2. Leftovers from the first list: Databricks "What is your graduation date?" (stops with "New or changed question": its `signature()` or `before` differs between scan and fill), its degree-programme menu and checkbox groups; Airbnb French fluency "None"; Ashby radios that show an option as the question (not confirmed live); résumé boxes inside embedded frames (not looked at).
+3. Compare on `unseen`: rules, a small model or embeddings trained on `tune`, nearest question in an answer bank, and rules first with one of those as fallback. Score coverage, wrong answers, speed, student time. Build the winner in, with before/after.
 4. Local log of every field decision (no personal values, sent nowhere) and one dashboard, opened in Sulayman's browser.
-5. Workday: about five employers' sign-up pages in `open.sh --real`, email filled, for one sitting. Sulayman does passwords, terms and codes. Ask once.
+5. Workday: about five sign-up pages in `open.sh --real`, email filled, for one sitting. Sulayman does passwords, terms and codes. Ask once.
 
-**Limits:** never guess an answer; identity is asked, never assumed. Never touch passwords, human checks or codes. Never type an application in by hand. Rippling returned 403: leave it. No GitHub Actions.
-**Open decision, Sulayman's:** merge and publish. **Running:** the visible demo browser only. No timers, claims or mail role.
+**Tools:** `tools/lab/replay.py tune|unseen --tag NAME` (about 15 s when the Mac is quiet), `score.py TAG...`. In `.runtime/lab/scratch`: `ready.py NEW OLD WIDTH` (changed `tune` answers), `miss.py`, `bt.sh NAMES` (browser tests) and `one.sh TAG URL` (live form); the last two still call helpers and folders in `/tmp`. Python: `.venv/bin/python`.
+
+**Limits:** never guess an answer; identity is asked, never assumed. Read only `tune` rows; `unseen` is for scoring. Never touch passwords, human checks or codes. Never type an application in by hand. Rippling returned 403: leave it. No GitHub Actions. All three helpers this job allows were used: continue one, or work without. The job's budget was 300k tokens; what is left was not measured.
+**Open decision, Sulayman's:** merge and publish. **Running:** the visible demo browser only, reloaded on `c78c43f`. No timers or mail role.
 
 **Goal, in Sulayman's words:** "We're going to be testing the browser extension, and having you work on engineering and improvements + R&D". Later: **"Codex is off, it's only you"**, so Claude now owns fixes to `extension/`.
 
