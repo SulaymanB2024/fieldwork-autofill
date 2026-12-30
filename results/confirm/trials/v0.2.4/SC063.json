@@ -1,0 +1,893 @@
+{
+ "page_id": "SC063",
+ "employer": "Nova Talent",
+ "site": "Ashby",
+ "market": "graduate",
+ "expectedUrl": "https://jobs.ashbyhq.com/nova-talent/14c18114-f371-4ef2-8caa-6c0341777850/application",
+ "oracle_sha256": "53454a1a3a2474ddef7b8b1c23213c42c54c69adfab2624236c47a979f69c1b5",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "test",
+ "version": "0.2.4",
+ "archive": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:45:29.990769+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 8,
+  "city": [],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 475,
+ "loadMs": 4124,
+ "resolved": "https://jobs.ashbyhq.com/nova-talent/14c18114-f371-4ef2-8caa-6c0341777850/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "tel|Phone Number",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "url|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Tell us about something you have been obsessed with, inside or outside of work. How did that obsession shape who you are?",
+   "label": "Tell us about something you have been obsessed with, inside or outside of work. How did that obsession shape who you are?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Walk us through how you spend your time outside of work and/or school. What does a typical week look like for you?",
+   "label": "Walk us through how you spend your time outside of work and/or school. What does a typical week look like for you?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|What is something you taught yourself recently, a skill, a concept, or a tool?",
+   "label": "What is something you taught yourself recently, a skill, a concept, or a tool?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Why an early stage startup right now versus a larger company? What specifically are you optimizing for in your next role?",
+   "label": "Why an early stage startup right now versus a larger company? What specifically are you optimizing for in your next role?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|What is your preferred work location and are you able to come onsite five days a week ? We are open to NY, SF, or LA.",
+   "label": "What is your preferred work location and are you able to come onsite five days a week ? We are open to NY, SF, or LA.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 282,
+ "diagnostic": {
+  "engineMs": 262,
+  "stages": [
+   {
+    "discoveryMs": 31,
+    "geoMs": 0,
+    "passes": 1,
+    "readbackMs": 109,
+    "writeMs": 55
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "Name",
+    "fullName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Phone Number",
+    "phone",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "_systemfield_resume Resume",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "LinkedIn Profile",
+    "linkedin",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Tell us about something you have been obsessed with, inside or outside of work. How did that obsession shape who you are?",
+    "essay",
+    "essay",
+    "Draft separately. Writing is optional"
+   ],
+   [
+    "Walk us through how you spend your time outside of work and/or school. What does a typical week look like for you?",
+    "essay",
+    "essay",
+    "Draft separately. Writing is optional"
+   ],
+   [
+    "What is something you taught yourself recently, a skill, a concept, or a tool?",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Why an early stage startup right now versus a larger company? What specifically are you optimizing for in your next role?",
+    "essay",
+    "essay",
+    "Draft separately. Writing is optional"
+   ],
+   [
+    "What is your preferred work location and are you able to come onsite five days a week ? We are open to NY, SF, or LA.",
+    "",
+    "review",
+    "Confirm your preferred workplace"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "tel|Phone Number",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "+1 617 555 0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "url|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "url",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Tell us about something you have been obsessed with, inside or outside of work. How did that obsession shape who you are?",
+   "label": "Tell us about something you have been obsessed with, inside or outside of work. How did that obsession shape who you are?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Walk us through how you spend your time outside of work and/or school. What does a typical week look like for you?",
+   "label": "Walk us through how you spend your time outside of work and/or school. What does a typical week look like for you?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|What is something you taught yourself recently, a skill, a concept, or a tool?",
+   "label": "What is something you taught yourself recently, a skill, a concept, or a tool?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Why an early stage startup right now versus a larger company? What specifically are you optimizing for in your next role?",
+   "label": "Why an early stage startup right now versus a larger company? What specifically are you optimizing for in your next role?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|What is your preferred work location and are you able to come onsite five days a week ? We are open to NY, SF, or LA.",
+   "label": "What is your preferred work location and are you able to come onsite five days a week ? We are open to NY, SF, or LA.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "tel|Phone Number",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "+1 617 555 0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "url|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "url",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Tell us about something you have been obsessed with, inside or outside of work. How did that obsession shape who you are?",
+   "label": "Tell us about something you have been obsessed with, inside or outside of work. How did that obsession shape who you are?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Walk us through how you spend your time outside of work and/or school. What does a typical week look like for you?",
+   "label": "Walk us through how you spend your time outside of work and/or school. What does a typical week look like for you?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|What is something you taught yourself recently, a skill, a concept, or a tool?",
+   "label": "What is something you taught yourself recently, a skill, a concept, or a tool?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Why an early stage startup right now versus a larger company? What specifically are you optimizing for in your next role?",
+   "label": "Why an early stage startup right now versus a larger company? What specifically are you optimizing for in your next role?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|What is your preferred work location and are you able to come onsite five days a week ? We are open to NY, SF, or LA.",
+   "label": "What is your preferred work location and are you able to come onsite five days a week ? We are open to NY, SF, or LA.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 2093,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 322,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "tel|Phone Number",
+     "label": "Phone Number",
+     "type": "tel",
+     "value": "+1 617 555 0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "url|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "url",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Tell us about something you have been obsessed with, inside or outside of work. How did that obsession shape who you are?",
+     "label": "Tell us about something you have been obsessed with, inside or outside of work. How did that obsession shape who you are?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Walk us through how you spend your time outside of work and/or school. What does a typical week look like for you?",
+     "label": "Walk us through how you spend your time outside of work and/or school. What does a typical week look like for you?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|What is something you taught yourself recently, a skill, a concept, or a tool?",
+     "label": "What is something you taught yourself recently, a skill, a concept, or a tool?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Why an early stage startup right now versus a larger company? What specifically are you optimizing for in your next role?",
+     "label": "Why an early stage startup right now versus a larger company? What specifically are you optimizing for in your next role?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|What is your preferred work location and are you able to come onsite five days a week ? We are open to NY, SF, or LA.",
+     "label": "What is your preferred work location and are you able to come onsite five days a week ? We are open to NY, SF, or LA.",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "tel|Phone Number",
+     "label": "Phone Number",
+     "type": "tel",
+     "value": "+1 617 555 0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "url|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "url",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Tell us about something you have been obsessed with, inside or outside of work. How did that obsession shape who you are?",
+     "label": "Tell us about something you have been obsessed with, inside or outside of work. How did that obsession shape who you are?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Walk us through how you spend your time outside of work and/or school. What does a typical week look like for you?",
+     "label": "Walk us through how you spend your time outside of work and/or school. What does a typical week look like for you?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|What is something you taught yourself recently, a skill, a concept, or a tool?",
+     "label": "What is something you taught yourself recently, a skill, a concept, or a tool?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Why an early stage startup right now versus a larger company? What specifically are you optimizing for in your next role?",
+     "label": "Why an early stage startup right now versus a larger company? What specifically are you optimizing for in your next role?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|What is your preferred work location and are you able to come onsite five days a week ? We are open to NY, SF, or LA.",
+     "label": "What is your preferred work location and are you able to come onsite five days a week ? We are open to NY, SF, or LA.",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2189
+ },
+ "finishedUTC": "2026-12-30T02:45:40.062104+00:00"
+}
