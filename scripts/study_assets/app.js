@@ -185,7 +185,37 @@ function topic(title,count,total,good){
   line.append(node('span',null,title),track(total?count/total:0,'','mini'),node('strong',null,number(count)));
   return line;
 }
-function friction(b){
+function openWork(a,b,version){
+  const details=node('details'),clear=b.handoff.clear.exact;
+  details.id='open-work';
+  const one=clear[1]||0,two=clear[2]||0;
+  details.append(node('summary',null,'One item left · '+number(one)+'   /   Two left · '+number(two)));
+  details.append(text('Counts cover required controls on the current screen. A file or an essay counts as one. Unmeasured visits and screens with unresolved alerts stay outside the item counts.'));
+  for(const [key,title] of [['clear','Local checks'],['identityChecked','Stricter identity checks']]){
+    const table=node('table'),head=node('thead'),names=node('tr'),body=node('tbody');
+    table.dataset.kind=key;
+    for(const name of ['Items left',old,version]){
+      const col=node('th',null,name);
+      col.scope='col';names.append(col);
+    }
+    head.append(names);
+    table.append(node('caption',null,title),head,body);
+    for(const [index,name] of ['None','One','Two','Three or more','Unresolved'].entries()){
+      const row=node('tr'),header=node('th',null,name);
+      header.scope='row';row.append(header);
+      for(const study of [a,b]){
+        const {exact,included}=study.handoff[key];
+        const count=index<3?exact[index]||0:index===3?
+          included-(exact[0]||0)-(exact[1]||0)-(exact[2]||0):study.accessible-included;
+        row.append(node('td',null,number(count)));
+      }
+      body.append(row);
+    }
+    details.append(table);
+  }
+  return details;
+}
+function friction(a,b,version){
   const main=$('obstacles'),other=$('topics');
   main.replaceChildren();
   const records=Object.entries(b.firstBlocker).sort((a,b)=>b[1]-a[1]);
@@ -193,6 +223,7 @@ function friction(b){
   const t=b.totals,seen=t.measured,missing=b.accessible-seen;
   main.append(text('Of '+number(b.accessible)+' eligible forms, '+number(seen)+' had usable readbacks. '+
     number(missing)+' unmeasured forms count against coverage.'));
+  main.append(openWork(a,b,version));
   other.replaceChildren();
   const entries=Object.entries(b.mandatoryTopics).sort((a,b)=>b[1].forms-a[1].forms);
   const extra=node('details');
@@ -333,13 +364,14 @@ function render(doc,reset=false){
   hero(a,b,version);
   compare(a,b,version);
   effort(group,version,doc.costModel);
-  friction(b);
+  friction(a,b,version);
   quality(a,b,version);
   clocks(a,b,version,group.panel[version]);
 }
 function start(){
   const doc=JSON.parse($('data').textContent);
-  choose('cohort',doc.cohorts.map(c=>[c.key,c.name]),'pooled');
+  const first=doc.cohorts.some(c=>c.key==='returning')?'returning':'pooled';
+  choose('cohort',doc.cohorts.map(c=>[c.key,c.name]),first);
   choose('workflow',Object.entries(workflows),'ordinaryBrowserChecks');
   const update=reset=>{
     try{render(doc,reset);$('failure').hidden=true}
@@ -347,7 +379,7 @@ function start(){
   };
   for(const id of ['cohort','board','version','workflow'])$(id).onchange=()=>update(false);
   $('reset').onclick=()=>{
-    $('cohort').value='pooled';
+    $('cohort').value=first;
     $('workflow').value='ordinaryBrowserChecks';
     update(true);
   };

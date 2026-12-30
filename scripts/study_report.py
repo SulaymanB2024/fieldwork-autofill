@@ -24,7 +24,7 @@ WAVE={
  'repeat':('Additional internships','Additional openings at employers already represented in the first sample.'),
  'internship':('Fresh internships','Only three previously unseen eligible employers remained on these public platforms. Treat this as a case series.'),
  'graduate':('Fresh graduate jobs','One new job per unseen employer in the new graduate index. Keep this market separate from internships.'),
- 'returning':('New roles at known employers','Different internships at previously observed employers. Each trial starts with an empty learning history.')
+ 'returning':('New internships at known employers','Different internships at previously observed employers. Each trial starts with an empty learning history.')
 }
 WORKFLOWS=('ordinary','ordinaryBrowserChecks','ordinaryBrowser','fast','fastChecks','power','powerChecks')
 
@@ -64,6 +64,25 @@ class Evidence:
         return json.loads(self.bytes(name))
 
 
+def remaining(r):
+    """Count controls only when the existing screen is free of alerts."""
+    t=Counter(r['totals'])
+    if (not t['measured'] or not t['required'] or t['reviewBlocked'] or
+            any(x['status']!='blank' for x in r['issues'])):
+        need(not t['endToEnd'],'Completion with an unresolved alert')
+        return None
+    gaps=r['requiredGaps']
+    need(len(gaps)==len({g['uid'] for g in gaps}) and all(g['required'] for g in gaps),
+         'Duplicate or optional control counted as remaining')
+    resumes=sum(g.get('fileKind')=='resume' for g in gaps)
+    need(bool(resumes)==bool(t['needsResume']) and
+         len(gaps)==t['requiredKnown']-t['requiredCorrect']+resumes+len(r['mandatoryBeyondProfile']),
+         'Mandatory workload changed')
+    count=len(gaps)-int(bool(resumes==1 and t['productHeldRequired'] and t['postStable']))
+    need((count==0)==bool(t['endToEnd']),'Remaining work contradicts local completion')
+    return count
+
+
 def footprint(r,strict):
     """Retain categories, evidence and counts. Omit hostnames, employer names and response text."""
     need(r['site'] in BOARDS and re.fullmatch('[A-Z0-9_-]{3,28}',r['page_id']),'Unexpected opening identity')
@@ -96,7 +115,11 @@ def footprint(r,strict):
          'Fact inventory disagrees with grade')
     if t['measured']:
         need(type(r.get('workerMs')) is int and r['workerMs']>=0,'Missing worker clock')
-    out.update(counts=counts,facts=facts,
+    left=remaining(r)
+    checked=bool(c['matchedForm'] and not strict['exclusions'] and c['correct']==counts['correct'] and
+                 c.get('requiredDefaults',0)==c.get('auditedDefaults',0))
+    need((left==0 and checked)==bool(c['auditedEndToEnd']),'Audited handoff disagrees')
+    out.update(counts=counts,facts=facts,openRequired=left,identityOpenRequired=left if checked else None,
         checks={k:c[k] for k in ('correct','requiredCorrect','matchedForm','stableEndToEnd','auditedEndToEnd')},
         reasons={string_key(k):n for k,n in strict['exclusions'].items()},
         topics=dict(Counter(string_key(x['topic']) for x in r['mandatoryBeyondProfile'])),
@@ -148,7 +171,11 @@ def summarize(rows,ref):
     m=ref['mandatoryTopics']
     need(Counter(k for r in active for k in r['topics'])==Counter({k:v['forms'] for k,v in m.items()}),
          'Required topic overlap miscount')
-    return dict(draw=len(rows),accessible=len(active),employers=ref['employers'],
+    handoff={}
+    for name,k in [('clear','openRequired'),('identityChecked','identityOpenRequired')]:
+        values=Counter(str(r[k]) for r in active if r[k] is not None)
+        handoff[name]=dict(included=sum(values.values()),exact=dict(values))
+    return dict(draw=len(rows),accessible=len(active),employers=ref['employers'],handoff=handoff,
                 totals={k:tally[k] for k in COUNTS},strict=dict(strict),withheld=dict(reasons),
                 timings={k:ref['timing'][k] for k in ('workerMs','workerAtMostMs','completeRequiredActionsMs')},
                 **{k:ref[k] for k in ('status','preflight','issues','flags','firstBlocker','mandatoryTopics',
@@ -322,9 +349,27 @@ def historical(src):
     return views,list(by_assignment(data,'scale',raw)),max(r['finishedUTC'] for r in raw[FIX] if 'totals' in r)
 
 
+def check_handoff(view,reference):
+    """Reconcile independently counted open controls on every filtered view."""
+    need(set(view['sites'])=={'all',*reference['bySite']},'Missing handoff platform')
+    for platform,group in view['sites'].items():
+        scoped=reference if platform=='all' else reference['bySite'][platform]
+        need(set(group['grades'])==set(scoped['versions']),'Wrong handoff builds')
+        for v,grade in group['grades'].items():
+            independent=scoped['versions'][v]
+            need(grade['draw']==independent['draw'] and grade['accessible']==independent['accessible'],
+                 'Handoff denominators changed')
+            for kind,summary in grade['handoff'].items():
+                need(summary['included']==independent[kind]['included'] and
+                     summary['exact']==independent[kind]['exact'],'Handoff distribution changed')
+
+
 def confirmation(src):
     cold=src.read('results/confirm/cold.json')
     timing=src.read('results/confirm/timing.json')
+    gap=src.read('results/value/remaining.json')
+    need(gap['inputs']['results/confirm/cold.json']==src.digests['results/confirm/cold.json'] and
+         gap['baseline']==OLD and gap['candidate']==NEW,'Unmatched workload sources')
     costs=linked_costs(src,NEW)
     need(cold['candidate']==timing['candidate']==NEW and cold['baseline']==timing['baseline']==OLD and
          src.digests['results/confirm/cold.json']==timing['cold'] and
@@ -338,6 +383,7 @@ def confirmation(src):
         raw=result['rows']
         data={v:[footprint(r,r.get('strict')) for r in raw[v]] for v in (OLD,NEW)}
         views.append(strata(k,data,result['versions'],{NEW:costs[k]},{NEW:timing['markets'][k]}))
+        check_handoff(views[-1],gap['markets'][k])
         rows.extend(by_assignment(data,k,raw))
         dates.extend(r['finishedUTC'] for r in raw[NEW] if 'totals' in r)
     return views,rows,max(dates)

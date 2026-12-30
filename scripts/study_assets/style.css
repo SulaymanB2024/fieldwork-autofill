@@ -99,6 +99,8 @@ td,th {font-weight:400;border-bottom:1px solid var(--line);padding:11px 2px;vert
 th {font-size:.805rem;color:var(--muted);font-weight:600}
 td:first-child,th:first-child {text-align:left;overflow-wrap:anywhere;max-width:14em;padding-right:5px}
 td:last-child {font-weight:600}
+#open-work caption {text-align:left;font-weight:600;padding:18px 0 5px}
+#open-work table {font-variant-numeric:tabular-nums}
 #workday {display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,54px)}
 #workday h3 {margin-top:7px}
 #proof code {font-size:.8rem;overflow-wrap:anywhere;display:block;margin:12px 0}

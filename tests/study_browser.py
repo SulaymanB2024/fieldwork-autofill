@@ -36,6 +36,8 @@ async def test(pw,path,doc,folder):
         page.on('console',lambda event:issues.append(event.text) if event.type=='error' else None)
         await page.goto(path.as_uri(),wait_until='load')
         await page.wait_for_selector('#results strong',timeout=5000)
+        initial='returning' if any(c['key']=='returning' for c in doc['cohorts']) else 'pooled'
+        report.need(await page.locator('#cohort').input_value()==initial,'Wrong initial sample')
         async def measure():
             view=await page.evaluate(CHECK)
             report.need(view['overflow']<=2 and not view['wide'] and view['hidden'] and view['labels'] and
@@ -66,6 +68,18 @@ async def test(pw,path,doc,folder):
                         want=str(counts['endToEnd'])+' / '+str(group['accessible'])
                         got=(await page.locator('#results strong').first.inner_text()).replace(',','')
                         report.need(got==want,'Stale completion counts '+repr((want,got)))
+                        await page.locator('#open-work summary').click()
+                        for kind in ['clear','identityChecked']:
+                            table=page.locator('#open-work table[data-kind="'+kind+'"]')
+                            values=await table.locator('tbody td').all_text_contents()
+                            for col,v in enumerate([report.OLD,version]):
+                                bins=group['grades'][v]['handoff'][kind]
+                                expected=[bins['exact'].get(str(j),0) for j in range(3)]
+                                expected.extend([bins['included']-sum(expected),group['accessible']-bins['included']])
+                                report.need([int(x.replace(',','')) for x in values[col::2]]==expected,
+                                            'Incorrect remaining work')
+                        await measure()
+                        await page.locator('#open-work summary').click()
                         if await page.locator('#fields .more').count():
                             await page.locator('#fields .more').click()
                             report.need(await page.locator('#fields tbody:visible tr').count()==
@@ -73,7 +87,7 @@ async def test(pw,path,doc,folder):
                             await measure()
                         seen+=1
         await page.locator('#reset').click()
-        report.need(await page.locator('#cohort').input_value()=='pooled','Reset failed')
+        report.need(await page.locator('#cohort').input_value()==initial,'Reset failed')
         for item in report.WORKFLOWS:
             await page.select_option('#workflow',item)
             await measure()

@@ -16,9 +16,9 @@ def trial():
     r=dict(page_id='EXAMPLE1',preflight='application',status='ran',employer='redacted_employer',
            url='https://redacted.invalid',site='Greenhouse',blocker='locallyComplete',workerMs=950,
            knownByField=[dict(key='firstName',status='correct',required=True,uid='redacted_label')],
-           flags={},issues=[],mandatoryBeyondProfile=[],fileMode=None,fileMs=None,fileResult='absent')
+           flags={},issues=[],mandatoryBeyondProfile=[],requiredGaps=[],fileMode=None,fileMs=None,fileResult='absent')
     r['totals']=dict.fromkeys(report.COUNTS,0)|dict(forms=1,started=1,measured=1,known=1,correct=1,
-        requiredKnown=1,requiredCorrect=1,allKnown=1,requiredFacts=1,endToEnd=1,assumingResume=1,
+        required=1,requiredKnown=1,requiredCorrect=1,allKnown=1,requiredFacts=1,endToEnd=1,assumingResume=1,
         profileOnlyCeiling=1,wholeBeforeFile=1)
     audit=dict(totals=dict(baseCorrect=1,baseEndToEnd=1,known=1,requiredKnown=1,correct=1,
         requiredCorrect=1,matchedForm=1,stableEndToEnd=1,auditedEndToEnd=1),exclusions={})
@@ -61,6 +61,35 @@ def fixture():
 
 
 class Tests(unittest.TestCase):
+    def test_one_more_control_or_an_alert(self):
+        r,_=trial()
+        r['totals'].update(endToEnd=0,required=2,needsResume=1)
+        r['requiredGaps']=[dict(uid='cv',required=True,fileKind='resume')]
+        self.assertEqual(report.remaining(r),1)
+        r['totals'].update(browserHeld=1,postStable=1)
+        self.assertEqual(report.remaining(r),1)
+        r['totals'].update(productHeldRequired=1,endToEnd=1)
+        self.assertEqual(report.remaining(r),0)
+        r['totals'].update(endToEnd=0)
+        r['issues']=[dict(status='unexpected',required=False)]
+        self.assertIsNone(report.remaining(r))
+        r['issues']=[]
+        r['requiredGaps']*=2
+        with self.assertRaises(ValueError):
+            report.remaining(r)
+
+    def test_handoff_split(self):
+        view=fixture()['cohorts'][0]
+        def project(group):
+            return dict(versions={v:dict(draw=grade['draw'],accessible=grade['accessible'],**deepcopy(grade['handoff']))
+                         for v,grade in group['grades'].items()})
+        sites=view['sites']
+        ref=project(sites['all'])|dict(bySite={k:project(v) for k,v in sites.items() if k!='all'})
+        report.check_handoff(view,ref)
+        ref['bySite']['Greenhouse']['versions'][report.FIX]['clear']['exact']={'1':1}
+        with self.assertRaises(ValueError):
+            report.check_handoff(view,ref)
+
     def test_guard_diagnostics_keep_both_sides_and_reject_unrecognized_content(self):
         group=dict(unmatchedStatus={report.OLD:dict(ran=1,guard_failure=1),
                                     report.NEW:dict(changed_page=1,no_fill_action=1)},
