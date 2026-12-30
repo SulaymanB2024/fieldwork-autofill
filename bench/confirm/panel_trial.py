@@ -4,7 +4,9 @@ Forked from bench/panel_time/panel_trials.py because its original protocol is
 immutable. Network policy and the waits on either side of Fill stay the same.
 """
 import time
+from dataclasses import asdict
 from urllib.parse import urlsplit
+from bench.guard_receipt.guard_receipt import stopped
 from bench.panel_time.panel_trials import (OPTIONS,GUARD,PERSON,PROBE,LIVE,SUBMIT,
     PANEL_READY,PREVIEW_CLOCK,UI_TIMING,lookup,load,trusted,plain,ms)
 
@@ -20,6 +22,19 @@ FINISH="""()=>({
   cancelled:data?.cancelled===true,interrupted:data?.interrupted===true,
   submissionBlocked:data?.blockedSubmission===true,errors:data?.errors?.length??null
 })"""
+
+
+def verified_zero(value):
+    # A missing count cannot stand in for a witnessed clear guard.
+    return type(value) is int and value==0
+
+
+def explain_stop(row,stage,seen):
+    """Called only inside an existing refusal. Never authorize a retry or action."""
+    try:
+        row['stop']=asdict(stopped(stage,row['status'],pre_dispatch=True,**seen))
+    except Exception:
+        row['stop']=dict(stage='unknown',reason='unresolved')
 
 
 async def one(pw,tmp,ext,t,meta,r):
@@ -79,8 +94,22 @@ async def one(pw,tmp,ext,t,meta,r):
         if r['status']!='application':
             return
         url=pg.url
-        if not trusted(url) or r['resolved']!=meta.get('resolved',r['resolved']) or len(ctx.pages)!=2:
+        seen={}
+        def observe(key,value):
+            seen[key]=value
+            return value
+        def same_address(current):
+            if observe('same_site_url',current==url):
+                return True
+            # This diagnostic cannot override an address change.
+            seen['same_base']=current.split('?')[0].split('#')[0]==url.split('?')[0].split('#')[0]
+            return False
+
+        if (not observe('trusted',trusted(url)) or
+                not observe('matches_lock',r['resolved']==meta.get('resolved')) or
+                observe('pages',len(ctx.pages))!=2):
             r['status']='changed_page'
+            explain_stop(r,'panel.identity',seen)
             return
         if any(w.url.startswith('http') for w in ctx.service_workers):
             raise ValueError('SiteWorker')
@@ -89,8 +118,12 @@ async def one(pw,tmp,ext,t,meta,r):
         audit['sealed']=True
         await pg.wait_for_timeout(250)
         r['before']=plain(await pg.evaluate(LIVE))
-        if audit['initialSubmitEvents'] or await pg.evaluate('()=>window.testBlockedSubmissions') or pg.url!=url:
+        seen.clear()
+        if (not verified_zero(observe('at_seal',audit['initialSubmitEvents'])) or
+                not verified_zero(observe('after_settle',await pg.evaluate('()=>window.testBlockedSubmissions'))) or
+                not same_address(pg.url)):
             r['status']='guard_failure'
+            explain_stop(r,'panel.pre_scan',seen)
             return
         start=time.perf_counter()
         await ui.goto(target,wait_until='domcontentloaded',timeout=16000)
@@ -105,9 +138,12 @@ async def one(pw,tmp,ext,t,meta,r):
             return
         r['scanMs']=round(await ui.evaluate('()=>window.elapsedPreview'))
         r['scanWithDriverMs']=ms(start)
-        if (pg.url!=url or len(ctx.pages)!=2 or ui.url!=target or
-                await pg.evaluate('()=>window.testBlockedSubmissions')):
+        seen.clear()
+        if (not same_address(pg.url) or observe('pages',len(ctx.pages))!=2 or
+                not observe('same_panel_url',ui.url==target) or
+                not verified_zero(observe('before_fill',await pg.evaluate('()=>window.testBlockedSubmissions')))):
             r['status']='guard_failure'
+            explain_stop(r,'panel.pre_fill',seen)
             return
         r['started']=True
         start=time.perf_counter()
@@ -136,8 +172,8 @@ async def one(pw,tmp,ext,t,meta,r):
         audit['eventTypes']=await pg.evaluate('()=>window.testGuardInitial')
         healthy=(evidence['settled'] and not evidence['cancelled'] and not evidence['interrupted']
                  and not evidence['submissionBlocked'] and evidence['errors']==0 and
-                 all(r[k]['online'] and r[k]['submitEvents']==0 for k in ('earlyReview','afterReview')))
-        r['status']='ran' if (audit['samePage'] and not audit['attempts'] and r['renderedResult']
+                 all(r[k]['online'] and verified_zero(r[k]['submitEvents']) for k in ('earlyReview','afterReview')))
+        r['status']='ran' if (audit['samePage'] and verified_zero(audit['attempts']) and r['renderedResult']
                               and audit['fillClicks']==1 and healthy) else 'invalid_run'
     finally:
         phase='close'

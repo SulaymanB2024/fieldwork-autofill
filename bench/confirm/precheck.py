@@ -86,6 +86,7 @@ def enrollment(candidate):
     schedule(rows,candidate,'cold')  # Validate the full draw before access.
     files=[proof,TABLE,INFO,REVISIT,SOURCES,HERE/'precheck.py',HERE/'pairs.py',HERE/'results.py',HERE/'attempts.py',
            HERE/'ui.py',HERE/'panel_trial.py',HERE/'identity_check.py',HERE/'adjudicate.py',
+           HERE.parent/'guard_receipt/guard_receipt.py',
            HERE.parent/'panel_time/panel_trials.py',HERE.parent/'panel_time/analyze.py',
            HERE.parent/'scale/student_time.py',HERE.parent/'time_saved/model.py',HERE.parent/'coverage/topics.py',
            HERE.parent/'scale/key.py',answers.BASE,HERE.parent/'scale/crosscheck.py',

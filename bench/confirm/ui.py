@@ -9,6 +9,7 @@ from pairs import start,audit_order,filename,metadata
 from results import DEST,cold_result
 from study import by_site,emit
 from bench.time_saved import model
+from bench.guard_receipt.guard_receipt import panel_label
 import identity_check
 from grade import grade
 
@@ -56,6 +57,7 @@ def score(ui,t,questions,plan,browsers):
             browsers.add(raw['browser'])
             require(len(browsers)==1,'Inconsistent panel browser versions')
         obs,verified,flags,writes,initial=ui._score(raw,questions,digest(path))
+        obs['preFillStop']=panel_label(raw)
         graded=grade(raw|dict(audit=raw.get('audit',{})),questions)
         obs['strict']=identity_check.assess(t,questions,raw,graded,approvals=lock['approvedDefaults'][pid])
         if obs['measured']:
@@ -79,6 +81,9 @@ def clocks(ui,rows,draws=10000):
                             for v in ui.VERSIONS}
         result['unmatchedStatus']={v:dict(Counter(r['versions'][v]['status'] for r in batch if not r['matched']))
                                    for v in ui.VERSIONS}
+        result['preFillStops']={v:dict(Counter(label for r in batch
+                                 if (label:=r['versions'][v].get('preFillStop'))))
+                                for v in ui.VERSIONS}
         return result
     by={s:summarize(batch) for s,batch in by_site(rows)}
     scan={s:{v:median(r['versions'][v]['scanMs'] for r in batch if r['previewPaired'])

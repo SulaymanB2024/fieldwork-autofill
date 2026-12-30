@@ -27,6 +27,8 @@ Both builds use temporary test-only host grants in place of toolbar activation. 
 
 The paired UI clock starts at panel document load. It includes the initial scan and one click through the result. A transient Scan action before inspection completes does not finish the preview. The two independent readbacks after blur are outside the timer. Compare the same-input, same-output pairs with no new errors and report the restricted identity subset. Publish counts of faster runs with losses, gains and omissions. Compare these direct system waits separately from the [time model](../time_saved/MODEL.md). Positive modeled time means a saving against the assumed manual workflow. Neither model nor software stopwatch measures an applicant's time to submission.
 
+The panel requires the locked resolved address and an observed zero guard count at each check. A [stop receipt](../guard_receipt/README.md) records the first failed check before dispatch. An unresolved label indicates insufficient evidence. The separate worker and blank drivers keep their original checks and report coarser reasons. All checks remain in effect even when only a query or fragment changed.
+
 ## Verification
 
 Use assertions, a compatible Playwright install and the Python environment described in [CONTRIBUTING.md](../../CONTRIBUTING.md). The first two commands require the three external listings snapshots. Add `--download` to the first command to obtain missing snapshots from the pinned GitHub commits. The other verification commands operate on the recorded evidence.
@@ -35,6 +37,7 @@ Use assertions, a compatible Playwright install and the Python environment descr
 python -B bench/confirm/draw.py --verify --cache ../indices
 python -B bench/confirm/extra.py --verify --cache ../indices
 python -B -m unittest bench.confirm.test_protocol bench.confirm.test_identity_check bench.confirm.test_draw bench.confirm.test_extra
+python -B -m unittest bench.guard_receipt.test_guard_receipt bench.confirm.test_stops
 python -B bench/confirm/test_workday.py
 python -B bench/confirm/precheck.py verify
 python -B bench/confirm/results.py --verify
