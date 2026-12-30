@@ -1,12 +1,14 @@
-# Fieldwork 0.2.4
+# Fieldwork 0.3.3 · engineering candidate
 
 A review-first Chrome extension for job application forms. It runs from the toolbar on the selected page, reads a profile stored in the current browser and never intentionally submits a form. No Fieldwork account, model API or telemetry is required. The host page can use its own online search menus. This is an unpacked engineering preview.
 
 ## Start here
 
-[Engineering map](docs/engineering.md) · [Full public-form study](results/fresh/README.md) · [Sampling protocol](bench/fresh/SAMPLING.md) · [Workday](results/workday/README.md) · [Developer setup](CONTRIBUTING.md) · [Next experiments](docs/next-tests.md)
+[Current engineering notes and study results](docs/field-study.md) · [Fresh comparison design](bench/confirm/README.md) · [How local learning works](docs/time-and-learning.md) · [Developer setup](CONTRIBUTING.md)
 
-The current product is 0.2.4. The broad benchmark measured 0.2.1. Three subsequent patches were checked on selected failure cases and are reported separately. The current data cover 168 employers from the pinned SimplifyJobs summer 2027 internship index. The release comparison uses 127 public forms, one supplementary French form and a separate 40-employer Workday access study. See the public-form report for results by employer and question, including every failed observation. No application was submitted.
+This branch contains the 0.3.3 candidate. The reference is 0.2.4. Across 573 accessible applications in the earlier internship study, 0.2.4 reached 52 locally complete forms and 0.3.1 reached 54. Requiring stricter control identity and stable readbacks reduces those counts to 43 and 45. These builds were tested at different times. The 0.3.3 comparison uses a separate sample and paired visits. A local completion is a form ready for the student's own review. Remote acceptance is untested.
+
+The engineering objective is time saved after review, corrections and handling documents. A faster run that leaves more required work needs a separate accounting. More than nine in ten supported answers can be correct while most applications still require a human decision.
 
 ## Installation
 
@@ -15,7 +17,7 @@ The current product is 0.2.4. The broad benchmark measured 0.2.1. Three subseque
 3. Pin Fieldwork. Open an application page you trust and click the toolbar icon. Click it again whenever the active site changes. The user gesture grants temporary access. If the page uses a cross-origin frame, open the employer’s direct application link in its own tab first.
 4. Open **My profile**, enter facts or import your own JSON, review and save. Optionally select a PDF of up to 5 MB. A local text parser can populate empty contact fields. Add employment and education records in the editor or JSON. Verify current student status, graduation month and any phone country code. The profile example contains invented values. Do not enter the example on employer sites. Start with first and last name, email and phone. Add calling code and phone country for international numbers. Enter a preferred given name separately. Enter dates as year and month.
 5. Review the field preview and click **Fill**. Examine the review queue, use the target icons to inspect individual controls, and rescan after changing a dependent question or advancing the page yourself. Select the intended location from the website's menu if it remains blank. Add missing education or experience rows on the form before a scan.
-6. Check each answer on the actual page. Handle all declarations, account steps, applications and final submissions yourself. During a write, the extension blocks ordinary submit events it can see and stops the run. It cannot prevent direct network requests, website autosaves or browser APIs that bypass a submit event. **Stop** cancels pending work. **Undo** reverts the last batch of unchanged native fields in the document. It cannot undo website saves, custom menus or uploads.
+6. Check each answer on the actual page. Handle all declarations, account steps, applications and final submissions yourself. During a write, the extension blocks ordinary submit events it can see and stops the run. It cannot prevent direct network requests, website autosaves or browser APIs that bypass a submit event. **Stop** cancels pending work. **Undo** targets the last eligible batch of unchanged native fields across participating documents. It needs the original document and the matching action receipt. It cannot undo website saves, custom menus or uploads.
 
 The profile and preferences live in Chrome local extension storage, without application-level encryption. Use a dedicated browser profile on shared devices. Exported JSON contains plaintext personal information. The settings button lets you clear this data. Closing the application tab discards the document's undo state. Avoid entering information on sites you do not trust. Normal use leaves the site online, so it may transmit values immediately even when you never press Submit.
 
@@ -26,9 +28,16 @@ The profile and preferences live in Chrome local extension storage, without appl
 * **Learning** is opt-in. A family employment question with unambiguous Yes and No options gets a tentative No in the review panel. A person must explicitly confirm or correct it before writing. A remembered answer is a suggestion for 30 days, scoped by recognized platform tenant or URL path plus normalized question and choice identity. It is never an automatic declaration. Check the employer each time. Unknown simple questions can accept a user-provided answer from the panel. For eligible simple questions, use Link to profile and opt in on two separate visits. Later fills can reuse the same confirmed profile field on that site, subject to the same profile value, label and context. Undo demotes that mapping. Delete saved suggestions from the settings menu.
 * **Protection** includes blank-only writes, initial preview checks in the panel, change tracking, conservative submission controls, cancellation and undo guards. Input events or a site can still trigger autosave. A readback only means that an observable value was present. It cannot establish accuracy or server acceptance.
 * **Writing and documents** appear separately. Long-answer prompts that the engine identifies are held for human writing. A paid writing service could operate on this separate queue in the future. None is implemented, billed or called. PDF attachment requires an explicit action on the selected form. Production upload acceptance was not tested.
-* **Data flow** runs from `panel.js` to the MV3 worker, then to `policy.js` and `engine.js` in the isolated document world. No remote JavaScript is loaded. The released build uses activeTab and declares optional origins for test and portal access. Chrome may report the requested permissions during installation. The automated test copies pre-granted only the necessary target origin because headless worker calls lack a toolbar gesture.
+* **Data flow** runs from `panel.js` to the MV3 worker, then to `policy.js` and `engine.js` in the isolated document world. No remote JavaScript is loaded. The candidate uses activeTab and declares optional origins for test and portal access. Chrome may report the requested permissions during installation. The automated test copies pre-granted only the necessary target origin because headless worker calls lack a toolbar gesture.
 
-## Historical tests through 0.1.1
+* **Student decisions** give selected authorization and sponsorship questions a short review path. Focus a supported card and press Y or N, or use the buttons. The choice goes to the page immediately. Fieldwork does not learn these decisions. Check the exact wording and jurisdiction before answering.
+* **Local suggestions** can use similarity between eligible prompts and confirmed links on separate pages. Enable this separately in settings. Review the suggested profile field and confirm the answer. No cross-site prediction is written silently. The saved-link tray and two-program chooser in `bench/` are separate experiments.
+
+## Prior studies
+
+The [0.2.x report](results/fresh/README.md) covers an earlier draw of 168 employers. The original comparison measured 0.2.1 on 127 public forms, with a supplementary French form and a separate [40-employer Workday survey](results/workday/README.md). Later fixes were checked on selected cases. See the [earlier architecture](docs/engineering.md) for design history.
+
+### Historical tests through 0.1.1
 
 The [real-form study](results/live/README.md), [controlled suite](results/controlled/README.md), [mail suite](mail/README.md) and [panel observations](results/panel/panel.json) contain raw data and limitations. The original held-out results remain the relevant signal for unseen employers. The retest is a regression result after inspecting the failures.
 
@@ -61,9 +70,8 @@ The extension runs directly from source. Offline checks require Python 3.12 and 
 ```sh
 python -m pip install -r requirements.txt
 make check
-make report
 ```
 
-Install Chromium with `python -m playwright install chromium` before running `make local` for browser checks on synthetic fixtures. The online evaluation is explicitly separated. Read [the protocol](bench/fresh/README.md) before conducting a new study. The historical 0.1.1 report is available with `python -B scripts/report.py .tmp/historical`.
+Install Chromium with `python -m playwright install chromium` before running `make candidate` for the installed, offline checks. Use `make report` for the earlier 0.2.x report or `python -B scripts/report.py .tmp/historical` for 0.1.1. Read [the current protocol](bench/confirm/README.md) before conducting a new online study. Verification reads the recorded observations without opening employer pages.
 
-Release directories are preserved in versions/. Source archive names identify the release. The fresh research evidence and generation scripts are included so another engineer can verify the reported denominators and repeat the exercise without using an employer account.
+The versioned ZIPs in `versions/` identify exact benchmark inputs. Archiving a build does not publish it. The fresh research evidence and generation scripts are included so another engineer can verify the reported denominators and repeat the exercise without using an employer account.

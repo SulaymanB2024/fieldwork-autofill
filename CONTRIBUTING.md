@@ -9,3 +9,13 @@ Use a feature branch and a separate browser profile. Install Python 3.12, Node 2
 * Store no applicant résumés, credentials, cookies, personal profiles, employer-specific record identifiers for reuse, live email or authentication headers in this repository. The tracked benchmark profile is intentionally fictional. The mail classifier uses fixtures only. Publishing and granting collaborator access are separate repository-owner decisions.
 
 PDF.js is vendored from pdfjs-dist 5.4.624, build/pdf.min.mjs and build/pdf.worker.min.mjs. Both files run locally. Keep [the Apache 2.0 license](extension/vendor/PDFJS-LICENSE.txt) with the distribution and re-run PDF import and deletion tests on upgrades. The design research includes references and analysis only. Its links do not grant rights to reuse third-party code.
+
+## Working from the student-time branch
+
+Start with [the engineering handoff](docs/field-study.md). The installed source is `extension/`. The two overlays in `bench/link_tray/` and `bench/program_select/` are separate experiments. Keep the checked-out extension independent of them. The overlay checks use GNU patch and verify both input and output digests.
+
+Run `make candidate` to collect the full installed suite under `.tmp/`. The browser tests use local fixtures and disposable profiles. `python -B tests/verify_candidate.py --prearchive PATH` verifies a completed run before packaging. The archive verifier checks the complete unpacked source, identified test inputs, reports and earlier version history. An interrupted run without a final lock is incomplete. Start a new run in a new folder.
+
+Use `make check` at a committed benchmark snapshot. During a source change, expect the archive comparison to fail until the new version and matching evidence exist. Preserve old ZIPs and reports. For a benchmark ZIP, archive the committed `extension/` directory with its directory prefix. User installation still points at the directory containing `manifest.json`. A benchmark archive is internal evidence. Publishing a release is a separate decision.
+
+For new live studies, follow [the confirmation guide](bench/confirm/README.md). Use one collector. A recorded start reserves a visit even across crashes. Never clear a recorded start to improve a score. Keep unsupported controls, unavailable pages, blocked lookups and interrupted runs in the audit. Keep the site offline for test attachments. No live submission, advancement, application account, paid service or real applicant profile is needed by these scripts.
