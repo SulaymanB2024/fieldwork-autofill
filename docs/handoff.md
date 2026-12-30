@@ -38,6 +38,29 @@
 - Sulayman has since confirmed the university start date used on the Greenhouse forms (relayed by the previous lead), so it no longer blocks a submission.
 - Employers, answers, harness (`form.py`) and open questions: `.private/trial/`.
 
+## 0.3.1 against 0.3.3 on the same ten forms (December 29)
+0.3.3 is commit `0ea8deb` on `engineering/student-time`; `versions/0.3.3.zip` (SHA-256 `175bf7ce...ff88c0b`) equals its `extension/`. Review suite: 59 cases, 0 wrong. Same made-up profile and send block; all ten listings were still open; nothing was sent.
+
+| Form | 0.3.1 right / wrong / blank | 0.3.3 right / wrong / blank | Blank although the profile has it (0.3.1, 0.3.3) |
+|---|---|---|---|
+| Greenhouse 1 | 8 / 0 / 20 | 6 / 0 / 22 | 8, 10 |
+| Greenhouse 2 | 7 / 0 / 8 | 7 / 0 / 8 | 0, 0 |
+| Greenhouse 3 | 11 / 0 / 12 | 9 / 0 / 14 | 0, 2 |
+| Greenhouse 4 | 8 / 0 / 16 | 8 / 0 / 16 | 1, 1 |
+| Lever 1 | 8 / 0 / 7 | 8 / 0 / 7 | 1, 1 |
+| Lever 2 | 7 / 0 / 4 | 7 / 0 / 4 | 0, 0 |
+| Lever 3 | 9 / 0 / 4 | 9 / 0 / 4 | 0, 0 |
+| Ashby 1 | 5 / 0 / 10 | 5 / 0 / 10 | 0, 0 |
+| Ashby 2 | 5 / 0 / 3 | 5 / 0 / 3 | 0, 0 |
+| Ashby 3 | 4 / 0 / 6 | 4 / 0 / 6 | 0, 0 |
+| **Total** | **72 / 0 / 90** | **68 / 0 / 94** | **10, 14** |
+
+- The rest of the blanks: 76 the profile cannot answer (essays, demographics, authorization, preferences), 4 the send block makes untestable (2 résumé uploads, 2 Ashby location lookups).
+- **0.3.3 regression:** Greenhouse School, Degree and Discipline no longer fill when `aria-describedby` names an element that is not on the page. Reproduced synthetically; adding the empty element restores the fill.
+- **Still in 0.3.3:** on the synthetic page an empty required dropdown leaves Review after "Attach to this page". On the real forms School stayed in Review only because 0.3.3 no longer tries that menu.
+- New wordings: 10 that must stay blank did, on both. Of 6 ordinary ones, both filled 2.
+- Both findings are with Codex (relay 47 or later).
+
 ## Open decisions, all Sulayman's
 1. Run submissions in Sulayman's own Chrome, with Sulayman passing any human check and clicking Submit. Recommended.
 2. Give the résumé work another 250k tokens for Word, Google Docs and LaTeX résumés.
@@ -45,7 +68,7 @@
 4. SAP SuccessFactors is the best next system (97 employers), but its form sits behind an account he must create.
 
 ## Next test
-Fill one prepared form in ordinary Chrome and see whether Sulayman can submit it. Then check Codex's next build with wordings it has not seen, including the attach-then-Review case; earlier fixes twice covered only the words reported.
+Wait for a build that fixes the Greenhouse regression and the dropped dropdown, then rerun these ten forms (`.private/trial/pair.sh`, `cmp.py`). Submissions wait for Sulayman's word on using their own Chrome.
 
 ## How to check a build
 - Put the commit in a temporary worktree and activate `.venv` with `PLAYWRIGHT_BROWSERS_PATH=.runtime/browsers` (absolute path).
