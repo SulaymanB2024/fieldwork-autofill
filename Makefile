@@ -16,6 +16,8 @@ unit:
 	node bench/choices_ui/engine.cjs
 	node bench/navigation/guide_contract.cjs extension --batched
 	node bench/navigation/refresh.cjs extension
+	node bench/preview/startup_probe.cjs extension --installed
+	node bench/preview/discovery_probe.cjs extension --installed
 	STRICT=1 node bench/academic_context/runner.cjs
 	STRICT=1 PROBES=pairs node bench/academic_context/runner.cjs
 	node tests/documents.cjs

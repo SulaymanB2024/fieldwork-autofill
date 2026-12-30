@@ -99,7 +99,7 @@ function collect(){
   }
   return p;
 }
-function navigate(to){
+function navigate(to,deferAppRender=false){
   if(busy||guiding)return;
   if(to!=='app')clearReview();
   route=to;for(const id of ['app','profile','manage'])$('#'+id).hidden=id!==to;
@@ -115,7 +115,7 @@ function navigate(to){
       'Learning from '+learned+' confirmed page'+(learned===1?'':'s')+'.':'Cross-site learning is off.';
     $('#saved').innerHTML=memory.map((x,i)=>`<div class="card"><div class="sub">${esc(x.scope)}</div><h3>${esc(x.label)}</h3>${x.link?'<p class="sub">'+esc(labels[x.link])+' · '+Number(x.votes)+'/2 confirmations · '+(x.auto&&x.votes>=2?'Linked':'Review')+'</p>':''}<div class="row"><span>${esc(x.value)}</span>${btn('delete:'+i,'Forget','textButton')}</div></div>`).join('')||'<div class="card sub">No saved answers.</div>';
     $$('#saved [data-action]').forEach((el,i)=>displayedAnswers.set(el,memory[i]));
-  } else render();
+  } else if(!deferAppRender)render();
   window.scrollTo(0,0);
 }
 async function saveProfile(){
@@ -369,12 +369,12 @@ async function send(options,withProfile=true){
   if(!r||r.error)throw Error(r?.error||'Open the toolbar extension again to reconnect.');
   return r;
 }
-async function inspect(){
+async function inspect(initialTab){
   if(busy||guiding||!Object.keys(profile).length)return;
   guideAfter='';
   const run=++epoch;busy=true;data=null;problem='';lastAction='scan';filter='all';
   try{
-    const selected=await current();
+    const selected=initialTab??await current();
     if(epoch!==run)return;
     tab=selected;render();
     const r=await send({mode:'scan'});
@@ -686,7 +686,7 @@ $('#editor').addEventListener('submit',handle(e=>{e.preventDefault();return save
 $('#settings').onclick=()=>navigate(route==='manage'?'app':'manage');
 $('#profileTab').onclick=()=>navigate('profile');
 $('#fillTab').onclick=handle(async()=>{navigate('app');if(!data)await inspect()});
-$('#rescan').onclick=handle(inspect);
+$('#rescan').onclick=handle(()=>inspect());
 $('#localSuggestions').onchange=handle(async()=>{
   const input=$('#localSuggestions');
   if(busy){input.checked=localSuggestions;return notify('Finish the current action first.')}
@@ -776,14 +776,20 @@ chrome.storage.onChanged.addListener(handle((changes,area)=>{
 }));
 chrome.tabs.onUpdated.addListener((id,change)=>{if(tab?.id===id&&(change.status==='loading'||change.url))handle(tabChange)()});
 handle(async()=>{
-  await lockedEdit(async()=>{
+  const opening=epoch;
+  const [selected]=await Promise.all([current(),lockedEdit(async()=>{
     ({profile={},memory=[],resumeName=null,resumeRevision=null,localSuggestions=false}=await chrome.storage.local.get(['profile','memory','resumeName','resumeRevision','localSuggestions']));
     const live=FWLearn.prune(memory);
     if(live.length!==memory.length||live.some((row,i)=>memory[i]!==row)){
       memory=live;await chrome.storage.local.set({memory});
     }
-  });
-  tab=await current();navigate('app');await inspect();
+  })]);
+  // A switch of tab, identity or section while loading cancels automatic discovery.
+  if(epoch!==opening||route!=='app'){if(!busy)navigate(route);return}
+  tab=selected;
+  const preview=Object.keys(profile).length>0;
+  navigate('app',preview);
+  if(preview)await inspect(selected);
 })();
 
 function showResume(){

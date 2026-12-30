@@ -70,7 +70,7 @@ function setup(){
       chrome,clearTimeout(){},setTimeout(){},navigator:{locks:{request:(_,fn)=>fn()}},profileFixture:clone(profile),console,crypto});
     vm.runInContext(learningCode,ctx);
     // Omit only automatic startup and visual painting. Use real inspect/send/operate and tab checks.
-    const a=panelCode.indexOf('handle(async()=>{\n  await lockedEdit('),b=panelCode.indexOf('function showResume()',a);
+    const a=panelCode.indexOf('handle(async()=>{\n  const opening=epoch;'),b=panelCode.indexOf('function showResume()',a);
     assert.ok(a>0&&b>a);
     vm.runInContext(panelCode.slice(0,a)+panelCode.slice(b),ctx,{filename:'panel.js'});
     vm.runInContext('profile=profileFixture;render=()=>{}',ctx);state.panel=ctx;

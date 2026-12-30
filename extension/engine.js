@@ -92,13 +92,17 @@ function nearby(e,group=false){
   }
   return '';
 }
-function section(e,placeHeadings=[]){
+function section(e,placeHeadings=[],heads){
   let fallback='',nearest='';
   for(let branch=e,p=e.parentElement,i=0;p&&i<7&&p!==document.body;branch=p,p=p.parentElement,i++){
     // Adjacent records can share a parent. A preceding heading at the
     // same level belongs to this branch, a following one does not.
-    const headings=all(p,':scope > :is(legend,h2,h3,h4,h5,h6,[role=heading],.section-title)');
-    const heading=headings.reverse().find(h=>h===branch||(h.compareDocumentPosition(branch)&Node.DOCUMENT_POSITION_FOLLOWING));
+    let headings=heads?.get(p);
+    if(!headings){
+      headings=all(p,':scope > :is(legend,h2,h3,h4,h5,h6,[role=heading],.section-title)').reverse();
+      heads?.set(p,headings);
+    }
+    const heading=headings.find(h=>h===branch||(h.compareDocumentPosition(branch)&Node.DOCUMENT_POSITION_FOLLOWING));
     const t=text(heading),title=norm(t);
     if(t&&FWAcademic.otherScope?.(title))return t;
     if(t&&/\b(?:relocat\w*|address|location|city|state|province|region|office)\b/.test(title))placeHeadings.push(t);
@@ -171,7 +175,7 @@ function guestMobile(e,label){
     return input&&input.form===e.form&&visible(input)&&!input.disabled&&norm(attr(input,'aria-label'))===norm(key);
   });
 }
-function describe(e,peers,checking=false){
+function describe(e,peers,checking=false,inventory){
   const input=tag(e)==='input';
   const kind=peers?(tag(e)==='button'?'toggle':'radio'):tag(e)==='select'?'select':attr(e,'role')==='combobox'||attr(e,'aria-autocomplete')==='list'?'combo':input?e.type:e.isContentEditable?'rich':tag(e);
   const box=e.closest('fieldset,[role=group],[role=radiogroup]');
@@ -209,7 +213,7 @@ function describe(e,peers,checking=false){
   let group=legend;
   if(!label&&legend)label=legend;
   const placeHeadings=[];
-  let sec=section(e,placeHeadings);
+  let sec=section(e,placeHeadings,inventory?.heads);
   ({label,section:sec,group}=FWWorkday.describe(e,{label,section:sec,group}));
   if(ghRow(e)&&!FWAcademic.otherScope?.(norm(sec)))sec='Education';
   const entry=e.closest('.ashby-application-form-field-entry');
@@ -240,7 +244,13 @@ function describe(e,peers,checking=false){
     const present=upload?.existing??existingUpload(e);
     if(!pdfCompatible(e)||present)q={key:'',policy:'manual',reason:present?'Document already present':'Choose this document on the site'};
   }
-  if(e.form?.querySelector('input[type=password]')||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
+  const owner=e.form;
+  let protectedForm=owner&&inventory?.protectedForms.get(owner);
+  if(owner&&protectedForm===undefined){
+    protectedForm=!!owner.querySelector('input[type=password]');
+    inventory?.protectedForms.set(owner,protectedForm);
+  }
+  if(protectedForm||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
   const semantic=norm(label||e.name||e.id||'');
   const required=!!(upload?.required||e.required||attr(e,'aria-required')==='true'||peers?.some(p=>p.required)||
     attr(box,'aria-required')==='true'||entry?.querySelector('.ashby-application-form-question-title-required')||
@@ -249,6 +259,10 @@ function describe(e,peers,checking=false){
   return {e,peers,kind,section:sec,label:title.slice(0,250),required,id:id(e),semantic,group,...q};
 }
 function tree(){
+  // Discard shared observations when this synchronous inventory finishes.
+  // Every direct recheck and every later snapshot inspects the live tree.
+  const inventory={heads:new Map(),protectedForms:new Map()};
+  const inspect=(e,peers)=>describe(e,peers,false,inventory);
   const roots=[document],items=[];
   for(const root of roots){
     const start=items.length;
@@ -262,14 +276,14 @@ function tree(){
         const k=(e.form?id(e.form):'doc')+'_'+(e.name||id(e));
         if(!radios.has(k))radios.set(k,[]);
         radios.get(k).push(e);
-      }else items.push(describe(e));
+      }else items.push(inspect(e));
     }
     const ordinary=items.length;
     for(const b of all(root,'button[type=button][data-option="yes"][aria-pressed]')){
       const peers=all(b.parentElement,'button[type=button][data-option][aria-pressed]').filter(o=>visible(o)&&!o.disabled);
-      if(peers.length===2&&peers.some(o=>attr(o,'data-option')==='no'))items.push(describe(b,peers));
+      if(peers.length===2&&peers.some(o=>attr(o,'data-option')==='no'))items.push(inspect(b,peers));
     }
-    for(const peers of radios.values())items.push(describe(peers[0],peers));
+    for(const peers of radios.values())items.push(inspect(peers[0],peers));
     // Grouped controls are discovered last. Restore the page's question
     // order so Tab and Next required don't jump across intervening prompts.
     if(items.length>ordinary&&items.length-start>1){

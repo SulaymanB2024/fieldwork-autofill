@@ -128,7 +128,7 @@ function setup(fields=[ready,field]){
     clearTimeout(){},setTimeout(){},initial:structuredClone(fields),state,
     FWIntelligence:{fit:()=>({predict:()=>state.proposal}),teach(item){state.taught=true;return item}}})
   vm.runInContext(learning,realm)
-  const begin=panel.indexOf('handle(async()=>{\n  await lockedEdit(')
+  const begin=panel.indexOf('handle(async()=>{\n  const opening=epoch;')
   const end=panel.indexOf('function showResume()',begin)
   assert.ok(begin>0&&end>begin)
   const run=code=>vm.runInContext(code,realm)

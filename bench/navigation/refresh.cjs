@@ -29,7 +29,8 @@ function setup(){
   const ctx=vm.createContext({stage,messages,log,
     navigator:{locks:{request:()=>new Promise(()=>{})}},
     window:{scrollTo:inert},document:{...listener,querySelector:()=>el,querySelectorAll:()=>[]},
-    chrome:{tabs:{onUpdated:listener,onActivated:listener},storage:{onChanged:listener},
+    // Keep both opening reads pending while this test owns the active scan.
+    chrome:{tabs:{query:()=>new Promise(()=>{}),onUpdated:listener,onActivated:listener},storage:{onChanged:listener},
       runtime:{sendMessage:()=>Promise.resolve({})}},
   });
   vm.runInContext(source,ctx);

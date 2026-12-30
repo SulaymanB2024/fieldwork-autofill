@@ -45,6 +45,7 @@ async function frame(doc, count, trace){
     window:win,document:page,location,performance:clock,scrollY:0,setTimeout,clearTimeout,
     getComputedStyle:()=>({visibility:'visible',display:'block',opacity:'1'}),
     FWPolicy:{jobHeading:()=>false,clean:v=>String(v??'').trim(),norm:v=>String(v??'').trim().toLowerCase(),
+      addressKeys:new Set(['city','state','country','location','address','postalCode']),
       classify:()=>({policy:'manual',key:''}),reviewChoice:()=>false},
     FWLearn:{site:()=>''},FWAcademic:{classify:()=>null,resolve:()=>null},
     FWStudent:{inspect:()=>null,answer:()=>null},FWGeo:{handles:()=>false},

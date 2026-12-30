@@ -6,8 +6,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const source=name=>fs.readFileSync((process.argv[2]||__dirname+'/../../extension')+'/'+name+'.js','utf8');
 const modules=['policy','academic','student','learning','intelligence','workday','geo','education'].map(source);
-const base=source('engine');
-const candidate=require('./variants.cjs')('inventory',base);
+const [base,candidate]=require('./probe_source.cjs')(source('engine'),'inventory','engine');
 function fixture(code,n){
   const counters={};const fields=[];const read=()=>({...counters});
   const reset=()=>{counters.heads=counters.password=0};
@@ -56,7 +55,10 @@ function fixture(code,n){
     const first=await compare();
     assert.deepEqual(first.fields.map(f=>f.status),Array.from({length:n},(_,i)=>i<n/2?'ready':'review'));
     assert.deepEqual(first.original,{heads:2*n,password:n});
-    assert.deepEqual(first.proposed,{heads:n+1,password:1});
+    // The installed academic guard also examines the form above the nearest
+    // heading for an overriding owner. That last ancestor is shared once.
+    const ancestors=process.argv.includes('--installed')?2:1;
+    assert.deepEqual(first.proposed,{heads:n+ancestors,password:1});
     console.log('n='+n,'baseline',first.original,'proposal',first.proposed);
     for(const env of [original,proposed])env.group.headings=[env.heading('Emergency contact',-1),env.heading('Personal information',n/2-.5)];
     assert.deepEqual((await compare()).fields.map(f=>f.status),Array.from({length:n},(_,i)=>i>=n/2?'ready':'review'));
