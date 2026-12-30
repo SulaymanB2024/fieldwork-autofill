@@ -1,0 +1,1298 @@
+{
+ "page_id": "SR043",
+ "employer": "Rugged Robotics",
+ "site": "Greenhouse",
+ "market": "returning",
+ "expectedUrl": "https://job-boards.greenhouse.io/ruggedrobotics/jobs/4724214005",
+ "oracle_sha256": "d69280277e8975af831f4f9a982aaa592ed80dec23847967b049d46e777190b0",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "returning",
+ "version": "0.3.3",
+ "archive": "175bf7ce0c1abd08ef828191ea8b30adcd9916de5d0a8a5b245933e89ff88c0b",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:30:22.383829+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 0,
+  "city": [],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1085,
+ "loadMs": 2463,
+ "resolved": "https://job-boards.greenhouse.io/ruggedrobotics/jobs/4724214005",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|School",
+   "label": "School*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Degree",
+   "label": "Degree*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Discipline",
+   "label": "Discipline*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Start date month",
+   "label": "Start date month*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "number|Start date year",
+   "label": "Start date year*",
+   "type": "number",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|End date month",
+   "label": "End date month*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "number|End date year",
+   "label": "End date year*",
+   "type": "number",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|This job is in-person in Houston, Texas. Are you willing to relocate to Houston for the duration of the internship?",
+   "label": "This job is in-person in Houston, Texas. Are you willing to relocate to Houston for the duration of the internship? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you interested in a Spring Co-Op, Summer Internship, or Both?",
+   "label": "Are you interested in a Spring Co-Op, Summer Internship, or Both? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  }
+ ],
+ "started": true,
+ "workerMs": 2459,
+ "diagnostic": {
+  "engineMs": 2417,
+  "stages": [
+   {
+    "discoveryMs": 86,
+    "geoMs": 0,
+    "passes": 1,
+    "readbackMs": 256,
+    "writeMs": 1900
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "First Name",
+    "firstName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Last Name",
+    "lastName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Phone",
+    "phone",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Resume/CV",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "Cover Letter",
+    "",
+    "review",
+    "Choose the document manually"
+   ],
+   [
+    "School",
+    "",
+    "review",
+    "Check the academic question and its scope"
+   ],
+   [
+    "Degree",
+    "",
+    "review",
+    "Check the academic question and its scope"
+   ],
+   [
+    "Discipline",
+    "",
+    "review",
+    "Check the academic question and its scope"
+   ],
+   [
+    "Start date year",
+    "startDate",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "End date year",
+    "endDate",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "This job is in-person in Houston, Texas. Are you willing to relocate to Houston for the duration of the internship?",
+    "",
+    "review",
+    "Confirm context or multiple values"
+   ],
+   [
+    "Are you interested in a Spring Co-Op, Summer Internship, or Both?",
+    "",
+    "review",
+    "Review manually"
+   ],
+   [
+    "Country",
+    "country",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Start date month",
+    "startDate",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "End date month",
+    "endDate",
+    "filled",
+    "Read back after fill"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "Morgan",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country",
+   "type": "text",
+   "value": "",
+   "selected": "+1",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "flag": "iti__flag iti__us"
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone",
+   "type": "tel",
+   "value": "(617) 555-0138",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|School",
+   "label": "School*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Degree",
+   "label": "Degree*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Discipline",
+   "label": "Discipline*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Start date month",
+   "label": "Start date month*",
+   "type": "text",
+   "value": "",
+   "selected": "September",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "number|Start date year",
+   "label": "Start date year*",
+   "type": "number",
+   "value": "2024",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|End date month",
+   "label": "End date month*",
+   "type": "text",
+   "value": "",
+   "selected": "May",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "number|End date year",
+   "label": "End date year*",
+   "type": "number",
+   "value": "2028",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|This job is in-person in Houston, Texas. Are you willing to relocate to Houston for the duration of the internship?",
+   "label": "This job is in-person in Houston, Texas. Are you willing to relocate to Houston for the duration of the internship? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you interested in a Spring Co-Op, Summer Internship, or Both?",
+   "label": "Are you interested in a Spring Co-Op, Summer Internship, or Both? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "Morgan",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country",
+   "type": "text",
+   "value": "",
+   "selected": "+1",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "flag": "iti__flag iti__us"
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone",
+   "type": "tel",
+   "value": "(617) 555-0138",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|School",
+   "label": "School*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Degree",
+   "label": "Degree*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Discipline",
+   "label": "Discipline*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Start date month",
+   "label": "Start date month*",
+   "type": "text",
+   "value": "",
+   "selected": "September",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "number|Start date year",
+   "label": "Start date year*",
+   "type": "number",
+   "value": "2024",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|End date month",
+   "label": "End date month*",
+   "type": "text",
+   "value": "",
+   "selected": "May",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "number|End date year",
+   "label": "End date year*",
+   "type": "number",
+   "value": "2028",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|This job is in-person in Houston, Texas. Are you willing to relocate to Houston for the duration of the internship?",
+   "label": "This job is in-person in Houston, Texas. Are you willing to relocate to Houston for the duration of the internship? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you interested in a Spring Co-Op, Summer Internship, or Both?",
+   "label": "Are you interested in a Spring Co-Op, Summer Internship, or Both? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 4377,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume/CV",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 325,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": false,
+   "targetExact": false,
+   "fileNamed": false,
+   "invalid": false,
+   "pending": true,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|First Name",
+     "label": "First Name*",
+     "type": "text",
+     "value": "Morgan",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Last Name",
+     "label": "Last Name*",
+     "type": "text",
+     "value": "Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Email",
+     "label": "Email*",
+     "type": "text",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Country",
+     "label": "Country",
+     "type": "text",
+     "value": "",
+     "selected": "+1",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true,
+     "flag": "iti__flag iti__us"
+    },
+    {
+     "uid": "tel|Phone",
+     "label": "Phone",
+     "type": "tel",
+     "value": "(617) 555-0138",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": true
+    },
+    {
+     "uid": "text|School",
+     "label": "School*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Degree",
+     "label": "Degree*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Discipline",
+     "label": "Discipline*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Start date month",
+     "label": "Start date month*",
+     "type": "text",
+     "value": "",
+     "selected": "September",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "number|Start date year",
+     "label": "Start date year*",
+     "type": "number",
+     "value": "2024",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|End date month",
+     "label": "End date month*",
+     "type": "text",
+     "value": "",
+     "selected": "May",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "number|End date year",
+     "label": "End date year*",
+     "type": "number",
+     "value": "2028",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|This job is in-person in Houston, Texas. Are you willing to relocate to Houston for the duration of the internship?",
+     "label": "This job is in-person in Houston, Texas. Are you willing to relocate to Houston for the duration of the internship? *",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Are you interested in a Spring Co-Op, Summer Internship, or Both?",
+     "label": "Are you interested in a Spring Co-Op, Summer Internship, or Both? *",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": false,
+   "targetExact": false,
+   "fileNamed": false,
+   "invalid": false,
+   "pending": true,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|First Name",
+     "label": "First Name*",
+     "type": "text",
+     "value": "Morgan",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Last Name",
+     "label": "Last Name*",
+     "type": "text",
+     "value": "Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Email",
+     "label": "Email*",
+     "type": "text",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Country",
+     "label": "Country",
+     "type": "text",
+     "value": "",
+     "selected": "+1",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true,
+     "flag": "iti__flag iti__us"
+    },
+    {
+     "uid": "tel|Phone",
+     "label": "Phone",
+     "type": "tel",
+     "value": "(617) 555-0138",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": true
+    },
+    {
+     "uid": "text|School",
+     "label": "School*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Degree",
+     "label": "Degree*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Discipline",
+     "label": "Discipline*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Start date month",
+     "label": "Start date month*",
+     "type": "text",
+     "value": "",
+     "selected": "September",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "number|Start date year",
+     "label": "Start date year*",
+     "type": "number",
+     "value": "2024",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|End date month",
+     "label": "End date month*",
+     "type": "text",
+     "value": "",
+     "selected": "May",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "number|End date year",
+     "label": "End date year*",
+     "type": "number",
+     "value": "2028",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|This job is in-person in Houston, Texas. Are you willing to relocate to Houston for the duration of the internship?",
+     "label": "This job is in-person in Houston, Texas. Are you willing to relocate to Houston for the duration of the internship? *",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Are you interested in a Spring Co-Op, Summer Internship, or Both?",
+     "label": "Are you interested in a Spring Co-Op, Summer Internship, or Both? *",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    }
+   ]
+  },
+  "observedMs": 2236
+ },
+ "finishedUTC": "2026-12-30T02:30:33.335320+00:00"
+}

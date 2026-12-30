@@ -1,0 +1,2450 @@
+{
+ "page_id": "SC011",
+ "employer": "Headlands Tech Holdings",
+ "site": "Greenhouse",
+ "market": "graduate",
+ "expectedUrl": "https://job-boards.greenhouse.io/headlandstechnologiesllc/jobs/4227566009",
+ "oracle_sha256": "909ad31a6f8480767fcc5dee460fdc8693bee7baa83cf762e62973865179dad6",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "test",
+ "version": "0.2.4",
+ "archive": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:33:48.046376+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 0,
+  "city": [],
+  "education": [
+   {
+    "host": "boards.greenhouse.io",
+    "status": 200
+   },
+   {
+    "host": "boards.greenhouse.io",
+    "status": 200
+   },
+   {
+    "host": "boards.greenhouse.io",
+    "status": 200
+   },
+   {
+    "host": "boards.greenhouse.io",
+    "status": 200
+   }
+  ],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 4,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [
+   [
+    "mousedown",
+    "Boston University"
+   ],
+   [
+    "click",
+    "Boston University"
+   ]
+  ],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 940,
+ "loadMs": 2307,
+ "resolved": "https://job-boards.greenhouse.io/headlandstechnologiesllc/jobs/4227566009",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|School",
+   "label": "School*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Degree",
+   "label": "Degree*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Discipline",
+   "label": "Discipline*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Start date month",
+   "label": "Start date month",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "number|Start date year",
+   "label": "Start date year*",
+   "type": "number",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|End date month",
+   "label": "End date month",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "number|End date year",
+   "label": "End date year*",
+   "type": "number",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Are you willing to relocate?",
+   "label": "Are you willing to relocate?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "checkbox|Location Preference - Please mark each location you are open to relocating to.",
+   "label": "Location Preference - Please mark each location you are open to relocating to. *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "text|Sponsorship",
+   "label": "Sponsorship*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Available Start Date",
+   "label": "Available Start Date*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Desired Employment",
+   "label": "Desired Employment*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "file|Education + GPA",
+   "label": "Education + GPA",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "other",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|What prompted you to apply to Headlands Tech? What are your career goals?",
+   "label": "What prompted you to apply to Headlands Tech? What are your career goals?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Why do you think you would be a good fit at Headlands Tech? What are your strengths? What are your weaknesses, or things you are not interested in doing professionally?",
+   "label": "Why do you think you would be a good fit at Headlands Tech? What are your strengths? What are your weaknesses, or things you are not interested in doing professionally?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "checkbox|Interest in Finance",
+   "label": "Interest in Finance *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Other Processes/Offers/Timelines",
+   "label": "Other Processes/Offers/Timelines*",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Employment Obligations",
+   "label": "Employment Obligations*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Top 3 programming languages",
+   "label": "Top 3 programming languages *",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Transcript",
+   "label": "Transcript*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "transcript",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Your Current Location",
+   "label": "Your Current Location*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Current job title",
+   "label": "Current job title *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Current Company",
+   "label": "Current Company*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 3921,
+ "diagnostic": {
+  "engineMs": 3902,
+  "stages": [
+   {
+    "discoveryMs": 30,
+    "geoMs": 0,
+    "passes": 1,
+    "readbackMs": 108,
+    "writeMs": 3279
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "First Name",
+    "firstName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Last Name",
+    "lastName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Preferred First Name",
+    "preferredName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Phone",
+    "phone",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Start date year",
+    "startDate",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "End date year",
+    "endDate",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Are you willing to relocate?",
+    "",
+    "review",
+    "Context needed"
+   ],
+   [
+    "Chicago",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Amsterdam",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "NYC",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "London",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Any/all",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Sponsorship",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Available Start Date",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Desired Employment",
+    "",
+    "review",
+    "Context needed"
+   ],
+   [
+    "What prompted you to apply to Headlands Tech? What are your career goals?",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Why do you think you would be a good fit at Headlands Tech? What are your strengths? What are your weaknesses, or things you are not interested in doi",
+    "essay",
+    "essay",
+    "Draft separately. Writing is optional"
+   ],
+   [
+    "Not interested",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Open to the idea",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Interested but considering all opportunities",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Interested and only considering Finance opportunities",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Other Processes/Offers/Timelines",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Employment Obligations",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Top 3 programming languages",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "LinkedIn Profile",
+    "linkedin",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Your Current Location",
+    "location",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Current job title",
+    "jobTitle",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Current Company",
+    "company",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Country",
+    "country",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "School",
+    "school",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Degree",
+    "degree",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Discipline",
+    "major",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Start date month",
+    "startDate",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "End date month",
+    "endDate",
+    "filled",
+    "Read back after fill"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "Morgan",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "Mo",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "+1",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "flag": "iti__flag iti__us"
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "(617) 555-0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|School",
+   "label": "School*",
+   "type": "text",
+   "value": "",
+   "selected": "Boston University",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Degree",
+   "label": "Degree*",
+   "type": "text",
+   "value": "",
+   "selected": "Bachelor's Degree",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Discipline",
+   "label": "Discipline*",
+   "type": "text",
+   "value": "",
+   "selected": "Computer Science",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Start date month",
+   "label": "Start date month",
+   "type": "text",
+   "value": "",
+   "selected": "September",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "number|Start date year",
+   "label": "Start date year*",
+   "type": "number",
+   "value": "2024",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|End date month",
+   "label": "End date month",
+   "type": "text",
+   "value": "",
+   "selected": "May",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "number|End date year",
+   "label": "End date year*",
+   "type": "number",
+   "value": "2028",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Are you willing to relocate?",
+   "label": "Are you willing to relocate?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "checkbox|Location Preference - Please mark each location you are open to relocating to.",
+   "label": "Location Preference - Please mark each location you are open to relocating to. *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "text|Sponsorship",
+   "label": "Sponsorship*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Available Start Date",
+   "label": "Available Start Date*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Desired Employment",
+   "label": "Desired Employment*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "file|Education + GPA",
+   "label": "Education + GPA",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "other",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|What prompted you to apply to Headlands Tech? What are your career goals?",
+   "label": "What prompted you to apply to Headlands Tech? What are your career goals?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Why do you think you would be a good fit at Headlands Tech? What are your strengths? What are your weaknesses, or things you are not interested in doing professionally?",
+   "label": "Why do you think you would be a good fit at Headlands Tech? What are your strengths? What are your weaknesses, or things you are not interested in doing professionally?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "checkbox|Interest in Finance",
+   "label": "Interest in Finance *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Other Processes/Offers/Timelines",
+   "label": "Other Processes/Offers/Timelines*",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Employment Obligations",
+   "label": "Employment Obligations*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Top 3 programming languages",
+   "label": "Top 3 programming languages *",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Transcript",
+   "label": "Transcript*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "transcript",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Your Current Location",
+   "label": "Your Current Location*",
+   "type": "text",
+   "value": "Boston, MA",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Current job title",
+   "label": "Current job title *",
+   "type": "text",
+   "value": "Software Engineer",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Current Company",
+   "label": "Current Company*",
+   "type": "text",
+   "value": "Sample Testing Ltd",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "Morgan",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "Mo",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "+1",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "flag": "iti__flag iti__us"
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "(617) 555-0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|School",
+   "label": "School*",
+   "type": "text",
+   "value": "",
+   "selected": "Boston University",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Degree",
+   "label": "Degree*",
+   "type": "text",
+   "value": "",
+   "selected": "Bachelor's Degree",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Discipline",
+   "label": "Discipline*",
+   "type": "text",
+   "value": "",
+   "selected": "Computer Science",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Start date month",
+   "label": "Start date month",
+   "type": "text",
+   "value": "",
+   "selected": "September",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "number|Start date year",
+   "label": "Start date year*",
+   "type": "number",
+   "value": "2024",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|End date month",
+   "label": "End date month",
+   "type": "text",
+   "value": "",
+   "selected": "May",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "number|End date year",
+   "label": "End date year*",
+   "type": "number",
+   "value": "2028",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Are you willing to relocate?",
+   "label": "Are you willing to relocate?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "checkbox|Location Preference - Please mark each location you are open to relocating to.",
+   "label": "Location Preference - Please mark each location you are open to relocating to. *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "text|Sponsorship",
+   "label": "Sponsorship*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Available Start Date",
+   "label": "Available Start Date*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Desired Employment",
+   "label": "Desired Employment*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "file|Education + GPA",
+   "label": "Education + GPA",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "other",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|What prompted you to apply to Headlands Tech? What are your career goals?",
+   "label": "What prompted you to apply to Headlands Tech? What are your career goals?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Why do you think you would be a good fit at Headlands Tech? What are your strengths? What are your weaknesses, or things you are not interested in doing professionally?",
+   "label": "Why do you think you would be a good fit at Headlands Tech? What are your strengths? What are your weaknesses, or things you are not interested in doing professionally?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "checkbox|Interest in Finance",
+   "label": "Interest in Finance *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Other Processes/Offers/Timelines",
+   "label": "Other Processes/Offers/Timelines*",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Employment Obligations",
+   "label": "Employment Obligations*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Top 3 programming languages",
+   "label": "Top 3 programming languages *",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Transcript",
+   "label": "Transcript*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "transcript",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Your Current Location",
+   "label": "Your Current Location*",
+   "type": "text",
+   "value": "Boston, MA",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Current job title",
+   "label": "Current job title *",
+   "type": "text",
+   "value": "Software Engineer",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Current Company",
+   "label": "Current Company*",
+   "type": "text",
+   "value": "Sample Testing Ltd",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 5806,
+ "pdf": {
+  "mode": "browser",
+  "offers": 0,
+  "targets": 1,
+  "uid": "file|Resume/CV",
+  "actionMs": 101,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": false,
+   "targetExact": false,
+   "fileNamed": false,
+   "invalid": false,
+   "pending": true,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|First Name",
+     "label": "First Name*",
+     "type": "text",
+     "value": "Morgan",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Last Name",
+     "label": "Last Name*",
+     "type": "text",
+     "value": "Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Preferred First Name",
+     "label": "Preferred First Name",
+     "type": "text",
+     "value": "Mo",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Email",
+     "label": "Email*",
+     "type": "text",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Country",
+     "label": "Country*",
+     "type": "text",
+     "value": "",
+     "selected": "+1",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true,
+     "flag": "iti__flag iti__us"
+    },
+    {
+     "uid": "tel|Phone",
+     "label": "Phone*",
+     "type": "tel",
+     "value": "(617) 555-0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|School",
+     "label": "School*",
+     "type": "text",
+     "value": "",
+     "selected": "Boston University",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Degree",
+     "label": "Degree*",
+     "type": "text",
+     "value": "",
+     "selected": "Bachelor's Degree",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Discipline",
+     "label": "Discipline*",
+     "type": "text",
+     "value": "",
+     "selected": "Computer Science",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Start date month",
+     "label": "Start date month",
+     "type": "text",
+     "value": "",
+     "selected": "September",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "number|Start date year",
+     "label": "Start date year*",
+     "type": "number",
+     "value": "2024",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|End date month",
+     "label": "End date month",
+     "type": "text",
+     "value": "",
+     "selected": "May",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "number|End date year",
+     "label": "End date year*",
+     "type": "number",
+     "value": "2028",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Are you willing to relocate?",
+     "label": "Are you willing to relocate?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "checkbox|Location Preference - Please mark each location you are open to relocating to.",
+     "label": "Location Preference - Please mark each location you are open to relocating to. *",
+     "type": "checkbox",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "fieldset",
+      "class",
+      "label"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "text|Sponsorship",
+     "label": "Sponsorship*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Available Start Date",
+     "label": "Available Start Date*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Desired Employment",
+     "label": "Desired Employment*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "file|Education + GPA",
+     "label": "Education + GPA",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "other",
+     "manualAlternative": false
+    },
+    {
+     "uid": "textarea|What prompted you to apply to Headlands Tech? What are your career goals?",
+     "label": "What prompted you to apply to Headlands Tech? What are your career goals?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Why do you think you would be a good fit at Headlands Tech? What are your strengths? What are your weaknesses, or things you are not interested in doing professionally?",
+     "label": "Why do you think you would be a good fit at Headlands Tech? What are your strengths? What are your weaknesses, or things you are not interested in doing professionally?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "checkbox|Interest in Finance",
+     "label": "Interest in Finance *",
+     "type": "checkbox",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "fieldset",
+      "class",
+      "label"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Other Processes/Offers/Timelines",
+     "label": "Other Processes/Offers/Timelines*",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Employment Obligations",
+     "label": "Employment Obligations*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Top 3 programming languages",
+     "label": "Top 3 programming languages *",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Transcript",
+     "label": "Transcript*",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "label"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "transcript",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|Your Current Location",
+     "label": "Your Current Location*",
+     "type": "text",
+     "value": "Boston, MA",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Current job title",
+     "label": "Current job title *",
+     "type": "text",
+     "value": "Software Engineer",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Current Company",
+     "label": "Current Company*",
+     "type": "text",
+     "value": "Sample Testing Ltd",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": false,
+   "targetExact": false,
+   "fileNamed": false,
+   "invalid": false,
+   "pending": true,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|First Name",
+     "label": "First Name*",
+     "type": "text",
+     "value": "Morgan",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Last Name",
+     "label": "Last Name*",
+     "type": "text",
+     "value": "Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Preferred First Name",
+     "label": "Preferred First Name",
+     "type": "text",
+     "value": "Mo",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Email",
+     "label": "Email*",
+     "type": "text",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Country",
+     "label": "Country*",
+     "type": "text",
+     "value": "",
+     "selected": "+1",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true,
+     "flag": "iti__flag iti__us"
+    },
+    {
+     "uid": "tel|Phone",
+     "label": "Phone*",
+     "type": "tel",
+     "value": "(617) 555-0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|School",
+     "label": "School*",
+     "type": "text",
+     "value": "",
+     "selected": "Boston University",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Degree",
+     "label": "Degree*",
+     "type": "text",
+     "value": "",
+     "selected": "Bachelor's Degree",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Discipline",
+     "label": "Discipline*",
+     "type": "text",
+     "value": "",
+     "selected": "Computer Science",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Start date month",
+     "label": "Start date month",
+     "type": "text",
+     "value": "",
+     "selected": "September",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "number|Start date year",
+     "label": "Start date year*",
+     "type": "number",
+     "value": "2024",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|End date month",
+     "label": "End date month",
+     "type": "text",
+     "value": "",
+     "selected": "May",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "number|End date year",
+     "label": "End date year*",
+     "type": "number",
+     "value": "2028",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Are you willing to relocate?",
+     "label": "Are you willing to relocate?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "checkbox|Location Preference - Please mark each location you are open to relocating to.",
+     "label": "Location Preference - Please mark each location you are open to relocating to. *",
+     "type": "checkbox",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "fieldset",
+      "class",
+      "label"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "text|Sponsorship",
+     "label": "Sponsorship*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Available Start Date",
+     "label": "Available Start Date*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Desired Employment",
+     "label": "Desired Employment*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "file|Education + GPA",
+     "label": "Education + GPA",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "other",
+     "manualAlternative": false
+    },
+    {
+     "uid": "textarea|What prompted you to apply to Headlands Tech? What are your career goals?",
+     "label": "What prompted you to apply to Headlands Tech? What are your career goals?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Why do you think you would be a good fit at Headlands Tech? What are your strengths? What are your weaknesses, or things you are not interested in doing professionally?",
+     "label": "Why do you think you would be a good fit at Headlands Tech? What are your strengths? What are your weaknesses, or things you are not interested in doing professionally?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "checkbox|Interest in Finance",
+     "label": "Interest in Finance *",
+     "type": "checkbox",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "fieldset",
+      "class",
+      "label"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Other Processes/Offers/Timelines",
+     "label": "Other Processes/Offers/Timelines*",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Employment Obligations",
+     "label": "Employment Obligations*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Top 3 programming languages",
+     "label": "Top 3 programming languages *",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Transcript",
+     "label": "Transcript*",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "label"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "transcript",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|Your Current Location",
+     "label": "Your Current Location*",
+     "type": "text",
+     "value": "Boston, MA",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Current job title",
+     "label": "Current job title *",
+     "type": "text",
+     "value": "Software Engineer",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Current Company",
+     "label": "Current Company*",
+     "type": "text",
+     "value": "Sample Testing Ltd",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2055
+ },
+ "finishedUTC": "2026-12-30T02:34:00.704023+00:00"
+}
