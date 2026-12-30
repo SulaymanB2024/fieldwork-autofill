@@ -307,7 +307,10 @@ function read(f){
   if(FWWorkday.handles(f))return FWWorkday.read(f);
   if(kind==='toggle')return list(f).find(o=>attr(o.e,'aria-pressed')==='true')?.value||'';
   if(f.peers){
-    const selected=f.peers.find(o=>o.checked);
+    // Native radio clicks also deselect checked peers the visible scan omitted.
+    // Match only this named group in the same tree and form, including late mounts.
+    const selected=f.peers.find(o=>o.checked)||e.name&&all(e.getRootNode(),'input[type=radio]:checked')
+      .find(o=>o.name===e.name&&o.form===e.form);
     return selected?(selected.value||'checked'):'';
   }
   if(kind==='radiogroup')return list(f).find(o=>attr(o.e,'aria-checked')==='true')?.value||'';
@@ -991,6 +994,9 @@ async function write(f,token){
   if(FWEdu.handles(f))return await FWEdu.pick(f,token,()=>connected(f));
   if(FWGeo.handles(f))return await FWGeo.pick(f,token,()=>connected(f));
   if(kind==='combo')return await combo(f,token);
+  // Bind native Undo to the question before focus or input handlers run.
+  f.undoUrl=token.url;f.undoView=viewKey(f);f.undoId=e.id;
+  if(kind==='select'&&f.oldIndex>=0)f.undoOption=e.options[f.oldIndex];
   if(kind==='radio'||kind==='radiogroup'||kind==='toggle'||kind==='checkbox'){
     const target=match?.e||e;
     if(!safeChoice(target)||target.disabled||!target.isConnected)return false;
@@ -1007,15 +1013,16 @@ async function write(f,token){
     setNative(e,'files',dt.files);emit(e);
   }else{
     e.focus({preventScroll:true});
-    if(!connected(f)||read(f)!==f.before||token.cancelled||!sameGraduation(f)||f.academicContext&&!sameQuestion(f)||
-       f.collection==='experience'&&!sameQuestion(f))return false;
-    if(['email','schoolEmail','phone','phoneCode'].includes(f.key)&&!sameQuestion(f))return false;
-    if(f.draftContext&&(location.href!==token.url||!sameQuestion(f)||draftContext(f)!==f.draftContext))return false;
+    // Focus handlers can change the owner, format or purpose of a blank control.
+    if(!connected(f)||read(f)!==f.before||token.cancelled||document.hidden||
+       e.getRootNode().activeElement!==e||e.maxLength>=0&&e.maxLength<value.length||
+       !sameGraduation(f)||!sameNativeQuestion(f,true))return false;
+    if(f.draftContext&&draftContext(f)!==f.draftContext)return false;
     if((f.learned||f.explicitLink)&&!FWLearn.contextOK(f))return false;
     if(f.academic?.key==='gpa'&&!FWAcademic.validNativeValue(f,value))return false;
     if(f.reviewFeatures&&JSON.stringify(FWIntelligence.features(f))!==JSON.stringify(f.reviewFeatures))return false;
     if(kind==='select'){
-      if(!sameQuestion(f)||signature(f)!==f.signature||e.options[match.e.index]!==match.e)return false;
+      if(signature(f)!==f.signature||e.options[match.e.index]!==match.e)return false;
       if(f.decision&&!quickChoice(f))return false;
       setNative(e,'selectedIndex',match.e.index);
     }
@@ -1074,12 +1081,30 @@ function disposition(f){
 }
 function remember(f,batch){
   const entry={f,after:read(f),index:f.kind==='select'?f.e.selectedIndex:null};
-  if(entry.after!==f.before&&!FWWorkday.handles(f)&&!FWGeo.handles(f)&& !['combo','file','radiogroup','toggle'].includes(f.kind))batch.push(entry);
+  // A synchronous handler can restore the site's saved answer before write returns.
+  if(entry.after!==f.before&&!FWWorkday.handles(f)&&!FWGeo.handles(f)&&
+     !['combo','file','radiogroup','toggle'].includes(f.kind)&&testValue(f))batch.push(entry);
+}
+function sameNativeQuestion(f,checking=false){
+  const e=f.e;
+  if(location.href!==f.undoUrl||e.id!==f.undoId||e.readOnly||attr(e,'aria-readonly')==='true'||
+     f.kind==='select'&&e.multiple)return false;
+  const live=describe(e,f.peers,checking);
+  return viewKey(live)===f.undoView&&live.key===f.key&&live.policy===(f.learned?'unknown':f.policy)&&
+    live.phoneFormat===f.phoneFormat&&live.academicContext===f.academicContext;
+}
+function sameUndoTarget(f){
+  if(!sameNativeQuestion(f))return false;
+  if(f.draftContext&&draftContext(f,true)!==f.draftContext)return false;
+  // The signature omits blank and disabled options. A stale index can select a different answer.
+  if(f.kind==='select'&&f.oldIndex>=0&&(f.e.options[f.oldIndex]!==f.undoOption||
+     f.undoOption?.value!==f.before))return false;
+  return !f.match||f.match.e.isConnected&&uniqueSelection(f,list(f))===f.match.e;
 }
 function undo(){
   let reverted=0;const fields=[];
   for(const {f,after,index} of (tx.pop()||[]).reverse()){
-    if(!connected(f)||read(f)!==after||signature(f)!==f.signature||f.kind==='select'&&f.e.selectedIndex!==index||
+    if(!connected(f)||!sameUndoTarget(f)||read(f)!==after||signature(f)!==f.signature||f.kind==='select'&&f.e.selectedIndex!==index||
        f.kind==='radio'&&!f.match.e.checked){fields.push(info({...f,value:''},'preserved','Changed since fill'));continue}
     if(f.kind==='radio'){setNative(f.match.e,'checked',false);emit(f.match.e)}
     else if(f.kind==='checkbox'){setNative(f.e,'checked',false);emit(f.e)}

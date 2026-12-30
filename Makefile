@@ -7,6 +7,8 @@ unit:
 	node tests/safety/scope.cjs
 	node tests/safety/ownership.cjs
 	node bench/contact_paths/contract.cjs
+	node bench/answer_preservation/check.cjs
+	node bench/answer_preservation/focus-check.cjs
 	node tests/decisions.cjs
 	node bench/drafts/contract.cjs
 	node bench/choices_ui/engine.cjs
