@@ -1,0 +1,3821 @@
+{
+  "builds": [
+    {
+      "archive": "77010dc82e1e849b7ae1cdde1cfcb92a8b87c666a4d57f9160b05ba703c1d8b7",
+      "browser": "151.0.7922.34",
+      "sources": {
+        "academic.js": "cf3eaeb6f915fb9dbc6f6da1127eb5035e7298cd11a5f27db319ce74c886484e",
+        "education.js": "2c2c712c6c3ecc53e352567e9d34e1945d901da36ec4b36ce14c785b853825fa",
+        "engine.js": "e4b3ca2af4ccf11f990aca9c176051a86e4e7768797672c0597403e756732d75",
+        "geo.js": "db145c939f568ef18023eda5138472febbfc561c4b3c3aa83f9b76e523b36824",
+        "icon128.png": "b5f9a89b92ee9ebc33fe30b5100dc93f07dc9d1e68e3b43968160898c02a67ce",
+        "icon16.png": "2b8fca62a8d1735873d7be9aec947e414996c1fe14a9d4417c55ff1b5e054f97",
+        "icon32.png": "ba5b730cf12423bb963a4ea77b5af378afb9005cd59fbe8dbc4dbe10985d5958",
+        "icon48.png": "755bd30b690a4b386ce93fa7e53c0f436bbb8d1e3bb673a5f66b324fe5474779",
+        "intelligence.js": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+        "learning.js": "f9e91132fb850b9722cde06bbaf11161db312c244dbb7cee58e6f30ede3bb903",
+        "manifest.json": "9a3d1058bf26d36ddb78c66fe985dd7c95a9e9711711fa93957aadd028bc391d",
+        "panel.css": "9e884b1f3550054ae5985689374df8d0b9de2584d6eb52dc94808fd8256aa63f",
+        "panel.html": "ee9f93b03af8ba2386b7fd7ffede91e8248d0d2d2f437ec50353a7abf1f30ac3",
+        "panel.js": "06c86546c21eecae3d397e1b4756c1d5ffe750b35d06e12c606e975bd922a0a3",
+        "policy.js": "fcefe0f24c03bebad184bebd9f1ae03d4e1c47abab4a62620f974576ad6495a6",
+        "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+        "student.js": "c8874ff92d99f8e667a9e1ed8231dc5ae69c82420b25e23c1e93a57ef80c9f1c",
+        "vendor/PDFJS-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "vendor/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+        "vendor/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+        "workday.js": "c2c16b4dad50ce9fe142e60924ae8bd90f08cde9dea44b6f414d50e3551c88b0",
+        "worker.js": "5f2900095c4f2897c521c0cc0489d114a4d642d18914af7dc918e0b7679cf25a"
+      },
+      "version": "0.3.1"
+    },
+    {
+      "archive": "c8796a9a2f5f3bb2961b0888fd3fdf6b02ffd0f2c5ee970cf37df49f1e1bbdf8",
+      "browser": "151.0.7922.34",
+      "sources": {
+        "academic.js": "cf3eaeb6f915fb9dbc6f6da1127eb5035e7298cd11a5f27db319ce74c886484e",
+        "education.js": "2c2c712c6c3ecc53e352567e9d34e1945d901da36ec4b36ce14c785b853825fa",
+        "engine.js": "b910d4c990a0e5bc6ed20b742688cf40cdab38ba26eb5ebe63caedd78f7e6cda",
+        "geo.js": "db145c939f568ef18023eda5138472febbfc561c4b3c3aa83f9b76e523b36824",
+        "icon128.png": "b5f9a89b92ee9ebc33fe30b5100dc93f07dc9d1e68e3b43968160898c02a67ce",
+        "icon16.png": "2b8fca62a8d1735873d7be9aec947e414996c1fe14a9d4417c55ff1b5e054f97",
+        "icon32.png": "ba5b730cf12423bb963a4ea77b5af378afb9005cd59fbe8dbc4dbe10985d5958",
+        "icon48.png": "755bd30b690a4b386ce93fa7e53c0f436bbb8d1e3bb673a5f66b324fe5474779",
+        "intelligence.js": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+        "learning.js": "f9e91132fb850b9722cde06bbaf11161db312c244dbb7cee58e6f30ede3bb903",
+        "manifest.json": "d43a69f0f4880578c830046a39ec465960ddd08adc8bfc75fe60bf9c05e4d3bd",
+        "panel.css": "9e884b1f3550054ae5985689374df8d0b9de2584d6eb52dc94808fd8256aa63f",
+        "panel.html": "ee9f93b03af8ba2386b7fd7ffede91e8248d0d2d2f437ec50353a7abf1f30ac3",
+        "panel.js": "4a85a2dabdc11ed1c260e936da82c83ffc2c5882848178bc032b42568194a485",
+        "policy.js": "884622e3de760687d71f570c3fb1c1d93f56586c97bedaaacf40063576c6239c",
+        "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+        "student.js": "c8874ff92d99f8e667a9e1ed8231dc5ae69c82420b25e23c1e93a57ef80c9f1c",
+        "vendor/PDFJS-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "vendor/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+        "vendor/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+        "workday.js": "c2c16b4dad50ce9fe142e60924ae8bd90f08cde9dea44b6f414d50e3551c88b0",
+        "worker.js": "b1fb28e8cd95c088d9ab3170e16e1e8d5002122fec653798a2f050a779767c41"
+      },
+      "version": "0.3.2"
+    }
+  ],
+  "clock": "Panel click to notification mutation in the extension page, milliseconds",
+  "offline": true,
+  "pairs": [
+    {
+      "case": "first",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 0,
+      "rows": [
+        {
+          "active": "q0",
+          "build": 0,
+          "case": "first",
+          "focused": [
+            "q0"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 57.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 0,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 0",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q0",
+          "build": 1,
+          "case": "first",
+          "focused": [
+            "q0"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 24.5,
+          "offline": true,
+          "passed": true,
+          "prefix": 0,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 0",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "two",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 0,
+      "rows": [
+        {
+          "active": "q2",
+          "build": 1,
+          "case": "two",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 16.4,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q2",
+          "build": 0,
+          "case": "two",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 82.1,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "six",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 0,
+      "rows": [
+        {
+          "active": "q6",
+          "build": 0,
+          "case": "six",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 69.1,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q6",
+          "build": 1,
+          "case": "six",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 24.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "twelve",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 0,
+      "rows": [
+        {
+          "active": "q12",
+          "build": 1,
+          "case": "twelve",
+          "focused": [
+            "q12"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 24.4,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 16,
+          "submitSignals": 0,
+          "text": "Project detail 12",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q12",
+          "build": 0,
+          "case": "twelve",
+          "focused": [
+            "q12"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 240,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 16,
+          "submitSignals": 0,
+          "text": "Project detail 12",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "long",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 0,
+      "rows": [
+        {
+          "active": "q24",
+          "build": 0,
+          "case": "long",
+          "focused": [
+            "q24"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 505.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 24,
+          "required": 28,
+          "submitSignals": 0,
+          "text": "Project detail 24",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q24",
+          "build": 1,
+          "case": "long",
+          "focused": [
+            "q24"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 24.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 24,
+          "required": 28,
+          "submitSignals": 0,
+          "text": "Project detail 24",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "finished",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 0,
+      "rows": [
+        {
+          "active": "",
+          "build": 1,
+          "case": "finished",
+          "focused": [],
+          "invocations": 1,
+          "message": "empty",
+          "ms": 14.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "No more empty required fields found in this scan. Check the page for new questions.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 0,
+          "case": "finished",
+          "focused": [],
+          "invocations": 1,
+          "message": "empty",
+          "ms": 70.5,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "No more empty required fields found in this scan. Check the page for new questions.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "invalid",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 0,
+      "rows": [
+        {
+          "active": "q4",
+          "build": 0,
+          "case": "invalid",
+          "focused": [
+            "q4"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 46.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 10,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "Project detail 4",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q4",
+          "build": 1,
+          "case": "invalid",
+          "focused": [
+            "q4"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 66.4,
+          "offline": true,
+          "passed": true,
+          "prefix": 10,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "Project detail 4",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "changed-label",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 0,
+      "rows": [
+        {
+          "active": "",
+          "build": 1,
+          "case": "changed-label",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 18.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 0,
+          "case": "changed-label",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 70.8,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "removed",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 0,
+      "rows": [
+        {
+          "active": "",
+          "build": 0,
+          "case": "removed",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 57.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 1,
+          "case": "removed",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 11.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "late-insert",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 0,
+      "rows": [
+        {
+          "active": "q6",
+          "build": 1,
+          "case": "late-insert",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 32.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q6",
+          "build": 0,
+          "case": "late-insert",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 96.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "confirmed-no",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 0,
+      "rows": [
+        {
+          "active": "q3",
+          "build": 0,
+          "case": "confirmed-no",
+          "focused": [
+            "q3"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 79.1,
+          "offline": true,
+          "passed": true,
+          "prefix": 3,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 3",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q3",
+          "build": 1,
+          "case": "confirmed-no",
+          "focused": [
+            "q3"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 22,
+          "offline": true,
+          "passed": true,
+          "prefix": 3,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 3",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "different-value",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 0,
+      "rows": [
+        {
+          "active": "q2",
+          "build": 1,
+          "case": "different-value",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 18.8,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 5,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q2",
+          "build": 0,
+          "case": "different-value",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 61.1,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 5,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "finished",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 1,
+      "rows": [
+        {
+          "active": "",
+          "build": 0,
+          "case": "finished",
+          "focused": [],
+          "invocations": 1,
+          "message": "empty",
+          "ms": 222,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "No more empty required fields found in this scan. Check the page for new questions.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 1,
+          "case": "finished",
+          "focused": [],
+          "invocations": 1,
+          "message": "empty",
+          "ms": 8.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "No more empty required fields found in this scan. Check the page for new questions.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "invalid",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 1,
+      "rows": [
+        {
+          "active": "q4",
+          "build": 1,
+          "case": "invalid",
+          "focused": [
+            "q4"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 35.5,
+          "offline": true,
+          "passed": true,
+          "prefix": 10,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "Project detail 4",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q4",
+          "build": 0,
+          "case": "invalid",
+          "focused": [
+            "q4"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 76.1,
+          "offline": true,
+          "passed": true,
+          "prefix": 10,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "Project detail 4",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "changed-label",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 1,
+      "rows": [
+        {
+          "active": "",
+          "build": 0,
+          "case": "changed-label",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 67.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 1,
+          "case": "changed-label",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 15.5,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "removed",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 1,
+      "rows": [
+        {
+          "active": "",
+          "build": 1,
+          "case": "removed",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 13.5,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 0,
+          "case": "removed",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 91.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "late-insert",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 1,
+      "rows": [
+        {
+          "active": "q6",
+          "build": 0,
+          "case": "late-insert",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 146.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q6",
+          "build": 1,
+          "case": "late-insert",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 28.4,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "confirmed-no",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 1,
+      "rows": [
+        {
+          "active": "q3",
+          "build": 1,
+          "case": "confirmed-no",
+          "focused": [
+            "q3"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 16.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 3,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 3",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q3",
+          "build": 0,
+          "case": "confirmed-no",
+          "focused": [
+            "q3"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 109.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 3,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 3",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "different-value",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 1,
+      "rows": [
+        {
+          "active": "q2",
+          "build": 0,
+          "case": "different-value",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 75.8,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 5,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q2",
+          "build": 1,
+          "case": "different-value",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 10.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 5,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "first",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 1,
+      "rows": [
+        {
+          "active": "q0",
+          "build": 1,
+          "case": "first",
+          "focused": [
+            "q0"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 21,
+          "offline": true,
+          "passed": true,
+          "prefix": 0,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 0",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q0",
+          "build": 0,
+          "case": "first",
+          "focused": [
+            "q0"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 25.5,
+          "offline": true,
+          "passed": true,
+          "prefix": 0,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 0",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "two",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 1,
+      "rows": [
+        {
+          "active": "q2",
+          "build": 0,
+          "case": "two",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 92.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q2",
+          "build": 1,
+          "case": "two",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 31.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "six",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 1,
+      "rows": [
+        {
+          "active": "q6",
+          "build": 1,
+          "case": "six",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 19.4,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q6",
+          "build": 0,
+          "case": "six",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 66.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "twelve",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 1,
+      "rows": [
+        {
+          "active": "q12",
+          "build": 0,
+          "case": "twelve",
+          "focused": [
+            "q12"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 424.1,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 16,
+          "submitSignals": 0,
+          "text": "Project detail 12",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q12",
+          "build": 1,
+          "case": "twelve",
+          "focused": [
+            "q12"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 13.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 16,
+          "submitSignals": 0,
+          "text": "Project detail 12",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "long",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 1,
+      "rows": [
+        {
+          "active": "q24",
+          "build": 1,
+          "case": "long",
+          "focused": [
+            "q24"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 34.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 24,
+          "required": 28,
+          "submitSignals": 0,
+          "text": "Project detail 24",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q24",
+          "build": 0,
+          "case": "long",
+          "focused": [
+            "q24"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 388.8,
+          "offline": true,
+          "passed": true,
+          "prefix": 24,
+          "required": 28,
+          "submitSignals": 0,
+          "text": "Project detail 24",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "confirmed-no",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 2,
+      "rows": [
+        {
+          "active": "q3",
+          "build": 0,
+          "case": "confirmed-no",
+          "focused": [
+            "q3"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 73.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 3,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 3",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q3",
+          "build": 1,
+          "case": "confirmed-no",
+          "focused": [
+            "q3"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 22.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 3,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 3",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "different-value",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 2,
+      "rows": [
+        {
+          "active": "q2",
+          "build": 1,
+          "case": "different-value",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 31.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 5,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q2",
+          "build": 0,
+          "case": "different-value",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 74,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 5,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "first",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 2,
+      "rows": [
+        {
+          "active": "q0",
+          "build": 0,
+          "case": "first",
+          "focused": [
+            "q0"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 18.1,
+          "offline": true,
+          "passed": true,
+          "prefix": 0,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 0",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q0",
+          "build": 1,
+          "case": "first",
+          "focused": [
+            "q0"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 23.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 0,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 0",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "two",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 2,
+      "rows": [
+        {
+          "active": "q2",
+          "build": 1,
+          "case": "two",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 13.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q2",
+          "build": 0,
+          "case": "two",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 49.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "six",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 2,
+      "rows": [
+        {
+          "active": "q6",
+          "build": 0,
+          "case": "six",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 160.1,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q6",
+          "build": 1,
+          "case": "six",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 34.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "twelve",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 2,
+      "rows": [
+        {
+          "active": "q12",
+          "build": 1,
+          "case": "twelve",
+          "focused": [
+            "q12"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 38.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 16,
+          "submitSignals": 0,
+          "text": "Project detail 12",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q12",
+          "build": 0,
+          "case": "twelve",
+          "focused": [
+            "q12"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 451.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 16,
+          "submitSignals": 0,
+          "text": "Project detail 12",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "long",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 2,
+      "rows": [
+        {
+          "active": "q24",
+          "build": 0,
+          "case": "long",
+          "focused": [
+            "q24"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 1184.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 24,
+          "required": 28,
+          "submitSignals": 0,
+          "text": "Project detail 24",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q24",
+          "build": 1,
+          "case": "long",
+          "focused": [
+            "q24"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 55.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 24,
+          "required": 28,
+          "submitSignals": 0,
+          "text": "Project detail 24",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "finished",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 2,
+      "rows": [
+        {
+          "active": "",
+          "build": 1,
+          "case": "finished",
+          "focused": [],
+          "invocations": 1,
+          "message": "empty",
+          "ms": 14.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "No more empty required fields found in this scan. Check the page for new questions.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 0,
+          "case": "finished",
+          "focused": [],
+          "invocations": 1,
+          "message": "empty",
+          "ms": 193.4,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "No more empty required fields found in this scan. Check the page for new questions.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "invalid",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 2,
+      "rows": [
+        {
+          "active": "q4",
+          "build": 0,
+          "case": "invalid",
+          "focused": [
+            "q4"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 89.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 10,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "Project detail 4",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q4",
+          "build": 1,
+          "case": "invalid",
+          "focused": [
+            "q4"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 120.1,
+          "offline": true,
+          "passed": true,
+          "prefix": 10,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "Project detail 4",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "changed-label",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 2,
+      "rows": [
+        {
+          "active": "",
+          "build": 1,
+          "case": "changed-label",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 14.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 0,
+          "case": "changed-label",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 66.8,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "removed",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 2,
+      "rows": [
+        {
+          "active": "",
+          "build": 0,
+          "case": "removed",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 49.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 1,
+          "case": "removed",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 30.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "late-insert",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 2,
+      "rows": [
+        {
+          "active": "q6",
+          "build": 1,
+          "case": "late-insert",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 15,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q6",
+          "build": 0,
+          "case": "late-insert",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 83.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "twelve",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 3,
+      "rows": [
+        {
+          "active": "q12",
+          "build": 0,
+          "case": "twelve",
+          "focused": [
+            "q12"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 130.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 16,
+          "submitSignals": 0,
+          "text": "Project detail 12",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q12",
+          "build": 1,
+          "case": "twelve",
+          "focused": [
+            "q12"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 28.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 16,
+          "submitSignals": 0,
+          "text": "Project detail 12",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "long",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 3,
+      "rows": [
+        {
+          "active": "q24",
+          "build": 1,
+          "case": "long",
+          "focused": [
+            "q24"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 32.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 24,
+          "required": 28,
+          "submitSignals": 0,
+          "text": "Project detail 24",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q24",
+          "build": 0,
+          "case": "long",
+          "focused": [
+            "q24"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 352.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 24,
+          "required": 28,
+          "submitSignals": 0,
+          "text": "Project detail 24",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "finished",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 3,
+      "rows": [
+        {
+          "active": "",
+          "build": 0,
+          "case": "finished",
+          "focused": [],
+          "invocations": 1,
+          "message": "empty",
+          "ms": 405,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "No more empty required fields found in this scan. Check the page for new questions.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 1,
+          "case": "finished",
+          "focused": [],
+          "invocations": 1,
+          "message": "empty",
+          "ms": 11.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "No more empty required fields found in this scan. Check the page for new questions.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "invalid",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 3,
+      "rows": [
+        {
+          "active": "q4",
+          "build": 1,
+          "case": "invalid",
+          "focused": [
+            "q4"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 13.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 10,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "Project detail 4",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q4",
+          "build": 0,
+          "case": "invalid",
+          "focused": [
+            "q4"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 59.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 10,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "Project detail 4",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "changed-label",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 3,
+      "rows": [
+        {
+          "active": "",
+          "build": 0,
+          "case": "changed-label",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 72.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 1,
+          "case": "changed-label",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 9.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "removed",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 3,
+      "rows": [
+        {
+          "active": "",
+          "build": 1,
+          "case": "removed",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 16.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 0,
+          "case": "removed",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 63.8,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "late-insert",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 3,
+      "rows": [
+        {
+          "active": "q6",
+          "build": 0,
+          "case": "late-insert",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 117.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q6",
+          "build": 1,
+          "case": "late-insert",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 29.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "confirmed-no",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 3,
+      "rows": [
+        {
+          "active": "q3",
+          "build": 1,
+          "case": "confirmed-no",
+          "focused": [
+            "q3"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 7.1,
+          "offline": true,
+          "passed": true,
+          "prefix": 3,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 3",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q3",
+          "build": 0,
+          "case": "confirmed-no",
+          "focused": [
+            "q3"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 105.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 3,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 3",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "different-value",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 3,
+      "rows": [
+        {
+          "active": "q2",
+          "build": 0,
+          "case": "different-value",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 32.1,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 5,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q2",
+          "build": 1,
+          "case": "different-value",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 12.8,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 5,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "first",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 3,
+      "rows": [
+        {
+          "active": "q0",
+          "build": 1,
+          "case": "first",
+          "focused": [
+            "q0"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 56.8,
+          "offline": true,
+          "passed": true,
+          "prefix": 0,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 0",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q0",
+          "build": 0,
+          "case": "first",
+          "focused": [
+            "q0"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 18.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 0,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 0",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "two",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 3,
+      "rows": [
+        {
+          "active": "q2",
+          "build": 0,
+          "case": "two",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 85.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q2",
+          "build": 1,
+          "case": "two",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 67,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "six",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 3,
+      "rows": [
+        {
+          "active": "q6",
+          "build": 1,
+          "case": "six",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 35.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q6",
+          "build": 0,
+          "case": "six",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 71.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "removed",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 4,
+      "rows": [
+        {
+          "active": "",
+          "build": 0,
+          "case": "removed",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 41.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 1,
+          "case": "removed",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 21.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "late-insert",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 4,
+      "rows": [
+        {
+          "active": "q6",
+          "build": 1,
+          "case": "late-insert",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 33.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q6",
+          "build": 0,
+          "case": "late-insert",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 128.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "confirmed-no",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 4,
+      "rows": [
+        {
+          "active": "q3",
+          "build": 0,
+          "case": "confirmed-no",
+          "focused": [
+            "q3"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 139.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 3,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 3",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q3",
+          "build": 1,
+          "case": "confirmed-no",
+          "focused": [
+            "q3"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 20.1,
+          "offline": true,
+          "passed": true,
+          "prefix": 3,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 3",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "different-value",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 4,
+      "rows": [
+        {
+          "active": "q2",
+          "build": 1,
+          "case": "different-value",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 14.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 5,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q2",
+          "build": 0,
+          "case": "different-value",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 37,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 5,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "first",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 4,
+      "rows": [
+        {
+          "active": "q0",
+          "build": 0,
+          "case": "first",
+          "focused": [
+            "q0"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 124.8,
+          "offline": true,
+          "passed": true,
+          "prefix": 0,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 0",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q0",
+          "build": 1,
+          "case": "first",
+          "focused": [
+            "q0"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 20.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 0,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 0",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "two",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 4,
+      "rows": [
+        {
+          "active": "q2",
+          "build": 1,
+          "case": "two",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 41.4,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q2",
+          "build": 0,
+          "case": "two",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 88.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "six",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 4,
+      "rows": [
+        {
+          "active": "q6",
+          "build": 0,
+          "case": "six",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 158.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q6",
+          "build": 1,
+          "case": "six",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 25.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "twelve",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 4,
+      "rows": [
+        {
+          "active": "q12",
+          "build": 1,
+          "case": "twelve",
+          "focused": [
+            "q12"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 25.4,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 16,
+          "submitSignals": 0,
+          "text": "Project detail 12",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q12",
+          "build": 0,
+          "case": "twelve",
+          "focused": [
+            "q12"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 335.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 16,
+          "submitSignals": 0,
+          "text": "Project detail 12",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "long",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 4,
+      "rows": [
+        {
+          "active": "q24",
+          "build": 0,
+          "case": "long",
+          "focused": [
+            "q24"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 537.5,
+          "offline": true,
+          "passed": true,
+          "prefix": 24,
+          "required": 28,
+          "submitSignals": 0,
+          "text": "Project detail 24",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q24",
+          "build": 1,
+          "case": "long",
+          "focused": [
+            "q24"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 27.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 24,
+          "required": 28,
+          "submitSignals": 0,
+          "text": "Project detail 24",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "finished",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 4,
+      "rows": [
+        {
+          "active": "",
+          "build": 1,
+          "case": "finished",
+          "focused": [],
+          "invocations": 1,
+          "message": "empty",
+          "ms": 12.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "No more empty required fields found in this scan. Check the page for new questions.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 0,
+          "case": "finished",
+          "focused": [],
+          "invocations": 1,
+          "message": "empty",
+          "ms": 418.5,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "No more empty required fields found in this scan. Check the page for new questions.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "invalid",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 4,
+      "rows": [
+        {
+          "active": "q4",
+          "build": 0,
+          "case": "invalid",
+          "focused": [
+            "q4"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 63.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 10,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "Project detail 4",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q4",
+          "build": 1,
+          "case": "invalid",
+          "focused": [
+            "q4"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 46.5,
+          "offline": true,
+          "passed": true,
+          "prefix": 10,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "Project detail 4",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "changed-label",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 4,
+      "rows": [
+        {
+          "active": "",
+          "build": 1,
+          "case": "changed-label",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 20.8,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 0,
+          "case": "changed-label",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 56.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "two",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 5,
+      "rows": [
+        {
+          "active": "q2",
+          "build": 0,
+          "case": "two",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 50.6,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q2",
+          "build": 1,
+          "case": "two",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 32.4,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "six",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 5,
+      "rows": [
+        {
+          "active": "q6",
+          "build": 1,
+          "case": "six",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 23.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q6",
+          "build": 0,
+          "case": "six",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 113.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "twelve",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 5,
+      "rows": [
+        {
+          "active": "q12",
+          "build": 0,
+          "case": "twelve",
+          "focused": [
+            "q12"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 1086.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 16,
+          "submitSignals": 0,
+          "text": "Project detail 12",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q12",
+          "build": 1,
+          "case": "twelve",
+          "focused": [
+            "q12"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 584,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 16,
+          "submitSignals": 0,
+          "text": "Project detail 12",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "long",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 5,
+      "rows": [
+        {
+          "active": "q24",
+          "build": 1,
+          "case": "long",
+          "focused": [
+            "q24"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 29.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 24,
+          "required": 28,
+          "submitSignals": 0,
+          "text": "Project detail 24",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q24",
+          "build": 0,
+          "case": "long",
+          "focused": [
+            "q24"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 901.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 24,
+          "required": 28,
+          "submitSignals": 0,
+          "text": "Project detail 24",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "finished",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 5,
+      "rows": [
+        {
+          "active": "",
+          "build": 0,
+          "case": "finished",
+          "focused": [],
+          "invocations": 1,
+          "message": "empty",
+          "ms": 61.8,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "No more empty required fields found in this scan. Check the page for new questions.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 1,
+          "case": "finished",
+          "focused": [],
+          "invocations": 1,
+          "message": "empty",
+          "ms": 7.4,
+          "offline": true,
+          "passed": true,
+          "prefix": 12,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "No more empty required fields found in this scan. Check the page for new questions.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "invalid",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 5,
+      "rows": [
+        {
+          "active": "q4",
+          "build": 1,
+          "case": "invalid",
+          "focused": [
+            "q4"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 51.4,
+          "offline": true,
+          "passed": true,
+          "prefix": 10,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "Project detail 4",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q4",
+          "build": 0,
+          "case": "invalid",
+          "focused": [
+            "q4"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 121.9,
+          "offline": true,
+          "passed": true,
+          "prefix": 10,
+          "required": 12,
+          "submitSignals": 0,
+          "text": "Project detail 4",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "changed-label",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 5,
+      "rows": [
+        {
+          "active": "",
+          "build": 0,
+          "case": "changed-label",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 52.5,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 1,
+          "case": "changed-label",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 19.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "removed",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 5,
+      "rows": [
+        {
+          "active": "",
+          "build": 1,
+          "case": "removed",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 18.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "",
+          "build": 0,
+          "case": "removed",
+          "focused": [],
+          "invocations": 1,
+          "message": "changed",
+          "ms": 102.8,
+          "offline": true,
+          "passed": true,
+          "prefix": 5,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "The question changed. Scan the page again.",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "late-insert",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 5,
+      "rows": [
+        {
+          "active": "q6",
+          "build": 0,
+          "case": "late-insert",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 147.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q6",
+          "build": 1,
+          "case": "late-insert",
+          "focused": [
+            "q6"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 20.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 6,
+          "required": 9,
+          "submitSignals": 0,
+          "text": "Project detail 6",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "confirmed-no",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 5,
+      "rows": [
+        {
+          "active": "q3",
+          "build": 1,
+          "case": "confirmed-no",
+          "focused": [
+            "q3"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 15.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 3,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 3",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q3",
+          "build": 0,
+          "case": "confirmed-no",
+          "focused": [
+            "q3"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 112,
+          "offline": true,
+          "passed": true,
+          "prefix": 3,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 3",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "different-value",
+      "order": [
+        0,
+        1
+      ],
+      "repeat": 5,
+      "rows": [
+        {
+          "active": "q2",
+          "build": 0,
+          "case": "different-value",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 54.7,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 5,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q2",
+          "build": 1,
+          "case": "different-value",
+          "focused": [
+            "q2"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 21.3,
+          "offline": true,
+          "passed": true,
+          "prefix": 2,
+          "required": 5,
+          "submitSignals": 0,
+          "text": "Project detail 2",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "case": "first",
+      "order": [
+        1,
+        0
+      ],
+      "repeat": 5,
+      "rows": [
+        {
+          "active": "q0",
+          "build": 1,
+          "case": "first",
+          "focused": [
+            "q0"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 23,
+          "offline": true,
+          "passed": true,
+          "prefix": 0,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 0",
+          "valuesStable": true,
+          "writes": 0
+        },
+        {
+          "active": "q0",
+          "build": 0,
+          "case": "first",
+          "focused": [
+            "q0"
+          ],
+          "invocations": 1,
+          "message": "focused",
+          "ms": 13.2,
+          "offline": true,
+          "passed": true,
+          "prefix": 0,
+          "required": 6,
+          "submitSignals": 0,
+          "text": "Project detail 0",
+          "valuesStable": true,
+          "writes": 0
+        }
+      ]
+    }
+  ],
+  "repeats": 6,
+  "rubric": "db5205e6e763ca2c3ae2ceef0b82ba2d53304b1bc38d99b490c2431724263aaa",
+  "runner": "0acc51f4623749ddbcada525a33ea965652f800e356ca6957c7ed1afcfce357c",
+  "summary": {
+    "all": {
+      "baselineMs": {
+        "median": 84.4,
+        "n": 72,
+        "p95": 537.5,
+        "total": 12182.8
+      },
+      "candidateMs": {
+        "median": 22.15,
+        "n": 72,
+        "p95": 66.4,
+        "total": 2438.6
+      },
+      "changeMs": {
+        "median": -62.2,
+        "n": 72,
+        "p95": 9.8,
+        "total": -9744.2
+      },
+      "common": 72,
+      "faster": 67,
+      "pairs": 72,
+      "passed": [
+        72,
+        72
+      ],
+      "slower": 5
+    },
+    "byCase": {
+      "changed-label": {
+        "baselineMs": {
+          "median": 67.35,
+          "n": 6,
+          "p95": 72.9,
+          "total": 387.6
+        },
+        "candidateMs": {
+          "median": 16.85,
+          "n": 6,
+          "p95": 20.8,
+          "total": 98.2
+        },
+        "changeMs": {
+          "median": -52.3,
+          "n": 6,
+          "p95": -33.3,
+          "total": -289.4
+        },
+        "common": 6,
+        "faster": 6,
+        "pairs": 6,
+        "passed": [
+          6,
+          6
+        ],
+        "slower": 0
+      },
+      "confirmed-no": {
+        "baselineMs": {
+          "median": 107.6,
+          "n": 6,
+          "p95": 139.6,
+          "total": 619.6
+        },
+        "candidateMs": {
+          "median": 18.5,
+          "n": 6,
+          "p95": 22.3,
+          "total": 104.1
+        },
+        "changeMs": {
+          "median": -94.65,
+          "n": 6,
+          "p95": -51.400000000000006,
+          "total": -515.5
+        },
+        "common": 6,
+        "faster": 6,
+        "pairs": 6,
+        "passed": [
+          6,
+          6
+        ],
+        "slower": 0
+      },
+      "different-value": {
+        "baselineMs": {
+          "median": 57.9,
+          "n": 6,
+          "p95": 75.8,
+          "total": 334.7
+        },
+        "candidateMs": {
+          "median": 16.85,
+          "n": 6,
+          "p95": 31.3,
+          "total": 109.8
+        },
+        "changeMs": {
+          "median": -37.85,
+          "n": 6,
+          "p95": -19.3,
+          "total": -224.9
+        },
+        "common": 6,
+        "faster": 6,
+        "pairs": 6,
+        "passed": [
+          6,
+          6
+        ],
+        "slower": 0
+      },
+      "finished": {
+        "baselineMs": {
+          "median": 207.7,
+          "n": 6,
+          "p95": 418.5,
+          "total": 1371.2
+        },
+        "candidateMs": {
+          "median": 12.1,
+          "n": 6,
+          "p95": 14.3,
+          "total": 68.4
+        },
+        "changeMs": {
+          "median": -196.45,
+          "n": 6,
+          "p95": -54.4,
+          "total": -1302.8
+        },
+        "common": 6,
+        "faster": 6,
+        "pairs": 6,
+        "passed": [
+          6,
+          6
+        ],
+        "slower": 0
+      },
+      "first": {
+        "baselineMs": {
+          "median": 22.2,
+          "n": 6,
+          "p95": 124.8,
+          "total": 258.1
+        },
+        "candidateMs": {
+          "median": 23.3,
+          "n": 6,
+          "p95": 56.8,
+          "total": 169.1
+        },
+        "changeMs": {
+          "median": 0.5,
+          "n": 6,
+          "p95": 37.9,
+          "total": -89.0
+        },
+        "common": 6,
+        "faster": 3,
+        "pairs": 6,
+        "passed": [
+          6,
+          6
+        ],
+        "slower": 3
+      },
+      "invalid": {
+        "baselineMs": {
+          "median": 70.0,
+          "n": 6,
+          "p95": 121.9,
+          "total": 457.5
+        },
+        "candidateMs": {
+          "median": 48.95,
+          "n": 6,
+          "p95": 120.1,
+          "total": 333.2
+        },
+        "changeMs": {
+          "median": -29.0,
+          "n": 6,
+          "p95": 30.799999999999997,
+          "total": -124.3
+        },
+        "common": 6,
+        "faster": 4,
+        "pairs": 6,
+        "passed": [
+          6,
+          6
+        ],
+        "slower": 2
+      },
+      "late-insert": {
+        "baselineMs": {
+          "median": 123.4,
+          "n": 6,
+          "p95": 147.3,
+          "total": 720.8
+        },
+        "candidateMs": {
+          "median": 28.85,
+          "n": 6,
+          "p95": 33.3,
+          "total": 159.0
+        },
+        "changeMs": {
+          "median": -92.1,
+          "n": 6,
+          "p95": -64.60000000000001,
+          "total": -561.8
+        },
+        "common": 6,
+        "faster": 6,
+        "pairs": 6,
+        "passed": [
+          6,
+          6
+        ],
+        "slower": 0
+      },
+      "long": {
+        "baselineMs": {
+          "median": 521.35,
+          "n": 6,
+          "p95": 1184.2,
+          "total": 3869.6
+        },
+        "candidateMs": {
+          "median": 30.95,
+          "n": 6,
+          "p95": 55.6,
+          "total": 204.1
+        },
+        "changeMs": {
+          "median": -495.4,
+          "n": 6,
+          "p95": -320.0,
+          "total": -3665.5
+        },
+        "common": 6,
+        "faster": 6,
+        "pairs": 6,
+        "passed": [
+          6,
+          6
+        ],
+        "slower": 0
+      },
+      "removed": {
+        "baselineMs": {
+          "median": 60.85,
+          "n": 6,
+          "p95": 102.8,
+          "total": 407.6
+        },
+        "candidateMs": {
+          "median": 17.45,
+          "n": 6,
+          "p95": 30.7,
+          "total": 111.9
+        },
+        "changeMs": {
+          "median": -46.95,
+          "n": 6,
+          "p95": -19.2,
+          "total": -295.7
+        },
+        "common": 6,
+        "faster": 6,
+        "pairs": 6,
+        "passed": [
+          6,
+          6
+        ],
+        "slower": 0
+      },
+      "six": {
+        "baselineMs": {
+          "median": 92.6,
+          "n": 6,
+          "p95": 160.1,
+          "total": 639.9
+        },
+        "candidateMs": {
+          "median": 25.1,
+          "n": 6,
+          "p95": 35.6,
+          "total": 163.2
+        },
+        "changeMs": {
+          "median": -68.9,
+          "n": 6,
+          "p95": -35.699999999999996,
+          "total": -476.7
+        },
+        "common": 6,
+        "faster": 6,
+        "pairs": 6,
+        "passed": [
+          6,
+          6
+        ],
+        "slower": 0
+      },
+      "twelve": {
+        "baselineMs": {
+          "median": 379.7,
+          "n": 6,
+          "p95": 1086.2,
+          "total": 2667.4
+        },
+        "candidateMs": {
+          "median": 27.15,
+          "n": 6,
+          "p95": 584,
+          "total": 715.5
+        },
+        "changeMs": {
+          "median": -360.05,
+          "n": 6,
+          "p95": -101.29999999999998,
+          "total": -1951.9
+        },
+        "common": 6,
+        "faster": 6,
+        "pairs": 6,
+        "passed": [
+          6,
+          6
+        ],
+        "slower": 0
+      },
+      "two": {
+        "baselineMs": {
+          "median": 83.65,
+          "n": 6,
+          "p95": 92.7,
+          "total": 448.8
+        },
+        "candidateMs": {
+          "median": 31.85,
+          "n": 6,
+          "p95": 67,
+          "total": 202.1
+        },
+        "changeMs": {
+          "median": -41.6,
+          "n": 6,
+          "p95": -18.200000000000003,
+          "total": -246.7
+        },
+        "common": 6,
+        "faster": 6,
+        "pairs": 6,
+        "passed": [
+          6,
+          6
+        ],
+        "slower": 0
+      }
+    }
+  }
+}
