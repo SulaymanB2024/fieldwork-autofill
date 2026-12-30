@@ -19,3 +19,13 @@ Run `make candidate` to collect the full installed suite under `.tmp/`. The brow
 Use `make check` at a committed benchmark snapshot. During a source change, expect the archive comparison to fail until the new version and matching evidence exist. Preserve old ZIPs and reports. For a benchmark ZIP, archive the committed `extension/` directory with its directory prefix. User installation still points at the directory containing `manifest.json`. A benchmark archive is internal evidence. Publishing a release is a separate decision.
 
 For new live studies, follow [the confirmation guide](bench/confirm/README.md). Use one collector. A recorded start reserves a visit even across crashes. Never clear a recorded start to improve a score. Keep unsupported controls, unavailable pages, blocked lookups and interrupted runs in the audit. Keep the site offline for test attachments. No live submission, advancement, application account, paid service or real applicant profile is needed by these scripts.
+
+## Verify the study without contacting sites
+
+The verification targets run locally against the committed files. They require the dependencies above, Node and ordinary Python assertions. Leave `PYTHONOPTIMIZE` unset. Do not run the live collection steps to regenerate published evidence.
+
+* `make check-seal` verifies the 0.3.3 QA reports, the anonymous review votes, the public study schedule, the Workday registration and the inventory of required work.
+* `make check-contracts` runs synthetic regression checks for the timing, workload and experimental modules. The installed extensions under `versions/` and the product under `extension/` are unchanged by these checks.
+* Use the [study guide](bench/confirm/README.md) to reproduce the employer draw from pinned public files. Only the explicitly requested initial download requires network access. Subsequent checks work from the same cache.
+
+During measurement, each browser starts with the same fictional profile. "Cold" means that no earlier answers or learned mappings carry over between applications.

@@ -1,4 +1,4 @@
-.PHONY: check unit evidence local report candidate
+.PHONY: check unit evidence local report candidate check-seal check-contracts
 export PYTHONDONTWRITEBYTECODE := 1
 unit:
 	@for file in extension/*.js; do node --check "$$file" || exit 1; done
@@ -59,6 +59,23 @@ evidence:
 	python -B bench/fresh/analysis.py
 	python -B tests/verify_release.py
 check: unit evidence
+# Recorded evidence only. No live sites, extension launch or sample download.
+check-seal:
+	python -B tests/verify_candidate.py
+	python -B bench/confirm/judges.py verify
+	python -B bench/confirm/precheck.py verify
+	python -B bench/confirm/workday.py check
+	python -B bench/value/requirements.py --verify
+check-contracts:
+	python -B -m unittest bench.navigation.test_protocol bench.preview.test_workload
+	python -B -m unittest bench.picker_cost.test_browser bench.choices_ui.test_interactions bench.independent_prompts.test_grade
+	python -B -m unittest bench.value.test_levers bench.value.test_stage_time bench.value.test_trajectories
+	python -B -m unittest bench.value.test_handoff bench.value.test_strategy_costs
+	python -B -m unittest bench.value.test_requirements bench.value.test_remaining bench.value.test_opportunities
+	node bench/education_precision/check.cjs extension
+	node bench/review_persistence/check.cjs
+	node bench/known_phrases/check.cjs --verify results/known_phrases/contracts.json
+	node bench/known_phrases/guarded-check.cjs
 candidate:
 	python -B tests/run_candidate.py .tmp/qa-$$(date -u +%Y%m%dT%H%M%S)
 local:
