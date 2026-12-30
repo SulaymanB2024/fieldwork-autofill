@@ -1,0 +1,721 @@
+{
+ "page_id": "SC108",
+ "employer": "Resurgent Industries",
+ "site": "Ashby",
+ "market": "graduate",
+ "expectedUrl": "https://jobs.ashbyhq.com/resurgent-industries/cf80a6e9-02db-4f0b-88cf-6bebd61fd3bf/application",
+ "oracle_sha256": "717d7804412c8616c760393bac214b5b2b473a6f7099400a21f09dd754fc945d",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "test",
+ "version": "0.2.4",
+ "archive": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:22:32.558490+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 4,
+  "city": [],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 496,
+ "loadMs": 3274,
+ "resolved": "https://jobs.ashbyhq.com/resurgent-industries/cf80a6e9-02db-4f0b-88cf-6bebd61fd3bf/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "toggle|Are you currently based in, or are willing to relocate to Austin, TX?",
+   "label": "Are you currently based in, or are willing to relocate to Austin, TX?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you now or in the future require visa sponsorship to work in the country where this position is located?",
+   "label": "Do you now or in the future require visa sponsorship to work in the country where this position is located?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|I have not yet graduated, my expected graduation is more than 2 years from now",
+   "label": "I have not yet graduated, my expected graduation is more than 2 years from now",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you have any professional internship or co-op experience?",
+   "label": "Do you have any professional internship or co-op experience?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you have any extra-cirricular group projects outside of required course or lab work?",
+   "label": "Do you have any extra-cirricular group projects outside of required course or lab work?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 245,
+ "diagnostic": {
+  "engineMs": 223,
+  "stages": [
+   {
+    "discoveryMs": 18,
+    "geoMs": 0,
+    "passes": 1,
+    "readbackMs": 109,
+    "writeMs": 26
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "Name",
+    "fullName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "_systemfield_resume Resume",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "Are you currently based in, or are willing to relocate to Austin, TX?",
+    "",
+    "review",
+    "Context needed"
+   ],
+   [
+    "Do you now or in the future require visa sponsorship to work in the country where this position is located?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Do you have any professional internship or co-op experience?",
+    "",
+    "review",
+    "Review manually"
+   ],
+   [
+    "Do you have any extra-cirricular group projects outside of required course or lab work?",
+    "",
+    "review",
+    "Review manually"
+   ],
+   [
+    "I have not yet graduated, my expected graduation is more than 2 years from now",
+    "endDate",
+    "review",
+    "No unique matching choice"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "toggle|Are you currently based in, or are willing to relocate to Austin, TX?",
+   "label": "Are you currently based in, or are willing to relocate to Austin, TX?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you now or in the future require visa sponsorship to work in the country where this position is located?",
+   "label": "Do you now or in the future require visa sponsorship to work in the country where this position is located?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|I have not yet graduated, my expected graduation is more than 2 years from now",
+   "label": "I have not yet graduated, my expected graduation is more than 2 years from now",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you have any professional internship or co-op experience?",
+   "label": "Do you have any professional internship or co-op experience?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you have any extra-cirricular group projects outside of required course or lab work?",
+   "label": "Do you have any extra-cirricular group projects outside of required course or lab work?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "toggle|Are you currently based in, or are willing to relocate to Austin, TX?",
+   "label": "Are you currently based in, or are willing to relocate to Austin, TX?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you now or in the future require visa sponsorship to work in the country where this position is located?",
+   "label": "Do you now or in the future require visa sponsorship to work in the country where this position is located?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|I have not yet graduated, my expected graduation is more than 2 years from now",
+   "label": "I have not yet graduated, my expected graduation is more than 2 years from now",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you have any professional internship or co-op experience?",
+   "label": "Do you have any professional internship or co-op experience?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you have any extra-cirricular group projects outside of required course or lab work?",
+   "label": "Do you have any extra-cirricular group projects outside of required course or lab work?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 2120,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 458,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "toggle|Are you currently based in, or are willing to relocate to Austin, TX?",
+     "label": "Are you currently based in, or are willing to relocate to Austin, TX?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Do you now or in the future require visa sponsorship to work in the country where this position is located?",
+     "label": "Do you now or in the future require visa sponsorship to work in the country where this position is located?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|I have not yet graduated, my expected graduation is more than 2 years from now",
+     "label": "I have not yet graduated, my expected graduation is more than 2 years from now",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Do you have any professional internship or co-op experience?",
+     "label": "Do you have any professional internship or co-op experience?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Do you have any extra-cirricular group projects outside of required course or lab work?",
+     "label": "Do you have any extra-cirricular group projects outside of required course or lab work?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "toggle|Are you currently based in, or are willing to relocate to Austin, TX?",
+     "label": "Are you currently based in, or are willing to relocate to Austin, TX?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Do you now or in the future require visa sponsorship to work in the country where this position is located?",
+     "label": "Do you now or in the future require visa sponsorship to work in the country where this position is located?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|I have not yet graduated, my expected graduation is more than 2 years from now",
+     "label": "I have not yet graduated, my expected graduation is more than 2 years from now",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Do you have any professional internship or co-op experience?",
+     "label": "Do you have any professional internship or co-op experience?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Do you have any extra-cirricular group projects outside of required course or lab work?",
+     "label": "Do you have any extra-cirricular group projects outside of required course or lab work?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2338
+ },
+ "finishedUTC": "2026-12-30T02:22:42.173191+00:00"
+}

@@ -1,0 +1,963 @@
+{
+ "page_id": "SC061",
+ "employer": "Remarcable",
+ "site": "Ashby",
+ "market": "graduate",
+ "expectedUrl": "https://jobs.ashbyhq.com/remarcable-inc/c1429908-55c0-4e0b-849c-00424ed89aa3/application",
+ "oracle_sha256": "f07f0a961df299e02978e57b2f60b39c437bb6ec05f6019510382aac2e254d41",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "test",
+ "version": "0.2.4",
+ "archive": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:23:32.752000+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 7,
+  "city": [
+   {
+    "host": "jobs.ashbyhq.com",
+    "status": 200
+   }
+  ],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 1,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [
+   [
+    "mousedown",
+    "Boston, Massachusetts, United States"
+   ],
+   [
+    "click",
+    "Boston, Massachusetts, United States"
+   ]
+  ],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 454,
+ "loadMs": 3839,
+ "resolved": "https://jobs.ashbyhq.com/remarcable-inc/c1429908-55c0-4e0b-849c-00424ed89aa3/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Location",
+   "label": "Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "toggle|Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+   "label": "Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+   "label": "Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Are you able to travel to the US for training or meetings?",
+   "label": "Are you able to travel to the US for training or meetings?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplicate that data using SQL, and when would ",
+   "label": "Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplicate that data using SQL, and when would you use Python first?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how the metric should be defined, and how woul",
+   "label": "Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how the metric should be defined, and how would you double-check your numbers before sharing them?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 1060,
+ "diagnostic": {
+  "engineMs": 1041,
+  "stages": [
+   {
+    "discoveryMs": 23,
+    "geoMs": 742,
+    "passes": 1,
+    "readbackMs": 109,
+    "writeMs": 36
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "Name",
+    "fullName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Phone",
+    "phone",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "_systemfield_resume Resume",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "Cover Letter",
+    "",
+    "review",
+    "Choose the document manually"
+   ],
+   [
+    "Location",
+    "location",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplic",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how th",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Are you able to travel to the US for training or meetings?",
+    "",
+    "review",
+    "Context needed"
+   ],
+   [
+    "Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+    "",
+    "review",
+    "Context needed"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone",
+   "type": "tel",
+   "value": "+1 617 555 0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Location",
+   "label": "Location",
+   "type": "text",
+   "value": "Boston, Massachusetts, United States",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "toggle|Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+   "label": "Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+   "label": "Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Are you able to travel to the US for training or meetings?",
+   "label": "Are you able to travel to the US for training or meetings?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplicate that data using SQL, and when would ",
+   "label": "Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplicate that data using SQL, and when would you use Python first?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how the metric should be defined, and how woul",
+   "label": "Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how the metric should be defined, and how would you double-check your numbers before sharing them?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone",
+   "type": "tel",
+   "value": "+1 617 555 0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Location",
+   "label": "Location",
+   "type": "text",
+   "value": "Boston, Massachusetts, United States",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "toggle|Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+   "label": "Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+   "label": "Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Are you able to travel to the US for training or meetings?",
+   "label": "Are you able to travel to the US for training or meetings?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplicate that data using SQL, and when would ",
+   "label": "Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplicate that data using SQL, and when would you use Python first?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how the metric should be defined, and how woul",
+   "label": "Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how the metric should be defined, and how would you double-check your numbers before sharing them?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 2888,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 343,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "tel|Phone",
+     "label": "Phone",
+     "type": "tel",
+     "value": "+1 617 555 0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|Location",
+     "label": "Location",
+     "type": "text",
+     "value": "Boston, Massachusetts, United States",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "toggle|Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+     "label": "Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+     "label": "Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Are you able to travel to the US for training or meetings?",
+     "label": "Are you able to travel to the US for training or meetings?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplicate that data using SQL, and when would ",
+     "label": "Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplicate that data using SQL, and when would you use Python first?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how the metric should be defined, and how woul",
+     "label": "Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how the metric should be defined, and how would you double-check your numbers before sharing them?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "tel|Phone",
+     "label": "Phone",
+     "type": "tel",
+     "value": "+1 617 555 0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|Location",
+     "label": "Location",
+     "type": "text",
+     "value": "Boston, Massachusetts, United States",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "toggle|Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+     "label": "Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+     "label": "Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Are you able to travel to the US for training or meetings?",
+     "label": "Are you able to travel to the US for training or meetings?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplicate that data using SQL, and when would ",
+     "label": "Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplicate that data using SQL, and when would you use Python first?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how the metric should be defined, and how woul",
+     "label": "Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how the metric should be defined, and how would you double-check your numbers before sharing them?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2223
+ },
+ "finishedUTC": "2026-12-30T02:23:43.586056+00:00"
+}
