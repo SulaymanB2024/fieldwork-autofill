@@ -348,6 +348,7 @@ function render(){
   else foot(undo+(ready?btn('fill',svg('fill')+' Fill '+ready+' blank'+(ready===1?'':'s')):btn('scan',svg('reload')+' Scan again')),ready?'Sites may autosave. Fieldwork never submits.':'Review the page before you submit.');
 }
 async function current(){return (await chrome.tabs.query({active:true,currentWindow:true}))[0]}
+let undoTrail;
 async function send(options,withProfile=true){
   if(!tab?.id)throw Error('Choose an application tab first.');
   const bound=tab,requestEpoch=epoch;
@@ -360,7 +361,11 @@ async function send(options,withProfile=true){
     memory=FWLearn.prune(saved.memory||[]);
     localSuggestions=!!saved.localSuggestions;
   }
+  if(undoTrail?.tabId===tab.id&&['scan','fill','apply','decide','undo'].includes(options.mode))
+    options={...options,undoTrail};
+  if(['fill','apply','decide','undo'].includes(options.mode))undoTrail=undefined;
   const r=await chrome.runtime.sendMessage({op:'run',tabId:tab.id,profile:withProfile?profile:{},options:{targetURL:tab.url,memory:withProfile?memory:[],localSuggestions:withProfile&&localSuggestions,...options}});
+  if(tab===bound&&epoch===requestEpoch&&(r?.undoTrail||r?.error))undoTrail=r?.undoTrail;
   if(!r||r.error)throw Error(r?.error||'Open the toolbar extension again to reconnect.');
   return r;
 }
@@ -449,6 +454,7 @@ async function operate(mode,f=null,card=null,decision=''){
   if(includePdf&&!reviewed)return notify('Scan for a single required résumé first.');
   if(includePdf)mode='fill';
   const opts={mode};
+  if(mode==='undo')opts.undoHead=data?.undoHead;
   let preference,receipt;
   if(mode==='fill')opts.preview=data.fields.map(({documentId,id})=>({documentId,id}));
   if(f){opts.documentId=f.documentId;opts.id=f.id}
@@ -740,6 +746,7 @@ function stopPreviousTab(){
 }
 async function tabChange(){
   stopPreviousTab();
+  undoTrail=undefined;
   clearReview();
   const run=++epoch;
   busy=false;data=null;lastAction='';problem='';guideAfter='';

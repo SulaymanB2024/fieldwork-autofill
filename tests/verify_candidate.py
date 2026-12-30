@@ -14,6 +14,7 @@ import academic_context
 import drafts
 import choices_ui
 import contact_paths
+import frame_undo
 
 VERSION='0.3.3'
 EVIDENCE=ROOT/'results/release_qa'/VERSION
@@ -91,7 +92,8 @@ def verify(folder=EVIDENCE,*,archived=True):
     assert set(lock['reports'])=={name+'.json' for name in reports}
     assert {x.name for x in folder.iterdir()}=={'lock.json',*lock['reports']}
     for suite,module,count in [('academic_context',academic_context,51),('drafts',drafts,23),
-                               ('choices_ui',choices_ui,17),('contact_paths',contact_paths,45)]:
+                               ('choices_ui',choices_ui,17),('contact_paths',contact_paths,45),
+                               ('frame_undo',frame_undo,12)]:
         cases=reports[suite]['checks']
         assert len(cases)==count and set(cases)==set(module.CASES),suite
         for name,row in cases.items():

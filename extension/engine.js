@@ -1133,7 +1133,17 @@ function undo(){
 // Portal menus can isolate the accessibility tree. Resolve plain facts before opening
 // these pickers. Country and state are earlier because they invalidate dependents.
 const rank=f=>(f.kind==='combo'||FWGeo.handles(f))&&['location','city'].includes(f.key)?20:({country:1,phoneCode:1,state:2,school:2,company:2,current:3,degree:4,major:5}[f.key]||10);
+// A worker ticket identifies one reversible action across participating documents.
+function undoReceipt(result,o){
+  const head=tx.at(-1);
+  if(head?.ticket){
+    result.undoTicket=head.ticket;
+    result.undoStale=head.url!==location.href||head.tabURL!==o.targetURL;
+  }
+  return result;
+}
 async function run(p,o={}){
+  if(!o.mode||o.mode==='scan')return undoReceipt(await drive(p,o),o);
   if(!['fill','apply','attach','decide','focus','undo'].includes(o.mode))return drive(p,o);
   const previous=document.activeElement;
   if(o.mode==='fill'&&performance.now()-lastEditingAt<450&&previous?.closest?.(editable))
@@ -1165,7 +1175,7 @@ async function run(p,o={}){
     const result=await drive(p,o);
     if(blocked){result.blockedSubmission=true;result.cancelled=true}
     if(interrupted){result.interrupted=true;result.cancelled=true}
-    return result;
+    return o.mode==='focus'?result:undoReceipt(result,o);
   }finally{
     window.removeEventListener('submit',prevent,true);
     for(const name of pauses)window.removeEventListener(name,pauseForPerson,true);
@@ -1254,7 +1264,12 @@ async function drive(p,o={}){
     return {fields:[],cancelled:true};
   }
   if(active)throw Error('The current form is already being processed.');
-  if(mode==='undo')return undo();
+  if(mode==='undo'){
+    const head=tx.at(-1);
+    if((o.undoTicket||head?.ticket)&&(!head||head.ticket!==o.undoTicket||
+       head.url!==location.href||head.tabURL!==o.targetURL))throw Error('Last change no longer available. Scan again.');
+    return undo();
+  }
   const token=active={url:location.href,operation:o.operation,cancelled:false,file:o.file,started:performance.now(),
     menu:(e,box)=>menuWatch(token,e,box),sameQuestion};
   const timing={discoveryMs:0,writeMs:0,geoMs:0,readbackMs:0,passes:0};
@@ -1389,7 +1404,13 @@ async function drive(p,o={}){
       out.set(f.id,info(f,problem?'review':'filled',problem||f.basis||'Read back after fill'));
     }
     return {timing,fields:[...out.values()],undos:tx.length+Number(batch.length>0),blocked:[...new Set(blocked)],cancelled:stop()};
-  } finally {if(batch.length){tx.push(batch);if(tx.length>12)tx.shift()}active=null}
+  } finally {
+    if(batch.length){
+      Object.assign(batch,{ticket:o.undoTicket,url:token.url,tabURL:o.targetURL});
+      tx.push(batch);if(tx.length>12)tx.shift();
+    }
+    active=null;
+  }
 }
 globalThis.fieldwork={run};
 })();

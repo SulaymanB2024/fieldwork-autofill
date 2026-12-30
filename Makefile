@@ -9,6 +9,7 @@ unit:
 	node bench/contact_paths/contract.cjs
 	node bench/answer_preservation/check.cjs
 	node bench/answer_preservation/focus-check.cjs
+	node bench/undo_frames/check.cjs
 	node tests/decisions.cjs
 	node bench/drafts/contract.cjs
 	node bench/choices_ui/engine.cjs
