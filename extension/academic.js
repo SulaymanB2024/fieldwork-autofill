@@ -505,6 +505,7 @@ function choose(options,value,key,f) {
     hits = labels.map(label => literal(label)===literal(value) ||
       (!!source && /^(?:associates?|bachelors?|masters?|doctorate|doctoral)(?: degree)?$/.test(norm(label)) && degreeLevel(label)===source));
   } else hits = labels.map(label => literal(label)===literal(value));
+  if (key==='school' && !hits.some(Boolean)) {const at=FWPolicy.school(labels,value);hits = labels.map((x,i) => i===at)}
   const found = choices.filter((o,i) => hits[i]);
   if (found.length!==1) return null;
   const match = found[0];

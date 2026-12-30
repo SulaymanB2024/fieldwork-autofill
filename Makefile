@@ -4,6 +4,7 @@ unit:
 	@for file in extension/*.js; do node --check "$$file" || exit 1; done
 	node tests/policy.cjs
 	node tests/bank.cjs
+	node tests/facts.cjs
 	node tests/context.cjs
 	node tests/safety/scope.cjs
 	node tests/safety/ownership.cjs

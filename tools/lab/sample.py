@@ -16,13 +16,17 @@ SLUGS = {
    instacart roblox twitch gusto mongodb elastic okta twilio hubspot squarespace chime toast flexport samsara verkada anduril spacex scaleai anthropic
    vercel gitlab janestreet drweng imc jumptrading point72 akunacapital oldmissioncapital tripadvisor wayfair sonyinteractiveentertainmentglobal
    epicgames riotgames nuro zoox waymo cruise fivetran airtable webflow carta marqeta betterment wealthfront nerdwallet peloton oscar
-   khanacademy coursera udemy schonfeld57 thetradedesk doubleverify buzzfeed voxmedia axios theathletic nytimes cargurus klaviyo''',
+   khanacademy coursera udemy schonfeld57 thetradedesk doubleverify buzzfeed voxmedia axios theathletic nytimes cargurus klaviyo
+   roku squareup block peloton grammarly calendly intercom amplitude mixpanel braze qualtrics ziprecruiter opendoor faire thumbtack nextdoor
+   earnin upstart sigmacomputing newrelic pagerduty sumologic fastly digitalocean clear stubhub vimeo warbyparker glossier''',
  'lever': '''veeva waabi includedhealth palantir spotify plaid matchgroup zoox ro shieldai whoop aircall outreach gopuff netflix kraken binance
    mistral highspot metabase welocalize jobgether nium sonatype pattern attentive mindtickle fanatics wealthsimple levelai octoenergy sysdig
-   tala trueml voleon belvederetrading ciandt secureframe finch hive lyrahealth anchorage neighbor''',
+   tala trueml voleon belvederetrading ciandt secureframe finch hive lyrahealth anchorage neighbor
+   jumpcloud weride zeta rover color brillio farfetch enveritas saronic allegiantair''',
  'ashby': '''ramp notion perplexity eightsleep linear openai cursor supabase posthog replit vanta deel elevenlabs cohere harvey sierra mercor
    modal watershed runway zapier benchling quora multiverse lemonade writer clickup persona baseten decagon abridge confluent substack airwallex
-   kalshi suno plaid snowflake docker''',
+   kalshi suno plaid snowflake docker
+   lovable granola clerk resend workos railway render langchain pinecone stytch vapi mintlify browserbase hightouch oneapp ashby''',
  'workable': '''huggingface blueground skroutz persado netdata kaizengaming plumguide learnworlds pmi-worldwide smartsheet zego orfium
    workable moosend viva-wallet advantageclubai sleek mindera tp-link-systems-inc rokt smart-working-solutions zone-it-solutions
    globaldev-group second-nature nortal lightsource truelogic marathon-digital keywords-intl1 leadtech''',
@@ -44,10 +48,13 @@ def fetch(name, url, body=None):
     if '--cached' in sys.argv:
         return None
     tmp = f.with_suffix('.part')
-    cmd = ['curl', '-s', '-L', '-m', '20', '-o', str(tmp), '-w', '%{http_code}']
+    if tmp.exists():
+        raise Blocked(f'{name} was refused before')  # a refusal is kept, so it is never asked again
+    cmd = ['curl', '-s', '-L', '-m', '120', '-o', str(tmp), '-w', '%{http_code}']
     if body is not None:
         cmd += ['-X', 'POST', '-H', 'content-type: application/json', '-d', json.dumps(body)]
-    code = subprocess.run(cmd + [url], capture_output=True, text=True).stdout
+    got = subprocess.run(cmd + [url], capture_output=True, text=True)
+    code = got.stdout if not got.returncode else 'cut off'
     time.sleep(0.35)
     if code in ('403', '429'):
         raise Blocked(f'{code} from {url[:80]}')
@@ -147,7 +154,7 @@ def workable(s):
                     kind = kinds.get(x['type'], x['type'])
                     if x['type'] == 'multiple' and x.get('singleOption'):
                         kind = 'radio'
-                    yield j['shortcode'], j['title'], f'https://apply.workable.com/{s}/j/{j["shortcode"]}/apply/', f['label'] if group else sec.get('name') or '', text(x['label']), text(x.get('helper')), kind, x['required'], [text(o.get('value') or o.get('body') or '') for o in x.get('options') or []]
+                    yield j['shortcode'], j['title'], f'https://apply.workable.com/{s}/j/{j["shortcode"]}/apply/', f.get('label') or '' if group else sec.get('name') or '', text(x.get('label')), text(x.get('helper')), kind, x['required'], [text(o.get('value') or o.get('body') or '') for o in x.get('options') or []]
 
 
 def recruitee(s):

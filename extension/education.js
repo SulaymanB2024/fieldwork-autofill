@@ -25,13 +25,14 @@ function level(input){
   if(/^(?:m ?b ?a|master of business administration)$/.test(s))return 'master of business administration m b a';
   return '';
 }
-function resolve(values,desired,type){
+function resolve(values,desired,type,loose=false){
   const q=norm(desired);
   if(!q||['other','unknown','degree unknown','discipline unknown','not applicable'].includes(q))return -1;
   const unique=t=>{
     const hits=values.flatMap((s,i)=>norm(s)===t?[i]:[]);
     return hits.length===1?hits[0]:hits.length?-2:-1;
   };
+  if(type==='school'&&loose)return Math.max(-1,FWPolicy.school(values,desired,loose.city));
   const direct=unique(q),broad=type==='degree'?level(desired):'';
   if(direct===-1&&broad)return Math.max(-1,unique(broad));
   return Math.max(-1,direct);
@@ -56,7 +57,7 @@ function type(e,v){
 function verified(f){
   const e=f.e;
   return !!(handles(f)&&f.chosen&&!e.value&&e.isConnected&&e.getAttribute('aria-expanded')!=='true'&&
-    e.getAttribute('aria-invalid')!=='true'&&norm(selected(e))===norm(f.chosen)&&resolve([f.chosen],f.value,kind(f))===0);
+    e.getAttribute('aria-invalid')!=='true'&&norm(selected(e))===norm(f.chosen)&&resolve([f.chosen],f.value,kind(f),{})===0);
 }
 async function pick(f,token,connected){
   const e=f.e,k=kind(f),target=clean(f.value),id=e.id;
@@ -64,7 +65,11 @@ async function pick(f,token,connected){
   if(!k||!current()||e.value||e.readOnly||selected(e)||!target||target.length>160)return false;
   const watch=token.menu?.(e,()=>menu(e));
   const wait=watch?.next||(ms=>pause(Math.min(ms,55)));
-  let query='',committed=false;
+  // The menu searches for the exact text typed, so begin with the school's short name.
+  const plain=target.replace(/^the\s+/i,''),asks=k!=='school'?[target]:[...new Set([plain,plain.split(/\s+[-–—]\s+|,\s*|\s+at\s+|\s*\(/)[0],
+    norm(plain).split(' ').filter(w=>!/^(?:university|college|school|institute|state|of|the|at|and|in)$/.test(w)).sort((a,b)=>b.length-a.length)[0]||plain])].filter(x=>x.length>2);
+  let query='',committed=false,asked=0,stale='';
+  const loose=()=>k==='school'&&!!query&&JSON.stringify(list(e).map(label))!==stale&&{city:token.city};
   const active=()=>current()&&e.getRootNode().activeElement===e&&!e.readOnly&&e.value===query&&!selected(e);
   const started=performance.now(),deadline=started+6250;
   const searchAt=started+(k==='school'?240:1650);
@@ -84,7 +89,7 @@ async function pick(f,token,connected){
     while(active()&&performance.now()<deadline){
       if(e.getAttribute('aria-expanded')!=='true'){await wait(100);continue}
       const box=menu(e);
-      const entries=list(e),labels=entries.map(label),candidate=entries[resolve(labels,target,k)];
+      const entries=list(e),labels=entries.map(label),candidate=entries[resolve(labels,target,k,loose())];
       if(candidate){
         const chosen=label(candidate);
         // A fast first paint can still be followed by duplicate campus rows.
@@ -93,7 +98,7 @@ async function pick(f,token,connected){
         const stable=()=>{
           if(box!==menu(e)||e.getAttribute('aria-expanded')!=='true'||label(candidate)!==chosen)return false;
           const next=list(e);
-          return next[resolve(next.map(label),target,k)]===candidate;
+          return next[resolve(next.map(label),target,k,loose())]===candidate;
         };
         if(!stable())continue;
         f.chosen=chosen;
@@ -115,13 +120,13 @@ async function pick(f,token,connected){
           if(!unmatched||unmatched.box!==box||unmatched.revision!==revision)unmatched={box,revision,since:now};
           if(now-unmatched.since>=220)break;
         }else unmatched=null;
-      }else if(!query&&(entries.length||empty||now>=searchAt)){
+      }else if(asked<asks.length&&(!query&&(entries.length||empty||now>=searchAt)||query&&(empty||loose()&&entries.length&&now-changedAt>700))){
         if(token.sameQuestion?.(f)===false)return false;
         watch?.reset();changedAt=performance.now();
-        query=target;type(e,query);
+        stale=JSON.stringify(labels);query=asks[asked++];type(e,query);
         continue;
       }
-      if(empty)break;
+      if(empty&&asked>=asks.length)break;
       const next=unmatched?unmatched.since+220:!query&&k!=='degree'?searchAt:deadline;
       await wait(Math.min(150,next-now,deadline-now));
     }

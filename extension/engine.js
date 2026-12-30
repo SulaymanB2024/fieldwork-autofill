@@ -82,7 +82,9 @@ function nearby(e,group=false){
   for(let p=e.parentElement,i=0;p&&i<4&&p!==document.body;p=p.parentElement,i++){
     if(!group&&p.querySelectorAll(selector).length>1)break;
     if(p.matches('form,main,body'))break;
-    const label=p.querySelector(':scope > :is(legend,label,.application-label,[class*="question-title"],[class*="field-label"],[class*="fieldLabel"],[class*="QuestionLabel"],[data-automation-id="formLabel"],h3,h4,h5,p)');
+    // In a group, the label of one choice is not the question.
+    const label=all(p,':scope > :is(legend,label,.application-label,[class*="question-title"],[class*="field-label"],[class*="fieldLabel"],[class*="QuestionLabel"],[data-automation-id="formLabel"],h3,h4,h5,p)')
+      .find(x=>!group||!x.control);
     const t=labelText(label);
     if(t&&t.length<270&&!/^(yes|no|select)$/i.test(t))return t;
     if(!group){
@@ -195,6 +197,8 @@ function employers(){
   return here=[...new Set(FWBank.names(found.join(',')))];
 }
 // The page's location line, then its job data, then a title that names a country.
+// Greenhouse's embedded form knows the job's location but does not show it. The worker reads it from the page.
+let hiddenPlace=null;
 function jobPlace(){
   const shown=text(document.querySelector('.job__location,.posting-categories .location,.posting-categories .sort-by-time,[data-automation-id=locations]'));
   if(shown.replace(/\b(?:hybrid|remote|on-?site|in-?office|flexible|multiple locations|various)\b|[^\p{L}]/giu,''))return shown.slice(0,200);
@@ -203,6 +207,7 @@ function jobPlace(){
       .map(a=>[a.addressLocality,a.addressRegion,typeof a.addressCountry==='string'?a.addressCountry:a.addressCountry?.name].filter(Boolean).join(', ')).filter(Boolean);
     if(spots.length)return spots.join('; ').slice(0,200);
   }catch{}
+  if(hiddenPlace?.url===location.href)return hiddenPlace.place;
   return FWBank.jobNations(document.title).length?document.title.slice(0,200):'';
 }
 // Radio and button groups often put the question beside the control, not in its label.
@@ -224,10 +229,11 @@ function boxGroup(e,box){
   const boxes=owner?all(owner,'input[type=checkbox]'):[];
   return boxes.length>1?{owner,boxes}:null;
 }
+const second=new WeakMap();
 function known(e,kind,peers,label,group,sec,box){
   if(!student?.answers?.confirmed||kind==='file'||kind==='password')return null;
   if(follow.has(e))return follow.get(e);
-  const ctx={employers:employers(),place:jobPlace(),record:/\b(?:education|experience|employment|work history)\b/i.test(sec||'')};
+  const ctx={employers:employers(),place:jobPlace(),job:document.title,kind,record:/\b(?:education|experience|employment|work history)\b/i.test(sec||'')};
   if(kind==='checkbox'){
     const many=boxGroup(e,box);
     if(many){
@@ -257,8 +263,8 @@ function known(e,kind,peers,label,group,sec,box){
   if(native)ctx.options=list({e,kind,peers});
   let got=FWBank.resolve(label,student,ctx);
   if(!got&&group&&group!==label)got=FWBank.resolve(group+' '+label,student,ctx);
-  if(!got||native&&!FWBank.pick(ctx.options,got.concept,got.value))return null;
-  if(kind==='date'&&!/^\d{4}-\d\d-\d\d$/.test(got.value)||kind==='number'&&!/^\d+(?:\.\d+)?$/.test(got.value)||['email','tel','url','month'].includes(kind))return null;
+  if(!got||native&&!FWBank.pick(ctx.options,got.concept,got.value,student))return null;
+  if(kind==='date'&&!/^\d{4}-\d\d-\d\d$/.test(got.value)||kind==='number'&&!/^\d+(?:\.\d+)?$/.test(got.value)||['email','tel','url'].includes(kind)||kind==='month'&&!/^\d{4}-\d\d$/.test(got.value))return null;
   return {key:'ask:'+got.concept,policy:'fact',ask:got.concept,answer:got.value,basis:got.basis,check:got.check};
 }
 // "If yes, explain" needs nothing once the question before it is answered No.
@@ -288,11 +294,36 @@ function settleFollowUps(fields){
     if(f.signature)f.signature=signature(f);
   }
 }
+// Ten boxes under one question are one question, not ten things left to do.
+function gather(fields){
+  const groups=new Map();
+  for(const f of fields)if(f.kind==='checkbox'){
+    const many=boxGroup(f.e,f.e.closest('fieldset,[role=group],[role=radiogroup]'));
+    if(many)groups.set(many.owner,[...groups.get(many.owner)||[],f]);
+  }
+  for(const [owner,list] of groups){
+    if(list.length<2||list.some(f=>f.ask))continue;
+    const open=list.filter(f=>f.before==='');
+    if(!open.length||open.some(f=>f.policy==='fact'))continue;
+    const prompt=clean(list[0].group||text(owner.querySelector('.application-label,.ashby-application-form-question-title,legend,label'))).replace(/\s*[*✱]$/,'');
+    if(!prompt)continue;
+    const answered=open.length<list.length;
+    open.forEach((f,i)=>{
+      if(!answered&&!i){f.prompt=prompt;return}
+      f.policy='covered';f.reason=answered?'You chose another answer':'Part of “'+prompt.slice(0,60)+'”';
+    });
+  }
+}
 function describe(e,peers,checking=false,inventory){
   const input=tag(e)==='input';
   const kind=peers?(tag(e)==='button'?'toggle':'radio'):tag(e)==='select'?'select':attr(e,'role')==='combobox'||attr(e,'aria-autocomplete')==='list'?'combo':input?e.type:e.isContentEditable?'rich':tag(e);
   const box=e.closest('fieldset,[role=group],[role=radiogroup]');
-  const legend=box&&(refs(box)||attr(box,'aria-label')||text(box.querySelector(':scope > legend')))||'';
+  let legend=box&&(refs(box)||attr(box,'aria-label')||text(box.querySelector(':scope > legend')))||'';
+  // Some forms title a group with a loose label that points at nothing.
+  if(!legend&&box&&kind==='checkbox'&&box.matches('fieldset')&&box.querySelectorAll('input[type=checkbox]').length>1){
+    const loose=box.querySelector(':scope > label');
+    if(loose&&!loose.control&&loose.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING)legend=labelText(loose);
+  }
   let label=clean(refs(e)||attr(e,'aria-label')||locationPrompt(e,checking)||Array.from(e.labels||[]).map(labelText).join(' '));
   const hint=clean([e.name,e.id,attr(e,'data-automation-id')].filter(Boolean).join(' '));
   if(peers)label=legend||nearby(e,true)||label;
@@ -371,6 +402,8 @@ function describe(e,peers,checking=false,inventory){
     inventory?.protectedForms.set(owner,protectedForm);
   }
   if(protectedForm||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
+  const again=second.get(e);
+  if(again&&q.policy==='fact'&&again.semantic===norm(label||e.name||e.id||''))q=again.note;
   if(q.reason!=='Outside application scope'&&['manual','unknown','suggest','essay'].includes(q.policy)&&!q.differentOwner){
     const saved=known(e,kind,peers,label,group,sec,box);
     if(saved)q=saved;
@@ -430,7 +463,8 @@ function list(f){
 }
 function selectedText(e){
   const box=e.closest('[class*="__control"],[class*="value-container"],[class*="control--"]')||e.parentElement;
-  return text(box?.querySelector('[class*="single-value"],[class*="singleValue"],[data-selected-value]'))||clean(attr(e,'aria-valuetext'));
+  return text(box?.querySelector('[class*="single-value"],[class*="singleValue"],[data-selected-value]'))||
+    (box?.querySelectorAll?all(box,'[class*="multi-value__label"],[class*="multiValueLabel"]').map(text).filter(Boolean).join(', '):'')||clean(attr(e,'aria-valuetext'));
 }
 function comboText(e){
   const stored=selectedText(e)||clean(e.value||'');
@@ -829,7 +863,17 @@ function snapshot(p,memory=[],localSuggestions=false){
       if(!f.match&&f.value)f.reason='No unique matching choice';
     }
   }
-  if(p?.answers?.confirmed)settleFollowUps(fields);
+  // The strict rules knew the question but had no value or no matching choice. The profile may still settle it.
+  if(p?.answers?.confirmed)for(const f of fields)if(f.policy==='fact'&&!f.ask&&f.before===''&&(!f.record||!f.value||f.options.length&&fields.filter(x=>x.key===f.key).length===1)&&
+      (!f.value||['select','radio','radiogroup','toggle'].includes(f.kind)&&!f.match)){
+    const note=known(f.e,f.kind,f.peers,f.label,f.group,f.section,f.e.closest('fieldset,[role=group],[role=radiogroup]'));
+    if(!note||note.policy!=='fact'||!FWFacts.owns(note.ask))continue;
+    second.set(f.e,{semantic:f.semantic,note});
+    Object.assign(f,{academic:undefined,derivation:undefined,matchKey:undefined,geo:undefined,record:undefined,reason:''},note,{value:note.answer,source:'answers'});
+    f.signature=signature(f,f.options);
+    if(f.options.length)f.match=optionFor(f.options,f);
+  }
+  if(p?.answers?.confirmed){settleFollowUps(fields);gather(fields)}
   // Repeated identical prompts in one document cannot establish ownership
   // of a remembered answer. Keep these controls for page-level review.
   const seen=new Set(),duplicates=new Set();
@@ -947,12 +991,26 @@ function openOptions(box,f){
   return options;
 }
 function optionFor(opts,f){
-  if(f.ask)return FWBank.pick(opts,f.ask,f.value);
+  if(f.ask)return FWBank.pick(opts,f.ask,f.value,student);
   // Never break a geographic tie by falling back to one literal spelling.
   const qualified=f.key==='location'||f.key==='cityAndState'||f.key==='city'&&
     (f.kind==='combo'||opts.some(o=>o.label.includes(',')));
-  if(!qualified)return FWAcademic.choose(opts,f.value,f.matchKey||f.key,f);
+  if(!qualified){
+    const hit=FWAcademic.choose(opts,f.value,f.matchKey||f.key,f);
+    if(hit||f.kind!=='combo'||!student?.answers?.confirmed||f.policy!=='fact')return hit;
+    if(f.key==='state'){
+      const named=opts.filter(o=>matches(clean(o.label).replace(/,\s*(?:United States(?: of America)?|USA?)$/i,''),f.value,'state'));
+      if(named.length===1)return named[0];
+    }
+    // The choices are only known now, so the saved facts get a second look at them.
+    const got=opts.length>1&&/^(?:gpa|endDate|state|degree|degreeLevel|student|location)$/.test(f.key)&&FWFacts.resolve(f.label,student,{kind:'combo',options:opts,place:jobPlace(),job:document.title});
+    return got?FWFacts.pick(opts,got.concept,got.value):null;
+  }
   const hits=opts.filter(o=>FWGeo.exact(o.label,f.geo));
+  if(!hits.length&&f.key==='location'&&f.kind==='combo'&&student?.answers?.confirmed){
+    const got=FWFacts.resolve(f.label,student,{kind:'combo',options:opts});
+    if(got)return FWFacts.pick(opts,got.concept,got.value);
+  }
   return hits.length===1?hits[0]:null;
 }
 async function combo(f,token){
@@ -989,7 +1047,7 @@ async function combo(f,token){
         e.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,cancelable:true,key:'ArrowDown',code:'ArrowDown'}));
     }
     let changedAt=performance.now();
-    const searchAt=changedAt+90,end=searchAt+(f.key==='school'?1440:750);
+    const searchAt=changedAt+90,end=searchAt+(e.matches('.ashby-application-form-input-autocomplete')?3000:f.key==='school'?1440:750);
     while(current()&&performance.now()<end){
       const hit=choice();
       if(ambiguous)break;
@@ -1225,7 +1283,7 @@ function quickChoice(f){
     attr(x.e,'aria-invalid')!=='true'&&safeChoice(x.e));
 }
 function info(f,status,reason){
-  const item={id:f.id,label:f.label,key:f.key,status,kind:f.kind,required:f.required,
+  const item={id:f.id,label:f.prompt||f.label,key:f.key,status,kind:f.kind,required:f.required,
     value:f.value||'',source:f.source,policy:f.policy,reason:reason||'',scope:scope()};
   if(f.policy==='unknown'||f.policy==='suggest'||f.learned){
     Object.assign(item,{learnable:f.learnable,link:f.link,votes:f.votes,section:f.section,learned:f.learned,explicitLink:f.explicitLink,features:f.features});
@@ -1430,6 +1488,7 @@ async function focusPreview(o,token){
 }
 async function drive(p,o={}){
   const mode=o.mode||'scan';
+  if(o.place)hiddenPlace={url:location.href,place:clean(o.place).slice(0,200)};
   if(p&&mode!=='cancel'&&mode!=='undo')student=p;
   if(mode==='cancel'){
     // A delayed Stop for a completed operation must not stop a later fill.

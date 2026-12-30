@@ -55,7 +55,7 @@ async function fieldworkRun(tabId, profile = {}, opts = {}) {
     else if(mode==='fill'&&opts.preview)
       frames=[...new Set(opts.preview.map(x=>x.documentId))].map(documentId=>({documentId}));
     else {
-      const inject = allFrames => chrome.scripting.executeScript({target:{tabId,allFrames},files:['policy.js','bank.js','academic.js','student.js','learning.js','intelligence.js','workday.js','geo.js','education.js','engine.js']});
+      const inject = allFrames => chrome.scripting.executeScript({target:{tabId,allFrames},files:['policy.js','bank.js','facts.js','academic.js','student.js','learning.js','intelligence.js','workday.js','geo.js','education.js','engine.js']});
       try {frames = await inject(true)} catch {frames = await inject(false)}
     }
     if (!frames?.length) throw Error('Page unavailable. Open the application in its own tab and try again.');
@@ -73,6 +73,7 @@ async function fieldworkRun(tabId, profile = {}, opts = {}) {
       if(operation)options.operation=operation.id;
       if(opts.preview) options.preview=opts.preview.filter(x=>x.documentId===frame.documentId).map(x=>x.id);
       if(options.preview && !options.preview.length) return null;
+      if(!opts.mode||mode==='scan')options.place=await hiddenPlace(tabId,frame.documentId);
       try {
         const [r] = await chrome.scripting.executeScript({
           target:{tabId,documentIds:[frame.documentId]},
@@ -147,3 +148,15 @@ chrome.runtime.onMessage.addListener((msg, sender, reply)=>{
   fieldworkRun(msg.tabId,msg.profile,msg.options).then(reply,e=>reply({error:e.message}));
   return true;
 });
+// Greenhouse's embedded form keeps the job's location in memory and never shows it. "Can you work in the
+// country of this job?" needs it. Reads that one value; sends nothing.
+async function hiddenPlace(tabId,documentId){
+  try {
+    const [r] = await chrome.scripting.executeScript({target:{tabId,documentIds:[documentId]},world:'MAIN',func:()=>{
+      if(!/(^|\.)greenhouse\.io$/.test(location.hostname))return '';
+      const page=Object.values(window.__remixContext?.state?.loaderData||{}).find(x=>x?.jobPost?.job_post_location);
+      return page?String(page.jobPost.job_post_location).slice(0,200):'';
+    }});
+    return typeof r?.result==='string'?r.result:'';
+  } catch {return ''}
+}

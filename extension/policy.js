@@ -7,6 +7,7 @@ function norm(s=''){
 }
 const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
 const states='AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming|DC District of Columbia'.split('|').map(s=>[s.slice(0,2),s.slice(3)]);
+const stateNames=states.map(x=>[x[0],x[1]]);
 const countries=[['us','usa','u s','u s a','united states','united states of america'],['ca','canada'],['uk','gb','great britain','united kingdom'],['de','germany','deutschland'],['fr','france'],['in','india'],['ie','ireland'],['au','australia'],['br','brazil','brasil'],['sg','singapore'],['es','spain','españa'],['nl','netherlands'],['it','italy','italia'],['jp','japan'],['mx','mexico','méxico']];
 const months='January February March April May June July August September October November December'.split(' ');
 const groupLookup=new Map();
@@ -46,6 +47,20 @@ function choose(list,value,key){
     if(code.length===1)return code[0];
   }
   return null;
+}
+// Menus name a school their own way: "Ohio State University - Columbus", "University of Texas at Austin (UT)".
+// Returns the one row that is this school, -1 for none and -2 when several campuses fit.
+const schoolWords=s=>norm(s).split(' ').filter(w=>!/^(?:the|of|at|in|and)$/.test(w)).sort().join(' ');
+function school(labels,wanted,city=''){
+  const one=test=>{const hits=labels.flatMap((s,i)=>test(clean(s))?[i]:[]);return hits.length===1?hits[0]:hits.length?-2:-1};
+  const want=schoolWords(wanted);
+  if(!want)return -1;
+  let hit=one(s=>norm(s)===norm(wanted));
+  if(hit===-1)hit=one(s=>schoolWords(s)===want||schoolWords(s.replace(/\s*\([^)]*\)\s*$/,''))===want);
+  if(hit!==-1)return hit;
+  const campus=s=>s.split(/\s+[-–—]\s+|,\s*|\s*\(|-(?=[A-Z])/);
+  hit=one(s=>campus(s).length>1&&schoolWords(campus(s)[0])===want);
+  return hit===-2&&norm(city)?one(s=>schoolWords(campus(s)[0])===want&&norm(campus(s).slice(1).join(' ')).includes(norm(city))):hit;
 }
 // The same heading must constrain both the ownership of contact fields
 // and the choice of job record. Match ranking language in either order.
@@ -355,9 +370,11 @@ function ownedLabel(input){
   if(addressKeys.has(answer.key)){
     const raw=[input.label,input.group,input.section,input.hint,input.placeContext].join(' '),scope=norm(raw);
     const ca=/\b(?:canada|canadian)\b/.test(scope),us=/\b(?:u s|usa|united states)\b/.test(scope)||/\bUS\b/.test(raw);
-    if(differentPlace.test(scope)||ca&&us)
+    // "U.S. State or Canadian Province" is one question with one answer.
+    const either=ca&&us&&answer.key==='state'&&/\b(?:state|province)\b.{0,12}\bor\b.{0,20}\b(?:state|province|territory)\b/.test(norm(input.label));
+    if(differentPlace.test(scope)||ca&&us&&!either)
       return {key:'',policy:'manual',differentOwner:true,reason:'Check which address is requested'};
-    if(ca||us)answer.addressCountry=ca?'Canada':'United States';
+    if(ca!==us)answer.addressCountry=ca?'Canada':'United States';
     if(answer.key==='state'&&['text','textarea'].includes(input.kind)){
       const place=norm(input.label).replace(/^(?:your )?(?:current )?(?:us |u s |united states )?/,'').replace(/ (?:required|optional)$/,'');
       if(/^(?:full state name|state full name|state name)$/.test(place))return {...answer,stateFormat:'name'};
@@ -379,5 +396,5 @@ function ownedLabel(input){
     return {key:'',policy:'manual',reason:'Check who or what this question refers to',differentOwner:true};
   return answer;
 }
-globalThis.FWPolicy={norm,clean,matches,choose,classify:ownedFact,aliases,reviewChoice,jobHeading,addressKeys,usState};
+globalThis.FWPolicy={norm,clean,matches,choose,classify:ownedFact,aliases,school,stateNames,reviewChoice,jobHeading,addressKeys,usState};
 })();

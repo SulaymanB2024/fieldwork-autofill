@@ -60,7 +60,9 @@ const metros=/\b(?:new york|nyc|san francisco|bay area|los angeles|chicago|bosto
 // Where a job is. An address can say so with a state or a well-known city.
 const jobNations=raw=>{
   const s=String(raw||''),got=nationsIn(s.replace(/\bUS\b/g,'USA'));
-  return got.length||!states.test(s)&&!metros.test(norm(s))?got:['us'];
+  // A job offered in Seattle and Vancouver is in both countries.
+  const home=metros.test(norm(s))||FWPolicy.stateNames.some(([,name])=>name!=='Georgia'&&s.includes(name));
+  return home&&!got.includes('us')?['us',...got]:got.length||!states.test(s)?got:['us'];
 };
 // "contact us" is not the United States, so the bare pair only counts in capitals.
 const nationsIn=raw=>{
@@ -71,16 +73,18 @@ const decline=/\b(?:prefer not|decline|(?:dont|do not) (?:wish|want)|not to (?:s
 
 // The question itself, without the paragraph some employers put in front of it.
 function core(raw){
-  const parts=String(raw).replace(/\b(U\.S\.A?|e\.g|i\.e|etc|Inc|vs)\./g,m=>m.replace(/\./g,'')).split(/(?<=[?.!:])\s+|\n+/).filter(Boolean);
+  const parts=String(raw).replace(/\b(U\.S(?:\.A)?|e\.g|i\.e|etc|Inc|vs)\./g,m=>m.replace(/\./g,'')).split(/(?<=[?.!:])\s+|\n+/).filter(Boolean);
   const asked=parts.filter(s=>/\?/.test(s)&&!/^\W*if (?:yes|so|no|you (?:answered|selected))/i.test(s));
-  return asked.length?asked.join(' '):String(raw);
+  // "How do you identify? (race/ethnicity)" asks about race.
+  const note=asked.length===1&&parts[parts.indexOf(asked[0])+1];
+  return asked.length?asked.join(' ')+(/^\([^)]{3,40}\)\W*$/.test(note||'')?' '+note:''):String(raw);
 }
 function followUp(raw){
   const t=norm(raw);
   if(/^(?:if (?:yes|so|you (?:answered|selected|responded|chose|checked|indicated|said) yes|you did|you do|any)|please (?:explain|describe|provide|specify|elaborate|share).{0,60}\bif (?:yes|so|you (?:answered|selected|responded) yes))\b/.test(t)||
      /\b(?:answered|selected|responded|answer (?:is|was)) yes\b/.test(t)&&/\b(?:explain|describe|provide|specify|detail|details|list|elaborate|share|name)\b/.test(t))return 'yes';
   if(/^if (?:no|you (?:answered|selected|responded|chose) no)\b/.test(t)&&/\b(?:explain|provide|specify|details?|share|why|context)\b/.test(t))return 'no';
-  if(/^if (?:other|you (?:selected|answered|chose) other|others)\b/.test(t)||/^other please (?:specify|explain)/.test(t))return 'other';
+  if(/^if (?:other|you (?:selected|answered|chose) other|others)\b|^if (?:your|the|latest)\b.{0,50}\bnot listed\b/.test(t)||/^other please (?:specify|explain)/.test(t))return 'other';
   return '';
 }
 // Questions that want a place, a date or a name, whatever words surround them.
@@ -133,11 +137,12 @@ function read(raw,ctx){
   if(identity)return identity;
 
   const yours=/\b(?:are|do|did|will|would|have|can|could|is|were|has) (?:you|your|any|there|anyone|a)\b|\b(?:requesting|require|need)\b/.test(q);
-  if(/\bsponsor\w*\b|\bimmigration (?:support|assistance|related)\b|\brequire\b.{0,80}\b(?:petition|immigration)\b/.test(q)&&!/\b(?:executive|event|corporate|brand|club) sponsor|sponsorships? (?:deals?|sales|packages?)\b/.test(q)){
+  if(/\bsponsor\w*\b|\bimmigration (?:support|assistance|related)\b|\brequire\b.{0,80}\b(?:petition|immigration)\b|\bdo you (?:currently )?(?:need|require) (?:a )?work (?:authori[sz]ation|visa|permit)\b/.test(q)&&!/\b(?:executive|event|corporate|brand|club) sponsor|sponsorships? (?:deals?|sales|packages?)\b/.test(q)){
     if(/\bwithout\b.{0,60}\b(?:sponsor\w*|immigration)\b/.test(q))return /\b(?:not|unable|cannot)\b/.test(q)?'':'authorizedAlone';
     // One box, two questions: "are you authorized, and will you need sponsorship?"
     if(/\b(?:are you|do you have)\b.{0,60}\bauthori[sz].{0,90}\b(?:and|or)\b.{0,20}\b(?:will|do|would) you\b.{0,60}\bsponsor/.test(q))return '';
     if(/\b(?:not|dont|wont) (?:need|require)\b|\bunderstand\b|\b(?:we|company) (?:do not|cannot|are unable|is unable|does not)\b/.test(q))return '';
+    if(/\b(?:other|additional|more) (?:context|details?|information)\b/.test(q))return '';
     return yours||/^(?:visa )?sponsorship|^will|^do/.test(q)?'sponsorship':'';
   }
   if(/\b(?:sponsor\w*)\b/.test(all)&&/\b(?:confirm|understand|acknowledge|ok|okay|aware)\b/.test(q))return '';
@@ -208,7 +213,7 @@ function answer(c,p,ctx={}){
     if(named.length)return named.length>1||!home||named[0]!==home;
     if(job.length)return !job.includes(home);
     // "The country where this job is" can't be answered until the page says which country.
-    return !!clean(ctx.place)||/\b(?:country|location|jurisdiction)\b.{0,40}\b(?:job|role|position|located|based|applying|apply)\b/.test(norm(ctx.raw));
+    return !!clean(ctx.place)||/\b(?:country|location|jurisdiction|office)\b.{0,40}\b(?:job|role|position|located|based|applying|apply)\b/.test(norm(ctx.raw));
   };
   switch(c){
     case 'workAuthorized':case 'sponsorship':return abroad()?null:own(a[c]);
@@ -269,10 +274,11 @@ const words={
   orientation:{Straight:/\b(?:straight|heterosexual)\b/,Gay:/^gay\b/,Lesbian:/\blesbian\b/,Bisexual:/^bisexual\b/,Queer:/^queer\b/,Asexual:/^asexual\b/},
   source:{'Company website':/\b(?:career\w*|company|corporate|our)\b.{0,20}\b(?:web ?site|site|page)\b|^(?:web ?site|careers?(?: page)?)$|\bweb ?site\b(?!.*\bother\b)|\bcareers? (?:page|site)\b/,LinkedIn:/\blinked ?in\b/,Handshake:/\bhandshake\b/,
     'Job board':/\bjob ?(?:board|site)s?\b|\bindeed\b|\bglassdoor\b/,University:/\b(?:university|campus|school|college)\b/},
-  status:{Citizen:/\bcitizen\b/,'Permanent resident':/\bpermanent resident\b|\bgreen card\b/,'Work visa':/\bh ?1 ?b\b|\bwork visa\b/,'Student visa':/\bf ?1\b|\bstudent visa\b|\bopt\b/}
+  status:{Citizen:/\bcitizen\b|\bi am a u ?s person\b/,'Permanent resident':/\bpermanent resident\b|\bgreen card\b|\bi am a u ?s person\b/,'Work visa':/\bh ?1 ?b\b|\bwork visa\b/,'Student visa':/\bf ?1\b|\bstudent visa\b|\bopt\b/}
 };
 const only=list=>list.length===1?list[0]:null;
-function pick(options,c,value){
+function pick(options,c,value,p){
+  if(globalThis.FWFacts?.owns(c))return FWFacts.pick(options,c,value);
   const opts=options.map(o=>({o,n:norm(o.label||o.value),k:kindOf(o.label||o.value)})).filter(x=>x.n);
   if(!opts.length||!value)return null;
   const take=list=>only(list)?.o||null;
@@ -280,7 +286,7 @@ function pick(options,c,value){
   if(words[c]){
     const re=words[c][value];
     if(!re)return null;
-    if(c==='status')return take(opts.filter(x=>re.test(x.n)&&!/\bnot a\b|\bneither\b/.test(x.n)));
+    if(c==='status')return take(opts.filter(x=>re.test(x.n)&&!/\bnot a\b|\bneither\b|\bnone of\b|\b(?:different|another|other) country\b|\bcuba\b/.test(x.n)));
     const hits=opts.filter(x=>x.k!=='decline'&&re.test(x.n));
     if(c==='source'&&hits.length!==1){
       // Every list is different. Fall back to the usual places, never to a person or an event.
@@ -294,6 +300,8 @@ function pick(options,c,value){
   }
   if(c==='fluency')return value==='Fluent'?opts.find(x=>/^(?:native|bilingual|mother)\b/.test(x.n))?.o||opts.find(x=>/^c2\b/.test(x.n))?.o||opts.find(x=>/^(?:fully |completely )?fluent\b|\bnative (?:or|level|speaker)\b/.test(x.n))?.o||null:
     opts.find(x=>/^(?:none|no\b|not\b|zero|n a\b|do not|i do not)/.test(x.n))?.o||null;
+  if(c==='notice')return take(opts.filter(x=>/^(?:none|immediate\w*|no notice|0)\b/.test(x.n)));
+  if(c==='permission')return permits(options);
   const yes=value==='Yes'||value==='true';
   if(!yes&&value!=='No')return take(opts.filter(x=>x.n===norm(value)));
   if(c==='veteran'){
@@ -306,22 +314,44 @@ function pick(options,c,value){
     const hit=take(opts.filter(x=>x.k===(yes?'yes':'no')));
     return hit||take(opts.filter(x=>x.k!=='decline'&&re.test(x.n)&&(/\bnot?\b|\bdont\b/.test(x.n)!==yes)));
   }
+  if(c==='workAuthorized'&&yes&&opts.filter(x=>x.k!=='no'&&x.k!=='decline').length>1){
+    // "Yes, no restriction" beside "Yes, but I will need sponsorship": the sponsorship answer decides.
+    const need=x=>/\b(?:sponsor\w*|visa|restriction\w*|but|require|permit|temporar\w*)\b/.test(x.n)&&!/\b(?:no|not|without|any)\b.{0,24}\b(?:sponsor\w*|visa|restriction\w*|require\w*)\b/.test(x.n);
+    const mine=opts.filter(x=>(x.k==='yes'||/\bauthori[sz]ed\b/.test(x.n))&&!/\bnot (?:currently )?(?:legally )?authori/.test(x.n));
+    const free=mine.filter(x=>!need(x));
+    return p?.answers?.sponsorship==='No'?take(free)||take(free.filter(x=>/^yes$/.test(x.n))):p?.answers?.sponsorship==='Yes'?take(mine.filter(need)):null;
+  }
   const side=opts.filter(x=>x.k===(yes?'yes':'no'));
   if(side.length===1)return side[0].o;
   if(!side.length){
     if(!yes)return take(opts.filter(x=>x.k==='none'));
-    return opts.length===1&&['notices','future'].includes(c)&&opts[0].k!=='no'&&opts[0].k!=='decline'?opts[0].o:null;
+    return opts.length===1&&['notices','future'].includes(c)&&!/\b(?:arbitrat\w*|certify)\b/.test(opts[0].n)&&opts[0].k!=='no'&&opts[0].k!=='decline'?opts[0].o:null;
   }
   if(yes&&['onsite','relocate'].includes(c))return take(side.filter(x=>/\b(?:relocat\w*|willing)\b/.test(x.n)));
   // "No" beside "No, but..." is still a plain No.
   return take(side.filter(x=>/^(?:yes|no)$/.test(x.n)));
 }
+// "I am authorized to work for any employer" beside "I require sponsorship": two saved answers settle it.
+const free=/\bany (?:\w+ )?employer\b|\bwithout (?:\w+ ){0,2}sponsorship\b|\b(?:not|dont|no,? i (?:do|will) not)\b.{0,18}\b(?:require|need)\b.{0,40}\bsponsor/,tied=/\b(?:require\w*|needs?|will require)\b.{0,60}\bsponsor|\brequires? (?:a )?(?:sponsor|renewal)/;
+function permits(options){
+  const l=(options||[]).map(o=>({o,n:norm(o.label)})),bound=l.filter(x=>tied.test(x.n)&&!free.test(x.n));
+  const open=l.filter(x=>!bound.includes(x)&&(free.test(x.n)||/\bauthori[sz]ed to work\b.{0,70}\bcitizen\b.{0,30}\bresident\b/.test(x.n)));
+  // "By nationality" or "by permit" is a different question, and only the student knows.
+  const how=l.some(x=>x!==open[0]&&!bound.includes(x)&&/\b(?:nationality|citizen|national|resident)\b/.test(x.n)&&!/\bnot\b/.test(x.n));
+  return bound.length&&open.length===1&&!how?open[0].o:null;
+}
 function resolve(raw,p,ctx={}){
   if(!p?.answers?.confirmed)return null;
-  const c=concept(raw,ctx);
-  if(!c)return null;
-  const got=answer(c,p,{...ctx,raw});
-  if(!got)return null;
+  let c=concept(raw,ctx);
+  if((!c||c==='status'||c==='workAuthorized'||c==='authorizedAlone')&&p.answers.workAuthorized==='Yes'&&p.answers.sponsorship==='No'&&permits(ctx.options)&&
+    /\b(?:authori[sz]\w*|eligib\w*|right to work|work status|visa)\b/.test(norm(raw))&&answer('sponsorship',p,{...ctx,raw}))return {concept:'permission',value:'Yes',basis:'From your work permission answers',check:true};
+  // A required list with one entry is a receipt for a notice, whatever its title says.
+  if(!c&&ctx.options?.length===1&&!/^(?:no|none|n a)\b/.test(norm(ctx.options[0].label))&&/\b(?:privacy|data|notice|policy|review the note)\b/.test(norm(raw+' '+ctx.options[0].label))&&
+    /\b(?:acknowledge\w*|confirm\w*|understand|read|agree|received?|receipt)\b/.test(norm(ctx.options[0].label))&&!/\b(?:arbitrat\w*|certif\w*|true|accurate|sms|text messages?|marketing|newsletter|talent (?:pool|community)|future (?:roles|opportunities))\b/.test(norm(raw+' '+ctx.options[0].label)))c='notices';
+  // A custom menu hides that entry until it opens. pick() then insists on a single receipt.
+  if(!c&&ctx.kind==='combo'&&!ctx.options?.length&&/^(?:before (?:you )?submit\w*.{0,60}|please )(?:carefully )?(?:review|read) the (?:linked document|(?:privacy )?(?:note|notice|policy))(?: below)?$|^point of data transfer$/.test(norm(raw)))c='notices';
+  const got=c&&answer(c,p,{...ctx,raw});
+  if(!got)return globalThis.FWFacts?.resolve(raw,p,{...ctx,asked:c})||null;
   if(c==='race'&&p.answers.hispanic==='Yes'&&(ctx.options||[]).length){
     const o=pick(ctx.options,'race','Hispanic or Latino');
     if(o)return {concept:c,...got,value:'Hispanic or Latino'};

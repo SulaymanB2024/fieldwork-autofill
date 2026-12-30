@@ -85,7 +85,10 @@ async def main():
                 await ui.wait_for_timeout(300)
             if shots: await ui.screenshot(path=str(shots / 'panel-ready.png'), full_page=True)
             go = ui.locator('[data-action="fillPdf"]')
-            await (go if await go.count() else ui.locator('[data-action="fill"]')).click()
+            try:
+                await (go if await go.count() else ui.locator('[data-action="fill"]')).click(timeout=12000)
+            except Exception:
+                raise SystemExit("No Fill button. The panel says:\n" + (await ui.locator("body").inner_text())[:900])
             await until(ui, '!busy&&!!data&&lastAction==="fill"')
             out = await ui.evaluate('data.fields.map(f=>({s:(typeof pending==="function"?pending(f):["suggested","review","file"].includes(f.status))?"LEFT":f.status,st:f.status,req:f.required,k:f.kind,l:f.label,v:f.said||f.value,why:f.reason,c:f.concept,p:f.policy}))')
             if shots:
