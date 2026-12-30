@@ -5,6 +5,7 @@ unit:
 	node tests/policy.cjs
 	node tests/bank.cjs
 	node tests/facts.cjs
+	node tests/letter.cjs
 	node tests/context.cjs
 	node tests/safety/scope.cjs
 	node tests/safety/ownership.cjs

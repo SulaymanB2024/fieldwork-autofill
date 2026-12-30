@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+require('../extension/letter.js');
+const p=JSON.parse(fs.readFileSync(__dirname+'/../tools/lab/persona/person.json','utf8'));
+const job={title:'Business Analyst Intern',company:'Brex',text:'You will build dashboards in SQL and Tableau, define metrics and present to stakeholders. Kubernetes a plus. Go above and beyond.'};
+const text=FWLetter.draft({profile:p,resumeText:'Skills SQL, Python, Tableau, Excel',job});
+if(process.argv[2])console.log(text);
+assert.match(text,/^Dear Brex hiring team,\n\nI am applying for the Business Analyst Intern role at Brex, which I found on Internships\.com\./);
+assert.match(text,/asks for SQL and Tableau, and I have used both/);
+assert.doesNotMatch(text,/Kubernetes|\bGo\b|undefined|null/);
+// Each story sentence is a line from the profile.
+const said=p.experience.map(x=>x.description).join(' ').toLowerCase();
+for(const m of text.matchAll(/\bI (?:also )?((?:built|led|automated|interviewed|presented|tutored)[^\n]*?)\.(?= I |\n)/g))assert.ok(said.includes(m[1].toLowerCase()),m[1]);
+assert.equal(FWLetter.draft({profile:{firstName:'A',lastName:'B'},job}),'','no facts, no letter');
+assert.equal(FWLetter.draft({profile:p,job:{}}),'','no job title, no letter');
+assert.doesNotMatch(FWLetter.draft({profile:{...p,experience:[{jobTitle:'Clerk',company:'Shop',description:'Responsible for stock and general duties around the shop. Counted 400 items of stock each week.'}]},job}),/responsible/i);
+const pdf=Buffer.from(FWLetter.pdf(text+'\nRésumé – “café” (a\\b)'),'base64').toString('latin1');
+assert.ok(pdf.startsWith('%PDF-1.4')&&pdf.endsWith('%%EOF'));
+for(const m of pdf.matchAll(/(\d{10}) 00000 n/g))assert.match(pdf.slice(+m[1],+m[1]+12),/^\d+ 0 obj/);
+assert.equal(FWLetter.pdf('李雷'),'','unsupported letters are never dropped');
+if(process.argv[2])fs.writeFileSync(process.argv[2],Buffer.from(FWLetter.pdf(text),'base64'));
+console.log('PASS cover letter uses only saved facts and makes a valid PDF');

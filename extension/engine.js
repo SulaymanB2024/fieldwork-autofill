@@ -264,7 +264,7 @@ function known(e,kind,peers,label,group,sec,box){
   let got=FWBank.resolve(label,student,ctx);
   if(!got&&group&&group!==label)got=FWBank.resolve(group+' '+label,student,ctx);
   if(!got||native&&!FWBank.pick(ctx.options,got.concept,got.value,student))return null;
-  if(kind==='date'&&!/^\d{4}-\d\d-\d\d$/.test(got.value)||kind==='number'&&!/^\d+(?:\.\d+)?$/.test(got.value)||['email','tel','url'].includes(kind)||kind==='month'&&!/^\d{4}-\d\d$/.test(got.value))return null;
+  if(kind==='date'&&!/^\d{4}-\d\d-\d\d$/.test(got.value)||kind==='number'&&!/^\d+(?:\.\d+)?$/.test(got.value)||['email','tel'].includes(kind)||kind==='url'&&got.concept!=='link'||kind==='month'&&!/^\d{4}-\d\d$/.test(got.value))return null;
   return {key:'ask:'+got.concept,policy:'fact',ask:got.concept,answer:got.value,basis:got.basis,check:got.check};
 }
 // "If yes, explain" needs nothing once the question before it is answered No.
@@ -274,6 +274,12 @@ function settleFollowUps(fields){
   const ordered=[...fields].sort((a,b)=>a.e.compareDocumentPosition(b.e)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
   for(const f of ordered){
     const when=FWBank.followUp(f.label);
+    if(f.ask==='referrer'&&!f.required&&f.before===''){
+      const note={key:'ask:followUp',policy:'covered',reason:f.basis||'Nobody referred you'};
+      follow.set(f.e,note);Object.assign(f,note,{value:'',source:'answers'});
+      if(f.signature)f.signature=signature(f);
+      continue;
+    }
     if(!when||!['text','textarea','combo','select'].includes(f.kind)){if(f.policy!=='covered')prior=f;continue}
     if(f.before!=='')continue;
     // A menu that already holds an answer can drop out of the scan. It is still the question before this one.
@@ -284,9 +290,12 @@ function settleFollowUps(fields){
     const said=prior.before!==''?(prior.kind==='select'?clean(prior.e.selectedOptions?.[0]?.label):prior.options.find(o=>o.value===prior.before||o.e.checked)?.label||prior.before):
       prior.ask?(prior.match?.label||prior.value):'';
     const kind=FWBank.kindOf(said);
-    const spare=when==='yes'&&kind==='no'||when==='no'&&kind==='yes'||when==='other'&&said&&!/\bother\b/i.test(said);
+    // "If other, please say where": the menu had no Internships.com entry, so the box names it.
+    const named=when==='other'&&prior.ask==='source'&&['text','textarea'].includes(f.kind);
+    const spare=named||when==='yes'&&kind==='no'||when==='no'&&kind==='yes'||when==='other'&&said&&!/\bother\b/i.test(said);
     if(!spare){if(follow.delete(f.e))Object.assign(f,describe(f.e,f.peers));continue}
-    const note=f.required&&['text','textarea'].includes(f.kind)?
+    const note=named?{key:'ask:source',policy:'fact',ask:'followUp',answer:FWBank.home,basis:'Where you found the job'}:
+      f.required&&['text','textarea'].includes(f.kind)?
       {key:'ask:followUp',policy:'fact',ask:'followUp',answer:'N/A',basis:'Not needed after “'+clean(said).slice(0,40)+'”'}:
       {key:'ask:followUp',policy:'covered',reason:'Not needed after “'+clean(said).slice(0,40)+'”'};
     follow.set(f.e,note);
