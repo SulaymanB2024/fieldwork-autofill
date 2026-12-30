@@ -1,13 +1,59 @@
 {
   "manifest_version": 3,
   "name": "Fieldwork • Application autofill",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "description": "Fill applications from a local profile. Review uncertain answers and protect manual edits.",
   "permissions": [
     "activeTab",
     "scripting",
     "storage",
     "sidePanel"
+  ],
+  "host_permissions": [
+    "https://boards.greenhouse.io/*",
+    "https://boards.eu.greenhouse.io/*",
+    "https://job-boards.greenhouse.io/*",
+    "https://job-boards.eu.greenhouse.io/*",
+    "https://jobs.lever.co/*",
+    "https://jobs.eu.lever.co/*",
+    "https://jobs.ashbyhq.com/*",
+    "https://*.myworkdayjobs.com/*",
+    "https://*.myworkdaysite.com/*",
+    "https://*.icims.com/jobs/*",
+    "https://jobs.smartrecruiters.com/*",
+    "https://careers.smartrecruiters.com/*",
+    "https://apply.workable.com/*",
+    "https://jobs.jobvite.com/*",
+    "https://ats.rippling.com/*",
+    "https://*.recruitee.com/*",
+    "https://*.bamboohr.com/careers/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://boards.greenhouse.io/*",
+        "https://boards.eu.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://job-boards.eu.greenhouse.io/*",
+        "https://jobs.lever.co/*",
+        "https://jobs.eu.lever.co/*",
+        "https://jobs.ashbyhq.com/*",
+        "https://*.myworkdayjobs.com/*",
+        "https://*.myworkdaysite.com/*",
+        "https://*.icims.com/jobs/*",
+        "https://jobs.smartrecruiters.com/*",
+        "https://careers.smartrecruiters.com/*",
+        "https://apply.workable.com/*",
+        "https://jobs.jobvite.com/*",
+        "https://ats.rippling.com/*",
+        "https://*.recruitee.com/*",
+        "https://*.bamboohr.com/careers/*"
+      ],
+      "js": [
+        "popup.js"
+      ],
+      "run_at": "document_idle"
+    }
   ],
   "optional_host_permissions": [
     "https://*/*",

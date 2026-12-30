@@ -27,7 +27,7 @@ const sameOwner=(a,b)=>identityFields.every(k=>identityPart(a,k)===identityPart(
 // A fresh selection belongs to a draft. Blank fields can be completed before
 // Save. Existing identifying facts, including extracted ones, must stay put.
 const acceptsDraft=(owner,next)=>identityFields.every(k=>!identityPart(owner,k)||identityPart(owner,k)===identityPart(next,k));
-const noDocument={resume:null,resumeName:null,resumeRevision:null};
+const noDocument={resume:null,resumeName:null,resumeText:null,resumeRevision:null};
 const lockedEdit=fn=>navigator.locks.request('fieldwork-profile-edit',fn);
 const displayedAnswers=new WeakMap();
 // All profile and answer writes share the same lock across extension windows.
@@ -169,7 +169,7 @@ async function saveProfile(){
         throw Error('Another panel changed the profile or PDF. Reload saved details before editing.');
       const changed=!sameOwner(saved.profile||{},next);
       const retained=changed?[]:FWIntelligence.forget(saved.memory||[],next);
-      const doc=pending?{resume:pending.file,resumeName:pending.file.name,resumeRevision:pending.revision}
+      const doc=pending?{resume:pending.file,resumeName:pending.file.name,resumeText:pending.text||null,resumeRevision:pending.revision}
         :changed?noDocument:{};
       ownSave=snapshot(next);
       // One storage change. A different profile can never inherit the previous
@@ -767,7 +767,7 @@ $('#reset').onclick=handle(async()=>{
     const saved=await chrome.storage.local.get('resumeRevision');
     if((saved.resumeRevision||null)!==revision)throw Error('PDF changed. Reload saved details.');
     ++pdfSequence;readingPdf=false;pendingPdf=null;
-    await chrome.storage.local.remove(['profile','memory','resume','resumeName','resumeRevision','localSuggestions']);
+    await chrome.storage.local.remove(['profile','memory','resume','resumeName','resumeText','resumeRevision','localSuggestions']);
     localSuggestions=false;resumeRevision=null;resumeName=null;profile={};memory=[];data=null;dirty=false;editor({});
   });
   navigate('app');
@@ -862,7 +862,7 @@ $('#removeResume').onclick=handle(async()=>{
   await lockedEdit(async()=>{
     const saved=await chrome.storage.local.get('resumeRevision');
     if((saved.resumeRevision||null)!==resumeRevision)throw Error('PDF changed. Reload saved details.');
-    await chrome.storage.local.remove(['resume','resumeName','resumeRevision']);
+    await chrome.storage.local.remove(['resume','resumeName','resumeText','resumeRevision']);
   });
   resumeName=null;resumeRevision=null;showResume();notify('Saved PDF removed. Review the profile fields separately.');
 });
@@ -885,7 +885,7 @@ $('#pdf').onchange=handle(async()=>{
        if(identityFields.includes(key))before[key]=val;
      }
    }
-   pendingPdf={file:resume,revision:crypto.randomUUID(),owner:before};dirty=true;
+   pendingPdf={file:resume,text:facts.text||'',revision:crypto.randomUUID(),owner:before};dirty=true;
    notify(count?count+' blank fields populated. Review and save your profile.':'PDF selected. Review and save your profile.');
  }finally{if(sequence===pdfSequence){readingPdf=false;showResume()}}
 });

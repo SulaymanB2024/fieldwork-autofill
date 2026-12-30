@@ -22,13 +22,15 @@ async function extract(file){
   const task=pdf.getDocument({data:bytes,isEvalSupported:false,useWorkerFetch:false,disableFontFace:true,disableAutoFetch:true,useSystemFonts:false,disableRange:true,disableStream:true});
   const timer=setTimeout(()=>task.destroy(),12000);
   try{
-    const doc=await task.promise,parts=[];
+    const doc=await task.promise,parts=[],lines=[];
     for(let n=1;n<=Math.min(doc.numPages,10);n++){
       const page=await doc.getPage(n);
       const words=await page.getTextContent();
-      parts.push(words.items.map(x=>x.str||'').join(' '));page.cleanup();
+      parts.push(words.items.map(x=>x.str||'').join(' '));lines.push(words.items.map(x=>(x.str||'')+(x.hasEOL?'\n':' ')).join(''));page.cleanup();
     }
-    return infer(parts.join('\n').slice(0,120000));
+    const facts=infer(parts.join('\n').slice(0,120000));
+    Object.defineProperty(facts,'text',{value:lines.join('\n').replace(/[ \t]+/g,' ').slice(0,20000)}); // Not a profile fact, so it stays out of loops.
+    return facts;
   }finally{clearTimeout(timer);await task.destroy()}
 }
 async function pack(file){

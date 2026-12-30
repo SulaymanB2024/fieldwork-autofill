@@ -1,4 +1,5 @@
-// No content scripts run until the user chooses a tab and an action.
+// The popup appears by itself on the named job systems in the manifest. Nothing is filled until the student presses a button.
+if(typeof importScripts==='function')importScripts('letter.js','flow.js');
 chrome.sidePanel.setPanelBehavior({openPanelOnActionClick:true}).catch(console.error);
 chrome.storage.local.setAccessLevel({accessLevel:'TRUSTED_CONTEXTS'}).catch(console.error);
 const running = new Map();
