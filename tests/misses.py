@@ -69,6 +69,24 @@ async def missing_description(box):
     return got == ['Example State University', "Bachelor's Degree", 'Economics'], got
 
 
+async def vanishing_placeholder(box):
+    """Greenhouse describes a menu by its own "Select..." prompt and removes the prompt once typing starts."""
+    rows = [('school--0', 'School', 'Example State University|Other College'),
+            ('degree--0', 'Degree', "Bachelor's Degree|Master's Degree"),
+            ('discipline--0', 'Discipline', 'Economics|History')]
+    html = ''
+    for key, label, options in rows:
+        html += combo(key, label, options, f'{key}-placeholder {key}-error').replace(
+            '<input ', f'<div class="select__placeholder" id="{key}-placeholder">Select...</div><input ', 1)
+    gone = """<script>for(const i of document.querySelectorAll('[role=combobox]'))for(const n of ['input','mousedown'])
+      i.addEventListener(n,()=>{if(n==='input'||i.value)document.getElementById(i.id+'-placeholder')?.remove()})</script>"""
+    page = await box.page('<form><div class="education--form">' + html + '</div></form>' + MENU + gone,
+                          'https://boards.greenhouse.io/example/jobs/1')
+    await box.fill(page, PROFILE)
+    got = await page.evaluate(CHOSEN)
+    return got == ['Example State University', "Bachelor's Degree", 'Economics'], got
+
+
 async def present_description(box):
     """A real note that changes the question must still stop the fill."""
     got = await education(box, '<p id="note">Enter the school your parent attended</p>', 'note')
@@ -239,7 +257,7 @@ async def portfolio_note(box):
     return got == '', got
 
 
-CASES = [missing_description, present_description, misplaced_description, dropdown_stays, newly_ready,
+CASES = [missing_description, vanishing_placeholder, present_description, misplaced_description, dropdown_stays, newly_ready,
          sentences, titles, negatives, scoped, abroad, no_job, portfolio_note]
 
 
