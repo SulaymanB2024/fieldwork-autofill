@@ -2,7 +2,10 @@
 
 **Goal, in Sulayman's words:** "We're going to be testing the browser extension, and having you work on engineering and improvements + R&D". Later: **"Codex is off, it's only you"**, so Claude now owns fixes to `extension/`.
 
-## PAUSED on December 29, 2026
+## Resumed December 30, 2026
+The pause below is over. Sulayman wants real-world sampling, Workday, telemetry, new approaches and a test browser they can watch. The new lead chat owns all of it.
+
+## Paused December 29, 2026 (over)
 Sulayman: "Push all changes to git, and pause this project". Do not start trials, fixes or submissions until they say to resume. This replaces "Always be running trials" for now.
 
 **Start here on resuming:** branch `claude/fw-autofill-misses-97ec5b`, commit `1cd04fc`, based on 0.3.3 (`0ea8deb`). It is the best version so far: not merged, not published, no version bump or ZIP.
