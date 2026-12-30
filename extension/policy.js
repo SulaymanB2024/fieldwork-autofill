@@ -52,6 +52,18 @@ function jobHeading(title){
     /\b(?:job|role|employer|company|position|employment|experience)\b/.test(title)&&
     /\b(?:current|present|previous|last|earlier|former|prior|past|before|after|preceding|following|next|recent|latest|oldest|earliest|penultimate|antepenultimate|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\d+(?:st|nd|rd|th))\b/.test(title);
 }
+// A field ID can identify another person even when the question sounds personal.
+// Ignore only full opaque UUIDs, not the human-readable prefix or suffix.
+const contactHintWords=new Set(('your applicant candidate contact academic student school edu university college personal '+
+  'e mail email emailaddress address confirm confirmation re enter mobile phone phonenumber telephone tel number '+
+  'dial dialing country calling code national international prefix with including without job application question '+
+  'answer answers custom form field text value input id').split(' '));
+function applicantContact(title,hint,section,group){
+  const tokens=norm(String(hint??'').replace(/\b[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\b/ig,' '));
+  if(tokens.split(' ').some(w=>w&&!/^[a-z]?\d+$/.test(w)&&!contactHintWords.has(w)))return false;
+  const neutral=/^(?:(?:your|my|personal|applicant|candidate|student|basic|general|academic|application|additional|job|your contact|personal contact|applicant contact|candidate contact|contact) )?(?:information|info|details|profile|contact|email|phone|phone number|education|questions|application)$/;
+  return [section,group].every(x=>!x||x===title||neutral.test(x));
+}
 function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   const t=norm(label), h=norm(hint), g=norm(group), s=norm(section);
   const result=(key,policy='fact')=>({key,policy});
@@ -98,11 +110,25 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
     return differentOwner('Check the employer contact on this record');
   if(/\bif (?:you )?(?:answered|selected|responded|chose|said|indicated|marked)\b|\b(?:in the previous question|answer above|response above)\b/.test(q))
     return skip('Check the earlier answer before filling');
-  if(q!=='school email'&&/^(?:(?:(?:please )?(?:provide|enter|list)|what is) )?(?:your )?(?:current )?(?:school|university|college|student|academic|edu) e ?mail(?: address)?$/.test(q)&&
-     !/\b(reference|manager|emergency|supervisor|recruiter|department|employer|parent|guardian|staff|admissions|family|spouse|friend|alternate|secondary|counselor)\b/.test(g+' '+s+' '+h))
-    return result('schoolEmail');
   if(/\b(previous employer|employers)\b/.test(q))return skip('Check the requested employer');
-  if(/\b(refer\w*|referr\w*|recommend\w*|recruiter|supervisor|emergency|parent|guardian|manager|colleague|friend|family(?! name)|relative|partner|other person|contact person|employee who|hiring team|mentor|counselor|recommender|company email|work email|business email|school email|alternate|alternative|secondary|backup|additional email|email 2|other email|preferred contact method|email domain|email opt|notification|receive|sms|whatsapp)\b/.test(safety+' '+s+' '+h)) return skip('Different person or purpose');
+  if(/\b(refer\w*|referr\w*|recommend\w*|recruiter|supervisor|emergency|parent|guardian|manager|colleague|friend|family(?! name)|relative|partner|other person|contact person|employee who|hiring team|mentor|counselor|recommender|company email|work email|business email|alternate|alternative|secondary|backup|additional email|email 2|other email|preferred contact method|email domain|email opt|notification|receive|sms|whatsapp)\b/.test(safety+' '+s+' '+h)) return skip('Different person or purpose');
+  // Keep all owner and account checks ahead of both types of email.
+  if((contact||/\b(?:calling|dialing|country) code\b/.test(q))&&(history||/\b(?:work experience|work history|employment history|account|log in|sign up|authentication|recovery|verification|otp|client|agent|coach|staff|admissions|department|office|employer|company|another person|someone else)s?\b/.test(g+' '+s+' '+h)))
+    return differentOwner('Check who owns this contact field');
+  if(/\be ?mail\b/.test(q)&&/\b(?:phone|mobile|telephone|cell|tel)\b/.test(q))return skip('Choose a contact method');
+  const title=t.replace(/ (?:optional|required)$/,'').replace(/\be mail\b/g,'email');
+  const contactScope=()=>applicantContact(t,hint,s,g);
+  if(/^(?:education|academic information|student information)$/.test(s)&&/^(?:your )?personal email(?: address)?$/.test(title)&&!contactScope())
+    return differentOwner('Check the personal email field in this section');
+  const academicMail=/^(?:your )?email(?: address)? (?:academic|student|university|college)$/.test(title)||
+    title!=='school email'&&/^(?:(?:(?:please )?(?:provide|enter|list|confirm|re enter)|what is) )?(?:your )?(?:current )?(?:school|university|college|student|academic|edu) email(?: address)?$/.test(title);
+  if(academicMail){
+    if(!contactScope()||/\bpersonal e ?mail\b/.test(s+' '+g+' '+h))return skip('Check which email address is requested');
+    return result('schoolEmail');
+  }
+  if(/\b(?:school|college|university|academic|student|edu) e ?mail\b/.test(context)||
+     /\be ?mail(?: address)? (?:school|college|university|academic|student|edu)\b/.test(t))
+    return skip('Check which email address is requested');
   if(kind!=="select"&&!/how you heard|how did you hear/.test(q)&&/\b(why|what interests|tell us|describe|explain|motivation|cover letter|writing sample|essay|in your own words|personal statement|introduce yourself|what excites|additional information|anything else|elaborate|give an example|share an example)\b/.test(q)&&!/(what is your|tell us your) (full name|email|phone)/.test(q))return result('essay','essay');
   // A field label can mention an input concept without asking for that fact.
   if(/\b(rank|ranking|order of preference|prioriti[sz]e|how long|length of time|duration of|time at|since when|previous address|permanent address|full address|complete address)\b/.test(q))return skip('Confirm context or multiple values');
@@ -147,7 +173,20 @@ function classify({label,hint='',group='',kind='',section='',autocomplete=''}) {
   if(/^(lieu|localisation|ubicacion|localização|localização atual|emplacement)( ville)?$/.test(q))return result(kind==='combo'?'location':'city');
   if(/^(adresse e mail|adresse email|courriel|correo electronico|correo electrónico|e mail adresse)$/.test(q))return result('email');
   if(/^(numéro de téléphone|téléphone|teléfono|telefone|telefono|rufnummer)$/.test(q))return result('phone');
-  if(/\b(country (phone |calling |dial )?code|dial(ing)? code|phone prefix|calling code)\b/.test(q))return result('phoneCode');
+  // A complete number with a country code is distinct from a standalone prefix.
+  if(/^tel-(?:area-code|extension|local(?:-prefix|-suffix)?)$/.test(autocomplete))return skip('Only part of the phone number is requested');
+  const number=/^(?:(?:please )?(?:enter|provide) )?(?:your )?(?:full )?(?:(?:mobile phone|mobile|cell phone|phone|telephone)(?: number)?|contact number) (with|including|without) (?:the )?(?:country (?:calling )?|calling )code$/.exec(title);
+  const local=autocomplete==='tel-national'&&/^(?:your )?(?:phone|telephone|mobile|mobile phone|cell phone)(?: number)?$/.test(title);
+  if(number||local){
+    if(!contactScope()||!['text','tel','number',''].includes(kind))return skip('Check who owns the phone number');
+    const national=local||number[1]==='without';
+    if(autocomplete==='tel-country-code'||!national&&autocomplete==='tel-national')return skip('Check the phone format');
+    return {...result('phone'),phoneFormat:national?'national':'international'};
+  }
+  if(/^(?:your )?(?:(?:phone|telephone|mobile|international) )?(?:country (?:phone |calling |dial )?code|dial(?:ing)? code|calling code|phone prefix)$/.test(title))
+    return !contactScope()||autocomplete==='tel-national'?skip('Check the phone format'):result('phoneCode');
+  if(/^tel-(?:national|country-code)$/.test(autocomplete))return skip('Check the phone format');
+  if(/\b(?:phone|mobile|telephone|country|dial|dialing|calling)\b/.test(q)&&/\b(?:code|prefix)\b/.test(q))return skip('Check the phone format');
   if(/^(?:(?:your|personal|preferred|best) )?contact number(?: required| optional)?$/.test(q))return result('phone');
   if(/^(?:your )?preferred e ?mail address(?: required| optional)?$/.test(q))return result('email');
   if(/\b(location|country|city|state|province|address)\b/.test(q)&&/\b(prefer|preference|interested|open to|commute|office|available to|working from|payroll|job posting|applying|onsite|work site|willing|move to|prospective|preferred|look for|relocation|selection|start work|other)\b/.test(q))return skip('Job-specific location needs review');
@@ -236,7 +275,9 @@ function ownedFact(input){
   if(!words)return answer;
   const owned=personalContact.has(answer.key)?clean(input.label).replace(/^student['’]s\s+/i,'student '):input.label;
   const label=norm(owned).normalize('NFD').replace(/\p{M}/gu,'');
-  const tokens=label.split(' ');
+  // These extra words apply only inside the exact templates above.
+  const tokens=(answer.phoneFormat==='national'?label.replace(' without ',' with '):
+    answer.key==='phoneCode'?label.replace(/\bdialing\b/,'dial'):label).split(' ');
   if(tokens.some(w=>w&&!/^[\d+#]+$/.test(w)&&!words.has(w))||
      /\b(?:do not|never|no contact|someone|if|except|only if)\b/.test(label))
     return {key:'',policy:'manual',reason:'Check who or what this question refers to',differentOwner:true};

@@ -6,6 +6,7 @@ unit:
 	node tests/context.cjs
 	node tests/safety/scope.cjs
 	node tests/safety/ownership.cjs
+	node bench/contact_paths/contract.cjs
 	node tests/decisions.cjs
 	node bench/drafts/contract.cjs
 	node bench/choices_ui/engine.cjs

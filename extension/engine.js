@@ -321,7 +321,7 @@ function read(f){
 function signature(f,options){
   const doc=f.kind==='file'?[f.e.id,attr(f.e,'accept'),pdfCompatible(f.e),fileOwner(f.e)?.label,!!f.required]:null;
   const date=f.academic?.key==='endDate'?FWAcademic.dateHint(f):null;
-  return JSON.stringify([doc,date,f.academicContext,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,
+  return JSON.stringify([doc,date,f.academicContext,f.phoneFormat,f.semantic, f.key, f.group,f.kind, f.e.name,attr(f.e,'aria-controls'), f.section,
     f.collection,f.row,f.recordGroup,(options||list(f)).map(o=>[o.label,o.value])]);
 }
 function viewKey(f){
@@ -360,7 +360,8 @@ function ghRow(e){
   return e.id.match(/^(?:school|degree|discipline|(?:end|start)-(?:year|month))--(\d+)$/);
 }
 function rowType(f){
-  if(f.key==='schoolEmail')return null;
+  if(f.key==='schoolEmail'||f.key==='email'&&/^(?:your )?personal e ?mail(?: address)?(?: optional| required)?$/.test(f.semantic)&&
+     /^(?:education|academic information|student information)$/.test(norm(f.section)))return null;
   const t=norm(f.section+' '+f.e.name+' '+f.e.id);
   const job=!['yearsExperience','email','phone','firstName','lastName','fullName'].includes(f.key);
   if(job&&(FWPolicy.jobHeading(norm(f.section))||FWPolicy.jobHeading(norm(f.group))))return 'experience';
@@ -594,6 +595,18 @@ function fact(f,p){
   if(k==='phone'&&v){
     const digits=String(v).replace(/\D/g,'');
     const national=p.phoneCode&&String(v).startsWith(p.phoneCode)?digits.slice(String(p.phoneCode).replace(/\D/g,'').length):digits;
+    if(f.phoneFormat){
+      const code=clean(p.phoneCode),local=f.phoneFormat==='national';
+      if(!/^\+[1-9][\d .()-]+$/.test(clean(v))||digits.length>15||digits.length<7||
+         (local||code)&&(!/^\+[1-9]\d{0,2}$/.test(code)||!clean(v).startsWith(code)||digits.length-code.length+1<6)||
+         !local&&f.e.closest('.iti'))return '';
+      const number=local?digits.slice(code.length-1):digits;
+      if(f.kind!=='number')return local?number:'+'+number;
+      if(!/^[1-9]\d{5,14}$/.test(number))return '';
+      const check=f.e.cloneNode(false);
+      check.value=number;
+      return check.value===number&&check.validity.valid?number:'';
+    }
     if(f.kind==='number'){
       // Phone inputs implemented as numbers reject a leading plus and formatting.
       // Keep the full calling code unless the page explicitly owns that prefix.
@@ -745,7 +758,7 @@ function menuWatch(token,e,box){
 }
 function sameQuestion(f){
   const live=describe(f.e,f.peers,true);
-  return live.key===f.key&&live.semantic===f.semantic&&live.kind===f.kind&&
+  return live.key===f.key&&live.phoneFormat===f.phoneFormat&&live.semantic===f.semantic&&live.kind===f.kind&&
     live.policy===f.policy&&live.section===f.section&&live.group===f.group&&live.academicContext===f.academicContext;
 }
 function sameGraduation(f){
@@ -938,6 +951,7 @@ function testValue(f){
   if(f.key==='phone'){
     const digits=x=>String(x).replace(/\D/g,'');
     const a=digits(after),b=digits(f.value);
+    if(f.phoneFormat)return !!a&&a===b;
     return !!a&&(a===b||a===digits(f.originalPhone)||digits(f.code)+a===digits(f.originalPhone)&&!!f.code);
   }
   return after===f.value;
@@ -995,6 +1009,7 @@ async function write(f,token){
     e.focus({preventScroll:true});
     if(!connected(f)||read(f)!==f.before||token.cancelled||!sameGraduation(f)||f.academicContext&&!sameQuestion(f)||
        f.collection==='experience'&&!sameQuestion(f))return false;
+    if(['email','schoolEmail','phone','phoneCode'].includes(f.key)&&!sameQuestion(f))return false;
     if(f.draftContext&&(location.href!==token.url||!sameQuestion(f)||draftContext(f)!==f.draftContext))return false;
     if((f.learned||f.explicitLink)&&!FWLearn.contextOK(f))return false;
     if(f.academic?.key==='gpa'&&!FWAcademic.validNativeValue(f,value))return false;
