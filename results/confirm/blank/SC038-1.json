@@ -1,0 +1,264 @@
+{
+ "employer": "Regal",
+ "title": "AI Agent Product Specialist",
+ "board": "regalai",
+ "site": "Lever",
+ "listing_id": "bc816593-ba1f-4122-96df-ff3cd3b19a7a",
+ "url": "https://jobs.lever.co/regal.ai/6ede46c2-86ca-42a6-a645-322c3bcdbb4a/apply",
+ "employer_id": "U6bf8b3964c577ce9",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC038",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:07:46.368605+00:00",
+ "status": "guard_failure",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|Will you now or in the future require sponsorship to work in the US?",
+   "id": "cards[5b677991-49ec-46c5-8bb8-9f42c25c1bac][field0]",
+   "label": "Will you now or in the future require sponsorship to work in the US? ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Yes",
+    "No"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "radio|Are you currently located in New York City or a commutable distance to New York City?",
+   "id": "cards[980834eb-087b-490f-8cb7-32d85590f07d][field0]",
+   "label": "Are you currently located in New York City or a commutable distance to New York City? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|If no, are you planning to relocate within the next month?",
+   "id": "cards[980834eb-087b-490f-8cb7-32d85590f07d][field1]",
+   "label": "If no, are you planning to relocate within the next month?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|If yes, are able to be in office Tuesday, Wednesday, & Thursday?",
+   "id": "cards[980834eb-087b-490f-8cb7-32d85590f07d][field2]",
+   "label": "If yes, are able to be in office Tuesday, Wednesday, & Thursday?",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|What are your compensation expectations for your next position?",
+   "id": "cards[f02437ce-bb6a-47a8-8af3-6582e1ab316d][field0]",
+   "label": "What are your compensation expectations for your next position? ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|What is your location? Select... Afghanistan Albania Algeria American Samoa Andorra Angola Anguilla Antarctica Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahama",
+   "id": "",
+   "label": "What is your location? Select... Afghanistan Albania Algeria American Samoa Andorra Angola Anguilla Antarctica Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahamas Bahrain Bangladesh Barbados Belarus Belgium Belize Benin Bermuda Bhutan Bolivia Bonaire,",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Afghanistan",
+    "Albania",
+    "Algeria",
+    "American Samoa",
+    "Andorra",
+    "Angola",
+    "Anguilla",
+    "Antarctica",
+    "Antigua and Barbuda",
+    "Argentina",
+    "Armenia"
+   ],
+   "options": 251
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1445,
+ "loadMs": 2785,
+ "resolved": "https://jobs.lever.co/regal.ai/6ede46c2-86ca-42a6-a645-322c3bcdbb4a/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 1,
+ "finishedUTC": "2026-12-30T02:07:49.665992+00:00"
+}

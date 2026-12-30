@@ -1,0 +1,463 @@
+{
+ "site": "Greenhouse",
+ "board": "integrainterns",
+ "employer": "Integra FEC",
+ "title": "Data Analyst Intern",
+ "listing_id": "4e01562f-f8bc-4029-bc79-5ea4aa18c8a3",
+ "url": "https://job-boards.greenhouse.io/integrainterns/jobs/5406101008",
+ "employer_id": "U7e2bd6304befc0b3",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR009",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:07:41.564030+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|School",
+   "id": "school--0",
+   "label": "School*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Degree",
+   "id": "degree--0",
+   "label": "Degree*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Discipline",
+   "id": "discipline--0",
+   "label": "Discipline*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Start date month",
+   "id": "start-month--0",
+   "label": "Start date month*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "number|Start date year",
+   "id": "start-year--0",
+   "label": "Start date year*",
+   "type": "number",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|End date month",
+   "id": "end-month--0",
+   "label": "End date month*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "number|End date year",
+   "id": "end-year--0",
+   "label": "End date year*",
+   "type": "number",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|From the dropdown menu below, please select the college or university you are currently attending, or from which your most recent degree was obtained. Select \"Other\" if your institution is n",
+   "id": "question_18484844008",
+   "label": "From the dropdown menu below, please select the college or university you are currently attending, or from which your most recent degree was obtained. Select \"Other\" if your institution is not listed.*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_18484845008",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|What is your GPA on a 4-point scale?",
+   "id": "question_18484846008[]_44200328008",
+   "label": "What is your GPA on a 4-point scale? *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "2.9 or Below",
+    "3.0 - 3.4",
+    "3.5 - 4.0"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "text|Current City",
+   "id": "question_18484847008",
+   "label": "Current City *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Desired Start Date",
+   "id": "question_18484848008",
+   "label": "Desired Start Date*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Are you a U.S. citizen? Note: This information is required by Federal, State, or local government contracts.",
+   "id": "question_18484849008",
+   "label": "Are you a U.S. citizen? Note: This information is required by Federal, State, or local government contracts.*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Are you authorized to work lawfully in the United States for Integra FEC?",
+   "id": "question_18484850008",
+   "label": "Are you authorized to work lawfully in the United States for Integra FEC?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|How did you hear about us?",
+   "id": "question_18484851008[]_44200331008",
+   "label": "How did you hear about us? *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "LinkedIn",
+    "Handshake",
+    "Integra FEC Website",
+    "Other"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "text|Are you willing to relocate to Austin, Texas for this job?",
+   "id": "question_18484852008",
+   "label": "Are you willing to relocate to Austin, Texas for this job? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "file|Please upload a copy of your college transcript with the college name clearly displayed, cumulative GPA visible, and term dates included (e.g., Spring 2024).",
+   "id": "question_18484853008",
+   "label": "Please upload a copy of your college transcript with the college name clearly displayed, cumulative GPA visible, and term dates included (e.g., Spring 2024).*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "transcript",
+   "manualAlternative": false
+  },
+  {
+   "uid": "checkbox|Work Availability (Select all that Apply)",
+   "id": "question_18484854008[]_44200335008",
+   "label": "Work Availability (Select all that Apply) *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Full Time (40 hours/week)",
+    "Part-Time (15-30 hours/week)"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|What interests you the most about working for Integra FEC?",
+   "id": "question_18484855008",
+   "label": "What interests you the most about working for Integra FEC?*",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1301,
+ "loadMs": 3688,
+ "resolved": "https://job-boards.greenhouse.io/integrainterns/jobs/5406101008",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:07:46.358499+00:00"
+}

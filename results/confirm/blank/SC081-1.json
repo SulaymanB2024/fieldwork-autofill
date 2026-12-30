@@ -1,0 +1,411 @@
+{
+ "employer": "TXSE",
+ "title": "Core Exchange Developer",
+ "board": "txse",
+ "site": "Lever",
+ "listing_id": "2137eb52-3096-4ec1-b9c7-f912d1888059",
+ "url": "https://jobs.lever.co/txse/5853e3e9-24d2-4c36-b23f-d527fa911a21/apply",
+ "employer_id": "Uf436aed55367ebbd",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC081",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:08:50.252183+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Other website",
+   "id": "urls[Other]",
+   "label": "Other website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Are you legally authorized to work in the United States?",
+   "id": "cards[85cf0c29-8209-4834-a257-4be6e8316d8d][field0]",
+   "label": "Are you legally authorized to work in the United States? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Will you now or in the future require immigration sponsorship for employment visa status?",
+   "id": "cards[85cf0c29-8209-4834-a257-4be6e8316d8d][field1]",
+   "label": "Will you now or in the future require immigration sponsorship for employment visa status? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Are you 18 years of age or older?",
+   "id": "cards[85cf0c29-8209-4834-a257-4be6e8316d8d][field2]",
+   "label": "Are you 18 years of age or older? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|What is your earliest available start date?",
+   "id": "cards[85cf0c29-8209-4834-a257-4be6e8316d8d][field3]",
+   "label": "What is your earliest available start date? ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Do you hold any active certifications relevant to this position?",
+   "id": "cards[85cf0c29-8209-4834-a257-4be6e8316d8d][field4]",
+   "label": "Do you hold any active certifications relevant to this position? ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|What is your highest level of education?",
+   "id": "cards[85cf0c29-8209-4834-a257-4be6e8316d8d][field5]",
+   "label": "What is your highest level of education? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "High School Diploma or equivalent",
+    "Some College Credits",
+    "Certification or Technical Degree",
+    "Associate's Degree (2 year degree)",
+    "Bachelor's Degree (4 year degree)",
+    "Master's Degree or higher"
+   ],
+   "options": 6
+  },
+  {
+   "uid": "text|What are your salary expectations for this position?",
+   "id": "cards[85cf0c29-8209-4834-a257-4be6e8316d8d][field6]",
+   "label": "What are your salary expectations for this position? ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|I attest that the information in this application is true, accurate, and complete to the best of my knowledge, and that omissions or misrepresentations may disqualify me from consideration. ",
+   "id": "cards[85cf0c29-8209-4834-a257-4be6e8316d8d][field7]",
+   "label": "I attest that the information in this application is true, accurate, and complete to the best of my knowledge, and that omissions or misrepresentations may disqualify me from consideration. Applicant initials: ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Are you willing to relocate to Dallas, TX?",
+   "id": "cards[7572438b-2d5e-4d5f-b22c-c962d1af10f6][field0]",
+   "label": "Are you willing to relocate to Dallas, TX? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "I already live in Dallas/Fort Worth Metroplex",
+    "I already have plans to relocate to Dallas/Fort Worth Metroplex",
+    "I am willing to relocate to Dallas/Fort Worth Metroplex",
+    "I'm not able to relocate to Dallas/Fort Worth Metroplex"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "radio|Are you proficient in C++?",
+   "id": "cards[5b6dfc66-35b5-42eb-af47-7bf1b32308cb][field0]",
+   "label": "Are you proficient in C++? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Are you proficient in Kotlin?",
+   "id": "cards[5b6dfc66-35b5-42eb-af47-7bf1b32308cb][field1]",
+   "label": "Are you proficient in Kotlin? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "I am a veteran",
+    "I am not a veteran",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1230,
+ "loadMs": 2966,
+ "resolved": "https://jobs.lever.co/txse/5853e3e9-24d2-4c36-b23f-d527fa911a21/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:08:53.929093+00:00"
+}

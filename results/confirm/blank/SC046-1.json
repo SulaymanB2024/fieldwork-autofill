@@ -1,0 +1,650 @@
+{
+ "employer": "Agile Defense",
+ "title": "Software Developer 1",
+ "board": "agiledefense",
+ "site": "Lever",
+ "listing_id": "c524550c-525b-4838-8898-17e6386a560e",
+ "url": "https://jobs.lever.co/agile-defense/4d5254dd-8366-4983-9156-a7f989fea964/apply",
+ "employer_id": "U1bebd15c2f23f190",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC046",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:09:15.679117+00:00",
+ "status": "guard_failure",
+ "fields": [
+  {
+   "uid": "select-one|Which location are you applying for?",
+   "id": "opportunityLocationId",
+   "label": "Which location are you applying for? ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Aberdeen Proving Ground, MD",
+    "Fort Carson, CO"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Do you have a Department of Defense (DOD) Recognized Security Clearance?",
+   "id": "cards[5bbecee9-c746-418b-81ca-36ce6be5a942][field0]",
+   "label": "Do you have a Department of Defense (DOD) Recognized Security Clearance? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|What level of DOD clearance do you have?",
+   "id": "cards[5bbecee9-c746-418b-81ca-36ce6be5a942][field1]",
+   "label": "What level of DOD clearance do you have? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Interim Secret",
+    "Secret",
+    "Interim Top Secret",
+    "Top Secret",
+    "Top Secret SCI",
+    "CI Polygraph",
+    "FSC Polygraph",
+    "N/A"
+   ],
+   "options": 8
+  },
+  {
+   "uid": "radio|Are you authorized to work in the United States?",
+   "id": "cards[3f515324-3a9c-413d-a153-a63ea77c7f68][field0]",
+   "label": "Are you authorized to work in the United States? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?",
+   "id": "cards[3f515324-3a9c-413d-a153-a63ea77c7f68][field1]",
+   "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|What is your full street address? (Street, City, State, Zip)",
+   "id": "cards[3f515324-3a9c-413d-a153-a63ea77c7f68][field2]",
+   "label": "What is your full street address? (Street, City, State, Zip) ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Are you open to relocating for this position, or another position with Agile Defense?",
+   "id": "cards[3f515324-3a9c-413d-a153-a63ea77c7f68][field3]",
+   "label": "Are you open to relocating for this position, or another position with Agile Defense? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes, I am willing to relocate",
+    "No, I am not willing to relocate",
+    "I am open to relocation under certain conditions",
+    "I am willing to relocate temporarily",
+    "I need more information before deciding on relocation"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "text|What is your desired salary?",
+   "id": "cards[3f515324-3a9c-413d-a153-a63ea77c7f68][field4]",
+   "label": "What is your desired salary? ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Are you a current employee of Agile Defense or any of its subsidiaries, affiliates, or acquired companies?",
+   "id": "cards[3f515324-3a9c-413d-a153-a63ea77c7f68][field5]",
+   "label": "Are you a current employee of Agile Defense or any of its subsidiaries, affiliates, or acquired companies? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Have you ever been employed by Agile Defense or any of its subsidiaries, affiliates, or acquired companies?",
+   "id": "cards[3f515324-3a9c-413d-a153-a63ea77c7f68][field6]",
+   "label": "Have you ever been employed by Agile Defense or any of its subsidiaries, affiliates, or acquired companies? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|How did you hear about us?",
+   "id": "cards[3f515324-3a9c-413d-a153-a63ea77c7f68][field7]",
+   "label": "How did you hear about us? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Referral",
+    "Company Website",
+    "Job Board",
+    "Social Media",
+    "Other"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "textarea|If you were referred, please list the referrer's name and any other details here:",
+   "id": "cards[3f515324-3a9c-413d-a153-a63ea77c7f68][field8]",
+   "label": "If you were referred, please list the referrer's name and any other details here:",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Are you a current or former U.S. Government employee or U.S. armed forces?",
+   "id": "cards[261ffba7-51be-4afd-a589-e66a325252d1][field0]",
+   "label": "Are you a current or former U.S. Government employee or U.S. armed forces? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Are you currently subject to any post-employment obligations from a current or former employer that could restrict your ability to perform this role if hired?",
+   "id": "cards[261ffba7-51be-4afd-a589-e66a325252d1][field1]",
+   "label": "Are you currently subject to any post-employment obligations from a current or former employer that could restrict your ability to perform this role if hired? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|If yes, please briefly describe the type of obligation and its duration (you may exclude employer names and confidential terms). If no, please respond with \"N/A\".",
+   "id": "cards[261ffba7-51be-4afd-a589-e66a325252d1][field2]",
+   "label": "If yes, please briefly describe the type of obligation and its duration (you may exclude employer names and confidential terms). If no, please respond with \"N/A\". ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|If hired, would you have any ongoing outside employment, consulting, or business activities that could conflict with this role or the company’s interests?",
+   "id": "cards[261ffba7-51be-4afd-a589-e66a325252d1][field3]",
+   "label": "If hired, would you have any ongoing outside employment, consulting, or business activities that could conflict with this role or the company’s interests? ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|If yes, please briefly describe. If no, please respond with \"N/A\".",
+   "id": "cards[261ffba7-51be-4afd-a589-e66a325252d1][field4]",
+   "label": "If yes, please briefly describe. If no, please respond with \"N/A\". ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|I certify that the information provided is accurate to the best of my knowledge and understand that additional details may be requested later in the hiring process.",
+   "id": "cards[261ffba7-51be-4afd-a589-e66a325252d1][field5]",
+   "label": "I certify that the information provided is accurate to the best of my knowledge and understand that additional details may be requested later in the hiring process. ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "radio|Do you have a higher education degree?",
+   "id": "cards[87fc7bac-8906-4716-a90f-88001374394f][field0]",
+   "label": "Do you have a higher education degree? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|What is your highest level of education?",
+   "id": "cards[87fc7bac-8906-4716-a90f-88001374394f][field1]",
+   "label": "What is your highest level of education? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Some High School",
+    "High School",
+    "Associate",
+    "Bachelor",
+    "Master",
+    "Doctoral",
+    "Other"
+   ],
+   "options": 7
+  },
+  {
+   "uid": "radio|Do you have any active industry related certifications?",
+   "id": "cards[87fc7bac-8906-4716-a90f-88001374394f][field2]",
+   "label": "Do you have any active industry related certifications? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|What active industry related certifications do you have?",
+   "id": "cards[87fc7bac-8906-4716-a90f-88001374394f][field3]",
+   "label": "What active industry related certifications do you have? ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Please upload a copy of your certification(s) if applicable",
+   "id": "cards[87fc7bac-8906-4716-a90f-88001374394f][field4]",
+   "label": "Please upload a copy of your certification(s) if applicable",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "other",
+   "manualAlternative": false
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian ",
+   "id": "eeo[race]",
+   "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian (Not Hispanic or Latino) American Indian or Alaska Native (Not Hispanic or Latino) Two or ",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Hispanic or Latino",
+    "White (Not Hispanic or Latino)",
+    "Black or African American (Not Hispanic or Latino)",
+    "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "Asian (Not Hispanic or Latino)",
+    "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "Two or More Races (Not Hispanic or Latino)",
+    "Decline to self-identify"
+   ],
+   "options": 9
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran sta",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran status",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "I identify as one or more of the classifications of protected veteran listed above",
+    "I am not a protected veteran",
+    "I decline to self-identify for protected veteran status"
+   ],
+   "options": 4
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1236,
+ "loadMs": 2625,
+ "resolved": "https://jobs.lever.co/agile-defense/4d5254dd-8366-4983-9156-a7f989fea964/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 1,
+ "finishedUTC": "2026-12-30T02:09:18.946954+00:00"
+}

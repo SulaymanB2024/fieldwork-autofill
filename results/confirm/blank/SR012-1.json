@@ -1,0 +1,361 @@
+{
+ "site": "Ashby",
+ "board": "cobot",
+ "employer": "Collaborative Robotics",
+ "title": "Software Engineer Intern - Agentic Robotics",
+ "listing_id": "deaa9929-a354-4508-9096-5c106cc90406",
+ "url": "https://jobs.ashbyhq.com/cobot/dccda7eb-ecb0-4b68-ad18-cc974c6904a5/application",
+ "employer_id": "U105e0a82bebae358",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR012",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:08:31.645759+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Full Name",
+   "id": "_systemfield_name",
+   "label": "Full Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred Name",
+   "id": "92c842ce-b5d7-4f43-b3b9-e031741587a7",
+   "label": "Preferred Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|She/Her",
+   "id": "e9c77d37-7d3a-4c2e-97c3-6c570359e60f_36ea984a-1320-4035-aa47-0cd49876f953-labeled-checkbox-0",
+   "label": "She/Her",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "She/Her"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|He/HIm",
+   "id": "e9c77d37-7d3a-4c2e-97c3-6c570359e60f_36ea984a-1320-4035-aa47-0cd49876f953-labeled-checkbox-1",
+   "label": "He/HIm",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "He/HIm"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|They/Them",
+   "id": "e9c77d37-7d3a-4c2e-97c3-6c570359e60f_36ea984a-1320-4035-aa47-0cd49876f953-labeled-checkbox-2",
+   "label": "They/Them",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "They/Them"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Prefer not to say",
+   "id": "e9c77d37-7d3a-4c2e-97c3-6c570359e60f_36ea984a-1320-4035-aa47-0cd49876f953-labeled-checkbox-3",
+   "label": "Prefer not to say",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Prefer not to say"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Other",
+   "id": "e9c77d37-7d3a-4c2e-97c3-6c570359e60f_36ea984a-1320-4035-aa47-0cd49876f953-labeled-checkbox-4",
+   "label": "Other",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Other"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone Number",
+   "id": "651e4eb7-ae03-425b-b9fb-c9c79c1df04b",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "46955452-9ecc-4ae1-bf80-97db170d3ae7",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Portfolio Link",
+   "id": "1fee96fe-a29a-4475-a2fb-359b6d05cab0",
+   "label": "Portfolio Link",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Are you currently eligible to work in the United States?",
+   "id": "",
+   "label": "Are you currently eligible to work in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Do you now or in the future require visa sponsorship to continue working in the United States?",
+   "id": "",
+   "label": "Do you now or in the future require visa sponsorship to continue working in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Are you currently enrolled in a graduate program (e.g., Master’s, PhD, or other post-baccalaureate program)?",
+   "id": "",
+   "label": "Are you currently enrolled in a graduate program (e.g., Master’s, PhD, or other post-baccalaureate program)?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Are you able to work a full-time, 3-month (12-week) internship during the Summer of 2027?",
+   "id": "",
+   "label": "Are you able to work a full-time, 3-month (12-week) internship during the Summer of 2027?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Are you willing and able to work fully onsite in Santa Clara, CA?",
+   "id": "",
+   "label": "Are you willing and able to work fully onsite in Santa Clara, CA?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Do you have past AI/robotics experience?",
+   "id": "",
+   "label": "Do you have past AI/robotics experience?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|How are you currently using agents in your development workflows?",
+   "id": "56009429-c82c-4651-a2d1-6fb1e17568be",
+   "label": "How are you currently using agents in your development workflows?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|What interests you about this internship, and why Cobot?",
+   "id": "1deae8ba-94ac-45d4-8159-dd1b805ebe45",
+   "label": "What interests you about this internship, and why Cobot?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 951,
+ "loadMs": 5853,
+ "resolved": "https://jobs.ashbyhq.com/cobot/dccda7eb-ecb0-4b68-ad18-cc974c6904a5/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:08:38.304856+00:00"
+}

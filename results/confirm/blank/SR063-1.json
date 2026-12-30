@@ -1,0 +1,513 @@
+{
+ "site": "Lever",
+ "board": "veeva",
+ "employer": "Veeva Systems",
+ "title": "Software Engineer Intern",
+ "listing_id": "9fed7089-fee2-42d5-9fda-8831aeb4c8ec",
+ "url": "https://jobs.lever.co/veeva/f277bc52-1dd6-4447-ac3b-a6127e625ec7/apply",
+ "employer_id": "Ue5c27813af7ff53f",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR063",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:08:55.024952+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Please upload your most recent transcript:",
+   "id": "cards[eb444c7a-eefc-4f71-b817-dee5e2828fcc][field0]",
+   "label": "Please upload your most recent transcript: ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "transcript",
+   "manualAlternative": false
+  },
+  {
+   "uid": "radio|Do you have the unrestricted right to work in the United States?",
+   "id": "cards[c9195ad4-26b7-4ba7-8070-3819249cd392][field0]",
+   "label": "Do you have the unrestricted right to work in the United States? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Will you now or in the future require sponsorship for work authorization?",
+   "id": "cards[c9195ad4-26b7-4ba7-8070-3819249cd392][field1]",
+   "label": "Will you now or in the future require sponsorship for work authorization? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|Question 1: Briefly tell us about yourself. What makes you unique, and what are one or two key events that helped shape who you are? (2-3 short paragraphs)",
+   "id": "cards[05f76533-ed1e-4462-b0ed-fc2b272bdd1c][field0]",
+   "label": "Question 1: Briefly tell us about yourself. What makes you unique, and what are one or two key events that helped shape who you are? (2-3 short paragraphs)",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Question 2: Tell us about some of the jobs or projects you had as a younger person. What was the job/project, at what age, and what is something you learned? (2-3 short paragraphs)",
+   "id": "cards[05f76533-ed1e-4462-b0ed-fc2b272bdd1c][field1]",
+   "label": "Question 2: Tell us about some of the jobs or projects you had as a younger person. What was the job/project, at what age, and what is something you learned? (2-3 short paragraphs)",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|How did you hear about Veeva?",
+   "id": "cards[266a07d2-a05e-47ca-83c6-d207fcf5a5a5][field0]",
+   "label": "How did you hear about Veeva? ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Recruiting Event",
+    "Outreach by Recruiter / Hiring Team",
+    "LinkedIn",
+    "University Job Board",
+    "WayUp",
+    "Other"
+   ],
+   "options": 7
+  },
+  {
+   "uid": "select-one|Please select your field of study:",
+   "id": "cards[266a07d2-a05e-47ca-83c6-d207fcf5a5a5][field2]",
+   "label": "Please select your field of study: ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Business & Management",
+    "Engineering (Non-Computer Science)",
+    "Engineering – Computer Science & Technology",
+    "Life Sciences & Health",
+    "Physical Sciences",
+    "Mathematics & Statistics",
+    "Social Sciences",
+    "Humanities & Liberal Arts",
+    "Arts & Design",
+    "Education",
+    "Communications & Media"
+   ],
+   "options": 15
+  },
+  {
+   "uid": "text|If you selected Other, please indicate your field of study:",
+   "id": "cards[266a07d2-a05e-47ca-83c6-d207fcf5a5a5][field3]",
+   "label": "If you selected Other, please indicate your field of study:",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Please specify the overall average grade (GPA) for your last/current degree:",
+   "id": "cards[266a07d2-a05e-47ca-83c6-d207fcf5a5a5][field4]",
+   "label": "Please specify the overall average grade (GPA) for your last/current degree: ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "3.7 - 4.0",
+    "3.3 - 3.69",
+    "3.0 - 3.29",
+    "2.7 - 2.99",
+    "< 2.7"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "radio|What is Your Expected Graduation Date?",
+   "id": "cards[266a07d2-a05e-47ca-83c6-d207fcf5a5a5][field5]",
+   "label": "What is Your Expected Graduation Date? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "December 2028 or later",
+    "Spring 2028",
+    "December 2027",
+    "Spring 2027",
+    "December 2026",
+    "Spring 2026 or earlier"
+   ],
+   "options": 6
+  },
+  {
+   "uid": "radio|This position requires you to work 5 days per week for the duration of the internship. Are you currently located in, or willing to relocate to Pleasanton?",
+   "id": "cards[266a07d2-a05e-47ca-83c6-d207fcf5a5a5][field6]",
+   "label": "This position requires you to work 5 days per week for the duration of the internship. Are you currently located in, or willing to relocate to Pleasanton? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|Please rank the following roles in order of preference: Associate Software Engineer, Associate Performance Engineer, Associate DevOps Engineer, Associate Mobile Engineer",
+   "id": "cards[266a07d2-a05e-47ca-83c6-d207fcf5a5a5][field7]",
+   "label": "Please rank the following roles in order of preference: Associate Software Engineer, Associate Performance Engineer, Associate DevOps Engineer, Associate Mobile Engineer ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Which part of the tech stack are you most interested in working in? (Please ONLY select up to 3 choices)",
+   "id": "cards[266a07d2-a05e-47ca-83c6-d207fcf5a5a5][field8]",
+   "label": "Which part of the tech stack are you most interested in working in? (Please ONLY select up to 3 choices) ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Front-end",
+    "Back-end",
+    "Full-stack",
+    "Mobile (iOS or Android)",
+    "DevOps",
+    "Performance",
+    "Not sure yet"
+   ],
+   "options": 7
+  },
+  {
+   "uid": "textarea|Please rank your top 3 programming languages:",
+   "id": "cards[266a07d2-a05e-47ca-83c6-d207fcf5a5a5][field9]",
+   "label": "Please rank your top 3 programming languages: ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Stay Connected | To ensure you receive status updates and interview invitations, please add [email] to your safe sender list and check your spam/junk folders regularly.",
+   "id": "cards[266a07d2-a05e-47ca-83c6-d207fcf5a5a5][field10]",
+   "label": "Stay Connected | To ensure you receive status updates and interview invitations, please add [email] to your safe sender list and check your spam/junk folders regularly. ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "I understand that next steps will be sent via email and I have marked the sender address above as safe."
+   ],
+   "options": 1
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian ",
+   "id": "eeo[race]",
+   "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian (Not Hispanic or Latino) American Indian or Alaska Native (Not Hispanic or Latino) Two or ",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Hispanic or Latino",
+    "White (Not Hispanic or Latino)",
+    "Black or African American (Not Hispanic or Latino)",
+    "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "Asian (Not Hispanic or Latino)",
+    "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "Two or More Races (Not Hispanic or Latino)",
+    "Decline to self-identify"
+   ],
+   "options": 9
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "I am a veteran",
+    "I am not a veteran",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "checkbox|Yes, Veeva Systems can contact me about future job opportunities for up to 2 years Privacy policy",
+   "id": "consent[marketing]",
+   "label": "Yes, Veeva Systems can contact me about future job opportunities for up to 2 years Privacy policy",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes, Veeva Systems can contact me about future job opportunities for up to 2 years Privacy policy"
+   ],
+   "options": 1
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1056,
+ "loadMs": 3075,
+ "resolved": "https://jobs.lever.co/veeva/f277bc52-1dd6-4447-ac3b-a6127e625ec7/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:08:58.561568+00:00"
+}

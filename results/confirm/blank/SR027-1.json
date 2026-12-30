@@ -1,0 +1,364 @@
+{
+ "site": "Lever",
+ "board": "ekimetrics",
+ "employer": "Ekimetrics",
+ "title": "Data Science & Marketing Effectiveness Intern - 6 Months",
+ "listing_id": "0f4fcaea-8176-4204-a787-05029757ebb7",
+ "url": "https://jobs.lever.co/ekimetrics/f7aff57b-db01-4101-8c13-354cb17def1b/apply",
+ "employer_id": "U330967c7c819accb",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR027",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:08:10.593432+00:00",
+ "status": "guard_failure",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|What is your Right to Work status in the UK?",
+   "id": "cards[7f05497d-b2c9-48f8-8ba4-b6596cd21d7f][field0]",
+   "label": "What is your Right to Work status in the UK?",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Please select the option that applies to you.",
+    "I have the full unrestricted right to work in the UK (e.g. British Citizen)",
+    "I am a EU Citizen with Settled or Pre-Settled Status",
+    "I am on a Student Visa and will need a graduate Visa",
+    "I have a Graduate Visa",
+    "I do not currently have the right to work in the UK",
+    "Other (e.g. Dependant Visa)",
+    "I have the Right to Work on a Tier 2 or Skilled work Visa"
+   ],
+   "options": 8
+  },
+  {
+   "uid": "text|If other please specify",
+   "id": "cards[7f05497d-b2c9-48f8-8ba4-b6596cd21d7f][field1]",
+   "label": "If other please specify",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|In your own words, what do you understand by \"Marketing Mix Modelling\"?",
+   "id": "cards[ca295cd3-05b1-4675-adab-9f104f32ce30][field0]",
+   "label": "In your own words, what do you understand by \"Marketing Mix Modelling\"?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|In your own words tell us about a time you used data to solve a problem. What tools did you use , what did you learn and what was the outcome?",
+   "id": "cards[ca295cd3-05b1-4675-adab-9f104f32ce30][field1]",
+   "label": "In your own words tell us about a time you used data to solve a problem. What tools did you use , what did you learn and what was the outcome?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|in your own words why are you interested in this opportunity at Ekimetrics, specifically in MMM?",
+   "id": "cards[ca295cd3-05b1-4675-adab-9f104f32ce30][field2]",
+   "label": "in your own words why are you interested in this opportunity at Ekimetrics, specifically in MMM?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Are you available fulltime for this internship between June/July to Dec 2027?",
+   "id": "cards[be6dd9ab-768a-446f-936d-caef4126f8d7][field0]",
+   "label": "Are you available fulltime for this internship between June/July to Dec 2027? ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|What course did you/are you currently studying at university?",
+   "id": "cards[be6dd9ab-768a-446f-936d-caef4126f8d7][field1]",
+   "label": "What course did you/are you currently studying at university? ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|What is your achieved/predicted grade?",
+   "id": "cards[be6dd9ab-768a-446f-936d-caef4126f8d7][field2]",
+   "label": "What is your achieved/predicted grade? ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|Ekimetrics is committed to being a diverse and inclusive organisation. We are constantly striving to make all of our recruitment processes fair, inclusive, and unbiased. In order to help us ",
+   "id": "cards[0f3c0629-558b-457d-962d-1f442cacdd51][field0]",
+   "label": "Ekimetrics is committed to being a diverse and inclusive organisation. We are constantly striving to make all of our recruitment processes fair, inclusive, and unbiased. In order to help us achieve this, it is important that we are able to track and report on key diversity metric",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Gender",
+    "Male",
+    "Female",
+    "Non Binary",
+    "Prefer not to say"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "select-one|Ethnicity",
+   "id": "cards[0f3c0629-558b-457d-962d-1f442cacdd51][field1]",
+   "label": "Ethnicity",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "White",
+    "Asian",
+    "Mixed",
+    "Black",
+    "Middle Eastern",
+    "Hispanic/Latin",
+    "Other",
+    "Prefer not to say"
+   ],
+   "options": 9
+  },
+  {
+   "uid": "select-one|Age Bracket",
+   "id": "cards[0f3c0629-558b-457d-962d-1f442cacdd51][field2]",
+   "label": "Age Bracket",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "16-24",
+    "25-29",
+    "30-34",
+    "35-39",
+    "40-49",
+    "50-59",
+    "60+",
+    "Prefer not to say"
+   ],
+   "options": 9
+  },
+  {
+   "uid": "select-one|Where did you hear about Ekimetrics?",
+   "id": "cards[0f3c0629-558b-457d-962d-1f442cacdd51][field3]",
+   "label": "Where did you hear about Ekimetrics?",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "LinkedIn",
+    "Twitter",
+    "Website",
+    "University or Careers fair",
+    "Welcome to Jungle",
+    "Social Media or Jobs site (e.g Otta, Glassdoor etc.)",
+    "Referral",
+    "Other"
+   ],
+   "options": 9
+  },
+  {
+   "uid": "checkbox|Yes, I consent to Ekimetrics retaining my data for up to 2 years after my application for the purposes of considering me for employment and for contacting me about future job opportunities. ",
+   "id": "consent[marketing]",
+   "label": "Yes, I consent to Ekimetrics retaining my data for up to 2 years after my application for the purposes of considering me for employment and for contacting me about future job opportunities. I understand I may withdraw my consent at any time.",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes, I consent to Ekimetrics retaining my data for up to 2 years after my application for the purposes of cons"
+   ],
+   "options": 1
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1560,
+ "loadMs": 2966,
+ "resolved": "https://jobs.lever.co/ekimetrics/f7aff57b-db01-4101-8c13-354cb17def1b/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 1,
+ "finishedUTC": "2026-12-30T02:08:14.188081+00:00"
+}

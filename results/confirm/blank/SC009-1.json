@@ -1,0 +1,277 @@
+{
+ "employer": "Rothera",
+ "title": "Listings Associate",
+ "board": "rotheramarkets",
+ "site": "Greenhouse",
+ "listing_id": "5af3b472-100a-4313-bde6-e0f53388a679",
+ "url": "https://job-boards.greenhouse.io/rotheramarketsllc/jobs/4474583009",
+ "employer_id": "U7b4559c214a958c0",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC009",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:08:32.470142+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "preferred_name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_8208479009",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Website",
+   "id": "question_8208480009",
+   "label": "Website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currently based in Chicago?",
+   "id": "question_8208481009",
+   "label": "This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currently based in Chicago?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis without the need for current or future ",
+   "id": "question_8208482009",
+   "label": "Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis without the need for current or future company sponsorship or government reporting?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?",
+   "id": "question_8211674009",
+   "label": "How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Which of the following best describes your experience writing SQL queries?",
+   "id": "question_8211675009",
+   "label": "Which of the following best describes your experience writing SQL queries?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?",
+   "id": "question_8211676009",
+   "label": "How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Which of the following financial concepts or market structures do you have prior academic, personal, or professional familiarity with? (Select all that apply)",
+   "id": "question_8211677009[]_24668087009",
+   "label": "Which of the following financial concepts or market structures do you have prior academic, personal, or professional familiarity with? (Select all that apply) *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Prediction / Event-based contracts",
+    "Derivatives (Options, Futures, Swaps)",
+    "CFTC regulations or exchange listing procedures (e.g., self-certification)",
+    "Order book dynamics and liquidity metrics",
+    "None of the above"
+   ],
+   "options": 5
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1409,
+ "loadMs": 3301,
+ "resolved": "https://job-boards.greenhouse.io/rotheramarketsllc/jobs/4474583009",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:08:37.119213+00:00"
+}

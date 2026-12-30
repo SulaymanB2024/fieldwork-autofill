@@ -1,0 +1,612 @@
+{
+ "site": "Ashby",
+ "board": "shield",
+ "employer": "Shield AI",
+ "title": "X-BAT Engineering Avionics Intern",
+ "listing_id": "3896a5d8-3c0f-4f45-a540-98509898a240",
+ "url": "https://jobs.ashbyhq.com/shield/aa894b5e-8101-4980-a716-785ce34e1286/application",
+ "employer_id": "U44216dd83cac32b8",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR025",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:08:18.325953+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "currentCompany",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "currentLocation",
+   "label": "Current location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|Additional information",
+   "id": "additionalInformation",
+   "label": "Additional information",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn",
+   "id": "LinkedIn",
+   "label": "LinkedIn",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Twitter",
+   "id": "Twitter",
+   "label": "Twitter",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|GitHub",
+   "id": "GitHub",
+   "label": "GitHub",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Portfolio",
+   "id": "Portfolio",
+   "label": "Portfolio",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Other",
+   "id": "Other",
+   "label": "Other",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|A United States Citizen",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_4f61ba4a-7bf4-4171-b9dd-9c312cb356c5-labeled-radio-0",
+   "label": "A United States Citizen",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "A United States Citizen",
+    "A lawful permanent resident of the United States (i.e. Greencard holder)",
+    "A protected individual",
+    "Other"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "textarea|If you selected \"A protected Individual\" OR \"Other\" to the above question, please explain further.",
+   "id": "12d6d424-5670-442e-8c33-1181a4974dd3",
+   "label": "If you selected \"A protected Individual\" OR \"Other\" to the above question, please explain further.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Are you authorized to work in the United States?",
+   "id": "",
+   "label": "Are you authorized to work in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Will you require sponsorship for employment now or in the future?",
+   "id": "",
+   "label": "Will you require sponsorship for employment now or in the future?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|If yes, what type of sponsorship?",
+   "id": "a0f22dfa-ff38-4170-80cf-c0561fa1cd2e",
+   "label": "If yes, what type of sponsorship?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|If \"Industry Conference\" or \"Other,\" please provide more details:",
+   "id": "7892dd10-4de2-496b-9e30-01c20c5c7043",
+   "label": "If \"Industry Conference\" or \"Other,\" please provide more details:",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Autonomous Vehicles",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_c2d84dcc-048f-479b-9351-43712698883c-labeled-checkbox-0",
+   "label": "Autonomous Vehicles",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Autonomous Vehicles"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Aero Club",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_c2d84dcc-048f-479b-9351-43712698883c-labeled-checkbox-1",
+   "label": "Aero Club",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Aero Club"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Engineering Affinity Group",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_c2d84dcc-048f-479b-9351-43712698883c-labeled-checkbox-2",
+   "label": "Engineering Affinity Group",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Engineering Affinity Group"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Hackathons",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_c2d84dcc-048f-479b-9351-43712698883c-labeled-checkbox-3",
+   "label": "Hackathons",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Hackathons"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Hyperloop",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_c2d84dcc-048f-479b-9351-43712698883c-labeled-checkbox-4",
+   "label": "Hyperloop",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Hyperloop"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Motorsport Competitions",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_c2d84dcc-048f-479b-9351-43712698883c-labeled-checkbox-5",
+   "label": "Motorsport Competitions",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Motorsport Competitions"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Robotics Club",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_c2d84dcc-048f-479b-9351-43712698883c-labeled-checkbox-6",
+   "label": "Robotics Club",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Robotics Club"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Rocket Club",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_c2d84dcc-048f-479b-9351-43712698883c-labeled-checkbox-7",
+   "label": "Rocket Club",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Rocket Club"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Other student groups",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_c2d84dcc-048f-479b-9351-43712698883c-labeled-checkbox-8",
+   "label": "Other student groups",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Other student groups"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "text|If you selected Other above, please specify below:",
+   "id": "7b286753-898e-48b5-8e7a-de403449d424",
+   "label": "If you selected Other above, please specify below:",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Technical Accomplishments - School/Internships",
+   "id": "09a1abb3-ae27-48df-be47-da31b41a4496",
+   "label": "Technical Accomplishments - School/Internships",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Values",
+   "id": "a406317b-a78b-4783-9d5a-64ac78636d02",
+   "label": "Values",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|San Diego, CA",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_4ba81290-836a-4206-8cd0-7c6b20e90b59-labeled-checkbox-0",
+   "label": "San Diego, CA",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "San Diego, CA"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|San Mateo, CA",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_4ba81290-836a-4206-8cd0-7c6b20e90b59-labeled-checkbox-1",
+   "label": "San Mateo, CA",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "San Mateo, CA"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Frisco, TX",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_4ba81290-836a-4206-8cd0-7c6b20e90b59-labeled-checkbox-2",
+   "label": "Frisco, TX",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Frisco, TX"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Arlington, VA",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_4ba81290-836a-4206-8cd0-7c6b20e90b59-labeled-checkbox-3",
+   "label": "Arlington, VA",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Arlington, VA"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Seattle, WA",
+   "id": "188b7cf2-4b48-4474-b2ba-adc7ec36ed11_4ba81290-836a-4206-8cd0-7c6b20e90b59-labeled-checkbox-4",
+   "label": "Seattle, WA",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Seattle, WA"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "radio|Male",
+   "id": "255b2d6a-8a78-422c-906b-dec3df6135fa__systemfield_eeoc_gender-labeled-radio-0",
+   "label": "Male",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "radio|Hispanic or Latino",
+   "id": "255b2d6a-8a78-422c-906b-dec3df6135fa__systemfield_eeoc_race-labeled-radio-0",
+   "label": "Hispanic or Latino",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Hispanic or Latino",
+    "White (Not Hispanic or Latino)",
+    "Black or African American (Not Hispanic or Latino)",
+    "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "Asian (Not Hispanic or Latino)",
+    "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "Two or More Races (Not Hispanic or Latino)",
+    "Decline to self-identify"
+   ],
+   "options": 8
+  },
+  {
+   "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+   "id": "255b2d6a-8a78-422c-906b-dec3df6135fa__systemfield_eeoc_veteran_status-labeled-radio-0",
+   "label": "I identify as one or more of the classifications of protected veteran listed above",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I identify as one or more of the classifications of protected veteran listed above",
+    "I am not a protected veteran",
+    "I decline to self-identify for protected veteran status"
+   ],
+   "options": 3
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 890,
+ "loadMs": 4516,
+ "resolved": "https://jobs.ashbyhq.com/shield/aa894b5e-8101-4980-a716-785ce34e1286/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:08:23.533256+00:00"
+}

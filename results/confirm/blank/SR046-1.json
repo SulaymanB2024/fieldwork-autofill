@@ -1,0 +1,537 @@
+{
+ "site": "Lever",
+ "board": "wovenbytoyota",
+ "employer": "Woven",
+ "title": "Software Engineer Intern - Embedded",
+ "listing_id": "7119f020-9012-41a5-b092-03ec352bcda9",
+ "url": "https://jobs.lever.co/woven-by-toyota/a732926c-44b0-460a-81da-e68eb4e73f02/apply",
+ "employer_id": "Ue911fc4e245bdb48",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR046",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:08:59.338958+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "select-one|Which location are you applying for?",
+   "id": "opportunityLocationId",
+   "label": "Which location are you applying for?",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Ann Arbor, MI",
+    "Palo Alto, CA"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Pronouns",
+   "id": "pronouns",
+   "label": "Pronouns",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "He/him",
+    "She/her",
+    "They/them",
+    "Xe/xem",
+    "Ze/hir",
+    "Ey/em",
+    "Hir/hir",
+    "Fae/faer",
+    "Hu/hu",
+    "Use name only",
+    "Custom"
+   ],
+   "options": 11
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|X URL",
+   "id": "urls[X]",
+   "label": "X URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Other website",
+   "id": "urls[Other]",
+   "label": "Other website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Woven by Toyota conducts a thorough pre-employment background check as a condition of employment. This check may include verification of your education, employment history, criminal history,",
+   "id": "cards[f71c90c2-1bf9-4e8e-8e46-10911cf7b089][field0]",
+   "label": "Woven by Toyota conducts a thorough pre-employment background check as a condition of employment. This check may include verification of your education, employment history, criminal history, and any other relevant information. If you accept an offer of employment, you consent to ",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I acknowledge"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Please review and acknowledge you read and understood the non-disclosure agreement at the following link: https://woven.toyota/en/careers/nda/",
+   "id": "cards[f71c90c2-1bf9-4e8e-8e46-10911cf7b089][field1]",
+   "label": "Please review and acknowledge you read and understood the non-disclosure agreement at the following link: https://woven.toyota/en/careers/nda/",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I acknowledge"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|By submitting your application you agree to the handling of your personal data as described in the applicant privacy notice: https://woven.toyota/en/applicant-privacy-notice",
+   "id": "cards[f71c90c2-1bf9-4e8e-8e46-10911cf7b089][field2]",
+   "label": "By submitting your application you agree to the handling of your personal data as described in the applicant privacy notice: https://woven.toyota/en/applicant-privacy-notice ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "I acknowledge"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "radio|U.S. export control laws, including the regulations of the Export Administration Regulations (“EAR”) at 15 CFR Parts 730-774 and the International Traffic in Arms Regulations (“ITAR”) at 22 ",
+   "id": "cards[6f643d31-f4bb-4f75-b790-b21011fb63a6][field0]",
+   "label": "U.S. export control laws, including the regulations of the Export Administration Regulations (“EAR”) at 15 CFR Parts 730-774 and the International Traffic in Arms Regulations (“ITAR”) at 22 CFR Parts 120 - 130, require that export licenses or specific authorization prior to provi",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "I acknowledge"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "radio|Are you one of the following: • U.S. Citizen or National. • U.S. Lawful Permanent Resident. • Person granted Refugee status in the United States. • Person granted Asylum in the United States",
+   "id": "cards[6f643d31-f4bb-4f75-b790-b21011fb63a6][field1]",
+   "label": "Are you one of the following: • U.S. Citizen or National. • U.S. Lawful Permanent Resident. • Person granted Refugee status in the United States. • Person granted Asylum in the United States. ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Are you a national, citizen, or permanent resident of Belarus, Cuba, Iran, North Korea, Syria, or Russia?",
+   "id": "cards[6f643d31-f4bb-4f75-b790-b21011fb63a6][field2]",
+   "label": "Are you a national, citizen, or permanent resident of Belarus, Cuba, Iran, North Korea, Syria, or Russia? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|When are you graduating? Please list the full month and year (e.g. December 2027).",
+   "id": "cards[d3be8910-515b-4de5-928a-8494e3c21f36][field1]",
+   "label": "When are you graduating? Please list the full month and year (e.g. December 2027). ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|What is your degree level?",
+   "id": "cards[d3be8910-515b-4de5-928a-8494e3c21f36][field2]",
+   "label": "What is your degree level? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Bachelor’s",
+    "Master’s",
+    "PhD",
+    "Other"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "text|What is your major?",
+   "id": "cards[d3be8910-515b-4de5-928a-8494e3c21f36][field3]",
+   "label": "What is your major? ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Are you pursuing a degree in Computer Science, Computer Engineering, or equivalent major?",
+   "id": "cards[d3be8910-515b-4de5-928a-8494e3c21f36][field4]",
+   "label": "Are you pursuing a degree in Computer Science, Computer Engineering, or equivalent major? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "checkbox|Do you have developmental skills in one or more of the following programming languages? (Please check all that apply.)",
+   "id": "cards[d3be8910-515b-4de5-928a-8494e3c21f36][field5]",
+   "label": "Do you have developmental skills in one or more of the following programming languages? (Please check all that apply.)",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Python",
+    "C++",
+    "Other"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "radio|Do you have working experience coding in C++?",
+   "id": "cards[d3be8910-515b-4de5-928a-8494e3c21f36][field6]",
+   "label": "Do you have working experience coding in C++? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "checkbox|Which of the following software engineering areas are you most interested in exploring during your internship?",
+   "id": "cards[d3be8910-515b-4de5-928a-8494e3c21f36][field7]",
+   "label": "Which of the following software engineering areas are you most interested in exploring during your internship? ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Software Engineering (Application / Backend / Frontend)",
+    "Software Tooling Engineering (Internal tools, automation, pipelines)",
+    "Test / Quality Engineering (Testing, validation, QA automation)",
+    "Systems Engineering (Embedded, OS, networking, low-level systems)",
+    "Other"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "checkbox|Which of the following technical areas have you gained hands-on experience in through coursework, projects, internships, or personal work?",
+   "id": "cards[d3be8910-515b-4de5-928a-8494e3c21f36][field8]",
+   "label": "Which of the following technical areas have you gained hands-on experience in through coursework, projects, internships, or personal work? ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Frontend Development (UI, React, web apps)",
+    "Backend Development (APIs, databases, server-side logic)",
+    "Full Stack Development (both frontend and backend)",
+    "DevOps / Infrastructure (CI/CD, cloud platforms, deployment)",
+    "Data Engineering (ETL pipelines, data warehouses, big data)",
+    "Systems Engineering (Embedded systems, OS-level programming, low-level systems)",
+    "Other"
+   ],
+   "options": 7
+  },
+  {
+   "uid": "radio|Are you currently authorized to work in the United States?",
+   "id": "cards[d3be8910-515b-4de5-928a-8494e3c21f36][field9]",
+   "label": "Are you currently authorized to work in the United States? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1540,
+ "loadMs": 3937,
+ "resolved": "https://jobs.lever.co/woven-by-toyota/a732926c-44b0-460a-81da-e68eb4e73f02/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:09:04.146242+00:00"
+}
