@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Fieldwork Lab guard",
+  "version": "1.0",
+  "description": "Test browser only. Stops a made-up applicant's form from being sent.",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["https://*/*"],
+  "declarative_net_request": {"rule_resources": [{"id": "send", "enabled": true, "path": "rules.json"}]},
+  "content_scripts": [{"matches": ["https://*.greenhouse.io/*", "https://jobs.lever.co/*", "https://jobs.ashbyhq.com/*"], "js": ["note.js"], "run_at": "document_idle"}]
+}

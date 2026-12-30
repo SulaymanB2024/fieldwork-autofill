@@ -1,0 +1,4 @@
+[
+ {"id": 1, "priority": 1, "action": {"type": "block"}, "condition": {"requestDomains": ["greenhouse.io", "lever.co"], "requestMethods": ["post", "put", "patch", "delete"], "resourceTypes": ["main_frame", "sub_frame", "xmlhttprequest", "ping", "other"]}},
+ {"id": 2, "priority": 1, "action": {"type": "block"}, "condition": {"requestDomains": ["ashbyhq.com"], "urlFilter": "submit", "isUrlFilterCaseSensitive": false, "requestMethods": ["post"]}}
+]
