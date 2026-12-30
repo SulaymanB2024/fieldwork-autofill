@@ -105,21 +105,29 @@ async def close_browser(b, ctx, port):
     raise SystemExit('The open test browser did not close. Quit it, then run this again.')
 
 
+async def until(page, js, seconds=20):
+    for _ in range(seconds * 5):
+        if await page.evaluate(js):
+            return
+        await asyncio.sleep(0.2)
+    raise SystemExit('Timed out waiting for ' + js)
+
+
 async def load_person(ctx, ext, mode):
-    base = MAIN / '.private/trial' / ('fake' if mode == 'demo' else '')
-    profile = {k: v for k, v in json.loads((base / 'profile.json').read_text()).items() if v != ''}
+    """The demo browser always gets the complete made-up person, usual answers included. A real profile is loaded once."""
+    demo = mode == 'demo'
+    base = HERE / 'persona' if demo else MAIN / '.private/trial'
+    profile = {k: v for k, v in json.loads((base / ('person.json' if demo else 'profile.json')).read_text()).items() if v != ''}
     ui = await ctx.new_page()
     await ui.goto(f'chrome-extension://{ext}/panel.html')
-    if not await ui.evaluate('chrome.storage.local.get("resumeName").then(x=>!!x.resumeName)'):
-        await ui.evaluate('p=>chrome.storage.local.set({profile:p})', profile)
+    if demo or not await ui.evaluate('chrome.storage.local.get("resumeName").then(x=>!!x.resumeName)'):
+        await ui.evaluate('p=>chrome.storage.local.clear().then(()=>chrome.storage.local.set({profile:p}))' if demo else 'p=>chrome.storage.local.set({profile:p})', profile)
         await ui.reload()
         await ui.click('#profileTab')
         await ui.set_input_files('#pdf', str(next(base.glob('*.pdf'))))
-        await ui.wait_for_timeout(3500)
-        save = ui.locator('button:has-text("Save profile")')
-        if await save.count():
-            await save.first.click()
-            await ui.wait_for_timeout(1200)
+        await until(ui, '!!pendingPdf')
+        await ui.locator('[data-action="save"]').first.click()
+        await until(ui, 'chrome.storage.local.get("resumeName").then(x=>!!x.resumeName)')
     await ui.close()
 
 

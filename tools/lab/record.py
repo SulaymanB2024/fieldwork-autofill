@@ -12,10 +12,6 @@ exec(compile(src, 'open.py', 'exec'), lab)
 URL = args[0] if args else lab['FORM']
 OUT = Path(args[1]) if len(args) > 1 else lab['LAB'] / 'fill.mp4'
 
-# The made-up applicant's own answers. The rest stay as preselected.
-PICKS = {'gender': 'Woman', 'pronouns': 'She/her', 'race': 'White', 'orientation': 'Straight', 'citizenship': 'Citizen',
-         **dict.fromkeys(['hispanic', 'lgbtq', 'transgender', 'disability', 'veteran', 'firstGen'], 'No')}
-
 
 async def main():
     with tempfile.TemporaryDirectory() as tmp:
