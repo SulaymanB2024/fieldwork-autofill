@@ -23,14 +23,29 @@ Every attempt stays in the schedule. Timing comparisons use only sets in which a
 
 Reject a timing claim if correctness declines or the improvement disappears on combined time. With a mixed result, report each component and the affected tasks. Defer adoption if combined time or p95 latency regresses meaningfully. The usable preview and cancellation behavior can be evaluated independently of any speed gain.
 
+## Results
+
+All four builds passed all 64 authored tasks in the [recorded Chrome run](../../results/preview/comparison.json). Each build has 48 comparable fills. The remaining trials were read-only. Times are milliseconds.
+
+| Change against 0.3.2 | Median scan plus fill | 95th percentile | Total wait across 48 fills | Transient Scan actions |
+| --- | ---: | ---: | ---: | ---: |
+| None | 449.25 | 755.8 | 24,143.9 | 64 |
+| Startup | 395.15 | 798.6 | 21,799.6 | 0 |
+| Inventory | 406.30 | 764.6 | 21,188.3 | 64 |
+| Both | 414.75 | 562.1 | 19,575.9 | 0 |
+
+The combined change had the lowest cumulative and upper-tail waits, and removed the transient Scan action. It was faster on 33 of 48 paired tasks. The median paired change was −55.3 ms. The medium task regressed from a median 370.45 to 417.1 ms and the headings task from 471.35 to 473.7 ms. Startup alone had the lowest overall median. The 0.3.3 build uses both changes. Live speed, human effort and the impact of other 0.3.3 edits require separate tests.
+
 ## Reproduction
 
-Run against the frozen base with no other browser work in progress. The two Node commands take an unpacked base as their argument.
+Run with no other browser work in progress. The installed probes compare the 0.3.3 checkout with the 0.3.2 archive. The Python experiment reconstructs all four original arms. Verification can run without launching Chrome.
 
 ```sh
-node bench/preview/startup_probe.cjs extension
-node bench/preview/discovery_probe.cjs extension
+node bench/preview/startup_probe.cjs extension --installed
+node bench/preview/discovery_probe.cjs extension --installed
 python -B -m unittest bench.preview.test_workload
+python -B bench/preview/run.py --verify results/preview/comparison.json
+mkdir -p .tmp
 python -B scripts/reap.py python -B bench/preview/run.py --pilot --out .tmp/preview-pilot.json
 python -B scripts/reap.py python -B bench/preview/run.py --out .tmp/preview.json
 python -B bench/preview/run.py --verify .tmp/preview.json
