@@ -30,3 +30,16 @@ for(const [input,key,options,expected] of [
  }
 }
 console.log('PASS identity, employer context, sensitive fields, negatives and choice permutations');
+for(const [label,key] of Object.entries({
+  'Who is your current or previous employer?':'company','Name of your present employer':'company',
+  'What is your current or previous job title?':'jobTitle','Your current position title':'jobTitle',
+  'Please select the country where you currently reside.':'country','Country in which you presently reside':'country',
+  'What city and state are you living in right now?':'cityAndState','Where are you based today (city, state)?':'cityAndState',
+}))assert.equal(classify({label,kind:'text'}).key,key,label);
+for(const label of ['Who was your employer before your most recent one?',"What is your recommender's current job title?",
+  'Country where your university is located','Which city does your emergency contact live in?',
+  'City and state of your previous residence','Which city and state would you like to work in?','State where you were born'])
+  assert.notEqual(classify({label}).policy,'fact',label);
+for(const context of [{section:'Emergency contact'},{group:'Reference'}])
+  assert.notEqual(classify({label:'Country in which you presently reside',...context}).policy,'fact',context.section||context.group);
+console.log('PASS plain full-sentence questions and their scoped negatives');

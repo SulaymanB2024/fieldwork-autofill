@@ -233,7 +233,10 @@ function describe(e,peers,checking=false,inventory){
     for(const key of attr(e,'aria-describedby').split(/\s+/).filter(Boolean)){
       const linked=e.getRootNode().getElementById(key);
       if(linked?.matches?.('[aria-live],[role=status]'))continue;
-      help.push(linked?.textContent?.trim()??null);
+      // ARIA ignores an ID that names nothing, such as an error not shown yet.
+      // A bare menu prompt says nothing and leaves the page once typing starts.
+      const note=linked?.textContent.trim()??'';
+      if(!/^(?:select|choose|search)(?:\.\.\.|\u2026)?$/i.test(note)&&linked)help.push(note);
     }
     q=FWAcademic.constrain(q,prompt,labels,help);
     if(q.academicContext&&q.key==='gpa'){

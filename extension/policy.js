@@ -282,7 +282,22 @@ function usState(value,part){
   const code=aliases(value,'state')[0]?.toUpperCase();
   return states.find(row=>row[0]===code)?.[part==='code'?0:1]||'';
 }
+// Whole questions that mean one plain fact. Each is renamed to its short form
+// and then passes every ordinary section, owner and sensitivity check.
+const plainQuestions=[
+  [/^(?:who is|what is|name of) (?:your )?(?:current|present|most recent|current or (?:most recent|previous|last)) (?:employer|company)$/,'Current employer'],
+  [/^(?:what is )?(?:your )?(?:current|present|most recent|current or (?:most recent|previous|last))(?: job| position| role)? title$/,'Current job title'],
+  [/^(?:(?:please )?(?:select|choose) )?(?:the )?country (?:in which|where) you (?:currently |presently )?(?:live|reside)$/,'Country of residence'],
+  [/^(?:what|which) city and state (?:do you (?:currently )?(?:live|reside)(?: in)?|are you (?:currently )?(?:living|located|based) in)(?: right now| today)?$/,'City and state'],
+  [/^where are you (?:currently )?(?:based|located)(?: today)? city(?: and)? state$/,'City and state'],
+];
+function plain(input){
+  const q=norm(input.label).replace(/ (?:required|optional)$/,'');
+  const found=plainQuestions.find(([pattern])=>pattern.test(q));
+  return found?{...input,label:found[1]}:input;
+}
 function ownedFact(input){
+  input=plain(input);
   const answer=classify(input);
   if(answer.policy!=='fact')return answer;
   if(addressKeys.has(answer.key)){

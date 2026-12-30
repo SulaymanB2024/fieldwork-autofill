@@ -592,6 +592,12 @@ async function operate(mode,f=null,card=null,decision=''){
         }
       }
       scanned.lostAnswers=retained<previous.length;
+      // A blank that Fill could not answer stays in Review; a rescan alone only
+      // says the profile has a value, not that the page accepted it.
+      for(const x of scanned.fields){
+        const old=x.status==='ready'&&data.fields.find(v=>v.status==='review'&&samePrompt(v,x));
+        if(old)Object.assign(x,{status:'review',reason:old.reason});
+      }
       data=scanned;
     }
     lastAction=mode==='undo'?'undo':'fill';
