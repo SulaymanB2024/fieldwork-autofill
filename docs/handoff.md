@@ -1,4 +1,30 @@
-# Handoff, December 29, 2026 (lead Claude)
+# Handoff, December 30, 2026 (lead Claude)
+
+## START HERE: handoff, December 30, 2026 (lead chat recycled at its limit)
+**Goal, in Sulayman's words:** "You need to be testing and sampling more stuff on the real world, logging ample telemetry so you can keep continuously improving." "Just ask the student once... auto-declare no and then allow the student to check it at the end." Use their answers on every site. "Stop hedging. Take bets. Actually, make a good product."
+
+**Branch:** `claude/fw-lab-53c8d4`, commit `e664728`, pushed. Worktree `.claude/worktrees/fw-lab-53c8d4`. Not merged or published. Local results: `.runtime/lab`. Helpers' notes: `~/Library/Application Support/Claude/side-session-notes/local_2955e608-bb9f-4166-9f23-2b54987f075e`.
+
+**Done, with proof**
+- Ask-once answers for every site (`extension/bank.js`), "Check these N" list, and a "Fill N + résumé" button that waits for the upload.
+- Left for the student, same form, old build `5211abb` to new: Robinhood intern 14 to 0 (job since closed), Brex 17 to 5, Cloudflare 19 to 9, Palantir Paris 44 to 8, Perplexity 7 to 5, Neighbor 3 to 0. Résumé confirmed on Greenhouse, Lever and Ashby.
+- `tools/lab/check.sh` 58 of 58 on `e664728`. On `d97e9ac` (same extension code): documents, panel, profile safety 27 pass, review 59 cases with 0 wrong.
+- `tools/lab/open.sh` opens or refreshes the visible test browser (tested twice). `tools/lab/record.py` makes `.runtime/lab/fill.mp4` (22 s, Brex).
+
+**Uncertain**
+- These forms were used while building, so this is not an unseen score. Filled answers were read by eye, not scored independently.
+- Not run on this build: the other browser tests (records, power, suggestions, academic_context, choices_ui, misses) and `verify_release.py`.
+- An already-open `--real` browser needs `--restart` to load new code. That path is untested.
+
+**Next, in order**
+1. Fix the top misses: School menu "needs a unique selection" (Ohio State; Airbnb, Affirm, Coinbase, Databricks); graduation, degree, enrolment and start dates; work permission when the place is a "stated location" or a list; state of residence; preferred name; Ashby radios that show an option as the question; Databricks checkbox groups; résumé boxes inside embedded frames. Rerun with `tools/lab/try.py URL --before`; URLs in `.runtime/lab/sites.txt` and `more.txt`.
+2. Sampler `tools/lab/sample.py`: use `x.get('label')` for Workable; refetch the cut-off `lever/veeva` and `ashby/notion` lists. Target 300+ questions, 50+ employers, 5+ systems. Read only `tune` rows; `unseen` is for scoring.
+3. Compare three approaches on `unseen`: current rules, small model or embeddings, the answer bank. Label questions independently first. Score coverage, wrong answers, speed and student time. Build the winner in, with before/after.
+4. Local log of every field decision (no personal values, sent nowhere) and one dashboard, opened in Sulayman's browser.
+5. Workday: about five employers' sign-up pages in `open.sh --real`, email filled, for one sitting. Sulayman does passwords, terms and codes. Ask once.
+
+**Limits:** never guess an answer; identity is asked, never assumed. Never touch passwords, human checks or codes. Never type an application in by hand. Rippling returned 403: leave it. No GitHub Actions.
+**Open decision, Sulayman's:** merge and publish. **Running:** the visible demo browser only. No timers, claims or mail role.
 
 **Goal, in Sulayman's words:** "We're going to be testing the browser extension, and having you work on engineering and improvements + R&D". Later: **"Codex is off, it's only you"**, so Claude now owns fixes to `extension/`.
 
