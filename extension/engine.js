@@ -236,7 +236,10 @@ function describe(e,peers,checking=false,inventory){
       // One found only outside this root is a note the control fails to reach.
       if(!linked&&!document.getElementById(key))continue;
       if(linked?.matches?.('[aria-live],[role=status]'))continue;
-      help.push(linked?.textContent?.trim()??null);
+      const note=linked?.textContent?.trim()??null;
+      // A menu's own prompt says nothing about the question and leaves the page once a search starts.
+      if(note&&/^(?:please )?(?:(?:select|choose)(?: one| an option)?|search|type here|start typing)$/.test(norm(note)))continue;
+      help.push(note);
     }
     q=FWAcademic.constrain(q,prompt,labels,help);
     if(q.academicContext&&q.key==='gpa'){

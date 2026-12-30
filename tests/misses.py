@@ -69,22 +69,34 @@ async def missing_description(box):
     return got == ['Example State University', "Bachelor's Degree", 'Economics'], got
 
 
-async def vanishing_placeholder(box):
-    """Greenhouse describes a menu by its own "Select..." prompt and removes the prompt once typing starts."""
-    rows = [('school--0', 'School', 'Example State University|Other College'),
+async def placeholder_menus(box, prompt):
+    """Menus described by their own prompt. School lists its match only after a search, which removes the prompt."""
+    rows = [('school--0', 'School', 'Sample College 1|Sample College 2|Sample College 3'),
             ('degree--0', 'Degree', "Bachelor's Degree|Master's Degree"),
             ('discipline--0', 'Discipline', 'Economics|History')]
-    html = ''
-    for key, label, options in rows:
-        html += combo(key, label, options, f'{key}-placeholder {key}-error').replace(
-            '<input ', f'<div class="select__placeholder" id="{key}-placeholder">Select...</div><input ', 1)
-    gone = """<script>for(const i of document.querySelectorAll('[role=combobox]'))for(const n of ['input','mousedown'])
-      i.addEventListener(n,()=>{if(n==='input'||i.value)document.getElementById(i.id+'-placeholder')?.remove()})</script>"""
-    page = await box.page('<form><div class="education--form">' + html + '</div></form>' + MENU + gone,
+    html = ''.join(combo(k, l, o, f'react-select-{k}-placeholder {k}-error').replace(
+        '<input ', f'<div class="select__placeholder" id="react-select-{k}-placeholder">{prompt}</div><input ', 1) for k, l, o in rows)
+    search = """<script>for(const i of document.querySelectorAll('[role=combobox]'))i.addEventListener('input',()=>{
+      document.getElementById('react-select-'+i.id+'-placeholder')?.remove();
+      if(i.id==='school--0')i.dataset.options=i.value?'Example State University|Example Technical College':'Sample College 1|Sample College 2'},true)</script>"""
+    page = await box.page('<form><div class="education--form">' + html + '</div></form>' + search + MENU,
                           'https://boards.greenhouse.io/example/jobs/1')
     await box.fill(page, PROFILE)
-    got = await page.evaluate(CHOSEN)
-    return got == ['Example State University', "Bachelor's Degree", 'Economics'], got
+    return await page.evaluate(CHOSEN)
+
+
+async def vanishing_placeholder(box):
+    got = {}
+    for prompt in ('Select...', 'Select&hellip;', 'Choose', 'Search...', 'Select an option'):
+        await box.reset()
+        got[prompt] = await placeholder_menus(box, prompt)
+    return all(v == ['Example State University', "Bachelor's Degree", 'Economics'] for v in got.values()), got
+
+
+async def worded_placeholder(box):
+    """A prompt that says whose school it wants is a real note and must still stop School."""
+    got = await placeholder_menus(box, "Select your parent's school")
+    return got == ['', '', ''], got
 
 
 async def present_description(box):
@@ -257,7 +269,7 @@ async def portfolio_note(box):
     return got == '', got
 
 
-CASES = [missing_description, vanishing_placeholder, present_description, misplaced_description, dropdown_stays, newly_ready,
+CASES = [missing_description, vanishing_placeholder, worded_placeholder, present_description, misplaced_description, dropdown_stays, newly_ready,
          sentences, titles, negatives, scoped, abroad, no_job, portfolio_note]
 
 
