@@ -1,0 +1,1025 @@
+{
+ "page_id": "SC020",
+ "employer": "Sim",
+ "site": "Ashby",
+ "market": "graduate",
+ "expectedUrl": "https://jobs.ashbyhq.com/sim/8bb8c0ec-babf-4923-ae78-7e35bee2cca6/application",
+ "oracle_sha256": "4a911ea5e27e24eb71702f9cd5e184936e3ac08a7e3c3adc3ab7b43dc491f690",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "test",
+ "version": "0.3.3",
+ "archive": "175bf7ce0c1abd08ef828191ea8b30adcd9916de5d0a8a5b245933e89ff88c0b",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:35:49.014764+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 15,
+  "city": [],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 607,
+ "loadMs": 3685,
+ "resolved": "https://jobs.ashbyhq.com/sim/8bb8c0ec-babf-4923-ae78-7e35bee2cca6/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|Full Name",
+   "label": "Full Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "tel|Phone Number",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "text|Current Location",
+   "label": "Current Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Current Occupation",
+   "label": "Current Occupation",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you require any visas or work authorizations to work in California?",
+   "label": "Do you require any visas or work authorizations to work in California?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|We work full time out of our office in San Francisco. Are you willing to relocate if you are not currently located in the area? If you already live in the Bay Area, please click yes.",
+   "label": "We work full time out of our office in San Francisco. Are you willing to relocate if you are not currently located in the area? If you already live in the Bay Area, please click yes.",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "url|LinkedIn URL",
+   "label": "LinkedIn URL",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|Why are you interested in working at Sim?",
+   "label": "Why are you interested in working at Sim?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Anything else you'd like to share?",
+   "label": "Anything else you'd like to share?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 6928,
+ "diagnostic": {
+  "engineMs": 6914,
+  "stages": [
+   {
+    "discoveryMs": 41,
+    "geoMs": 6670,
+    "passes": 1,
+    "readbackMs": 27,
+    "writeMs": 93
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "Current Location",
+    "location",
+    "review",
+    "Menu needs a unique selection on the page"
+   ],
+   [
+    "Full Name",
+    "fullName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Phone Number",
+    "phone",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Current Occupation",
+    "jobTitle",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Do you require any visas or work authorizations to work in California?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "We work full time out of our office in San Francisco. Are you willing to relocate if you are not currently located in the area? If you already live in",
+    "",
+    "review",
+    "Context needed"
+   ],
+   [
+    "LinkedIn URL",
+    "linkedin",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Resume",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "Cover Letter",
+    "",
+    "review",
+    "Choose the document manually"
+   ],
+   [
+    "Why are you interested in working at Sim?",
+    "essay",
+    "essay",
+    "Draft separately. Writing is optional"
+   ],
+   [
+    "Anything else you'd like to share?",
+    "essay",
+    "essay",
+    "Draft separately. Writing is optional"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|Full Name",
+   "label": "Full Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "tel|Phone Number",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "+1 617 555 0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Current Location",
+   "label": "Current Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Current Occupation",
+   "label": "Current Occupation",
+   "type": "text",
+   "value": "Software Engineer",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you require any visas or work authorizations to work in California?",
+   "label": "Do you require any visas or work authorizations to work in California?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|We work full time out of our office in San Francisco. Are you willing to relocate if you are not currently located in the area? If you already live in the Bay Area, please click yes.",
+   "label": "We work full time out of our office in San Francisco. Are you willing to relocate if you are not currently located in the area? If you already live in the Bay Area, please click yes.",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "url|LinkedIn URL",
+   "label": "LinkedIn URL",
+   "type": "url",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|Why are you interested in working at Sim?",
+   "label": "Why are you interested in working at Sim?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Anything else you'd like to share?",
+   "label": "Anything else you'd like to share?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|Full Name",
+   "label": "Full Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "tel|Phone Number",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "+1 617 555 0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Current Location",
+   "label": "Current Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Current Occupation",
+   "label": "Current Occupation",
+   "type": "text",
+   "value": "Software Engineer",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you require any visas or work authorizations to work in California?",
+   "label": "Do you require any visas or work authorizations to work in California?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|We work full time out of our office in San Francisco. Are you willing to relocate if you are not currently located in the area? If you already live in the Bay Area, please click yes.",
+   "label": "We work full time out of our office in San Francisco. Are you willing to relocate if you are not currently located in the area? If you already live in the Bay Area, please click yes.",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "url|LinkedIn URL",
+   "label": "LinkedIn URL",
+   "type": "url",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|Why are you interested in working at Sim?",
+   "label": "Why are you interested in working at Sim?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Anything else you'd like to share?",
+   "label": "Anything else you'd like to share?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 8848,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 304,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Full Name",
+     "label": "Full Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "tel|Phone Number",
+     "label": "Phone Number",
+     "type": "tel",
+     "value": "+1 617 555 0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Current Location",
+     "label": "Current Location",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Current Occupation",
+     "label": "Current Occupation",
+     "type": "text",
+     "value": "Software Engineer",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Do you require any visas or work authorizations to work in California?",
+     "label": "Do you require any visas or work authorizations to work in California?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|We work full time out of our office in San Francisco. Are you willing to relocate if you are not currently located in the area? If you already live in the Bay Area, please click yes.",
+     "label": "We work full time out of our office in San Francisco. Are you willing to relocate if you are not currently located in the area? If you already live in the Bay Area, please click yes.",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "url|LinkedIn URL",
+     "label": "LinkedIn URL",
+     "type": "url",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": false
+    },
+    {
+     "uid": "textarea|Why are you interested in working at Sim?",
+     "label": "Why are you interested in working at Sim?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Anything else you'd like to share?",
+     "label": "Anything else you'd like to share?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Full Name",
+     "label": "Full Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "tel|Phone Number",
+     "label": "Phone Number",
+     "type": "tel",
+     "value": "+1 617 555 0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Current Location",
+     "label": "Current Location",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Current Occupation",
+     "label": "Current Occupation",
+     "type": "text",
+     "value": "Software Engineer",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Do you require any visas or work authorizations to work in California?",
+     "label": "Do you require any visas or work authorizations to work in California?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|We work full time out of our office in San Francisco. Are you willing to relocate if you are not currently located in the area? If you already live in the Bay Area, please click yes.",
+     "label": "We work full time out of our office in San Francisco. Are you willing to relocate if you are not currently located in the area? If you already live in the Bay Area, please click yes.",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "url|LinkedIn URL",
+     "label": "LinkedIn URL",
+     "type": "url",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": false
+    },
+    {
+     "uid": "textarea|Why are you interested in working at Sim?",
+     "label": "Why are you interested in working at Sim?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Anything else you'd like to share?",
+     "label": "Anything else you'd like to share?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2258
+ },
+ "finishedUTC": "2026-12-30T02:36:05.580491+00:00"
+}
