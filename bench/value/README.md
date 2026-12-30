@@ -65,3 +65,11 @@ Run `python -B -m unittest bench.value.test_requirements` and `python -B bench/v
 For every form with required controls, remove all fields answerable from the supplied profile, all independently approved defaults and each known résumé field. The exact number of remaining mandatory controls appears in `remainingHistogram`. The cumulative totals include zero and count repeated prompts separately. A review prompt needs the student's input. A topic is a routing suggestion and conveys no permission to choose an answer. A second document must actually be available and appropriate.
 
 In `sufficientInputs`, each scenario starts from the same perfect profile and résumé assumption. For example, `plusWriting` counts forms whose only remaining work is writing and forms that already have everything. `plusStudentAnswers` grants all non-writing review prompts. These are overlapping, optimistic counts on a static screen. They do not account for validation, later questions, file retention, the time to compose text or a decision to stop applying. They must never be substituted for observed completion counts.
+
+## After Fill on the new draw
+
+Run `python -B -m unittest bench.value.test_remaining`. After verifying the [frozen grades](../confirm/README.md) and `requirements.json`, run `python -B bench/value/remaining.py --write` once and repeat with `--verify`. The analysis joins those sources for each population and platform in `results/value/remaining.json`.
+
+* The original handoff classification above governs `clear`. `identityChecked` also requires no identity warnings, verified required defaults and agreement on credited facts. A form with a new alert drops out of the counts of remaining controls. It stays in the denominator.
+* `exact` separates zero, one and two remaining controls. `nearWork` separates the kinds of work. For example, `2/review` means two student questions and `2/known+resume` means one missing supported fact and one unproven required résumé.
+* `transitions` counts each opening once, baseline then candidate. `near` means exactly one or two remaining items. The change in the number of controls is computed only on pairs where both counts are observable. One long answer may take more effort than several selections.
