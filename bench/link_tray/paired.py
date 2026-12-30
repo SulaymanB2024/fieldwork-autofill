@@ -193,9 +193,11 @@ def description(rows,cycles):
         results[arm].append(r['action']['wait'])
     stats={a:dict(n=len(t),medianMs=round(median(t),2),maxMs=max(t),totalMs=round(sum(t),2))
            for a,t in results.items()}
+    # Include Playwright's overhead explicitly. Do not mix these times with the page event clocks.
+    automated={a:round(median(r['driverMs'] for r in rows if r['assignment'][-1]==a),2) for a in ARMS}
     direct=[t-b for t,b in zip(results['tray'],results['paste'],strict=True)]
     diff=[t-b for t,b in zip(results['tray'],results['editor'],strict=True)]
-    return dict(verified=len(rows),byArm=stats,
+    return dict(verified=len(rows),byArm=stats,driverWithAutomationMedianMs=automated,
                 trayMinusEditorMedianMs=round(median(diff),2),
                 trayMinusReadyClipboardMedianMs=round(median(direct),2),
                 trayWaitLowerThanEditor=sum(x<0 for x in diff),

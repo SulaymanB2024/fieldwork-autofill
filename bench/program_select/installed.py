@@ -88,6 +88,8 @@ def check(row,case):
     if mode in STOP:
         require(not row['confirmed'],'Misleading success after changed context')
         left=row['late']['values']
+        emitted={'changed-label':0,'changed-option':0,'controlled-reset':3,'during-write':1}
+        require(row['late']['events']==keys[:emitted[mode]],'Unexpected write before or after rejection')
         require(all(v in ('',answers[k]) for k,v in left.items()),'Cross-record write')
         limit={'changed-label':0,'changed-option':0,'controlled-reset':2,'during-write':1}[mode]
         require(all(not left[k] for k in keys[limit:]),'Continued after changed context')

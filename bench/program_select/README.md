@@ -31,3 +31,12 @@ For example, the synthetic student has a current program at Brookvale University
 All 19 synthetic test groups passed. They include 49 distinct no-offer cases and 21 changes that invalidate a preview. Other checks cover both transfer orders, choices of either program, concurrent degrees at the same school, exact native options, mismatched GPA scales, two independent Undo transactions, manual edits, interrupted writes, submit prevention, profile changes and changed ownership during focus. Six comparisons exercised ordinary current, indexed, date, mixed, prefilled and contact flows against the unmodified engine. The suite also checks the second record's proof on an independent rescan.
 
 Before any rollout, verify the full panel in a real browser with synthetic forms, keyboard and pointer activation, rerenders, framework-controlled selects, multi-window profile changes, pagination and Undo. Measure the fraction of sections that meet these rules and how much effort the two actions save. A two-field section offers little interaction savings. The strongest candidate is a three- or four-field section with both records genuinely plausible.
+
+## Installed checks
+
+The installed experiment runs 15 authored tasks in offline Chromium. It tries both education records, keyboard input, two to four questions, a wrapped label, a native select, manual editing and Undo. Four unsuitable forms must have no chooser. Two stale previews must not write. A selection reset by the site and a relabeling triggered by an earlier write must prevent any further changes and any receipt of success. Count all observed input events, including a transient write that the page resets. Check unchanged profile storage and both early and delayed page state.
+
+```sh
+python -B scripts/reap.py python -B bench/program_select/installed.py --out .tmp/programs.json
+python -B bench/program_select/installed.py --verify .tmp/programs.json
+```

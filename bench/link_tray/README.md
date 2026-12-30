@@ -40,4 +40,15 @@ Run `python -B bench/link_tray/stage.py link-tray` from the repository root. Use
 
 The patch applied with zero fuzz. All 115 existing draft assertions and 453 tray assertions passed. The latter cover 183 eligibility assertions including 96 authored phrasings, 96 successful interaction assertions, 73 panel refusal assertions, 73 engine checks, and 28 readback assertions. These are assertions on synthetic inputs, not independent applications or user trials.
 
-The fixture executes the extension's panel and application scripts with a small simulated DOM, synthetic event properties, stubbed Chrome APIs and immediate timers. It cannot establish real browser trust, timing, layout, assistive technology behavior, or how many applications qualify. The field context checks are conservative and cannot guarantee ownership on arbitrary pages. The next useful comparison is a small counterbalanced exercise on fictional forms, separating ready-clipboard and retrieval cases and recording accurate completion time, corrections, and any unexpected saving.
+The fixture executes the extension's panel and application scripts with a small simulated DOM, synthetic event properties, stubbed Chrome APIs and immediate timers. It cannot establish browser trust, timing, layout, assistive technology behavior or how many applications qualify. The field context checks cannot guarantee ownership on arbitrary pages.
+
+## Installed comparison
+
+Four fictional URL tasks run four times each in each of four conditions. The balanced order rotates all four approaches within each task. The old editor uses type-ahead in its native menu and unchecks Remember. The tray uses one deliberate click. The ready-paste case receives a seeded, synthetic URL. The retrieval case opens a second local tab and copies the correct URL before returning. Nothing is sent to an employer.
+
+The panel clock runs from a trusted confirmation click until a verified result. Native timing starts at the paste event and ends at input. It omits retrieval and the extension's readback work. The separate driver clock includes focusing, page operations, Playwright waits and browser overhead. Neither clock measures a student's reading, decision or switching time. Check both the early and late answer, the neighboring answer, storage and Undo. Reject a witness with an unstable result, a saved preference or an unexpected submission event.
+
+```sh
+python -B scripts/reap.py python -B bench/link_tray/paired.py --out .tmp/links.json
+python -B bench/link_tray/paired.py --verify .tmp/links.json
+```
