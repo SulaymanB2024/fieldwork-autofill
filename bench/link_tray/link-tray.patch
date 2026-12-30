@@ -1,0 +1,247 @@
+--- a/extension/engine.js
++++ b/extension/engine.js
+@@ -370,6 +370,50 @@
+     prior.view===binding.view&&prior.draftContext===binding.draftContext;
+   item.draftToken=binding.draftToken=same?prior.draftToken:++draftNumber;
+ }
++// Direct instructions beside the field can qualify a short label even if
++// the site did not connect them with aria-describedby.
++function clearLinkGroup(e,label){
++  for(let branch=e,box=e.parentElement;box;branch=box,box=box.parentElement){
++    if(box!==label)for(const n of box.childNodes){
++      if(n===label||n===branch)continue;
++      if(n.nodeType===3&&clean(n.data))return false;
++      if(n.nodeType!==1||n.matches('label,input,textarea,select,button')||n.querySelector(selector))continue;
++      if(!/^(?:|links|your links|online profiles|your profile|contact details)$/.test(norm(labelText(n))))return false;
++    }
++    if(box===e.form)return true;
++  }
++  return false;
++}
++// The grammar only screens a prompt. It never ranks links or trains a model.
++function linkPrompt(f){
++  const {e}=f,label=e.labels?.[0];
++  return f.kind==='url'&&f.policy==='unknown'&&!f.key&&!f.record&&f.scope&&f.memoryId&&
++    window===window.top&&!document.hidden&&location.protocol==='https:'&&
++    tag(e)==='input'&&e.type==='url'&&e.form&&e.closest('form')===e.form&&e.getRootNode()===document&&
++    !e.pattern&&!e.validity?.customError&&attr(e,'aria-invalid')!=='true'&&
++    !attr(e,'aria-description')&&!attr(e,'aria-describedby')&&!attr(e,'title')&&
++    e.labels?.length===1&&label.control===e&&visible(label)&&
++    clean(labelText(label).replace(/[*✱]/g,''))===f.label&&clearLinkGroup(e,label)&&
++    !all(e.form,'label').some(x=>x!==label&&norm(labelText(x))===f.semantic);
++}
++function onceLinks(f,p,memory=[]){
++  if(f.kind!=='url'||f.source!=='profile'||f.value||f.link||f.learned||f.before!==''||
++     memory.some(x=>x.id===f.memoryId)||!linkPrompt(f)||!FWIntelligence.features(f))return [];
++  const keys=[],seen=new Set();
++  for(const k of ['linkedin','github','website','portfolio']){
++    const raw=p[k];
++    if(!f.learnable.includes(k)||!Object.hasOwn(p,k)||typeof raw!=='string'||raw.length>180||
++       raw.length<f.e.minLength||f.e.maxLength>=0&&raw.length>f.e.maxLength||
++       !/^https:\/\/[a-z0-9.-]+(?:\/[A-Za-z0-9._~/-]*)?$/.test(raw))continue;
++    let u;
++    try{u=new URL(raw)}catch{continue}
++    if(!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(u.hostname)||
++       u.href!==raw&&u.href!==raw+'/')continue;
++    if(seen.has(u.href))return [];
++    seen.add(u.href);keys.push(k);
++  }
++  return keys;
++}
+ let scopeUrl='',scopeId='';
+ function scope(){
+   if(scopeUrl!==location.href){scopeUrl=location.href;scopeId=FWLearn.site(scopeUrl)}
+@@ -933,7 +977,7 @@
+   if(f.kind==='select'||f.kind==='radio'||f.kind==='radiogroup'||f.kind==='toggle')return !!f.match&&!f.e.multiple;
+   if(!['text','email','tel','url','number','date','month','textarea','combo'].includes(f.kind))return false;
+   // The semantic key stays unchanged so the preview signature is still verifiable.
+-  if((f.learned||f.explicitLink)&&f.learnable?.includes(f.link)){
++  if((f.learned||f.explicitLink||f.onceView)&&f.learnable?.includes(f.link)){
+     return ['text','url','email','tel'].includes(f.kind)&&(f.e.maxLength<0||f.e.maxLength>=f.value.length);
+   }
+   if(f.kind==='email'&&f.key!=='email'&&f.key!=='schoolEmail'||f.kind==='tel'&&f.key!=='phone'&&f.key!=='phoneCode')return false;
+@@ -999,6 +1043,7 @@
+     return 'Question changed. Check your answer on the page';
+   if(f.draftContext&&(!sameQuestion(f)||draftContext(f,true)!==f.draftContext))
+     return 'Prompt changed. Check your answer on the page';
++  if(f.onceView&&(!linkPrompt(f)||viewKey(describe(f.e))!==f.onceView))return 'Link question changed. Check the page';
+   if(!testValue(f))return f.filterOnly?'Selection unconfirmed. Check the site menu':'Value did not persist';
+   if(attr(f.e,'aria-invalid')==='true'||f.e.validity?.valid===false)return 'Form validation failed';
+   if(f.key==='location'&&f.e.form?.querySelector('input[name=selectedLocation]')?.value==='')return 'Text visible. Choose a location in the site menu';
+@@ -1050,6 +1095,7 @@
+        e.getRootNode().activeElement!==e||e.maxLength>=0&&e.maxLength<value.length||
+        !sameGraduation(f)||!sameNativeQuestion(f,true))return false;
+     if(f.draftContext&&draftContext(f)!==f.draftContext)return false;
++    if(f.onceView&&(!linkPrompt(f)||!FWIntelligence.features(f)||viewKey(describe(e))!==f.onceView))return false;
+     if((f.learned||f.explicitLink)&&!FWLearn.contextOK(f))return false;
+     if(f.academic?.key==='gpa'&&!FWAcademic.validNativeValue(f,value))return false;
+     if(f.reviewFeatures&&JSON.stringify(FWIntelligence.features(f))!==JSON.stringify(f.reviewFeatures))return false;
+@@ -1088,13 +1134,13 @@
+   if(status==='filled'){
+     item.proof=++writeNumber;
+     verifiedWrites.set(f.e,{id:item.proof,signature:f.signature,after:read(f),option:f.match?.e,
+-      decision:f.decision,draft:f.draftContext,view:viewKey(f),url:location.href});
++      decision:f.decision,draft:f.draftContext,once:!!f.onceView,view:viewKey(f),url:location.href});
+   }else if(status==='preserved'){
+     const prior=verifiedWrites.get(f.e);
+     if(prior){
+       const selected=!prior.option||prior.option.isConnected&&uniqueSelection(f,f.options)===prior.option&&
+         (!prior.decision||quickChoice(f)&&validPeers(f,f.options));
+-      if(selected&&connected(f)&&prior.signature===f.signature&&prior.after===f.before&&
++      if(selected&&connected(f)&&(!prior.once||linkPrompt(f))&&prior.signature===f.signature&&prior.after===f.before&&
+         prior.url===location.href&&prior.view===viewKey(f)&&(!prior.draft||draftContext(f,true)===prior.draft)&&
+         attr(f.e,'aria-invalid')!=='true'&&f.e.validity?.valid!==false)item.proof=prior.id;
+       else verifiedWrites.delete(f.e);
+@@ -1336,6 +1382,13 @@
+           if(!f.features||JSON.stringify(f.features)!==JSON.stringify(o.reviewFeatures))throw Error('The question context changed. Scan again.');
+           f.reviewFeatures=o.reviewFeatures;
+         }
++        if(o.onceLink!==undefined){
++          if(o.link||o.reviewFeatures||!bound.draftToken||!bound.onceLinks?.includes(o.onceLink)||
++             !onceLinks(f,p,o.memory).includes(o.onceLink)||p[o.onceLink]!==o.value)
++            throw Error('Link or question changed. Scan again.');
++          delete bound.onceLinks;
++          f.link=o.onceLink;f.onceView=bound.view;
++        }
+         f.value=clean(o.value);if(!f.value||f.value.length>500)throw Error('Check your answer.');
+         f.match=choose(f.options,f.value,f.key);
+         if(o.link&&f.learnable?.includes(o.link)&&p[o.link]===f.value){
+@@ -1417,6 +1470,10 @@
+       if(!out.has(f.id))out.set(f.id,disposition(f));
+       const item=out.get(f.id),binding={signature:f.signature,before:f.before,url:token.url,view:viewKey(f),quick:!!item.quickChoice};
+       bindDraft(f,item,previous.get(f.id),binding);
++      if(binding.draftToken&&f.kind==='url'){
++        const keys=onceLinks(f,p,o.memory);
++        if(keys.length)item.onceLinks=binding.onceLinks=keys;
++      }
+       signatures.set(f.id,binding);
+     }
+     for(const f of written.values()){
+--- a/extension/panel.js
++++ b/extension/panel.js
+@@ -196,6 +196,9 @@
+         btn('focus:'+i,svg('aim'),'icon','aria-label="Show field on page" title="Show on page"')+'</div></article>';
+     }).join('')+'</section>';
+ }
++function reviewShape(f,proposal){
++  return snapshot([f,proposal,memory.find(x=>x.id===f.memoryId&&x.expires>Date.now())]);
++}
+ function reviewCards(fields,sorted,model){
+   const old=reviewDrafts,seen=new Set(),duplicates=new Set();
+   reviewDrafts=new Map();
+@@ -217,7 +220,7 @@
+     owner??=snapshot([tab.id,tab.url,profile,localSuggestions]);
+     const key=rowKey(f),prior=old.get(key);
+     const proposal=model?.predict(f);
+-    const shape=snapshot([f,proposal,memory.find(x=>x.id===f.memoryId&&x.expires>Date.now())]);
++    const shape=reviewShape(f,proposal);
+     const entry={owner,shape,proposal};
+     if(prior?.owner===owner&&prior.shape===shape){
+       const input=prior.card?.querySelector('[data-value]');
+@@ -258,9 +261,25 @@
+     button.insertAdjacentHTML('beforebegin','<div class="sub">Unsaved draft. Review and confirm to fill.</div>');
+   }
+ }
++function availableLinks(f,entry){
++  if(!entry||entry.value!==undefined||entry.proposal||!completeRead(data)||data.frames!==1||
++     data.lostAnswers||f.frameId!==0||f.kind!=='url'||f.policy!=='unknown'||f.status!=='review'||
++     f.source!=='profile'||f.key||f.link||f.value!==''||!f.memoryId||!f.scope||FWLearn.site(tab.url)!==f.scope||
++     memory.some(x=>x.id===f.memoryId)||!Array.isArray(f.onceLinks)||!Array.isArray(f.learnable))return [];
++  return ['linkedin','github','website','portfolio'].filter(k=>f.onceLinks.includes(k)&&
++    f.learnable.includes(k)&&Object.hasOwn(profile,k)&&typeof profile[k]==='string'&&profile[k]);
++}
++function linkTray(f,i){
++  const keys=availableLinks(f,reviewDrafts.get(rowKey(f)));
++  if(!keys.length)return '';
++  return `<div class="linkTray" role="group" aria-labelledby="prompt-${i}" aria-describedby="once-${i}">
++    <div id="once-${i}" class="sub">Fill once from your profile. The site may save it immediately. Fieldwork won’t remember this choice.</div>
++    ${keys.map(k=>btn('once:'+i+':'+k,'<strong>Use '+esc(labels[k])+'</strong> <bdi dir="ltr">'+esc(profile[k])+'</bdi>','secondary')).join('')}
++  </div>`;
++}
+ function fieldCard(f,i,proposal=null){
+   const saved=f.source==='saved',family=f.policy==='suggest';
+-  let html=`<div class="qhead"><div><span class="status ${esc(f.status)}">${statuses[f.status]||'Review'}${f.required?' · Required':''}</span><h3>${esc(f.label)}</h3></div>${btn('focus:'+i,svg('aim'),'icon','aria-label="Show field on page" title="Show on page"')}</div>`;
++  let html=`<div class="qhead"><div><span class="status ${esc(f.status)}">${statuses[f.status]||'Review'}${f.required?' · Required':''}</span><h3 id="prompt-${i}">${esc(f.label)}</h3></div>${btn('focus:'+i,svg('aim'),'icon','aria-label="Show field on page" title="Show on page"')}</div>`;
+   if(f.value&&f.status!=='suggested')html+=`<div class="value">${esc(f.value)}</div>`;
+   html+=`<div class="sub">${esc(f.reason)}${f.record!=null&&f.record>=0?' · Record '+(f.record+1):''}</div>`;
+   if(f.quickChoice&&f.status==='review'){
+@@ -279,7 +298,8 @@
+         <div class="sub">${esc(labels[proposal.key])}</div><div class="value">${esc(profile[proposal.key])}</div>
+         ${btn('suggest:'+i,'Review suggestion','secondary')}</div>`;
+     }
+-    html+=family||saved?c:`<details class="answer"><summary>Answer here</summary>${c}</details>`;
++    const tray=f.onceLinks&&!proposal?linkTray(f,i):'';
++    html+=family||saved?c:tray+`<details class="answer"><summary>${tray?'More answer options':'Answer here'}</summary>${c}</details>`;
+   }
+   return `<article class="card">${html}</article>`;
+ }
+@@ -356,6 +376,7 @@
+   const [target,saved]=await Promise.all([current(),withProfile?
+     chrome.storage.local.get(['profile','memory','localSuggestions']):null]);
+   if(tab!==bound||requestEpoch!==epoch||bound.id!==target?.id||bound.url!==target?.url)throw Error('Tab changed. Scan again.');
++  if(options.onceLink&&stopEpoch===requestEpoch)throw Error('Stopped. Scan again.');
+   if(saved&&(expected!==snapshot(saved.profile||{})||expected!==snapshot(profile)))throw Error('Profile changed. Scan again.');
+   if(saved){
+     memory=FWLearn.prune(saved.memory||[]);
+@@ -446,7 +467,7 @@
+   const [target,duplicate]=scan.fields.filter(x=>x?.documentId===f.documentId&&x.id===f.id);
+   return !duplicate&&samePrompt(row,target)&&target.status==='preserved'&&target.proof===row.proof;
+ }
+-async function operate(mode,f=null,card=null,decision=''){
++async function operate(mode,f=null,card=null,decision='',onceLink=''){
+   if(busy)return;
+   const run=++epoch;
+   const includePdf=mode==='fillPdf';
+@@ -468,7 +489,11 @@
+     if(!f?.quickChoice||!['Yes','No'].includes(decision))return;
+     opts.value=decision;
+   }
+-  if(mode==='apply'){
++  if(mode==='apply'&&onceLink){
++    // Bypass the preference path entirely. Even an unchecked Remember box
++    // in that path could remove a previously saved answer.
++    Object.assign(opts,{draftToken:f.draftToken,onceLink,value:profile[onceLink]});
++  }else if(mode==='apply'){
+     if(f.draftToken)opts.draftToken=f.draftToken;
+     opts.link=card.querySelector('[data-link]')?.value;
+     if(localSuggestions && f.features)opts.reviewFeatures=f.features;
+@@ -665,6 +690,19 @@
+ document.addEventListener('click',handle(e=>{
+   const el=e.target.closest('[data-action]');
+   if(!el?.isConnected)return;
++  if(el.dataset.action.startsWith('once:')){
++    if(e.isTrusted!==true||e.defaultPrevented||e.button!==0||![0,1].includes(e.detail)||
++       e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||document.hidden||route!=='app'||busy||guiding)return;
++    const [,index,key]=el.dataset.action.split(':'),f=data?.fields[index];
++    const entry=f&&reviewDrafts.get(rowKey(f)),card=el.closest('article');
++    if(!card||entry?.card!==card||entry.owner!==snapshot([tab.id,tab.url,profile,localSuggestions])||
++       entry.shape!==reviewShape(f,entry.proposal)||!availableLinks(f,entry).includes(key))
++      return notify('Links changed. Scan again.');
++    if(card.querySelector('[data-value]')?.value!==''||card.querySelector('[data-link]')?.value!==''||
++       card.querySelector('[data-remember]:checked,[data-auto]:checked'))
++      return notify('Keeping your draft. Review the answer options first.');
++    return operate('apply',f,card,'',key);
++  }
+   if(el.closest('[data-question]')&&(!e.isTrusted||e.detail>1))return;
+   return act(el.dataset.action,el);
+ }));
+@@ -843,7 +881,8 @@
+ $('#review').addEventListener('change',e=>{
+  const card=e.target.closest('article');if(!card)return;
+  if(e.target.matches('[data-link]')&&e.target.value){
+-   card.querySelector('[data-value]').value=profile[e.target.value];card.querySelector('[data-remember]').checked=true;
++   card.querySelector('[data-value]').value=profile[e.target.value];
++   if(!card.querySelector('.linkTray'))card.querySelector('[data-remember]').checked=true;
+  }
+  if(e.target.matches('[data-auto]')&&e.target.checked)card.querySelector('[data-remember]').checked=true;
+ });
+--- a/extension/panel.css
++++ b/extension/panel.css
+@@ -53,3 +53,7 @@
+ .filepicker input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+ .filepicker:focus-within{outline:3px solid #51a696}
+ input[type=file]{max-width:100%}
++.linkTray{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:6px}
++.linkTray .secondary{display:block;text-align:left;padding:7px 10px;font-size:.9rem;scroll-margin-block:20px 165px}
++.linkTray strong{display:block;color:var(--green);font-weight:610}
++.linkTray bdi{display:block;font-weight:400;overflow-wrap:anywhere}

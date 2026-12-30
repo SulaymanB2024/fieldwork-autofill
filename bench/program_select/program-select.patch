@@ -1,0 +1,497 @@
+--- a/extension/engine.js
++++ b/extension/engine.js
+@@ -1051,6 +1051,7 @@
+        !sameGraduation(f)||!sameNativeQuestion(f,true))return false;
+     if(f.draftContext&&draftContext(f)!==f.draftContext)return false;
+     if((f.learned||f.explicitLink)&&!FWLearn.contextOK(f))return false;
++    if(token.programGuard&&!token.programGuard())return false;
+     if(f.academic?.key==='gpa'&&!FWAcademic.validNativeValue(f,value))return false;
+     if(f.reviewFeatures&&JSON.stringify(FWIntelligence.features(f))!==JSON.stringify(f.reviewFeatures))return false;
+     if(kind==='select'){
+@@ -1088,13 +1089,13 @@
+   if(status==='filled'){
+     item.proof=++writeNumber;
+     verifiedWrites.set(f.e,{id:item.proof,signature:f.signature,after:read(f),option:f.match?.e,
+-      decision:f.decision,draft:f.draftContext,view:viewKey(f),url:location.href});
++      decision:f.decision,draft:f.draftContext,program:f.programOwner,view:viewKey(f),url:location.href});
+   }else if(status==='preserved'){
+     const prior=verifiedWrites.get(f.e);
+     if(prior){
+       const selected=!prior.option||prior.option.isConnected&&uniqueSelection(f,f.options)===prior.option&&
+         (!prior.decision||quickChoice(f)&&validPeers(f,f.options));
+-      if(selected&&connected(f)&&prior.signature===f.signature&&prior.after===f.before&&
++      if(selected&&(!prior.program||programOwner(f)===prior.program)&&connected(f)&&prior.signature===f.signature&&prior.after===f.before&&
+         prior.url===location.href&&prior.view===viewKey(f)&&(!prior.draft||draftContext(f,true)===prior.draft)&&
+         attr(f.e,'aria-invalid')!=='true'&&f.e.validity?.valid!==false)item.proof=prior.id;
+       else verifiedWrites.delete(f.e);
+@@ -1111,6 +1112,180 @@
+   if(allowed(f))return info(f,'ready',f.learned?'Learned from '+f.votes+' confirmations · '+f.link:(f.basis||'Local profile'));
+   return info(f,'review',f.reason||(!f.key?'No reliable match':f.value?'Check this input and its options':'Missing profile value'));
+ }
++// Explicit, one-use choice for two complete education records. Keep this outside
++// assignRows, fact and ordinary Fill. No row is selected by the discovery pass.
++let programTicket=null,programSequence=0;
++const programRules={
++  school:/^(?:school|school name|college|university|college or university)$/i,
++  major:/^(?:major|field of study)$/i,
++  degree:/^(?:degree|degree name)$/i,
++  gpa:/^(?:gpa|grade point average) (?:out of|on a) (?:[1-9]|10)(?:\.\d{1,2})?(?: scale)?$/i
++};
++const programNames={school:['school','school name','university','college'],major:['major','field of study'],
++  degree:['degree','degree name'],gpa:['gpa','grade point average']};
++const attributes=(e,allowed)=>e.getAttributeNames().every(k=>allowed.includes(k));
++const plainSpace=e=>[...e.childNodes].every(n=>n.nodeType===1||n.nodeType===3&&!n.data.trim());
++const staticNode=e=>[id(e),e.getAttributeNames().sort().map(k=>[k,attr(e,k)])];
++
++// Persist a document-local structural stamp, never a selector to rediscover
++// replacement nodes. The values and selection are checked separately.
++function programOwner(f){
++  const e=f.e,form=e.form,box=e.closest('fieldset'),heading=box?.firstElementChild,label=e.labels?.[0];
++  if(!form||box?.parentElement!==form||e.getRootNode()!==document||form.getRootNode()!==document||
++     e.id&&all(document,'[id]').filter(n=>n.id===e.id).length!==1||
++     ![document.body,document.querySelector('main')].includes(form.parentElement)||
++     form.parentElement!==document.body&&(form.parentElement.parentElement!==document.body||
++       !attributes(form.parentElement,[])||form.parentElement.children.length!==1||!plainSpace(form.parentElement))||
++     !attributes(form,['action','method','enctype','autocomplete','id','class'])||
++     !/^(?:|application|application form|job application|job application form)$/.test(norm(form.id))||
++     !/^(?:|application|application form|job application|job application form)$/.test(norm(form.className))||
++     !attributes(box,['id','class'])||[box.id,box.className].some(v=>v&&!/^(?:education|academic details|education information)$/.test(norm(v)))||
++     tag(heading)!=='legend'||heading.children.length||!attributes(heading,[])||!visible(heading)||
++     !/^(?:Education|Academic details|Education information)$/i.test(heading.textContent.trim())||
++     f.group!==clean(heading.textContent)||f.section!==f.group||!visible(e)||!visible(box)||
++     !e.required||e.readOnly||e.disabled||e.matches(':disabled')||e.multiple||e.list||
++     !attributes(e,['id','name','type','required','maxlength','minlength'])||
++     [e.name,e.id].some(n=>n&&!programNames[f.key]?.includes(norm(n).replace(/^education /,'')))||
++     e.labels?.length!==1||!label||!visible(label)||label.parentElement!==box||label.control!==e||
++     !attributes(label,['for'])||label.children.length!==(label===e.parentElement?1:0)||
++     label!==e.parentElement&&(e.parentElement!==box||e.previousElementSibling!==label)||
++     !programRules[f.key]?.test(f.label)||labelText(label).replace(/\s*[*✱]$/,'')!==f.label||
++     !['text','select'].includes(f.kind)||tag(e)!==(f.kind==='text'?'input':'select')||
++     f.kind==='text'&&(e.type!=='text'||!/^text$/i.test(attr(e,'type')||'text'))||f.key==='gpa'&&f.kind!=='text')return '';
++  const options=Array.from(e.options||[]);
++  if(f.kind==='select'){
++    if(options.length<3||options.length>200||options[0].value!==''||
++       !/^(?:|select|choose|please select|select one|choose one)(?:…|\.\.\.)?$/i.test(options[0].label.trim())||
++       options.some((o,i)=>o.parentElement!==e||o.children.length||!attributes(o,i?['value']:['value','selected','disabled'])||
++         i&&(!o.value.trim()||o.value.length>250||o.label!==clean(o.label)||!norm(o.label)||o.label.length>250||o.matches(':disabled')))||
++       new Set(options.map(o=>o.value)).size!==options.length||
++       new Set(options.map(o=>norm(o.label))).size!==options.length)return '';
++  }
++  return JSON.stringify([location.href,staticNode(form.parentElement),staticNode(form),form.action,staticNode(box),staticNode(heading),
++    heading.textContent,staticNode(label),[...label.childNodes].map(n=>n.nodeType===3?n.data:id(n)),
++    staticNode(e),options.map(o=>[staticNode(o),o.label,o.value]),f.academicContext]);
++}
++
++function programPlan(fields,p,written=[]){
++  if(window!==window.top||document.hidden||p.student!==true||!Array.isArray(p.education)||p.education.length!==2||
++     document.querySelector('iframe')||document.forms.length!==1||all(document,'fieldset').length!==1)return;
++  const form=document.forms[0],box=document.querySelector('fieldset'),members=fields.filter(f=>box.contains(f.e));
++  if(members.length<2||members.length>4||!members.some(f=>f.key==='school')||
++     !members.some(f=>['degree','major'].includes(f.key))||new Set(members.map(f=>f.key)).size!==members.length||
++     !plainSpace(box)||!plainSpace(form)||!visible(form))return;
++  const root=form.parentElement===document.body?form:form.parentElement;
++  if(!attributes(document.body,['id','class'])||[document.body.id,document.body.className].some(v=>
++       v&&!/^(?:application|application form|job application|job application form)$/.test(norm(v)))||
++     !plainSpace(document.body)||[...document.body.children].some(n=>n!==root&&
++      !['script','style','link'].includes(tag(n))&&!(tag(n)==='h1'&&!n.children.length&&
++        /^(?:job )?application(?: form)?$/i.test(clean(n.textContent)))))return;
++  const external=fields.filter(f=>!members.includes(f));
++  // Even an independent date or academic question could acquire a different
++  // owner after school is written. Leave such forms entirely on the old path.
++  if(external.some(f=>f.policy!=='fact'||!['firstName','lastName','email','phone'].includes(f.key)||f.e.form!==form||
++       tag(f.e)!=='input'||tag(f.e.parentElement)!=='label'||f.e.parentElement.parentElement!==form)||
++     [...form.children].some(e=>e!==box&&!external.some(f=>f.e.parentElement===e)&&
++       !(tag(e)==='button'&&e.type==='submit'&&!e.children.length&&/^(?:apply|submit|submit application)$/i.test(clean(e.textContent))))||
++     all(document,'input,select,textarea').length!==fields.length)return;
++  const shapes=[],nodes=new Set([box.firstElementChild]),keys=new Set(),names=new Set();
++  for(const f of members){
++    if(!Object.hasOwn(programRules,f.key)||f.policy!=='fact'||f.source!=='profile'||f.collection!=='education'||
++       f.recordGroup!==id(box)||f.academicRow||f.activeStudy||f.academic?.current||f.academic?.key!==f.key||
++       f.value||f.reason!=='Choose the correct education record'||!connected(f)||!sameQuestion(f))return;
++    const owner=programOwner(f);
++    if(!owner||f.e.id&&keys.has(f.e.id)||f.e.name&&names.has(f.e.name))return;
++    keys.add(f.e.id);names.add(f.e.name);
++    nodes.add(f.e.labels[0]);nodes.add(f.e);
++    const prior=written.find(x=>x.id===f.id);
++    if(prior?prior.e!==f.e||validate(prior):f.before!==''||f.kind==='select'&&f.e.selectedIndex!==0)return;
++    shapes.push(owner);
++  }
++  if([...box.children].some(x=>!nodes.has(x)))return;
++  const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
++  const month=v=>typeof v==='string'&&/^(?:19|20)\d{2}-(?:0[1-9]|1[0-2])$/.test(v);
++  const plain=v=>typeof v==='string'&&v===clean(v)&&v.length<=250&&norm(v)&&
++    !/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/.test(v);
++  const rows=p.education;
++  if(rows.some(r=>!r||!month(r.startDate)||!month(r.endDate)||r.startDate>=r.endDate||r.startDate>today||
++       ![r.school,r.degree,r.major].every(v=>plain(v)&&
++         !/^(?:unknown|not applicable|n a|none|other|other not listed|not listed|school not listed|degree unknown|discipline unknown|not specified)$/.test(norm(v))))||
++     !rows.some(r=>r.endDate>=today)||p.expectedGraduation&&(!month(p.expectedGraduation)||
++       p.expectedGraduation<today||!rows.some(r=>r.endDate===p.expectedGraduation)))return;
++  if(rows.filter(r=>r.endDate>=today).length===1&&!FWStudent.enrollment(p,now)?.active)return;
++  const choices=[],plans=[];
++  for(const [index,r] of rows.entries()){
++    const answers=[],plan=[];
++    for(const f of members){
++      // Only these unqualified facts may use a single-row projection. The
++      // complete profile remains authoritative for dates, levels and status.
++      const {reason,value,...academic}=f.academic;
++      const answer=FWAcademic.resolve({...f,academic,record:r,row:0},{student:true,education:[r]},now);
++      if(!answer?.value||!plain(answer.value)||!FWAcademic.validNativeValue(f,answer.value)||
++         f.key==='gpa'&&(!answer.scale||answer.scale!==answer.profileScale))return;
++      const target={...f,academic:answer,value:answer.value,record:r,row:index,source:'confirmed',programOwner:shapes[plan.length]};
++      if(f.kind==='select'){
++        target.match=FWAcademic.choose(f.options,target.value,f.key,target);
++        if(!target.match||target.match.label!==target.value)return;
++      }
++      if(!written.some(x=>x.id===f.id)&&!allowed(target))return;
++      target.signature=signature(target);
++      plan.push(target);
++      answers.push({id:f.id,key:f.key,label:f.label,value:answer.value});
++    }
++    plans.push(plan);
++    choices.push({index,title:[r.school,r.degree,r.major,r.startDate,r.endDate],answers});
++  }
++  if(!choices[0].answers.some((a,i)=>a.key!=='gpa'&&norm(a.value)!==norm(choices[1].answers[i].value)))return;
++  return {plans,choices,stamp:JSON.stringify([location.href,today,shapes,choices])};
++}
++
++// Keep a short-lived equality check in the isolated world. No extra copy of
++// the profile, page text, or option values lives in the ticket.
++async function programDigest(p,stamp){
++  const input=JSON.stringify([p,stamp],(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
++    ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
++  return String(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input))));
++}
++async function offerPrograms(fields,p){
++  if(!globalThis.crypto?.subtle)return;
++  const plan=programPlan(fields,p);
++  if(!plan)return;
++  const digest=await programDigest(p,plan.stamp);
++  const serial=++programSequence;
++  programTicket={serial,digest,issued:performance.now()};
++  return {serial,choices:plan.choices};
++}
++
++async function applyProgram(p,o,token,batch,first,ticket){
++  const plan=programPlan(first,p),index=o.programIndex;
++  const rejected=()=>({fields:[],cancelled:true,undos:tx.length+Number(batch.length>0)});
++  if(!ticket||ticket.serial!==o.programSerial||![0,1].includes(index)||!plan||
++     ticket.digest!==await programDigest(p,plan.stamp))return rejected();
++  const written=[];
++  const stable=()=>{
++    const age=performance.now()-ticket.issued;
++    if(age<0||age>120000||token.cancelled||document.hidden||location.href!==token.url)return;
++    const current=programPlan(snapshot(p),p,written);
++    if(current?.stamp===plan.stamp)return current;
++  };
++  token.programGuard=()=>!!stable();
++  for(const target of plan.plans[index]){
++    if(!stable())return rejected();
++    target.oldIndex=target.e.selectedIndex;
++    if(!await write(target,token))return rejected();
++    if(testValue(target)&&programOwner(target)===target.programOwner)remember(target,batch);
++    written.push(target);
++    if(!stable())return rejected();
++  }
++  await settle(token,performance.now()+185);
++  const fresh=stable();
++  if(!fresh||batch.length!==written.length||fresh.plans[index].some(f=>f.e!==written.find(x=>x.id===f.id)?.e||validate(f)))return rejected();
++  // Confirm the independent, unprojected rebind before issuing any receipt.
++  const live=snapshot(p).filter(f=>written.some(x=>x.id===f.id));
++  if(live.length!==written.length||live.some(f=>f.row!==index||f.record!==p.education[index]))return rejected();
++  return {fields:written.map(f=>info(f,'filled','Program selected for this section')),undos:tx.length+1};
++}
++
+ function remember(f,batch){
+   const entry={f,after:read(f),index:f.kind==='select'?f.e.selectedIndex:null};
+   // A synchronous handler can restore the site's saved answer before write returns.
+@@ -1136,7 +1311,8 @@
+ function undo(){
+   let reverted=0;const fields=[];
+   for(const {f,after,index} of (tx.pop()||[]).reverse()){
+-    if(!connected(f)||!sameUndoTarget(f)||read(f)!==after||signature(f)!==f.signature||f.kind==='select'&&f.e.selectedIndex!==index||
++    if(!connected(f)||!sameUndoTarget(f)||f.programOwner&&(!sameQuestion(f)||programOwner(f)!==f.programOwner)||
++       read(f)!==after||signature(f)!==f.signature||f.kind==='select'&&f.e.selectedIndex!==index||
+        f.kind==='radio'&&!f.match.e.checked){fields.push(info({...f,value:''},'preserved','Changed since fill'));continue}
+     if(f.kind==='radio'){setNative(f.match.e,'checked',false);emit(f.match.e)}
+     else if(f.kind==='checkbox'){setNative(f.e,'checked',false);emit(f.e)}
+@@ -1164,9 +1340,9 @@
+ }
+ async function run(p,o={}){
+   if(!o.mode||o.mode==='scan')return undoReceipt(await drive(p,o),o);
+-  if(!['fill','apply','attach','decide','focus','undo'].includes(o.mode))return drive(p,o);
++  if(!['fill','program','apply','attach','decide','focus','undo'].includes(o.mode))return drive(p,o);
+   const previous=document.activeElement;
+-  if(o.mode==='fill'&&performance.now()-lastEditingAt<450&&previous?.closest?.(editable))
++  if(['fill','program'].includes(o.mode)&&performance.now()-lastEditingAt<450&&previous?.closest?.(editable))
+     return {fields:[],cancelled:true,interrupted:true};
+   let blocked=false,interrupted=false;
+   function pauseForPerson(event){
+@@ -1279,11 +1455,14 @@
+ async function drive(p,o={}){
+   const mode=o.mode||'scan';
+   if(mode==='cancel'){
++    if(!o.operation||active?.operation===o.operation)programTicket=null;
+     // A delayed Stop for a completed operation must not stop a later fill.
+     if(active&&(!o.operation||o.operation===active.operation)){active.cancelled=true;active.wake?.()}
+     return {fields:[],cancelled:true};
+   }
+   if(active)throw Error('The current form is already being processed.');
++  const ticket=programTicket;
++  if(mode!=='focus')programTicket=null;
+   if(mode==='undo'){
+     const head=tx.at(-1);
+     if((o.undoTicket||head?.ticket)&&(!head||head.ticket!==o.undoTicket||
+@@ -1298,6 +1477,7 @@
+     if(mode==='focus')return await focusPreview(o,token);
+     const bound=signatures.get(o.id);
+     const first=snapshot(p,o.memory,o.localSuggestions);timing.discoveryMs=Math.round(performance.now()-token.started);
++    if(mode==='program')return await applyProgram(p,o,token,batch,first,ticket);
+     const excluded=new Set();
+     const approved=mode==='fill'&&o.preview?new Set(o.preview):null;
+     function checkPreview(fields){
+@@ -1423,7 +1603,11 @@
+       const problem=validate(f);
+       out.set(f.id,info(f,problem?'review':'filled',problem||f.basis||'Read back after fill'));
+     }
+-    return {timing,fields:[...out.values()],undos:tx.length+Number(batch.length>0),blocked:[...new Set(blocked)],cancelled:stop()};
++    let program;
++    if(!stop()&&!blocked.length&&['scan','fill'].includes(mode)&&p.education?.length===2){
++      try{program=await offerPrograms(fields,p)}catch{programTicket=null}
++    }
++    return {...(program?{program}:{}),timing,fields:[...out.values()],undos:tx.length+Number(batch.length>0),blocked:[...new Set(blocked)],cancelled:stop()};
+   } finally {
+     if(batch.length){
+       Object.assign(batch,{ticket:o.undoTicket,url:token.url,tabURL:o.targetURL});
+--- a/extension/panel.js
++++ b/extension/panel.js
+@@ -159,7 +159,7 @@
+ // The rendered editor and any hidden draft live only in the current panel.
+ let reviewDrafts=new Map();
+ function clearReview(){
+-  reviewDrafts.clear();
++  programView=null;reviewDrafts.clear();
+   $('#review').innerHTML='';
+ }
+ // Only group explicit, required work authorization and sponsorship choices
+@@ -196,6 +196,59 @@
+         btn('focus:'+i,svg('aim'),'icon','aria-label="Show field on page" title="Show on page"')+'</div></article>';
+     }).join('')+'</section>';
+ }
++// These are previews, never a default. A trusted radio change and a separate
++// trusted click must refer to the same rendered card and application scan.
++let programView=null;
++function programGroup(fields){
++  const p=data?.program;
++  if(!p||!Number.isSafeInteger(p.serial)||p.choices?.length!==2||dirty||!completeRead(data)||data.frames!==1||
++     !['all','pending'].includes(filter))return;
++  const rows=p.choices[0].answers.map(a=>fields.find(f=>f.id===a.id&&f.documentId===p.documentId));
++  if(rows.length<2||rows.length>4||new Set(rows).size!==rows.length||rows.some(f=>!f||f.frameId!==0||
++       !f.required||f.status!=='review'||f.policy!=='fact'||f.reason!=='Choose the correct education record')||
++     p.choices.some((item,i)=>item.index!==i||item.answers.length!==rows.length||item.answers.some((a,j)=>
++       !a.value||a.id!==rows[j].id||a.key!==rows[j].key||a.label!==rows[j].label)))return;
++  return {rows,p,base:data,owner:snapshot(profile),selected:null};
++}
++function programMarkup(view){
++  return '<fieldset class="card stack program" aria-describedby="program-warning"><legend>Choose a program for this section</legend>'+
++    '<div id="program-warning" class="sub">Check these required fields. The site may save each answer immediately. This choice applies once.</div>'+
++    view.p.choices.map(({index,title,answers})=>
++      '<label class="program-option"><input type="radio" name="study" value="'+index+'"><span>'+
++      '<strong>'+esc(title[0])+'</strong><span class="sub">'+esc(title.slice(1,3).join(' · '))+'</span>'+
++      '<span class="sub">'+esc(title.slice(3).join(' – '))+'</span>'+
++      answers.map(a=>'<span class="program-line"><span class="sub">'+esc(a.label)+'</span><bdi>'+esc(a.value)+'</bdi></span>').join('')+
++      '</span></label>').join('')+
++    btn('program','Fill '+view.rows.length+' education fields','primary','disabled')+'</fieldset>';
++}
++document.addEventListener('change',e=>{
++  const view=programView,radio=e.target;
++  if(!view||!e.isTrusted||busy||guiding||route!=='app'||view.base!==data||!radio.checked||
++     !radio.matches('.program input[type=radio][name=study]')||radio.closest('.program')!==view.card||
++     !['0','1'].includes(radio.value))return;
++  view.selected=radio;
++  view.card.querySelector('[data-action=program]').disabled=false;
++});
++function programAction(card){
++  const view=programView;
++  if(!view||view.card!==card||!card?.isConnected||view.base!==data||view.owner!==snapshot(profile)||
++     !view.selected?.checked||!card.contains(view.selected)||!programGroup(data.fields))return;
++  const index=Number(view.selected.value);
++  if(![0,1].includes(index)||card.querySelectorAll('input[type=radio]')[index]!==view.selected)return;
++  programView=null;
++  return {view,index};
++}
++function verifiedProgram(action,result,scan){
++  const {index,view}=action;
++  return completeRead(result)&&result.frames===1&&result.fields.length===view.rows.length&&
++    completeRead(scan)&&scan.frames===1&&view.rows.every((f,i)=>{
++      const row=result.fields[i],answer=view.p.choices[index].answers[i];
++      return row.record===index&&row.value===answer.value&&
++        verifiedAnswer(f,{mode:'program',value:answer.value},{...result,fields:[row]},scan)&&
++        scan.fields.find(x=>samePrompt(f,x))?.record===index;
++    });
++}
++
+ function reviewCards(fields,sorted,model){
+   const old=reviewDrafts,seen=new Set(),duplicates=new Set();
+   reviewDrafts=new Map();
+@@ -230,8 +283,14 @@
+     reviewDrafts.set(key,entry);
+   }
+   const group=clean&&!duplicates.size?decisionSet(fields):[],members=new Set(group.map(([f])=>f));
++  const study=clean&&!duplicates.size?programGroup(fields):null;
+   let shown=false;
+   $('#review').innerHTML=sorted.map(([f,i])=>{
++    if(study?.rows.includes(f)){
++      if(programView)return '';
++      programView=study;
++      return programMarkup(study);
++    }
+     if(members.has(f)){
+       if(shown)return '';
+       shown=true;
+@@ -240,6 +299,7 @@
+     const entry=reviewDrafts.get(rowKey(f));
+     return fieldCard(f,i,entry?entry.proposal:model?.predict(f));
+   }).join('');
++  if(programView)programView.card=$('#review .program');
+   if(!reviewDrafts.size)return;
+   for(const button of $$('#review [data-action^="apply:"]')){
+     const f=fields[Number(button.dataset.action.slice(6))];
+@@ -299,6 +359,7 @@
+ }
+ function render(){
+   if(route!=='app')return;
++  programView=null;
+   const fields=data?.fields||[],count=fn=>fields.filter(fn).length;
+   const filled=count(f=>f.status==='filled'),ready=count(f=>f.status==='ready'),review=count(pending),essays=count(f=>f.status==='essay'),kept=count(f=>f.status==='preserved');
+   const profileReady=Object.keys(profile).length>0;
+@@ -361,9 +422,9 @@
+     memory=FWLearn.prune(saved.memory||[]);
+     localSuggestions=!!saved.localSuggestions;
+   }
+-  if(undoTrail?.tabId===tab.id&&['scan','fill','apply','decide','undo'].includes(options.mode))
++  if(undoTrail?.tabId===tab.id&&['scan','fill','program','apply','decide','undo'].includes(options.mode))
+     options={...options,undoTrail};
+-  if(['fill','apply','decide','undo'].includes(options.mode))undoTrail=undefined;
++  if(['fill','program','apply','decide','undo'].includes(options.mode))undoTrail=undefined;
+   const r=await chrome.runtime.sendMessage({op:'run',tabId:tab.id,profile:withProfile?profile:{},options:{targetURL:tab.url,memory:withProfile?memory:[],localSuggestions:withProfile&&localSuggestions,...options}});
+   if(tab===bound&&epoch===requestEpoch&&(r?.undoTrail||r?.error))undoTrail=r?.undoTrail;
+   if(!r||r.error)throw Error(r?.error||'Open the toolbar extension again to reconnect.');
+@@ -455,7 +516,14 @@
+   if(includePdf)mode='fill';
+   const opts={mode};
+   if(mode==='undo')opts.undoHead=data?.undoHead;
+-  let preference,receipt;
++  let preference,receipt,program;
++  if(mode==='program'){
++    program=programAction(card);
++    if(!program)return notify('Choose a program in a fresh preview.');
++    opts.documentId=program.view.p.documentId;
++    opts.programSerial=program.view.p.serial;
++    opts.programIndex=program.index;
++  }
+   if(mode==='fill')opts.preview=data.fields.map(({documentId,id})=>({documentId,id}));
+   if(f){opts.documentId=f.documentId;opts.id=f.id}
+   if(mode==='focus'){
+@@ -493,7 +561,10 @@
+   if(mode==='decide'||mode==='apply')$('#notification').hidden=true;
+   busy=true;foot(btn('cancel','Stop','secondary'),'Checking this page…');
+   try{
+-    let result=await send(opts);
++    let result=program?await lockedEdit(()=>{
++      if(run!==epoch||stopEpoch===run||snapshot(profile)!==program.view.owner)throw Error('Scan again.');
++      return send(opts);
++    }):await send(opts);
+     if(run!==epoch)return;
+     if(result.blockedSubmission){
+       data=null;problem='A submit event was blocked during autofill. Check the form and scan again.';
+@@ -544,7 +615,7 @@
+     }else if(mode==='fill'){data=result;filter=result.fields.some(pending)?'pending':'all';window.scrollTo(0,0)}
+     else{
+       const row=result.fields?.[0];
+-      if(result.cancelled||stopEpoch===run){
++      if(result.cancelled&&!program||stopEpoch===run){
+         data=null;problem='Stopped. Check any edits already made on the page.';
+         notify(problem);return;
+       }
+@@ -554,7 +625,7 @@
+         data=null;problem='Verification stopped. Check the page for edits, then scan again.';
+         notify(problem);return;
+       }
+-      const verified=verifiedAnswer(f,opts,result,scanned);
++      const verified=program?verifiedProgram(program,result,scanned):verifiedAnswer(f,opts,result,scanned);
+       if(verified&&preference){
+         const {remember,automatic}=preference;
+         const link=opts.link&&profile[opts.link]===opts.value?opts.link:'';
+@@ -576,8 +647,9 @@
+       }
+       message=mode==='attach'?row?.reason||'Check the file on the page.':
+         verified&&stopEpoch!==run?'Answer confirmed.':'Could not verify that answer. Check the page before continuing.';
+-      const previous=data.fields.filter(x=>x.status==='filled'&&rowKey(x)!==rowKey(f));
+-      if(verified)previous.push(row);
++      if(program)message=verified?'Education fields checked on the page.':'Could not confirm the whole section. Check for edits before continuing.';
++      const previous=data.fields.filter(x=>x.status==='filled'&&(program||rowKey(x)!==rowKey(f)));
++      if(verified)previous.push(...result.fields);
+       let retained=0;
+       if(completeRead(scanned)&&stopEpoch!==run)for(const x of scanned.fields){
+         const old=previous.find(v=>samePrompt(v,x));
+@@ -665,7 +737,7 @@
+ document.addEventListener('click',handle(e=>{
+   const el=e.target.closest('[data-action]');
+   if(!el?.isConnected)return;
+-  if(el.closest('[data-question]')&&(!e.isTrusted||e.detail>1))return;
++  if(el.closest('[data-question],.program')&&(!e.isTrusted||e.detail>1))return;
+   return act(el.dataset.action,el);
+ }));
+ document.addEventListener('keydown',e=>{
+--- a/extension/worker.js
++++ b/extension/worker.js
+@@ -12,6 +12,12 @@
+   const mode = opts.mode || 'scan';
+   if (!Number.isInteger(tabId)) throw Error('Choose a web page first.');
+   if (running.has(tabId) && mode !== 'cancel') throw Error('This tab is busy. Wait or cancel the current fill.');
++  if(mode==='program'){
++    const {documentId,targetURL,programSerial,programIndex}=opts;
++    if(!documentId||!targetURL||!Number.isSafeInteger(programSerial)||![0,1].includes(programIndex))
++      throw Error('Choose a program in a fresh preview.');
++    opts={mode,documentId,targetURL,programSerial,programIndex,undoTrail:opts.undoTrail};
++  }
+   if(mode==='focus'){
+     if(!opts.documentId||!opts.id)throw Error('This question changed. Scan again.');
+     const {id,ids,documentId,targetURL,guideToken,skipAnswered}=opts;
+@@ -31,12 +37,12 @@
+   }
+   try {
+     const tab = await chrome.tabs.get(tabId);
+-    if(mode==='focus'&&tab.active===false)return stopped();
++    if((mode==='focus'||mode==='program')&&tab.active===false)return stopped();
+     if (!tab.url || !/^https?:/.test(tab.url)) throw Error('Click the Fieldwork toolbar icon while viewing a job application to give access.');
+     if (opts.targetURL && tab.url !== opts.targetURL) throw Error('The page changed. Scan again.');
+     if(mode!=='cancel'&&operation.cancelled)return stopped();
+     const start = Date.now();
+-    const recording=['fill','apply','decide'].includes(mode);
++    const recording=['fill','program','apply','decide'].includes(mode);
+     const ticket=recording?crypto.randomUUID():'';
+     // The live panel can carry the same tab's bounded receipts across worker suspension.
+     const previous=undoByTab.get(tabId)||(opts.undoTrail?.tabId===tabId?opts.undoTrail:null);
+@@ -129,6 +135,7 @@
+     const eligible=!incomplete&&latest&&!latest.pending?.length&&latest.ids.length&&latest.ids.every(id=>ok.some(r=>
+       r.documentId===id&&!r.undoStale&&r.undoTicket===latest.ticket));
+     return {
++      ...(ok.length===1&&ok[0].frameId===0&&ok[0].program?{program:{...ok[0].program,documentId:ok[0].documentId}}:{}),
+       blockedSubmission:ok.some(f=>f.blockedSubmission),
+       interrupted:ok.some(f=>f.interrupted),
+       timing:ok.map(x=>x.timing).filter(Boolean),
+--- a/extension/panel.css
++++ b/extension/panel.css
+@@ -53,3 +53,10 @@
+ .filepicker input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+ .filepicker:focus-within{outline:3px solid #51a696}
+ input[type=file]{max-width:100%}
++.program{min-width:0;margin-inline:0}
++.program legend{padding:0 5px;font-size:1rem;font-weight:630}
++.program .program-option{display:flex;gap:9px;cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:11px}
++.program .program-option:has(:checked){border-color:var(--green);background:#f1f9f5}
++.program input[type=radio]{width:17px;height:17px;accent-color:var(--green);margin:2px 0 0;padding:0;flex:none}
++.program-option span,.program-option bdi{display:block}
++.program-option .program-line{margin-top:8px}
