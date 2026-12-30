@@ -333,10 +333,15 @@ def workday(src):
         return {k:build[k] for k in ('observed','literal','mapped','strict','workerMs','controls','status') if k in build}
     for obj in latest['builds'].values():
         need(obj['strict']['expected']==8*latest['pairs'],'First screen inventory changed')
+    for item in latest['prefillBlocks'].values():
+        need(sum(item['byStatus'].values())==item['openings'] and
+             all(0<=n<=latest['access'].get(k,0) for k,n in item['byStatus'].items()),
+             'Mismatched Workday access refusals')
     return [dict(draw=60,access=earlier['access'],versions={OLD:score(earlier['longerWait'][OLD]),
                 FIX:score(followup['firstScreen'])},name='Original access survey'),
             dict(draw=100,access=latest['access'],versions={v:score(obj) for v,obj in latest['builds'].items()},
-                 name='Fresh access survey',unresolvedSafety=latest['unresolvedSafety'])]
+                 name='Fresh access survey',unresolvedSafety=latest['unresolvedSafety'],
+                 prefillBlocks=latest['prefillBlocks'])]
 
 
 def public_data(src):

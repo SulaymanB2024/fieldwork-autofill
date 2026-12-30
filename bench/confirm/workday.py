@@ -173,7 +173,9 @@ def enrollment(candidate, root=None):
                        'Count every eligible pair, including failures, at eight fields per build. '
                        'Literal labels primary. Show legacy alias expansion and a stricter unique '
                        'control, id, wrapper and label check. Count observed value changes separately '
-                       'from missing reads and structural drift. Compare clocks on jointly observed pairs.')
+                       'from missing reads and structural drift. Compare clocks on jointly observed pairs. '
+                       'Network access before editing is GET only. Report blocked application-related POSTs by '
+                       'observed access status. They do not establish causation or a successful save.')
 
 
 def registered():
@@ -254,8 +256,22 @@ def allowed(req, entry):
     if p.netloc == urlsplit(entry).netloc:
         return not re.search(r'/(?:login|signin|signup|authenticate|submit|save|upload|createaccount)(?:/|$)',
                              unquote(p.path), re.I)
-    return req.resource_type in ('script', 'stylesheet', 'font', 'image') and bool(
-        re.fullmatch(r'(?:[a-z0-9-]+\.)+(?:myworkdaycdn|workdaycdn)\.com', p.netloc))
+    if p.netloc == 'www.myworkday.com':
+        # The shared vendor bundle loads before the posting can render. Keep
+        # this exception strictly on public, unparameterized static assets.
+        tails={'script':('.js','.mjs'), 'stylesheet':('.css',), 'font':('.woff','.woff2'),
+               'image':('.png','.svg','.webp','.jpg','.gif')}
+        return (not p.query and not p.fragment and '..' not in p.path and
+                bool(re.fullmatch(r'/wday/asset/(?:[\w-][\w.-]*/)*[\w-][\w.-]*',p.path,re.ASCII)) and
+                p.path.endswith(tails.get(req.resource_type,())))
+    if not re.fullmatch(r'(?:[a-z0-9-]+\.)+(?:myworkdaycdn|workdaycdn)\.com', p.netloc):
+        return False
+    if req.resource_type in ('fetch','xhr'):
+        # Public translations are retrieved as JSON, including the labels
+        # used to recognize a login screen. These URLs contain no field data.
+        return not p.query and not p.fragment and bool(re.fullmatch(
+            r'/wday/asset/candidate-experience-[a-z0-9-]+/compiled-lang/[a-z0-9_-]+/[a-z]{2}(?:-[A-Z]{2})?\.json',p.path))
+    return req.resource_type in ('script', 'stylesheet', 'font', 'image')
 
 
 class Traffic:
@@ -264,6 +280,7 @@ class Traffic:
         self.pending = set()
         self.sealed = self.limited = self.document = False
         self.audit = dict(newResponses=0, blockedOffline=0, allowedOffline=0, blockedOnline=0,
+                          onlinePostBlocks=0, applicationPostBlocks=0,
                           socketsBlocked=0, changes=0, fileChoosers=0, rateLimited=False)
 
     def request(self, r):
@@ -288,6 +305,13 @@ class Traffic:
         req = route.request
         if self.limited or not allowed(req, self.entry) or (req.resource_type == 'document' and self.document):
             self.audit['blockedOnline'] += 1
+            if req.method == 'POST':
+                self.audit['onlinePostBlocks'] += 1
+                # Keep counts only, never endpoints, request bodies or identities.
+                p=urlsplit(req.url)
+                if (p.netloc==urlsplit(self.entry).netloc and p.path.startswith('/wday/cxs/') and
+                        re.search(r'/job[-_]?applications?(?:/|$)',p.path,re.I)):
+                    self.audit['applicationPostBlocks'] += 1
             return await route.abort()
         if req.resource_type == 'document':
             self.document = True
@@ -511,6 +535,10 @@ def verify_row(row, expected, previous, deferred):
     need(status == deferred if deferred else not status.endswith('_deferred'), 'Improper deferral')
     attempted = row['attempted']
     audit = row.get('audit', {})
+    if audit:
+        counters=[audit.get(k) for k in ('applicationPostBlocks','onlinePostBlocks','blockedOnline')]
+        need(all(type(k) is int and k>=0 for k in counters) and counters==sorted(counters),
+             'Inconsistent network refusal counts')
     need(attempted is None if status == 'interrupted' else type(attempted) is bool,
          'Unknown start allowed only for interrupted visits')
     need(not attempted or (is_fill and not deferred), 'Improper worker start')
@@ -743,6 +771,13 @@ def paired_clock(baseline, candidate):
                 medianCandidateMinusBaseline={k:statistics.median(v) if v else None for k,v in changes.items()})
 
 
+def blocked_initialization(reach):
+    def summarize(key):
+        counts=Counter(r['status'] for r in reach if r.get('audit',{}).get(key,0)>0)
+        return dict(openings=sum(counts.values()),byStatus=dict(counts))
+    return dict(anyPost=summarize('onlinePostBlocks'),applicationPost=summarize('applicationPostBlocks'))
+
+
 def report(create):
     plan = registered()
     reach, guests, seal = sealed(plan)
@@ -753,6 +788,7 @@ def report(create):
     data = dict(scope=plan['study']['scope'], design=plan['study']['design'], plan=digest(OUT / 'plan.json'),
                 seal=digest(OUT / 'seal.json'), evidence=files, drawn=len(reach),
                 access=dict(Counter(r['status'] for r in reach)), pairs=len(guests), builds=versions_report,
+                prefillBlocks=blocked_initialization(reach),
                 pairedClock=paired_clock(versions_report[OLD], versions_report[plan['study']['candidate']]),
                 unresolvedSafety=sum(r['status'] in ('guard_failure', 'interrupted') or
                                      (r['attempted'] and r['status'] == 'rate_limited') for r in trials + reach),

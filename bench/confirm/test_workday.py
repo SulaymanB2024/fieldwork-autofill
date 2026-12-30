@@ -135,6 +135,36 @@ class Study(unittest.TestCase):
                 self.assertEqual(asyncio.run(w.surface(pg, None, w.Traffic(ENTRY), {})), 'method_choice')
             self.assertEqual(button.evaluate.await_count, expected)
 
+    def test_shared_bundle_only_as_a_public_static_asset(self):
+        bundle='https://www.myworkday.com/wday/asset/uic-shared-vendors/shared-vendors.min.js'
+        def allowed(url=bundle,kind='script',method='GET',body=None):
+            return w.allowed(Obj(url=url,method=method,post_data=body,resource_type=kind),ENTRY)
+        self.assertTrue(allowed())
+        self.assertTrue(allowed(bundle[:-3]+'.css','stylesheet'))
+        for kind in ('document','xhr','fetch','stylesheet','image','websocket'):
+            self.assertFalse(allowed(kind=kind))
+        for url in (bundle+'?q=x',bundle+'#f',bundle.replace('asset/','asset/../'),
+                    bundle.replace('asset/','asset/%2e%2e/'),bundle.replace('asset','login'),
+                    bundle.replace('www.',''),bundle.replace('.com','.com.invalid'),
+                    bundle.replace('https:','http:'),bundle.replace('www.','other.')):
+            self.assertFalse(allowed(url))
+        self.assertFalse(allowed(method='POST'))
+        self.assertFalse(allowed(body='data'))
+
+    def test_cdn_smoke_only_accepts_static_label_translations(self):
+        base='https://cdn.myworkdaycdn.com/wday/asset/candidate-experience-jobs/compiled-lang/'
+        en=base+'generic/en-US.json'
+        def get(url,kind='fetch'):
+            return w.allowed(Obj(url=url,method='GET',post_data=None,resource_type=kind),ENTRY)
+        self.assertTrue(get(en))
+        self.assertTrue(get(en.replace('-jobs/','-apply-flow/')))
+        self.assertTrue(get(base+'contact_information/fr.json','xhr'))
+        for url in (base+'answers.json',base+'../en.json',en+'?name=x',en+'#x',
+                    en.replace('cdn.com','cdn.com.invalid'),en.replace('en-US','answers'),
+                    en.replace('compiled-lang','application'),en.replace('candidate-experience','other'),en+'.js'):
+            self.assertFalse(get(url))
+        self.assertFalse(get(en,'document'))
+
     def test_transport_stops_on_any_429_and_seal(self):
         def route(url=ENTRY, method='GET', kind='document'):
             return Obj(request=Obj(url=url, method=method, post_data=None, resource_type=kind),
@@ -143,6 +173,18 @@ class Study(unittest.TestCase):
         first = route()
         asyncio.run(n.route(first))
         first.continue_.assert_awaited_once()
+        origin=ENTRY.split('/')[2]
+        path='/wday/cxs/board/region/jobApplications/config'
+        for host in [origin,'other.invalid',origin]:
+            post=route('https://'+host+path,'POST','fetch')
+            asyncio.run(n.route(post))
+            post.abort.assert_awaited_once()
+            post.continue_.assert_not_awaited()
+        self.assertEqual((n.audit['applicationPostBlocks'],n.audit['onlinePostBlocks']),(2,3))
+        data=w.blocked_initialization([dict(status='unconfirmed',audit=n.audit),
+                                       dict(status='login_required',audit=w.Traffic(ENTRY).audit),
+                                       dict(status='interrupted')])
+        self.assertEqual(data['applicationPost'],dict(openings=1,byStatus={'unconfirmed':1}))
         for r in [route(), route(ENTRY, 'POST'), route('https://else.invalid/x',kind='script'),
                   route(ENTRY+'/submit',kind='xhr'), route(ENTRY+'/login',kind='fetch')]:
             asyncio.run(n.route(r))

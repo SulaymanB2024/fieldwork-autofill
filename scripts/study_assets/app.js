@@ -279,7 +279,14 @@ function drawWorkday(data){
     const box=node('div');
     box.append(node('h3',null,survey.name+' · '+survey.draw+' employers'));
     for(const [k,n] of Object.entries(survey.access).sort((a,b)=>b[1]-a[1]))box.append(topic(plain(k),n,survey.draw,false));
-    for(const [v,r] of Object.entries(survey.versions)){
+    if(survey.prefillBlocks){
+      const stopped=survey.prefillBlocks.applicationPost;
+      box.append(text('The test blocked application-related POST requests before filling on '+number(stopped.openings)+
+        ' pages. On '+number(stopped.byStatus.unconfirmed||0)+' of these, no usable screen was confirmed. These counts overlap the access results.'));
+    }
+    if(Object.values(survey.versions).every(r=>!(r.strict||r.mapped).expected)){
+      box.append(text('No qualifying first screen. Field accuracy and time are unavailable.'));
+    }else for(const [v,r] of Object.entries(survey.versions)){
       const view=r.strict||r.mapped;
       box.append(line(v+(r.strict?' · strict':' · mapped')+' fields',number(view.correct)+' / '+number(view.expected)));
     }
