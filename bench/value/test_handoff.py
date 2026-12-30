@@ -16,7 +16,9 @@ VERSIONS=h.OLD,h.LATEST
 def row(pid,employer,old,new):
     sym={v:{scope:dict.fromkeys(h.OPTIONS,cost) for scope in h.strategy.SCOPES}
          for v,cost in zip(VERSIONS,(old,new))}
-    return dict(page_id=str(pid),employer_id=str(employer),site='fixture',savings=sym)
+    ops={v:dict(credited=1,started=True,measured=True,manualMs=dict.fromkeys(model.SCENARIOS,5000),
+                duplicateFile=0,clear=dict.fromkeys(h.strategy.SCOPES,0)) for v in VERSIONS}
+    return dict(page_id=str(pid),employer_id=str(employer),site='fixture',savings=sym,operations=ops)
 
 
 class Uncertainty(unittest.TestCase):
@@ -59,6 +61,38 @@ class Uncertainty(unittest.TestCase):
         with self.assertRaises(ValueError):
             h.block(data,VERSIONS,39)
 
+    def test_avoidable_cleanup_and_changed_demand_are_separate(self):
+        data=[row(1,1,0,0),row(2,1,0,0)]
+        a,b=VERSIONS
+        data[1]['operations'][b]['clear']['requiredOnly']=1
+        data[0]['operations'][b].update(credited=0,started=False,measured=False)
+        data[1]['operations'][a]['duplicateFile']=1
+        data[1]['operations'][a]['manualMs']['fast']=5100
+        group=h.block(data,VERSIONS)
+        self.assertEqual(group['transitions']['starts'],{'11':1,'10':1})
+        self.assertEqual(group['transitions']['fewerCredited'],1)
+        self.assertEqual(group['transitions']['manualDemandChanged']['fast'],1)
+        tests=group['cleanupSensitivity']
+        self.assertEqual(tests['requiredOnly']['ordinary'][b]['meanMs'],-750)
+        self.assertEqual(tests['allEligible']['ordinary'][b]['meanMs'],0)
+        self.assertEqual(tests['allEligible']['ordinary'][a]['meanMs'],1725)
+        self.assertEqual(group['workflows']['requiredOnly']['ordinary'][b]['meanMs'],0)
+
+    def test_wrong_text_that_will_not_be_replaced(self):
+        def cleanup(raw):
+            grade=h.grade(raw,QUESTIONS)
+            given=model.estimate(grade,raw,QUESTIONS,raw['scanMs'])
+            return h.operations(given,grade,raw,QUESTIONS,False)['clear']
+        raw=_fixture(h.OLD)
+        raw.update(workerMs=900)
+        for step in ('early','after'):
+            raw[step][1]['value']='unrelated'
+        self.assertEqual(cleanup(raw),dict(allEligible=0,requiredOnly=1))
+        raw['before'][1]['required']=True
+        self.assertEqual(cleanup(raw),dict(allEligible=1,requiredOnly=1))
+        raw['after'][1]['value']=''
+        self.assertEqual(cleanup(raw),dict(allEligible=0,requiredOnly=0))
+
     def test_observed_click_costs_and_cold_failures(self):
         with TemporaryDirectory() as tmp:
             base=Path(tmp)
@@ -86,3 +120,24 @@ class Uncertainty(unittest.TestCase):
                 pair[h.OLD]['scenarios']['ordinary']['netMs']+=1
                 with self.assertRaises(ValueError):
                     h.score(pair,VERSIONS,{'fake':QUESTIONS},base,panel)
+
+    def test_only_one_stable_wrong_attachment_is_double_charged(self):
+        qs=[dict(uid='a',category='file',type='file',fileKind='resume',required=True),
+            dict(uid='b',category='file',type='file',fileKind='other',required=False)]
+        before=[q|dict(value='') for q in qs]
+        post=[before[0],before[1]|dict(value='x')]
+        pdf=dict(mode='extension',uid='b',actionMs=100,early=dict(fields=post),late=dict(fields=post))
+        raw=dict(started=True,before=before,early=before,after=before,pdf=pdf,status='ran',workerMs=200)
+        grade=dict(totals=dict(correct=0,measured=True,started=True),knownByField=[],status='ran',
+                   workerMs=200,fileMs=100,fileMode='extension')
+        def discount(data):
+            cost=model.estimate(grade,data,qs,100)
+            self.assertFalse(cost['counts']['fileCredit'])
+            return h.operations(cost,grade,data,qs,False)['duplicateFile']
+        self.assertEqual(discount(raw),1)
+        for change in [dict(before=post),dict(early=post),dict(after=post),dict(early=[]),
+                       dict(pdf=pdf|dict(late=dict(fields=before))),
+                       dict(pdf=pdf|dict(late=dict(fields=[]))),
+                       dict(pdf=pdf|dict(uid='missing')),
+                       dict(pdf=pdf|dict(early=dict(fields=[before[0],post[1]|dict(type='text')])))]:
+            self.assertEqual(discount(raw|change),0)

@@ -55,14 +55,25 @@ def cluster_summary(keys,series):
     return result
 
 
-def estimates(rows,versions):
+def estimates(rows,versions,cleared=False):
     require_ids(rows)
     groups=[r['employer_id'] for r in rows]
     result={}
     for scope in strategy.SCOPES:
         out=result[scope]={}
         for key in OPTIONS:
-            a,b=([r['savings'][v][scope][key] for r in rows] for v in versions)
+            def value(r,v):
+                net=r['savings'][v][scope][key]
+                if not cleared:
+                    return net
+                rates=strategy.model.SCENARIOS[OPTIONS[key][0]]
+                repair=r['operations'][v]
+                # Text without a budgeted replacement must be focused and cleared.
+                # Count an observed wrong-target file change once, keeping removal
+                # and diagnosis on the target but dropping duplicate action triage.
+                return (net-repair['clear'][scope]*(rates.clickMs+rates.keyMs)+
+                        repair['duplicateFile']*(rates.clickMs+rates.reviewMs+rates.decisionMs))
+            a,b=([value(r,v) for r in rows] for v in versions)
             out[key]={versions[0]:cluster_summary(groups,a),versions[1]:cluster_summary(groups,b),
                       'additional':cluster_summary(groups,[y-x for x,y in zip(a,b,strict=True)])}
     return result
@@ -73,14 +84,34 @@ def require_ids(rows):
          all(r['page_id'] and r['site'] and r['employer_id'] for r in rows),'Missing or duplicate assignment')
 
 
+def transitions(rows,versions):
+    a,b=versions
+    def change(k):
+        return dict(Counter(str(int(r['operations'][a][k]))+str(int(r['operations'][b][k])) for r in rows))
+    demand={k:sum(r['operations'][a]['manualMs'][k]!=r['operations'][b]['manualMs'][k] for r in rows)
+            for k in strategy.model.SCENARIOS}
+    def corrections(v):
+        ops=[r['operations'][v] for r in rows]
+        return dict(duplicateFile=sum(r['duplicateFile'] for r in ops),
+                    clear={k:sum(r['clear'][k] for r in ops) for k in strategy.SCOPES})
+    return dict(starts=change('started'),measured=change('measured'),manualDemandChanged=demand,
+                fewerCredited=sum(r['operations'][a]['credited']>r['operations'][b]['credited'] for r in rows),
+                moreCredited=sum(r['operations'][a]['credited']<r['operations'][b]['credited'] for r in rows),
+                cleanup={v:corrections(v) for v in versions})
+
+
 def block(rows,versions,scheduled=None):
     if scheduled is None:
         scheduled=len(rows)
     need(scheduled>=len(rows),'Scheduled count below observed')
+    require_ids(rows)
+    groups={s:[r for r in rows if r['site']==s] for s in sorted({r['site'] for r in rows})}
     return dict(included=len(rows),scheduled=scheduled,excluded=scheduled-len(rows),
-                workflows=estimates(rows,versions),
-                bySite={s:estimates([r for r in rows if r['site']==s],versions)
-                        for s in sorted({r['site'] for r in rows})})
+                workflows=estimates(rows,versions),cleanupSensitivity=estimates(rows,versions,True),
+                transitions=transitions(rows,versions),
+                bySite={s:estimates(part,versions) for s,part in groups.items()},
+                bySiteTransitions={s:transitions(part,versions) for s,part in groups.items()},
+                bySiteCleanup={s:estimates(part,versions,True) for s,part in groups.items()})
 
 
 def read(path):
@@ -91,9 +122,53 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def operations(given,graded,raw,questions,bundled):
+    model=strategy.model
+    fields,credited,counts=model._inspect(graded,raw,questions,bundled)
+    ops=dict(credited=counts['credited'],started=given['started'],measured=given['measured'],
+             manualMs={k:s['manualMs'] for k,s in given['scenarios'].items()},
+             duplicateFile=0,clear=dict.fromkeys(strategy.SCOPES,0))
+    if not given['started']:
+        return ops
+    before=model._index(raw.get('before',[]))
+    key=model._index(questions)
+    snaps=[model._index(raw[k]) for k in ('early','after') if k in raw]
+    pdf=raw.get('pdf',{})
+    if counts['separateAttach']:
+        post=[model._index(pdf[k]['fields']) for k in ('early','late') if 'fields' in pdf.get(k,{})]
+        uid=pdf.get('uid')
+        # Discount only with evidence of one persistent change to the same
+        # file control during the separate attachment action.
+        if (uid and uid in key and key[uid]['type']=='file' and key[uid].get('fileKind')!='resume'
+                and uid not in credited and len(snaps)==len(post)==2
+                and all(s.get(uid,{}).get('type')=='file' for s in [before,*snaps,*post])
+                and not model._nonempty(before[uid])
+                and all(model._state(before[uid])==model._state(s[uid]) for s in snaps)
+                and model._nonempty(post[0][uid])
+                and model._state(post[0][uid])==model._state(post[1][uid])):
+            ops['duplicateFile']=1
+        snaps+=post
+    if not snaps:
+        return ops
+    eligible={q['uid'] for q in fields}
+    for uid,q in key.items():
+        if q['category']!='known' or uid in credited:
+            continue
+        b,f=before.get(uid),snaps[-1].get(uid)
+        if (model._nonempty(b) or not model._nonempty(f) or
+                model._repair(b,f,q)!=(2,0) or model._repair(b,f,dict(category='review'))!=(3,1)):
+            continue
+        ops['clear']['allEligible']+=int(uid not in eligible)
+        ops['clear']['requiredOnly']+=int(uid not in eligible or not q['required'])
+    need(ops['clear']['allEligible']<=ops['clear']['requiredOnly']<=counts['corrections'],
+         'A cleanup adjustment cannot exceed the observed corrections')
+    return ops
+
+
 def score(pair,versions,questions,base,panel):
     result={k:pair[k] for k in ('page_id','employer_id','site','cohort','split')}
     result['savings']={}
+    result['operations']={}
     result['evidence']={}
     pid=pair['page_id']
     need(pair['accessible'] and pid in questions,'Accessible inventory missing')
@@ -109,8 +184,10 @@ def score(pair,versions,questions,base,panel):
         if panel:
             raw=raw|dict(workerMs=raw['panelActionMs'])
         raw.setdefault('audit',{})
-        detail=strategy.score(grade(raw,questions[pid]),raw,questions[pid],given,
-                              bundled_pdf=not panel and v!=OLD)
+        graded=grade(raw,questions[pid])
+        bundled=not panel and v!=OLD
+        detail=strategy.score(graded,raw,questions[pid],given,bundled_pdf=bundled)
+        result['operations'][v]=operations(given,graded,raw,questions[pid],bundled)
         result['savings'][v]={scope:{k:detail[scope]['strategy'][name]['netMs'][model]
                                       for k,(name,model) in OPTIONS.items()} for scope in strategy.SCOPES}
         result['evidence'][v]=digest(path)
@@ -127,6 +204,8 @@ def reconcile(report,expected,versions):
         need(report['included']==0,'No source for a nonempty estimate')
         return
     for s in ('ordinary','fast','power'):
+        need(report['transitions']['manualDemandChanged'][s]==
+             expected['additional']['scenarios'][s]['manualDemandChanged'],'Different manual work')
         for v in (*versions,'additional'):
             base=expected[v]['scenarios'][s]
             calc=report['workflows']['allEligible'][s][v]
@@ -203,6 +282,8 @@ def result(candidate,root=ROOT):
                 cohorts=views,evidence={('panel/' if ui else 'cold/')+p:r['evidence'] for (p,ui),r in cache.items()},
                 inputs={str(p.relative_to(root)):digest(p) for p in files},
                 method='Milliseconds saved per opening, positive is less work. Additional is paired candidate minus baseline. '
+                       'Transitions name the baseline bit first. Cleanup sensitivity charges focus and deletion for '
+                       'unreplaced text and avoids duplicate charges for one misplaced file. Primary costs remain fixed. '
                        'All accessible forms contribute to cold estimates. Direct estimates require a matched pair, no file. '
                        'Normal intervals use the employer-clustered standard error of the mean, conditional on model, '
                        'sample and estimated preview overhead. No human measurements. No intervals for fewer than '
