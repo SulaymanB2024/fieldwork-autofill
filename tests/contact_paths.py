@@ -97,6 +97,17 @@ def examples():
                        ('aria','aria-disabled="true"')]:
         prior={'yes':False,'no':True}
         yield 'existing-radio-'+slug,case(radios('checked '+attrs),prior,prior,events=[])
+    moved={'yes':False,'no':True}
+    for slug,operation in [('reassigned',"no.name='new'"),('disabled','no.disabled=true'),
+                           ('other-form',"no.setAttribute('form','alt')")]:
+        yield 'radio-undo-'+slug,case(radios(''),moved,moved,events=['no'],
+            setup="const no=document.querySelector('[data-k=no]')",between=operation)
+    for slug,operation in [('name',"no.name='saved'"),('form',"no.setAttribute('form','alt')")]:
+        attr='name=saved' if slug=='name' else 'form=alt name=enrollment'
+        retained=f'<input type=radio hidden checked data-k=saved value=prior {attr}>'
+        expected={'yes':False,'no':False,'saved':True}
+        yield 'radio-prior-'+slug,case(radios('')+retained,expected,expected,events=[],
+            setup="const no=document.querySelector('[data-k=no]');f0.oninput=()=>{"+operation+"}")
     for slug,label,expected in [
         ('city-and-state','Current location (city, state)','Cambridge, MA'),
         ('state-name','State (full name)','Massachusetts'),
@@ -152,7 +163,8 @@ async def attempt(ctx,state,case,load_fixture,ready):
     fixtures[URL]=case['html']
     await load_fixture(app,URL)
     worker=ctx.service_workers[0]
-    await worker.evaluate('x=>chrome.storage.local.set({profile:x,memory:[]})',PROFILE)
+    profile=case.get('profile',PROFILE)
+    await worker.evaluate('x=>chrome.storage.local.set({profile:x,memory:[]})',profile)
     await panel.goto(endpoint)
     await panel.wait_for_function(ready,polling=25,timeout=6000)
     if await panel.evaluate('navigator.onLine'):
@@ -174,7 +186,7 @@ async def attempt(ctx,state,case,load_fixture,ready):
     saved=await worker.evaluate("()=>chrome.storage.local.get(['profile','memory'])")
     assert panel.url==endpoint and app.url==URL
     return dict(filled=before,undone=after,problem=bool(await panel.evaluate('problem')),
-                unchanged=saved==dict(profile=PROFILE,memory=[]))
+                unchanged=saved==dict(profile=profile,memory=[]))
 
 
 async def run():
@@ -188,6 +200,8 @@ async def run():
                 await state[2].route('http*://**/*',lambda rt:rt.abort())
                 data=dict(**meta,offline=True,checks={})
                 for name,c in CASES.items():
+                    if name.startswith(('radio-undo-','radio-prior-')):
+                        c=c|dict(profile=PROFILE|dict(student='No'))
                     row=await asyncio.wait_for(attempt(ctx,state,c,load_fixture,READY),35)
                     row['passed']=correct(name,row)
                     data['checks'][name]=row

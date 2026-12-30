@@ -714,6 +714,11 @@ function trigger(el,type){
   el.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,view:window,button:0,buttons:type==='mousedown'?1:0}));
 }
 function connected(f){
+  // The chosen radio may be a different element from the leading field.
+  // Recheck the native group before clicking or reverting any member.
+  if(f.kind==='radio'&&(!f.peers?.length||f.peers.some(p=>!p.isConnected||p.type!=='radio'||p.name!==f.e.name||
+     p.form!==f.e.form||p.getRootNode()!==f.e.getRootNode()||
+     p.disabled||p.matches(':disabled')||attr(p,'aria-disabled')==='true')))return false;
   return f.e.isConnected && !changed.has(f.e) && !f.e.disabled && !f.e.matches(':disabled') && attr(f.e,'aria-disabled')!=='true' && !f.peers?.some(p=>changed.has(p)) && (visible(f.e)||f.kind==='radio'||(f.kind==='file'&&fileVisible(f.e)));
 }
 function safeChoice(e){
@@ -974,6 +979,7 @@ function testValue(f){
 function validate(f){
   if(!f.e.isConnected)return 'Control replaced. Scan again';
   if(changed.has(f.e)&&f.kind!=='file')return 'Manually edited. Check the page';
+  if(f.kind==='radio'&&!connected(f))return 'Question changed. Check your answer on the page';
   if(!sameGraduation(f))return 'Graduation format changed. Check the date on the page';
   if(f.decision&&(!quickChoice(f)||!sameQuestion(f)||signature(f)!==f.signature))
     return 'Question changed. Check your answer on the page';
