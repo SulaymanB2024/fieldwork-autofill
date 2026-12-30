@@ -1,6 +1,18 @@
 # Handoff, December 30, 2026 (lead Claude)
 
-## START HERE: handoff, December 30, 2026 (second lead chat recycled at its limit)
+## STOPPED December 30, 2026, 3:20 PM
+Sulayman: "Commit all to git then stop". Start no trials, fixes or submissions until they say so.
+
+**Newest work:** `claude/fw-lab-53c8d4`, commit `6fae08f` (version 0.4.0, unfinished), pushed. Not merged or published. The chat building it was interrupted. By commit, against the six priorities below:
+- Persona `5b9adcd`; answers `d308e20`, `328bbd0`; speed `0e907e0`; cover letter `e4916c9`; popup `6fae08f`. No commit names the redesign.
+- **Checked at the stop:** all 12 `tests/*.cjs`, `tests/popup.py` and `tests/misses.py` pass.
+- **Not checked:** the 59-case review suite, the other browser tests, live sites, seconds saved, and the 18 wrong and 13 "should be left" answers.
+- `6fae08f` makes the extension run by itself on 17 job-site patterns (new `host_permissions`). Review that before merging.
+
+**Next test on resuming:** the review suite on `6fae08f` (must stay 0 wrong), then Brex in the test browser.
+**Only on this Mac:** `.private/` and `.runtime/lab` (sampled forms, labels, scratch scripts).
+
+## Earlier handoff, December 30, 2026 (second lead chat recycled at its limit)
 **Goal, in Sulayman's words:** "You need to be testing and sampling more stuff on the real world, logging ample telemetry so you can keep continuously improving." "Just ask the student once... auto-declare no and then allow the student to check it at the end." "Stop hedging. Take bets. Actually, make a good product."
 
 **Branch:** `claude/fw-lab-53c8d4`, commit `c78c43f`, pushed. Worktree `.claude/worktrees/fw-lab-53c8d4`. Not merged or published. Helpers' notes: `~/Library/Application Support/Claude/side-session-notes/local_a733f1a0-f40a-468d-9642-3db27fe587b7`.
@@ -24,7 +36,7 @@
 4. **Redesign** popup and side panel together: `sully-design`, three logged references, 390/1440 before/after.
 5. **Speed:** measure Brex and two others first, then one Sonnet helper as the only writer of `extension/engine.js`. Seconds before and after, review suite still 0 wrong.
 6. **Cover letter:** drafted on the device from real facts only, quick edit, PDF, attached. No server or paid AI.
-**Done means:** Brex opens with the popup unprompted, one press fills it with résumé and cover letter, seconds and pictures before/after, all checks pass, new recording sent to Sulayman. Nothing here has been started.
+**Done means:** Brex opens with the popup unprompted, one press fills it with résumé and cover letter, seconds and pictures before/after, all checks pass, new recording sent to Sulayman. Status: see the stop note above.
 
 **Paused until then**
 - Leftover misses: Databricks "What is your graduation date?" ("New or changed question": `signature()` or `before` differs between scan and fill), its degree-programme menu and checkbox groups; Airbnb French fluency "None"; Ashby radios that show an option as the question; résumé boxes in embedded frames (not looked at).
