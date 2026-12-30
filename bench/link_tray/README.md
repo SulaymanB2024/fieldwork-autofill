@@ -52,3 +52,9 @@ The panel clock runs from a trusted confirmation click until a verified result. 
 python -B scripts/reap.py python -B bench/link_tray/paired.py --out .tmp/links.json
 python -B bench/link_tray/paired.py --verify .tmp/links.json
 ```
+
+The offline fault check mutates copies in memory. Each trial must fail on an online observation, a submission event or extra input events that match at both readbacks. It checks the untouched series before and after the mutations.
+
+```sh
+python -B bench/link_tray/faults.py .tmp/links.json .tmp/programs.json
+```
