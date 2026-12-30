@@ -1,0 +1,352 @@
+{
+ "employer": "Jupiter Intelligence",
+ "title": "Quantitative Economic Modeler",
+ "board": "jupiterintel",
+ "site": "Lever",
+ "listing_id": "c9f015cd-7bf5-4af8-b2dc-53d11a4ed4aa",
+ "url": "https://jobs.lever.co/jupiterintel/a5004b2b-3724-417d-bdca-eaba0d760e93/apply",
+ "employer_id": "Ub40339027aaa9258",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC072",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:07:20.563125+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Pronouns",
+   "id": "pronouns",
+   "label": "Pronouns",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "He/him",
+    "She/her",
+    "They/them",
+    "Xe/xem",
+    "Ze/hir",
+    "Ey/em",
+    "Hir/hir",
+    "Fae/faer",
+    "Hu/hu",
+    "Use name only",
+    "Custom"
+   ],
+   "options": 11
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Twitter URL",
+   "id": "urls[Twitter]",
+   "label": "Twitter URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Other website",
+   "id": "urls[Other]",
+   "label": "Other website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Are you eligible to work for any employer in the US?",
+   "id": "cards[af5dba07-4113-4649-a42b-1cdacda0f481][field0]",
+   "label": "Are you eligible to work for any employer in the US? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|WIll you now or in the future require sponsorship",
+   "id": "cards[af5dba07-4113-4649-a42b-1cdacda0f481][field1]",
+   "label": "WIll you now or in the future require sponsorship ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian ",
+   "id": "eeo[race]",
+   "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian (Not Hispanic or Latino) American Indian or Alaska Native (Not Hispanic or Latino) Two or ",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Hispanic or Latino",
+    "White (Not Hispanic or Latino)",
+    "Black or African American (Not Hispanic or Latino)",
+    "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "Asian (Not Hispanic or Latino)",
+    "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "Two or More Races (Not Hispanic or Latino)",
+    "Decline to self-identify"
+   ],
+   "options": 9
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran sta",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran status",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "I identify as one or more of the classifications of protected veteran listed above",
+    "I am not a protected veteran",
+    "I decline to self-identify for protected veteran status"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|Disability status Select ... Yes, I have a disability, or have had one in the past No, I do not have a disability and have not had one in the past I do not want to answer",
+   "id": "disabilitySelectElement",
+   "label": "Disability status Select ... Yes, I have a disability, or have had one in the past No, I do not have a disability and have not had one in the past I do not want to answer",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Yes, I have a disability, or have had one in the past",
+    "No, I do not have a disability and have not had one in the past",
+    "I do not want to answer"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "checkbox|Yes, Jupiter Intelligence, Inc. can contact me about future job opportunities for up to 2 years",
+   "id": "consent[marketing]",
+   "label": "Yes, Jupiter Intelligence, Inc. can contact me about future job opportunities for up to 2 years",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes, Jupiter Intelligence, Inc. can contact me about future job opportunities for up to 2 years"
+   ],
+   "options": 1
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1256,
+ "loadMs": 2665,
+ "resolved": "https://jobs.lever.co/jupiterintel/a5004b2b-3724-417d-bdca-eaba0d760e93/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:07:23.801162+00:00"
+}

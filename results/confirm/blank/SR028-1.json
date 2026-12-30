@@ -1,0 +1,473 @@
+{
+ "site": "Greenhouse",
+ "board": "queracomputing",
+ "employer": "QuEra Computing",
+ "title": "Technical Product Management Intern",
+ "listing_id": "7fe3a334-d820-4526-b73b-f72bcf8288ee",
+ "url": "https://job-boards.greenhouse.io/queracomputinginc/jobs/5495037008",
+ "employer_id": "U384230a736eb548e",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR028",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:07:06.101934+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "preferred_name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|School",
+   "id": "school--0",
+   "label": "School*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Degree",
+   "id": "degree--0",
+   "label": "Degree*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Discipline",
+   "id": "discipline--0",
+   "label": "Discipline*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Start date month",
+   "id": "start-month--0",
+   "label": "Start date month",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "number|Start date year",
+   "id": "start-year--0",
+   "label": "Start date year",
+   "type": "number",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|End date month",
+   "id": "end-month--0",
+   "label": "End date month",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "number|End date year",
+   "id": "end-year--0",
+   "label": "End date year",
+   "type": "number",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred Name",
+   "id": "question_19429540008",
+   "label": "Preferred Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Address Line 1",
+   "id": "question_19429541008",
+   "label": "Address Line 1*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Address Line 2",
+   "id": "question_19429542008",
+   "label": "Address Line 2",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|City/Town",
+   "id": "question_19429543008",
+   "label": "City/Town*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|State/Province/Region",
+   "id": "question_19429544008",
+   "label": "State/Province/Region*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Postal/ZIP Code",
+   "id": "question_19429545008",
+   "label": "Postal/ZIP Code *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Country#2",
+   "id": "question_19429546008",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Highest Level of Education Obtained",
+   "id": "question_19429547008",
+   "label": "Highest Level of Education Obtained *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_19429548008",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Website",
+   "id": "question_19429549008",
+   "label": "Website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Github Link",
+   "id": "question_19429550008",
+   "label": "Github Link*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|How did you hear about us?",
+   "id": "question_19429551008",
+   "label": "How did you hear about us?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Gender",
+   "id": "gender",
+   "label": "Gender",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Are you Hispanic/Latino?",
+   "id": "hispanic_ethnicity",
+   "label": "Are you Hispanic/Latino?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Veteran Status",
+   "id": "veteran_status",
+   "label": "Veteran Status",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1459,
+ "loadMs": 3204,
+ "resolved": "https://job-boards.greenhouse.io/queracomputinginc/jobs/5495037008",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:07:10.788583+00:00"
+}

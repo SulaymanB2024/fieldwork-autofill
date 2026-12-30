@@ -1,0 +1,308 @@
+{
+ "site": "Lever",
+ "board": "zoox",
+ "employer": "Zoox",
+ "title": "Software Engineer Intern - Autonomy Software",
+ "listing_id": "07a19024-a7e3-4ed0-8957-671b7122f176",
+ "url": "https://jobs.lever.co/zoox/7b20b929-d9a4-4995-a472-16cd4925a877/apply",
+ "employer_id": "U9500d7c6fca7110b",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR049",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:06:01.613861+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Pronouns",
+   "id": "pronouns",
+   "label": "Pronouns",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "He/him",
+    "She/her",
+    "They/them",
+    "Xe/xem",
+    "Ze/hir",
+    "Ey/em",
+    "Hir/hir",
+    "Fae/faer",
+    "Hu/hu",
+    "Use name only",
+    "Custom"
+   ],
+   "options": 11
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Other website",
+   "id": "urls[Other]",
+   "label": "Other website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Export Control & Compliance: for the sole purpose of determining export licensing requirements, please list any countries of which you are a citizen or legal permanent resident, and when you",
+   "id": "cards[a2372ae3-9a0f-4019-9829-c498361f9ca1][field0]",
+   "label": "Export Control & Compliance: for the sole purpose of determining export licensing requirements, please list any countries of which you are a citizen or legal permanent resident, and when you obtained such status. ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|When are you graduating? Please list the full month and year (e.g. December 2025).",
+   "id": "cards[a2372ae3-9a0f-4019-9829-c498361f9ca1][field2]",
+   "label": "When are you graduating? Please list the full month and year (e.g. December 2025). ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|How did you hear about us?",
+   "id": "cards[a2372ae3-9a0f-4019-9829-c498361f9ca1][field3]",
+   "label": "How did you hear about us? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Zoox Careers Page",
+    "Employee Referral",
+    "Indeed / Glassdoor",
+    "LinkedIn",
+    "Recruiter Outreach",
+    "Social Media"
+   ],
+   "options": 6
+  },
+  {
+   "uid": "text|If you attended an on-campus or virtual event, which did you attend?",
+   "id": "cards[a2372ae3-9a0f-4019-9829-c498361f9ca1][field4]",
+   "label": "If you attended an on-campus or virtual event, which did you attend?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian ",
+   "id": "eeo[race]",
+   "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian (Not Hispanic or Latino) American Indian or Alaska Native (Not Hispanic or Latino) Two or ",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Hispanic or Latino",
+    "White (Not Hispanic or Latino)",
+    "Black or African American (Not Hispanic or Latino)",
+    "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "Asian (Not Hispanic or Latino)",
+    "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "Two or More Races (Not Hispanic or Latino)",
+    "Decline to self-identify"
+   ],
+   "options": 9
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "I am a veteran",
+    "I am not a veteran",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 7066,
+ "loadMs": 8636,
+ "resolved": "https://jobs.lever.co/zoox/7b20b929-d9a4-4995-a472-16cd4925a877/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:06:10.713233+00:00"
+}

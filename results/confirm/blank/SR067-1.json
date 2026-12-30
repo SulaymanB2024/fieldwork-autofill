@@ -1,0 +1,560 @@
+{
+ "site": "Lever",
+ "board": "cirrus",
+ "employer": "Cirrus Logic",
+ "title": "Digital Design Engineer Intern",
+ "listing_id": "0eae032a-b813-45a7-a418-c2b4a4894fcf",
+ "url": "https://jobs.eu.lever.co/cirrus/0310fbd1-a2a8-4c0f-a842-86e05ae7d98e/apply",
+ "employer_id": "U14ba4948e8bf106e",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR067",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:06:22.893021+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "select-one|Which location are you applying for?",
+   "id": "opportunityLocationId",
+   "label": "Which location are you applying for?",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Austin, Texas",
+    "Chandler, Arizona",
+    "Greensboro, North Carolina"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Twitter URL",
+   "id": "urls[Twitter]",
+   "label": "Twitter URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Other website",
+   "id": "urls[Other]",
+   "label": "Other website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Were you referred by a current Cirrus Logic employee?",
+   "id": "cards[c0d409cf-d4f5-4781-9a2b-20e2721b1001][field0]",
+   "label": "Were you referred by a current Cirrus Logic employee?",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "options": 2
+  },
+  {
+   "uid": "textarea|Please enter the name of the person who referred you or type, \"None\"",
+   "id": "cards[c0d409cf-d4f5-4781-9a2b-20e2721b1001][field1]",
+   "label": "Please enter the name of the person who referred you or type, \"None\"",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Will you be enrolled in a university at the time of this internship?",
+   "id": "cards[519805ad-ba49-45c9-bb59-915a2552a492][field0]",
+   "label": "Will you be enrolled in a university at the time of this internship? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Are you currently enrolled in or pursuing a Master's or PhD degree program?",
+   "id": "cards[519805ad-ba49-45c9-bb59-915a2552a492][field1]",
+   "label": "Are you currently enrolled in or pursuing a Master's or PhD degree program? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "select-one|GPA",
+   "id": "cards[de15bffa-6ff6-4a1b-91dc-ae0e2978ba42][field0]",
+   "label": "GPA ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Please select from the following",
+    "2.0 Below",
+    "2.0 - 3.0",
+    "3.1 - 3.4",
+    "3.5 - 3.9",
+    "4.0"
+   ],
+   "options": 6
+  },
+  {
+   "uid": "radio|What is your expected month and year of graduation?",
+   "id": "cards[f3fe318a-3961-48d0-b21c-5745a7b4bcf3][field0]",
+   "label": "What is your expected month and year of graduation? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Summer 2027",
+    "Winter 2027",
+    "Spring 2028",
+    "Summer 2028",
+    "Future Graduation Date"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "checkbox|What timeframe are you looking to intern?",
+   "id": "cards[5acfe112-501f-4e13-912b-d0a82cd4004c][field0]",
+   "label": "What timeframe are you looking to intern? ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Winter/Spring 2027",
+    "Summer 2027",
+    "Fall 2027"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "checkbox|This role requires working in person. What office location are you interested in working at?",
+   "id": "cards[0d24affb-c20f-43cf-a3fa-8ec1fbbf266d][field0]",
+   "label": "This role requires working in person. What office location are you interested in working at? ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Austin, Texas",
+    "Greensboro, North Carolina",
+    "Chandler, Arizona",
+    "I'm open to any location."
+   ],
+   "options": 4
+  },
+  {
+   "uid": "radio|Are you based within commutable distance of the work location listed in the job posting?",
+   "id": "cards[0d08ff62-4f50-457d-9c1e-574744fab2e9][field0]",
+   "label": "Are you based within commutable distance of the work location listed in the job posting? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes, I am located within a commutable distance to this office",
+    "No, I am not located within a commutable distance to this office"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|If you answered no the above question, are you willing to relocate before beginning employment with Cirrus Logic?",
+   "id": "cards[0d08ff62-4f50-457d-9c1e-574744fab2e9][field1]",
+   "label": "If you answered no the above question, are you willing to relocate before beginning employment with Cirrus Logic?",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes, I am willing to relocate to a commutable distance of this office.",
+    "No, I am not willing to relocate."
+   ],
+   "options": 2
+  },
+  {
+   "uid": "checkbox|Cirrus Logic is committed to safeguarding your personal information. Various data protection laws require us to share detailed information about how we process the personal information that ",
+   "id": "cards[9d175a52-dea2-4ea2-a8ed-3c82fb6fb552][field0]",
+   "label": "Cirrus Logic is committed to safeguarding your personal information. Various data protection laws require us to share detailed information about how we process the personal information that we may collect about you during our recruitment and onboarding processes. This invariably ",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Acknowledged"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "radio|Are you a US citizen, legal permanent resident, asylee, or refugee?",
+   "id": "cards[d18c1078-1ee3-486d-8bbd-8194671db544][field0]",
+   "label": "Are you a US citizen, legal permanent resident, asylee, or refugee? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|If you answered no to the above question, what type of visa are you on:",
+   "id": "cards[d18c1078-1ee3-486d-8bbd-8194671db544][field1]",
+   "label": "If you answered no to the above question, what type of visa are you on: ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "H1B visa",
+    "F1 or OPT/CPT",
+    "TN visa",
+    "O1 visa",
+    "J1 visa",
+    "H4 with EAD",
+    "AOS EAD",
+    "L2",
+    "Other",
+    "N/A - I am a US citizen, legal permanent resident, asylee or refugee"
+   ],
+   "options": 10
+  },
+  {
+   "uid": "checkbox|Cirrus Logic is a multinational technology company with its corporate headquarters in the United States. U.S. export control laws, including the Export Administration Regulations (“EAR”) and",
+   "id": "cards[45254036-0f38-4d61-80e5-471bdee2539e][field0]",
+   "label": "Cirrus Logic is a multinational technology company with its corporate headquarters in the United States. U.S. export control laws, including the Export Administration Regulations (“EAR”) and Office of Foreign Assets Control (“OFAC”) regulations, require that Cirrus Logic obtain a",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "By checking this box, I confirm that I have read and understood the information regarding U.S. export control "
+   ],
+   "options": 1
+  },
+  {
+   "uid": "radio|Are you a U.S. person, which means you are one of the following: U.S. citizen; U.S. national under 8 U.S.C. 1408; Alien lawfully admitted for permanent residence (green card holder); Alien l",
+   "id": "cards[45254036-0f38-4d61-80e5-471bdee2539e][field1]",
+   "label": "Are you a U.S. person, which means you are one of the following: U.S. citizen; U.S. national under 8 U.S.C. 1408; Alien lawfully admitted for permanent residence (green card holder); Alien lawfully admitted for temporary residence* under 8 U.S.C. 1160(a) or 8 U.S.C. 1255a(a); Ali",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Are you a foreign person of an “Embargoed Country,” as denoted by the U.S. Government, including by the U.S. Department of Treasury, Office of Foreign Assets Control, that may require a lice",
+   "id": "cards[45254036-0f38-4d61-80e5-471bdee2539e][field2]",
+   "label": "Are you a foreign person of an “Embargoed Country,” as denoted by the U.S. Government, including by the U.S. Department of Treasury, Office of Foreign Assets Control, that may require a license for deemed export purposes? Examples of countries that may require a license for deeme",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|If you answered “YES” to whether you are a foreign person of an “Embargoed Country,” then have you obtained permanent residency/citizenship in an alternative (non-embargoed) country?",
+   "id": "cards[45254036-0f38-4d61-80e5-471bdee2539e][field3]",
+   "label": "If you answered “YES” to whether you are a foreign person of an “Embargoed Country,” then have you obtained permanent residency/citizenship in an alternative (non-embargoed) country? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1425,
+ "loadMs": 2978,
+ "resolved": "https://jobs.eu.lever.co/cirrus/0310fbd1-a2a8-4c0f-a842-86e05ae7d98e/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:06:26.218607+00:00"
+}

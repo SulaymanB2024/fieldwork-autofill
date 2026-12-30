@@ -1,0 +1,329 @@
+{
+ "site": "Lever",
+ "board": "evr",
+ "employer": "Elk Valley Resources",
+ "title": "Business Administration Co-op - Maintenance Excellence",
+ "listing_id": "bf10f932-def2-46c2-9a0f-be6df20713d7",
+ "url": "https://jobs.lever.co/evr/8abe681c-83b1-4652-a2fe-b2a7c0c9d0b6/apply",
+ "employer_id": "U8d880178f49f8936",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR030",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:06:22.270297+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Are you presently a registered student?",
+   "id": "cards[d1c16983-41d7-4b38-97a9-1bf6142c0b96][field0]",
+   "label": "Are you presently a registered student? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "select-one|Which school are you currently attending?",
+   "id": "cards[d1c16983-41d7-4b38-97a9-1bf6142c0b96][field1]",
+   "label": "Which school are you currently attending? ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Acadia",
+    "BCIT",
+    "College of the North Atlantic",
+    "COTR",
+    "Dalhousie University",
+    "Durham College",
+    "University of Guelph",
+    "Lakehead University",
+    "Lakeland College",
+    "Lambton College",
+    "Laurentian University"
+   ],
+   "options": 41
+  },
+  {
+   "uid": "text|When is your anticipated graduation date?",
+   "id": "cards[d1c16983-41d7-4b38-97a9-1bf6142c0b96][field2]",
+   "label": "When is your anticipated graduation date? ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Does your program of study require you to fulfill your co-op work term(s), practicum, or work integrated learning hours to receive your credentials?",
+   "id": "cards[d1c16983-41d7-4b38-97a9-1bf6142c0b96][field3]",
+   "label": "Does your program of study require you to fulfill your co-op work term(s), practicum, or work integrated learning hours to receive your credentials? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Are you legally entitled to work in Canada?",
+   "id": "cards[d1c16983-41d7-4b38-97a9-1bf6142c0b96][field4]",
+   "label": "Are you legally entitled to work in Canada? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Which type of Driver's license do you hold?",
+   "id": "cards[d1c16983-41d7-4b38-97a9-1bf6142c0b96][field5]",
+   "label": "Which type of Driver's license do you hold? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Valid Canadian Drivers License (eg. Class 5)",
+    "Learner's Drivers License (eg. Class 7)",
+    "International Drivers License",
+    "No Valid Drivers License"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "radio|Successful candidates must be willing to satisfy the pre-employment requirements. These consists of a pre-employment drug screen (including marijuana) and professional references. Please ack",
+   "id": "cards[d1c16983-41d7-4b38-97a9-1bf6142c0b96][field6]",
+   "label": "Successful candidates must be willing to satisfy the pre-employment requirements. These consists of a pre-employment drug screen (including marijuana) and professional references. Please acknowledge that you are willing to complete these pre-employment requirements. ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|Do you require a work permit to be able to accept a co-op position for the upcoming term? If yes, what is the current status of your work permit?",
+   "id": "cards[d1c16983-41d7-4b38-97a9-1bf6142c0b96][field7]",
+   "label": "Do you require a work permit to be able to accept a co-op position for the upcoming term? If yes, what is the current status of your work permit? ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|What length of term are you available for? Please select all that apply.",
+   "id": "cards[d1c16983-41d7-4b38-97a9-1bf6142c0b96][field8]",
+   "label": "What length of term are you available for? Please select all that apply. ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "4 Month",
+    "8 Month",
+    "12 Month"
+   ],
+   "options": 3
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1104,
+ "loadMs": 2492,
+ "resolved": "https://jobs.lever.co/evr/8abe681c-83b1-4652-a2fe-b2a7c0c9d0b6/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:06:25.346954+00:00"
+}

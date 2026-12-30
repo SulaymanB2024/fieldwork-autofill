@@ -1,0 +1,211 @@
+{
+ "employer": "Remarcable",
+ "title": "Associate Analytics Engineer 1",
+ "board": "remarcable",
+ "site": "Ashby",
+ "listing_id": "3a9ec6b1-a03a-4471-8b14-0675f36e938d",
+ "url": "https://jobs.ashbyhq.com/remarcable-inc/c1429908-55c0-4e0b-849c-00424ed89aa3/application",
+ "employer_id": "Uafc197603f713053",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC061",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:06:38.246498+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "91008654-1af2-4732-a562-4dd6aa283c10",
+   "label": "Phone",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "2948a6c4-a377-4e78-b5f0-16b7cfc53735",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Location",
+   "id": "",
+   "label": "Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+   "id": "",
+   "label": "Are you legally authorized to work in Canada without requiring employer-sponsored visa support?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+   "id": "ed4b3fbe-0f65-49aa-b226-3dc054c44e66_a4938ff6-fb38-4abf-b72a-146263e7ce75-labeled-radio-0",
+   "label": "Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes, I live in Metro Vancouver and I'm willing to commute to the Downtown Office 3-5 days per week.",
+    "No, I do not live in Metro Vancouver but I am willing to relocate and work in-office.",
+    "I do not live in Vancouver and unable to work from the office."
+   ],
+   "options": 3
+  },
+  {
+   "uid": "toggle|Are you able to travel to the US for training or meetings?",
+   "id": "",
+   "label": "Are you able to travel to the US for training or meetings?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplicate that data using SQL, and when would ",
+   "id": "290a286d-abb1-43cb-92a2-4a6548c283b6",
+   "label": "Imagine a supplier sends a messy spreadsheet or CSV with duplicate rows, missing fields, and inconsistent formatting. How would you clean and deduplicate that data using SQL, and when would you use Python first?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how the metric should be defined, and how woul",
+   "id": "cef316b1-4157-4493-ba0d-3b42176d7ecd",
+   "label": "Before building a dbt table that powers a dashboard for product usage, ARR, or NRR, how would you align with product or operations teammates on how the metric should be defined, and how would you double-check your numbers before sharing them?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 857,
+ "loadMs": 4029,
+ "resolved": "https://jobs.ashbyhq.com/remarcable-inc/c1429908-55c0-4e0b-849c-00424ed89aa3/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:06:42.873709+00:00"
+}

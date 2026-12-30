@@ -1,0 +1,309 @@
+{
+ "employer": "Proton",
+ "title": "Mobile Product Engineer",
+ "board": "proton",
+ "site": "Greenhouse",
+ "listing_id": "38c7bca8-a829-421a-bb98-bfde7521a0d8",
+ "url": "https://job-boards.eu.greenhouse.io/proton/jobs/5047490101",
+ "employer_id": "Ua8295e5bdcb56fdc",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC096",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:06:52.243598+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "preferred_name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "checkbox|Which platform(s) have you shipped production apps on?",
+   "id": "question_10166535101[]_76791795101",
+   "label": "Which platform(s) have you shipped production apps on? *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "iOS (Swift / SwiftUI)",
+    "Android (Kotlin / Jetpack Compose)",
+    "Rust",
+    "Other",
+    "None yet"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "text|If you selected Other, please specify.",
+   "id": "question_10166536101",
+   "label": "If you selected Other, please specify.",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Share a link to an app on the App Store or Google Play you've worked on, and briefly describe what you built.",
+   "id": "question_10166537101",
+   "label": "Share a link to an app on the App Store or Google Play you've worked on, and briefly describe what you built.*",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Do you have the right to work in the UK?",
+   "id": "question_10166538101",
+   "label": "Do you have the right to work in the UK?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|If you hold a visa or work permit, what type is it?",
+   "id": "question_10166539101",
+   "label": "If you hold a visa or work permit, what type is it?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Where are you currently located? Please state the country.",
+   "id": "question_10166540101",
+   "label": "Where are you currently located? Please state the country. *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|What are your compensation expectations? Please share your expected annual gross base salary in GBP and, if relevant, your expected total compensation including bonus and equity.",
+   "id": "question_10166541101",
+   "label": "What are your compensation expectations? Please share your expected annual gross base salary in GBP and, if relevant, your expected total compensation including bonus and equity.*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Tell us about your AI tooling set-up. Which tools do you use day to day (e.g. coding agents, IDE assistants, custom instructions or workflows), and how do you check the quality of what they ",
+   "id": "question_10166542101",
+   "label": "Tell us about your AI tooling set-up. Which tools do you use day to day (e.g. coding agents, IDE assistants, custom instructions or workflows), and how do you check the quality of what they produce? If you haven't used AI tools in your work yet, tell us that instead and why.*",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Please share your LinkedIn profile / GitHub / Portfolio",
+   "id": "question_10166543101",
+   "label": "Please share your LinkedIn profile / GitHub / Portfolio",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Anything else you want to share?",
+   "id": "question_10166544101",
+   "label": "Anything else you want to share?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1172,
+ "loadMs": 2689,
+ "resolved": "https://job-boards.eu.greenhouse.io/proton/jobs/5047490101",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:06:55.981983+00:00"
+}

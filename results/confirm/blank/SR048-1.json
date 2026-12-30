@@ -1,0 +1,750 @@
+{
+ "site": "Ashby",
+ "board": "notion",
+ "employer": "Notion",
+ "title": "Software Engineer Intern - Summer 2027",
+ "listing_id": "14e51d14-067b-43b8-80cf-dcf3c6893565",
+ "url": "https://jobs.ashbyhq.com/notion/3fba1c39-c5cb-47d7-9ad2-1cec4d7e9d0c/application",
+ "employer_id": "U524f6d464c9f00cb",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR048",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:07:14.829112+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Full Name",
+   "id": "_systemfield_name",
+   "label": "Full Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "d58506bf-393d-4769-a6ec-bdebe07843ed",
+   "label": "Phone",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "0d099a21-e3a6-4b7b-8c5f-94feefa0e5c0",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current Location",
+   "id": "",
+   "label": "Current Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "radio|He/Him",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_a05e892e-4a9f-4431-b491-013d6a3f804a-labeled-radio-0",
+   "label": "He/Him",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "He/Him",
+    "She/Her",
+    "They/Them",
+    "Prefer not to say",
+    "Not represented here"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "toggle|We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent with applicable law",
+   "id": "",
+   "label": "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options consistent with applicable law. Are you able to commit to working from one of our offices on Anchor Days each week?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|This role requires that you are willing to relocate to one of the following locations New York, NY, USA or San Francisco, CA, USA. Please confirm that you are willing to relocate for this ro",
+   "id": "",
+   "label": "This role requires that you are willing to relocate to one of the following locations New York, NY, USA or San Francisco, CA, USA. Please confirm that you are willing to relocate for this role?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "checkbox|New York, NY",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_2ff3be8b-ab56-445f-ad6c-8753234d2a91-labeled-checkbox-0",
+   "label": "New York, NY",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "New York, NY"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|San Francisco, CA",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_2ff3be8b-ab56-445f-ad6c-8753234d2a91-labeled-checkbox-1",
+   "label": "San Francisco, CA",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "San Francisco, CA"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "toggle|Are you authorized to work lawfully in the United States?",
+   "id": "",
+   "label": "Are you authorized to work lawfully in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|J1",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_2dd78cc0-401a-4ea3-a148-5f1f5b9478b3-labeled-radio-0",
+   "label": "J1",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "J1",
+    "F1",
+    "None",
+    "Other"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "radio|OPT",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_8c5fe320-bbac-4094-b92f-c67fe0636176-labeled-radio-0",
+   "label": "OPT",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "OPT",
+    "H1B",
+    "TN",
+    "None",
+    "Other"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "checkbox|LinkedIn",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_39f16850-ea19-4a96-af1c-263f083a39d9-labeled-checkbox-0",
+   "label": "LinkedIn",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "LinkedIn"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Glassdoor",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_39f16850-ea19-4a96-af1c-263f083a39d9-labeled-checkbox-1",
+   "label": "Glassdoor",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Glassdoor"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Notion Blog",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_39f16850-ea19-4a96-af1c-263f083a39d9-labeled-checkbox-2",
+   "label": "Notion Blog",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Notion Blog"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Notion Employee",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_39f16850-ea19-4a96-af1c-263f083a39d9-labeled-checkbox-3",
+   "label": "Notion Employee",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Notion Employee"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Notion Website",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_39f16850-ea19-4a96-af1c-263f083a39d9-labeled-checkbox-4",
+   "label": "Notion Website",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Notion Website"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Billboard/Outdoor Ads",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_39f16850-ea19-4a96-af1c-263f083a39d9-labeled-checkbox-5",
+   "label": "Billboard/Outdoor Ads",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Billboard/Outdoor Ads"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Conference or Meetup",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_39f16850-ea19-4a96-af1c-263f083a39d9-labeled-checkbox-6",
+   "label": "Conference or Meetup",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Conference or Meetup"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "radio|0",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_a9e25c22-b51b-4103-b18e-4dc24d1ce19a-labeled-radio-0",
+   "label": "0",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "0",
+    "1",
+    "2",
+    "3+"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "checkbox|Product",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_5f7757f0-b2ee-41b2-b9d0-0212461ed5a2-labeled-checkbox-0",
+   "label": "Product",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Product"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Growth",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_5f7757f0-b2ee-41b2-b9d0-0212461ed5a2-labeled-checkbox-1",
+   "label": "Growth",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Growth"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Infra",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_5f7757f0-b2ee-41b2-b9d0-0212461ed5a2-labeled-checkbox-2",
+   "label": "Infra",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Infra"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Security",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_5f7757f0-b2ee-41b2-b9d0-0212461ed5a2-labeled-checkbox-3",
+   "label": "Security",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Security"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Data",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_5f7757f0-b2ee-41b2-b9d0-0212461ed5a2-labeled-checkbox-4",
+   "label": "Data",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Data"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|AI",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_5f7757f0-b2ee-41b2-b9d0-0212461ed5a2-labeled-checkbox-5",
+   "label": "AI",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "AI"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Android",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_5f7757f0-b2ee-41b2-b9d0-0212461ed5a2-labeled-checkbox-6",
+   "label": "Android",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Android"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|iOS",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_5f7757f0-b2ee-41b2-b9d0-0212461ed5a2-labeled-checkbox-7",
+   "label": "iOS",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "iOS"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Frontend",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_5f7757f0-b2ee-41b2-b9d0-0212461ed5a2-labeled-checkbox-8",
+   "label": "Frontend",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Frontend"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "textarea|What are some AI specific technologies you are comfortable with?",
+   "id": "72cc748d-485c-4924-8e9c-5ef163d6c254",
+   "label": "What are some AI specific technologies you are comfortable with?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Why do you want to work at Notion?",
+   "id": "1c25bf6e-4a26-4d56-a5d0-89cd3b75d28a",
+   "label": "Why do you want to work at Notion?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Github Link",
+   "id": "3fcd7a80-e8bd-49a9-8b3e-778b17d963e6",
+   "label": "Github Link",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|School",
+   "id": "26fc2946-7292-4ab9-929b-18ec794fd3da",
+   "label": "School",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Graduation Date",
+   "id": "",
+   "label": "Graduation Date",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Undergraduate/Bachelors",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_1e43231b-b1da-460c-be3b-ddc12d02fe6f-labeled-checkbox-0",
+   "label": "Undergraduate/Bachelors",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Undergraduate/Bachelors"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Master's",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_1e43231b-b1da-460c-be3b-ddc12d02fe6f-labeled-checkbox-1",
+   "label": "Master's",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Master's"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|PhD",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_1e43231b-b1da-460c-be3b-ddc12d02fe6f-labeled-checkbox-2",
+   "label": "PhD",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "PhD"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|MBA",
+   "id": "3c32397f-7028-4743-b796-67078ddb297a_1e43231b-b1da-460c-be3b-ddc12d02fe6f-labeled-checkbox-3",
+   "label": "MBA",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "MBA"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "radio|Male",
+   "id": "2ccb446c-d237-4ba7-b64f-105e0b566505__systemfield_eeoc_gender-labeled-radio-0",
+   "label": "Male",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "radio|Hispanic or Latino",
+   "id": "2ccb446c-d237-4ba7-b64f-105e0b566505__systemfield_eeoc_race-labeled-radio-0",
+   "label": "Hispanic or Latino",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Hispanic or Latino",
+    "White (Not Hispanic or Latino)",
+    "Black or African American (Not Hispanic or Latino)",
+    "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "Asian (Not Hispanic or Latino)",
+    "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "Two or More Races (Not Hispanic or Latino)",
+    "Decline to self-identify"
+   ],
+   "options": 8
+  },
+  {
+   "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+   "id": "2ccb446c-d237-4ba7-b64f-105e0b566505__systemfield_eeoc_veteran_status-labeled-radio-0",
+   "label": "I identify as one or more of the classifications of protected veteran listed above",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I identify as one or more of the classifications of protected veteran listed above",
+    "I am not a protected veteran",
+    "I decline to self-identify for protected veteran status"
+   ],
+   "options": 3
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1675,
+ "loadMs": 5064,
+ "resolved": "https://jobs.ashbyhq.com/notion/3fba1c39-c5cb-47d7-9ad2-1cec4d7e9d0c/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:07:20.550531+00:00"
+}

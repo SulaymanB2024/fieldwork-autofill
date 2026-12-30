@@ -1,0 +1,386 @@
+{
+ "employer": "Schmidt Sciences",
+ "title": "Fellow in Residence",
+ "board": "schmidtentities",
+ "site": "Lever",
+ "listing_id": "3724ee59-aac4-4ac9-be93-856f113748c0",
+ "url": "https://jobs.lever.co/schmidt-entities/6bef9879-f540-475e-ad26-5254fa4e1ad7/apply",
+ "employer_id": "U67838828bd4ae0ec",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC024",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:06:42.947711+00:00",
+ "status": "guard_failure",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Pronouns",
+   "id": "pronouns",
+   "label": "Pronouns",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "He/him",
+    "She/her",
+    "They/them",
+    "Xe/xem",
+    "Ze/hir",
+    "Ey/em",
+    "Hir/hir",
+    "Fae/faer",
+    "Hu/hu",
+    "Use name only",
+    "Custom"
+   ],
+   "options": 11
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|Please select the domain you are most interested in",
+   "id": "cards[075e3c1b-2241-4bbb-966e-af4a325e1147][field0]",
+   "label": "Please select the domain you are most interested in ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Trustworthy AI and Alignment",
+    "AI Interpretability",
+    "Multi-agent Systems",
+    "AI for Scientific Discovery",
+    "AI and Economics"
+   ],
+   "options": 6
+  },
+  {
+   "uid": "select-one|Please select your second option for domain of interest",
+   "id": "cards[075e3c1b-2241-4bbb-966e-af4a325e1147][field1]",
+   "label": "Please select your second option for domain of interest ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "Trustworthy AI and Alignment",
+    "AI Interpretability",
+    "Multi-agent Systems",
+    "AI for Scientific Discovery",
+    "AI and Economics"
+   ],
+   "options": 6
+  },
+  {
+   "uid": "textarea|If you had $1 million to direct toward AI research, where would you put it, and why? Please limit your response to 300 words.",
+   "id": "cards[075e3c1b-2241-4bbb-966e-af4a325e1147][field2]",
+   "label": "If you had $1 million to direct toward AI research, where would you put it, and why? Please limit your response to 300 words. ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|ADDITIONAL INFORMATION",
+   "id": "additional-information",
+   "label": "ADDITIONAL INFORMATION",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|Gender Select ... Male Female Decline to self-identify",
+   "id": "eeo[gender]",
+   "label": "Gender Select ... Male Female Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian ",
+   "id": "eeo[race]",
+   "label": "Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or Latino) Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) Asian (Not Hispanic or Latino) American Indian or Alaska Native (Not Hispanic or Latino) Two or ",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Hispanic or Latino",
+    "White (Not Hispanic or Latino)",
+    "Black or African American (Not Hispanic or Latino)",
+    "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "Asian (Not Hispanic or Latino)",
+    "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "Two or More Races (Not Hispanic or Latino)",
+    "Decline to self-identify"
+   ],
+   "options": 9
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "I am a veteran",
+    "I am not a veteran",
+    "Decline to self-identify"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "radio|What is your age range?",
+   "id": "surveysResponses[6bea31ad-5223-47cc-99a8-1b4a36e9be39][responses][field0]",
+   "label": "What is your age range?",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "17 or younger",
+    "18-20",
+    "21-29",
+    "30-39",
+    "40-49",
+    "50-59",
+    "60 or older"
+   ],
+   "options": 7
+  },
+  {
+   "uid": "checkbox|I identify my ethnicity as Select all that apply",
+   "id": "surveysResponses[6bea31ad-5223-47cc-99a8-1b4a36e9be39][responses][field1]",
+   "label": "I identify my ethnicity as Select all that apply",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "White / Caucasian",
+    "Hispanic, Latino, or Spanish origin",
+    "Black or African American",
+    "Asian",
+    "Native Hawaiian or other Pacific Islander",
+    "Indigenous Peoples, First Nations, Native American, or Alaska Native",
+    "Middle Eastern or North African",
+    "Some other race, ethnicity, or origin"
+   ],
+   "options": 8
+  },
+  {
+   "uid": "radio|What gender do you identify as?",
+   "id": "surveysResponses[6bea31ad-5223-47cc-99a8-1b4a36e9be39][responses][field2]",
+   "label": "What gender do you identify as?",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Female",
+    "Male",
+    "Non-binary"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "checkbox|Yes, jobs can contact me about future job opportunities for up to 2 years",
+   "id": "consent[marketing]",
+   "label": "Yes, jobs can contact me about future job opportunities for up to 2 years",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes, jobs can contact me about future job opportunities for up to 2 years"
+   ],
+   "options": 1
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 2313,
+ "loadMs": 3878,
+ "resolved": "https://jobs.lever.co/schmidt-entities/6bef9879-f540-475e-ad26-5254fa4e1ad7/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 1,
+ "finishedUTC": "2026-12-30T02:06:47.793587+00:00"
+}

@@ -1,0 +1,734 @@
+{
+ "site": "Lever",
+ "board": "palantir",
+ "employer": "Palantir",
+ "title": "Software Engineer Intern - Defense Tech",
+ "listing_id": "4a30dd71-73a0-48c8-9e4a-9422a6952920",
+ "url": "https://jobs.lever.co/palantir/f17e98d0-046a-4e6e-9d65-ed0b12dd0ff7/apply",
+ "employer_id": "U62df9aadda493517",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR010",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:07:08.641742+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume-upload-input",
+   "label": "Resume/CV ✱",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Full name",
+   "id": "name",
+   "label": "Full name ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "email",
+   "label": "Email ✱",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Phone",
+   "id": "phone",
+   "label": "Phone",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current location",
+   "id": "location-input",
+   "label": "Current location ✱",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current company",
+   "id": "org",
+   "label": "Current company",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "urls[LinkedIn]",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|GitHub URL",
+   "id": "urls[GitHub]",
+   "label": "GitHub URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Portfolio URL",
+   "id": "urls[Portfolio]",
+   "label": "Portfolio URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Language Skill(s) (Check all that apply)",
+   "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field0]",
+   "label": "Language Skill(s) (Check all that apply) ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "English (ENG)",
+    "Spanish (SPA)",
+    "French (FRA)",
+    "German (DEU)",
+    "Japanese (JPN)",
+    "Cantonese (CANT)",
+    "Mandarin (MAN)",
+    "Dutch (NLD)",
+    "Hindi (HIN)",
+    "Arabic (ARA)",
+    "Danish (DAN)",
+    "Turkish (TUR)"
+   ],
+   "options": 33
+  },
+  {
+   "uid": "text|Preferred Name | What would you like us to call you?",
+   "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field1]",
+   "label": "Preferred Name | What would you like us to call you?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Name Pronunciation | How do you pronounce your name?",
+   "id": "cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field2]",
+   "label": "Name Pronunciation | How do you pronounce your name?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Do you have any, or anticipate any upcoming offer deadlines?",
+   "id": "cards[63ab2c2b-61f2-4444-8289-36cb8ed5c80a][field0]",
+   "label": "Do you have any, or anticipate any upcoming offer deadlines? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "checkbox|If so, what are the dates?",
+   "id": "cards[63ab2c2b-61f2-4444-8289-36cb8ed5c80a][field1]",
+   "label": "If so, what are the dates?",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "August 1 - August 15",
+    "August 16 - August 31",
+    "September 1 - September 15",
+    "September 16 - September 30",
+    "October 1 - October 15",
+    "October 16 - October 31",
+    "November 1 - November 15",
+    "November 16 - November 30",
+    "December 1 - December 15",
+    "December 16 - December 31",
+    "January 1 - January 15",
+    "January 16 - January 31"
+   ],
+   "options": 20
+  },
+  {
+   "uid": "text|What is your anticipated start date? (Month/Year)",
+   "id": "cards[63ab2c2b-61f2-4444-8289-36cb8ed5c80a][field2]",
+   "label": "What is your anticipated start date? (Month/Year)",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|What are your preferred office location(s) to work from in addition to the location you are applying to? Select 1-3 from below.",
+   "id": "cards[dbe30cab-7c88-4981-b9c9-a1ed816d52e0][field0]",
+   "label": "What are your preferred office location(s) to work from in addition to the location you are applying to? Select 1-3 from below. ✱",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "options": 5
+  },
+  {
+   "uid": "textarea|Insert other preferred location(s) and/or further context on preference. Note: we are not offering fully remote work at this time for this opportunity.",
+   "id": "cards[dbe30cab-7c88-4981-b9c9-a1ed816d52e0][field1]",
+   "label": "Insert other preferred location(s) and/or further context on preference. Note: we are not offering fully remote work at this time for this opportunity. ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Will this be your final internship before graduating?",
+   "id": "cards[e3fe0ef4-56c6-4169-b918-d0157f075623][field0]",
+   "label": "Will this be your final internship before graduating? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Are you legally authorized to work in the country for which you are applying?",
+   "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field0]",
+   "label": "Are you legally authorized to work in the country for which you are applying? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Will you now or in the future require sponsorship for employment visa status (e.g., H-1B, etc.)?",
+   "id": "cards[1c719ca9-5069-4afe-9e82-39ca420e0edb][field1]",
+   "label": "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B, etc.)? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|High School Name",
+   "id": "cards[d54adf7b-3148-4095-93bb-72bef32a61f8][field0]",
+   "label": "High School Name ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|Year of High School Graduation",
+   "id": "cards[d54adf7b-3148-4095-93bb-72bef32a61f8][field1]",
+   "label": "Year of High School Graduation ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "options": 13
+  },
+  {
+   "uid": "select-one|Which university are you currently attending or did you last attend? Please select \"Other (School Not Listed)\" if your school is not listed.",
+   "id": "cards[3da58b41-acf5-40a1-945e-c7f047ef8050][field0]",
+   "label": "Which university are you currently attending or did you last attend? Please select \"Other (School Not Listed)\" if your school is not listed. ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Click Here (If you encounter an issue, make sure your browser is updated and try clearing cache & cookies)",
+    "Aalborg University",
+    "Aalto University",
+    "Aarhus University",
+    "Abdullah Gul University",
+    "Abertay University",
+    "Aberystwyth University",
+    "Abilene Christian University",
+    "Abo Akademi University",
+    "Abubakar Tafawa Balewa University",
+    "Academy of Art University",
+    "Academy of Economic Studies of Moldova"
+   ],
+   "options": 3302
+  },
+  {
+   "uid": "select-one|Please include your intended graduation year for the degree or relevant learning program that you are currently pursuing or have completed.",
+   "id": "cards[026d7ce7-7ca4-44ed-9db6-1c7857707f0e][field0]",
+   "label": "Please include your intended graduation year for the degree or relevant learning program that you are currently pursuing or have completed. ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Select...",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "Other"
+   ],
+   "options": 11
+  },
+  {
+   "uid": "select-one|Please tell us how you heard about this internship opportunity.",
+   "id": "cards[037683ac-0e2a-4adf-82d9-49bd682697cc][field0]",
+   "label": "Please tell us how you heard about this internship opportunity. ✱",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Please select one...",
+    "Agency or Non-Palantir Recruiter",
+    "America's Job Exchange",
+    "BuiltIn",
+    "Campus Ambassador",
+    "Friend or Family",
+    "Glassdoor",
+    "Hackajob",
+    "Hallo",
+    "Handshake",
+    "Job Board (Indeed, Monster, etc.)",
+    "LinkedIn"
+   ],
+   "options": 21
+  },
+  {
+   "uid": "radio|Do you currently hold an active US security clearance?",
+   "id": "cards[f30bc442-2120-4db9-b5ac-2f9bf563cad9][field0]",
+   "label": "Do you currently hold an active US security clearance? ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Are you eligible to obtain the security clearance specified in the job description? Please see https://state.gov/security-clearances for further details on security clearance requirements.",
+   "id": "cards[f30bc442-2120-4db9-b5ac-2f9bf563cad9][field1]",
+   "label": "Are you eligible to obtain the security clearance specified in the job description? Please see https://state.gov/security-clearances for further details on security clearance requirements. ✱",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|If Palantir didn't exist, what kind of company or work would you be most excited and interested in working at/on? (Approx. 200 words)",
+   "id": "cards[504ca500-ddc8-45de-a4c4-95d4195434f9][field0]",
+   "label": "If Palantir didn't exist, what kind of company or work would you be most excited and interested in working at/on? (Approx. 200 words) ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|What is the hardest technical challenge you've faced as part of work experience or a personal project? (Approx. 200 words)",
+   "id": "cards[504ca500-ddc8-45de-a4c4-95d4195434f9][field1]",
+   "label": "What is the hardest technical challenge you've faced as part of work experience or a personal project? (Approx. 200 words) ✱",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Tell us one thing that’s not on your resume that you’re proud of.",
+   "id": "cards[504ca500-ddc8-45de-a4c4-95d4195434f9][field2]",
+   "label": "Tell us one thing that’s not on your resume that you’re proud of.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|At Palantir we have two main Software Engineering roles: Forward Deployed Software Engineer and Software Engineer. Which of these roles resonates the most with your job search and why? More ",
+   "id": "cards[504ca500-ddc8-45de-a4c4-95d4195434f9][field3]",
+   "label": "At Palantir we have two main Software Engineering roles: Forward Deployed Software Engineer and Software Engineer. Which of these roles resonates the most with your job search and why? More details found here: https://blog.palantir.com/dev-versus-delta-demystifying-engineering-ro",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|The FDSE and SWE roles have different applications. Please confirm that your answer to the above question matches the role you are applying for.",
+   "id": "cards[504ca500-ddc8-45de-a4c4-95d4195434f9][field4]",
+   "label": "The FDSE and SWE roles have different applications. Please confirm that your answer to the above question matches the role you are applying for.",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|What are your preferred Palantir product(s)? Please pick 1-2.",
+   "id": "cards[cdc438de-cb61-4895-8e0e-73204a8dc814][field0]",
+   "label": "What are your preferred Palantir product(s)? Please pick 1-2.",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "options": 4
+  },
+  {
+   "uid": "textarea|Provide any further context on preference.",
+   "id": "cards[cdc438de-cb61-4895-8e0e-73204a8dc814][field1]",
+   "label": "Provide any further context on preference.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|As part of our interview process, we may use AI notetakers to transcribe conversations for accuracy and efficiency. Please see our candidate privacy policy for more information on how we pro",
+   "id": "cards[73796cde-fc01-4758-9002-c85155f3503d][field0]",
+   "label": "As part of our interview process, we may use AI notetakers to transcribe conversations for accuracy and efficiency. Please see our candidate privacy policy for more information on how we process your data. Your decision to opt in or out of this tooling will not impact your candid",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "Yes, I consent",
+    "No, I do not consent"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|ADDITIONAL INFORMATION",
+   "id": "additional-information",
+   "label": "ADDITIONAL INFORMATION",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "select-one|Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran sta",
+   "id": "eeo[veteran]",
+   "label": "Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran status",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "I identify as one or more of the classifications of protected veteran listed above",
+    "I am not a protected veteran",
+    "I decline to self-identify for protected veteran status"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "select-one|Disability status Select ... Yes, I have a disability, or have had one in the past No, I do not have a disability and have not had one in the past I do not want to answer",
+   "id": "disabilitySelectElement",
+   "label": "Disability status Select ... Yes, I have a disability, or have had one in the past No, I do not have a disability and have not had one in the past I do not want to answer",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Select ...",
+    "Yes, I have a disability, or have had one in the past",
+    "No, I do not have a disability and have not had one in the past",
+    "I do not want to answer"
+   ],
+   "options": 4
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 3547,
+ "loadMs": 5645,
+ "resolved": "https://jobs.lever.co/palantir/f17e98d0-046a-4e6e-9d65-ed0b12dd0ff7/apply",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:07:14.813051+00:00"
+}
