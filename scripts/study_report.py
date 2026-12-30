@@ -219,6 +219,28 @@ def effect(data):
                 scanMs=filtered(data['scanMs']),panelActionMs=filtered(data['panelActionMs']))
 
 
+def panel_stops(group,unmatched):
+    """Only aggregate, registered reasons can reach this export."""
+    statuses=group['unmatchedStatus']
+    stops=group['preFillStops']
+    need(set(statuses)==set(stops)=={OLD,NEW},'Missing stop counts for a build')
+    allowed={'ran','error','rate_limit_deferred','http_error','redirect','expired','sign_in',
+             'unconfirmed','changed_page','guard_failure','no_fill_action','invalid_run'}
+    reason={'missing','unresolved'}
+    for stage,labels in [
+        ('identity','trusted matches_lock few_pages extra_pages'),
+        ('pre_scan','at_seal after_settle same_site_url suffix_changed base_changed'),
+        ('pre_fill','same_site_url suffix_changed base_changed few_pages extra_pages same_panel_url before_fill')]:
+        reason.update('panel.'+stage+'/'+label for label in labels.split())
+    for v in (OLD,NEW):
+        a,b=statuses[v],stops[v]
+        need(set(a)<=allowed and set(b)<=reason and all(type(n) is int and n>0 for n in (*a.values(),*b.values())),
+             'Invalid panel reason or count')
+        need(sum(a.values())==unmatched and sum(b.values())==a.get('guard_failure',0)+a.get('changed_page',0),
+             'Pre-dispatch counts do not reconcile')
+    return dict(unmatched=statuses,preFillStops=stops)
+
+
 def panel_view(group,strict):
     match=effect(group['matched'])
     clean=effect(group['sameInputOutputNoNewErrors' if strict else 'sameOutputNoNewErrors'])
@@ -227,6 +249,7 @@ def panel_view(group,strict):
     need(extra['n']<=clean['n'],'Strict panel exceeds matched sample')
     return dict(scheduled=group['scheduled'],matched=match,comparable=clean,identity=extra if strict else None,
                 tradeoffs=group['tradeoffs'],scheduledAccuracy=group['scheduledAccuracy'],
+                diagnostics=panel_stops(group,group['scheduled']-match['n']) if strict else None,
                 method='sameInputsOutputs' if strict else 'sameOutputs')
 
 

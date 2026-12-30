@@ -271,6 +271,28 @@ function clocks(a,b,v,ui){
   s.append(note(number(k.fasterWithLoss)+' faster pairs lost a field',
     'Across all timed pairs, '+number(k.gainedFields)+' fields were gained and '+
     number(k.lostFields)+' were lost. '+number(ui.scheduled-n)+' pairs could not be timed.'));
+  if(ui.diagnostics&&ui.scheduled>n){
+    s.append(node('h3',null,'Why pairs were missing'));
+    const stage={identity:'On arrival',pre_scan:'Before preview',pre_fill:'Before Fill'};
+    const reasons={trusted:'Unapproved host',matches_lock:'Different destination',few_pages:'Missing tab',
+      extra_pages:'Extra tab',at_seal:'Earlier blocked event',after_settle:'Blocked event during settling',
+      before_fill:'Blocked event after preview',same_site_url:'Changed address',suffix_changed:'Changed query or fragment',
+      base_changed:'Different page',same_panel_url:'Panel moved'};
+    for(const id of [old,v]){
+      const count=ui.diagnostics.unmatched[id];
+      const failed=ui.scheduled-n-(count.ran||0);
+      s.append(line(id+' unsuccessful attempts',number(failed)));
+      for(const [label,total] of Object.entries(count)){
+        if(!['ran','guard_failure','changed_page'].includes(label))s.append(line(plain(label),number(total)));
+      }
+      for(const [label,total] of Object.entries(ui.diagnostics.preFillStops[id])){
+        const [where,why]=label.replace('panel.','').split('/');
+        const name=why?stage[where]+' · '+reasons[why]:'Cause unavailable';
+        s.append(line(name,number(total)));
+      }
+    }
+    s.append(text('A failed attempt on either build removes that pair from the timing comparison. A blocked event alone cannot establish a submission.'));
+  }
 }
 function drawWorkday(data){
   const el=$('workday');

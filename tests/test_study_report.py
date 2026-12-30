@@ -61,6 +61,23 @@ def fixture():
 
 
 class Tests(unittest.TestCase):
+    def test_guard_diagnostics_keep_both_sides_and_reject_unrecognized_content(self):
+        group=dict(unmatchedStatus={report.OLD:dict(ran=1,guard_failure=1),
+                                    report.NEW:dict(changed_page=1,no_fill_action=1)},
+                   preFillStops={report.OLD:{'panel.pre_fill/suffix_changed':1},
+                                 report.NEW:{'panel.identity/extra_pages':1}})
+        data=report.panel_stops(group,2)
+        self.assertEqual(data['unmatched'][report.NEW]['no_fill_action'],1)
+        for invalid in [{},{'panel.pre_fill/suffix_changed':2},{'panel.identity/other':1},
+                        {'https://fixture.invalid/personal':1},{'unresolved':True}]:
+            bad=deepcopy(group)
+            bad['preFillStops'][report.OLD]=invalid
+            with self.assertRaises(ValueError):
+                report.panel_stops(bad,2)
+        group['unmatchedStatus'][report.NEW]['error']=1
+        with self.assertRaises(ValueError):
+            report.panel_stops(group,2)
+
     def test_identifiers_and_raw_text_removed(self):
         r,a=trial()
         record=report.footprint(r,a)
