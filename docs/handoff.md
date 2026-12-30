@@ -1,6 +1,37 @@
 # Handoff, December 29, 2026 (lead Claude)
 
-**Goal, in Sulayman's words:** "We're going to be testing the browser extension, and having you work on engineering and improvements + R&D", alongside a Codex Cloud agent and other Claudes.
+**Goal, in Sulayman's words:** "We're going to be testing the browser extension, and having you work on engineering and improvements + R&D". Later: **"Codex is off, it's only you"**, so Claude now owns fixes to `extension/`.
+
+## Now
+- **Fix branch:** `claude/fix-0.3.3`, commit `3ac1656`, pushed. Based on 0.3.3 (`0ea8deb`). Not merged, not published, version number not bumped, no ZIP. Worktree `.runtime/fix`; built copy `.runtime/fieldwork-fix`.
+- Fixes: Greenhouse education menus fill again; an unanswered dropdown stays in Review after attach; plain employer, title, country and city/state questions fill.
+- **Proof:** `make -k unit` exit 0; records, power, documents, suggestions, student_forms, panel, academic_context, choices_ui and safety checks pass; review suite 59 cases, 0 wrong; `tests/menu_review.py` passes, and each half fails without its fix.
+
+| Made-up profile, fill-only, nothing sent | 0.3.1 right / wrong / blank | 0.3.3 | fix |
+|---|---|---|---|
+| Same ten real forms | 72 / 0 / 90 | 68 / 0 / 94 | 75 / 0 / 87 |
+| Five forms not seen before (3 Greenhouse, 2 Ashby) | 51 / 0 / 67 | not all run | 49 / 0 / 69 |
+
+## Uncertain
+- On two new forms the fix leaves blank a field 0.3.1 filled (SoFi home zip code, Affirm state/province). 0.3.3 also leaves both blank ("Check ... address"), so it is 0.3.3 caution, not these changes.
+- One run of one Greenhouse form filled nothing while twelve browsers were running; alone it filled 11. Treat as load until seen again.
+- `make -k evidence` and the systems benchmark were not run on the fix.
+- No real application has been confirmed as submitted.
+
+## Next test
+Decide on the two address blanks, then bump the version, build the ZIP and run `make -k evidence` and `bench/ats/run.py` before any merge.
+
+## Open decisions, all Sulayman's
+1. Merge or publish the fix. Nobody has approved this.
+2. Run submissions in Sulayman's own Chrome, with Sulayman passing any human check and clicking Submit. Recommended.
+3. Give the résumé work another 250k tokens for Word, Google Docs and LaTeX résumés.
+4. SAP SuccessFactors is the best next system (97 employers), but its form sits behind an account Sulayman must create.
+
+Running jobs, timers, relay watch and claims: none. No successor chat was started.
+
+---
+
+# Earlier record from the same day
 
 ## Done, with proof
 - **Live mailbox** with Codex: `tools/relay/` (README there), https://fieldwork-relay.sulayman-bowles.workers.dev. Last message read: see `relay.py read --after 38`. Keys are in `.private/`; never print them.
@@ -61,15 +92,6 @@
 - New wordings: 10 that must stay blank did, on both. Of 6 ordinary ones, both filled 2.
 - Both findings are with Codex (relay 47 or later).
 
-## Open decisions, all Sulayman's
-1. Run submissions in Sulayman's own Chrome, with Sulayman passing any human check and clicking Submit. Recommended.
-2. Give the résumé work another 250k tokens for Word, Google Docs and LaTeX résumés.
-3. Merge or publish any build. Nobody has approved this.
-4. SAP SuccessFactors is the best next system (97 employers), but its form sits behind an account he must create.
-
-## Next test
-Wait for a build that fixes the Greenhouse regression and the dropped dropdown, then rerun these ten forms (`.private/trial/pair.sh`, `cmp.py`). Submissions wait for Sulayman's word on using their own Chrome.
-
 ## How to check a build
 - Put the commit in a temporary worktree and activate `.venv` with `PLAYWRIGHT_BROWSERS_PATH=.runtime/browsers` (absolute path).
 - Review suite: `.runtime/review-suite/run.py` with `FIELDWORK_EXTENSION=<extension folder>`, run from `tests/review/` of the worktree, IDs split into four parallel parts. `fresh*.py` there hold the unseen wordings.
@@ -77,4 +99,4 @@ Wait for a build that fixes the Greenhouse regression and the dropped dropdown, 
 - Systems benchmark: `bench/ats/run.py` from the systems branch with `PINNED` set to the build. "Outcomes DIFFER" and exit 1 are expected.
 
 ## Rules in force
-Codex owns `extension/` and its `engineering/*` branches: send findings with a reproduction, do not edit. Held-out listings, keys and scores stay unopened. No GitHub Actions. Running jobs, timers and claims from this chat: none.
+Held-out listings, keys and scores stay unopened. No GitHub Actions. Never submit a made-up application.
