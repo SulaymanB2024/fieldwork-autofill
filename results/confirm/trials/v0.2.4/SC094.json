@@ -1,0 +1,498 @@
+{
+ "page_id": "SC094",
+ "employer": "Isembard",
+ "site": "Ashby",
+ "market": "graduate",
+ "expectedUrl": "https://jobs.ashbyhq.com/isembard/f92c3094-2d12-4d4e-ac9f-2936596813e4/application",
+ "oracle_sha256": "f1a1803ae53447a61c732502d0aa650950f8d8da42e83cde2251138ac1d943bc",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "test",
+ "version": "0.2.4",
+ "archive": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:38:54.358007+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 4,
+  "city": [],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 697,
+ "loadMs": 4429,
+ "resolved": "https://jobs.ashbyhq.com/isembard/f92c3094-2d12-4d4e-ac9f-2936596813e4/application",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|Why Isembard?",
+   "label": "Why Isembard?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|I agree",
+   "label": "I agree",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 249,
+ "diagnostic": {
+  "engineMs": 222,
+  "stages": [
+   {
+    "discoveryMs": 27,
+    "geoMs": 0,
+    "passes": 1,
+    "readbackMs": 109,
+    "writeMs": 31
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "Name",
+    "fullName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "_systemfield_resume Resume",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "Why Isembard?",
+    "essay",
+    "essay",
+    "Draft separately. Writing is optional"
+   ],
+   [
+    "I agree",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|Why Isembard?",
+   "label": "Why Isembard?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|I agree",
+   "label": "I agree",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|Why Isembard?",
+   "label": "Why Isembard?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|I agree",
+   "label": "I agree",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 2284,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 355,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "textarea|Why Isembard?",
+     "label": "Why Isembard?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|I agree",
+     "label": "I agree",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "textarea|Why Isembard?",
+     "label": "Why Isembard?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|I agree",
+     "label": "I agree",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2394
+ },
+ "finishedUTC": "2026-12-30T02:39:05.035042+00:00"
+}

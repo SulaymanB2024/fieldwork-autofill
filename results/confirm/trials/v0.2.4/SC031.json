@@ -1,0 +1,604 @@
+{
+ "page_id": "SC031",
+ "employer": "Pure",
+ "site": "Ashby",
+ "market": "graduate",
+ "expectedUrl": "https://jobs.ashbyhq.com/pureapp/86b9bbba-268a-49d0-8c07-904ee802ceb4/application",
+ "oracle_sha256": "83bc69fdbfc4bad22312508df62c92b67421465e319bea34e73dc2db4335b9eb",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "test",
+ "version": "0.2.4",
+ "archive": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:41:08.388890+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 6,
+  "city": [],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 484,
+ "loadMs": 4084,
+ "resolved": "https://jobs.ashbyhq.com/pureapp/86b9bbba-268a-49d0-8c07-904ee802ceb4/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Why Pure?",
+   "label": "Why Pure?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Tell us about a time where you have thrived in a similar position",
+   "label": "Tell us about a time where you have thrived in a similar position",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 447,
+ "diagnostic": {
+  "engineMs": 424,
+  "stages": [
+   {
+    "discoveryMs": 48,
+    "geoMs": 0,
+    "passes": 1,
+    "readbackMs": 108,
+    "writeMs": 154
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "Name",
+    "fullName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "_systemfield_resume Resume",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "Why Pure?",
+    "essay",
+    "essay",
+    "Draft separately. Writing is optional"
+   ],
+   [
+    "Tell us about a time where you have thrived in a similar position",
+    "essay",
+    "essay",
+    "Draft separately. Writing is optional"
+   ],
+   [
+    "LinkedIn URL",
+    "linkedin",
+    "filled",
+    "Read back after fill"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Why Pure?",
+   "label": "Why Pure?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Tell us about a time where you have thrived in a similar position",
+   "label": "Tell us about a time where you have thrived in a similar position",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Why Pure?",
+   "label": "Why Pure?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Tell us about a time where you have thrived in a similar position",
+   "label": "Tell us about a time where you have thrived in a similar position",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 2251,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 301,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|Why Pure?",
+     "label": "Why Pure?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Tell us about a time where you have thrived in a similar position",
+     "label": "Tell us about a time where you have thrived in a similar position",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "text|LinkedIn URL",
+     "label": "LinkedIn URL",
+     "type": "text",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|Why Pure?",
+     "label": "Why Pure?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Tell us about a time where you have thrived in a similar position",
+     "label": "Tell us about a time where you have thrived in a similar position",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    },
+    {
+     "uid": "text|LinkedIn URL",
+     "label": "LinkedIn URL",
+     "type": "text",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2322
+ },
+ "finishedUTC": "2026-12-30T02:41:18.756154+00:00"
+}

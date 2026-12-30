@@ -1,0 +1,701 @@
+{
+ "page_id": "SC008",
+ "employer": "HavocAI",
+ "site": "Ashby",
+ "market": "graduate",
+ "expectedUrl": "https://jobs.ashbyhq.com/havocai/2c0229a0-d1f8-4a81-8d8d-ca4c7d05e2c8/application",
+ "oracle_sha256": "82b6bf5d235ce4908859cf21faa4addf9c47d4becf51290e8cd068c49d56ac90",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "test",
+ "version": "0.2.4",
+ "archive": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:39:05.037199+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 4,
+  "city": [],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 626,
+ "loadMs": 4226,
+ "resolved": "https://jobs.ashbyhq.com/havocai/2c0229a0-d1f8-4a81-8d8d-ca4c7d05e2c8/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "toggle|Are you currently a US Citizen?",
+   "label": "Are you currently a US Citizen?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Are you eligible for a US security clearance?",
+   "label": "Are you eligible for a US security clearance?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Male",
+   "label": "Male",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Hispanic or Latino",
+   "label": "Hispanic or Latino",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+   "label": "I identify as one or more of the classifications of protected veteran listed above",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 289,
+ "diagnostic": {
+  "engineMs": 270,
+  "stages": [
+   {
+    "discoveryMs": 31,
+    "geoMs": 0,
+    "passes": 1,
+    "readbackMs": 109,
+    "writeMs": 37
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "Name",
+    "fullName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "_systemfield_resume Resume",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "Are you currently a US Citizen?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Are you eligible for a US security clearance?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Male",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Hispanic or Latino",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "I identify as one or more of the classifications of protected veteran listed above",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "toggle|Are you currently a US Citizen?",
+   "label": "Are you currently a US Citizen?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Are you eligible for a US security clearance?",
+   "label": "Are you eligible for a US security clearance?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Male",
+   "label": "Male",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Hispanic or Latino",
+   "label": "Hispanic or Latino",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+   "label": "I identify as one or more of the classifications of protected veteran listed above",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "toggle|Are you currently a US Citizen?",
+   "label": "Are you currently a US Citizen?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Are you eligible for a US security clearance?",
+   "label": "Are you eligible for a US security clearance?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Male",
+   "label": "Male",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Hispanic or Latino",
+   "label": "Hispanic or Latino",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+   "label": "I identify as one or more of the classifications of protected veteran listed above",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 2111,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 332,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "toggle|Are you currently a US Citizen?",
+     "label": "Are you currently a US Citizen?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Are you eligible for a US security clearance?",
+     "label": "Are you eligible for a US security clearance?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|Male",
+     "label": "Male",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|Hispanic or Latino",
+     "label": "Hispanic or Latino",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+     "label": "I identify as one or more of the classifications of protected veteran listed above",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "toggle|Are you currently a US Citizen?",
+     "label": "Are you currently a US Citizen?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Are you eligible for a US security clearance?",
+     "label": "Are you eligible for a US security clearance?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|Male",
+     "label": "Male",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|Hispanic or Latino",
+     "label": "Hispanic or Latino",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+     "label": "I identify as one or more of the classifications of protected veteran listed above",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2195
+ },
+ "finishedUTC": "2026-12-30T02:39:15.286470+00:00"
+}
