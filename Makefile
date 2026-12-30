@@ -42,7 +42,7 @@ unit:
 	python -B bench/scale/test_student_time.py
 	python -B -m unittest bench.coverage.test_coverage bench.time_saved.test_model bench.panel_time.test_analysis
 	python -B -m unittest bench.confirm.test_protocol bench.confirm.test_identity_check bench.confirm.test_draw bench.confirm.test_extra
-	python -B -m unittest bench.guard_receipt.test_guard_receipt bench.confirm.test_stops
+	python -B -m unittest bench.guard_receipt.test_guard_receipt bench.confirm.test_stops bench.confirm.test_judges
 	python -B tests/test_study_report.py
 	python -B bench/confirm/test_workday.py
 	python -B mail/test_mail.py

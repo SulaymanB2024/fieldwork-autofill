@@ -37,9 +37,10 @@ Use assertions, a compatible Playwright install and the Python environment descr
 python -B bench/confirm/draw.py --verify --cache ../indices
 python -B bench/confirm/extra.py --verify --cache ../indices
 python -B -m unittest bench.confirm.test_protocol bench.confirm.test_identity_check bench.confirm.test_draw bench.confirm.test_extra
-python -B -m unittest bench.guard_receipt.test_guard_receipt bench.confirm.test_stops
+python -B -m unittest bench.guard_receipt.test_guard_receipt bench.confirm.test_stops bench.confirm.test_judges
 python -B bench/confirm/test_workday.py
 python -B bench/confirm/precheck.py verify
+python -B bench/confirm/judges.py verify
 python -B bench/confirm/results.py --verify
 python -B bench/confirm/ui.py --verify
 python -B bench/confirm/workday.py verify
@@ -53,13 +54,26 @@ These online commands are for an empty, newly registered study. Use separate out
 python -B scripts/reap.py python -B bench/confirm/rehearsal.py --candidate 0.3.3
 python -B bench/confirm/precheck.py register --candidate 0.3.3
 python -B scripts/reap.py python -B bench/confirm/precheck.py blank
-python -B bench/confirm/adjudicate.py export ../blind-review.json
+python -B bench/confirm/judges.py assign ../masked
 ```
 
-Prepare an independent JSON object in `../decisions.json`, with every exported identifier as a key. Use a listed fact only where its meaning fully resolves the blank. Classify unsupported questions as `review`, original writing as `essay` and blank file controls as `file`. For prefilled controls, use `preserve` or `preserve/<fact>` for a required prefill with both a verified semantic match and the corresponding fact in `matchingFacts`. Complete this step before either extension can see the new jobs.
+### Masked classification
+
+Use the [fixed rubric](rubric.md) and the generated `instructions.md`. Give one packet per reviewer, first a1 to a3 and then b1 to b3. A and B independently cover all groups in different orders. Give reviewers only the masked packet and instructions. Prohibit inspecting other votes, candidate output, sites, page identifiers or attachments. Separate model contexts can still share biases. This measures agreement within a protocol. It cannot demonstrate human agreement or guarantee a correct label.
+
+Each reviewer writes a corresponding file such as `a1-votes.json` in the external folder. All rows must be explicit. Once six ballots are complete, create the third packet.
 
 ```sh
-python -B bench/confirm/adjudicate.py import ../decisions.json
+python -B bench/confirm/judges.py audit ../masked
+```
+
+Have a new reviewer classify `c.tsv` in `c-votes.json` without seeing the previous votes. This packet contains all disagreements, all agreed named facts and credited defaults, and a deterministic one-in-twenty hash sample of other agreements. For a disagreement, use the third classification even if all three differ. For an agreement, keep the original majority and report audit disagreements. The disagreement rate describes unique masked prompts. It is not weighted by the number of openings at which they occur.
+
+The report stores the ballots keyed by masked group ID. The verification step recomputes every decision, checks complete audit coverage and reconstructs the question inventory from the untouched blanks. The seal pins the ballot file, reviewed inventory and schedule before either build runs.
+
+```sh
+python -B bench/confirm/judges.py finalize ../masked
+python -B bench/confirm/judges.py verify
 python -B bench/confirm/precheck.py seal
 python -B bench/confirm/precheck.py verify
 python -B scripts/reap.py python -B bench/confirm/pairs.py cold

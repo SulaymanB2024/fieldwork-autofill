@@ -86,6 +86,7 @@ def enrollment(candidate):
     schedule(rows,candidate,'cold')  # Validate the full draw before access.
     files=[proof,TABLE,INFO,REVISIT,SOURCES,HERE/'precheck.py',HERE/'pairs.py',HERE/'results.py',HERE/'attempts.py',
            HERE/'ui.py',HERE/'panel_trial.py',HERE/'identity_check.py',HERE/'adjudicate.py',
+           HERE/'judges.py',HERE/'rubric.md',
            HERE.parent/'guard_receipt/guard_receipt.py',
            HERE.parent/'panel_time/panel_trials.py',HERE.parent/'panel_time/analyze.py',
            HERE.parent/'scale/student_time.py',HERE.parent/'time_saved/model.py',HERE.parent/'coverage/topics.py',
@@ -222,10 +223,12 @@ def adjudicated(rows,review):
 
 
 def seal(verify):
-    from adjudicate import materialize
+    from adjudicate import materialize,tasks
+    import judges
     plan=registered()
     rows=resolved()
     reviewed=read(REVIEW)
+    judges.verify(tasks(rows)[0],set(answers.VALUES),read(judges.PROOF),reviewed['decisions'])
     require(materialize(rows,reviewed['decisions'])==reviewed,'Blind review is inconsistent')
     inventory,approvals=adjudicated(rows,reviewed)
     require(inventory,'Nothing eligible')
@@ -239,6 +242,7 @@ def seal(verify):
         write(QUESTIONS,inventory)
     sealed=(read(CLOSED)['sealedUTC'] if verify or CLOSED.exists() else cold.utc())
     lock=dict(sealedUTC=sealed,plan=digest(REGISTRATION),key=digest(QUESTIONS),review=digest(REVIEW),
+              judgments=digest(judges.PROOF),
               approvedDefaults=approvals,
               coldOrder=schedule([r for r in rows if r['page_id'] in inventory],plan['candidate'],'cold'),
               uiOrder=schedule(ui_sample(rows),plan['candidate'],'panel'),
