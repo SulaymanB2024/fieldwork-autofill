@@ -1,0 +1,1238 @@
+{
+ "controlled": {
+  "source": "3219f6135649b8a15d97c083174af7805a3ba2266b0e57de1759395f4baef28c",
+  "summary": {
+   "0.2.4": {
+    "forms": 56,
+    "strict_passes": 56,
+    "run_errors": 0,
+    "actions": 0,
+    "page_requests_blocked": 0,
+    "undo_passes": 4,
+    "undo_trials": 4,
+    "core": {
+     "correct": 186
+    },
+    "core_count": 186,
+    "required_core": {
+     "correct": 162
+    },
+    "protected": {
+     "preserved": 116
+    },
+    "essay": {
+     "preserved": 8
+    },
+    "applicant_email": {
+     "correct": 28
+    },
+    "other_email_inputs": {
+     "preserved": 30
+    },
+    "ms_observed": 56,
+    "ms_median": 222.0,
+    "ms_p95": 531
+   },
+   "candidate": {
+    "forms": 56,
+    "strict_passes": 56,
+    "run_errors": 0,
+    "actions": 0,
+    "page_requests_blocked": 0,
+    "undo_passes": 4,
+    "undo_trials": 4,
+    "core": {
+     "correct": 186
+    },
+    "core_count": 186,
+    "required_core": {
+     "correct": 162
+    },
+    "protected": {
+     "preserved": 116
+    },
+    "essay": {
+     "preserved": 8
+    },
+    "applicant_email": {
+     "correct": 28
+    },
+    "other_email_inputs": {
+     "preserved": 30
+    },
+    "ms_observed": 56,
+    "ms_median": 241.0,
+    "ms_p95": 474
+   }
+  },
+  "matched": {
+   "timed": 56,
+   "timesMs": {
+    "0.2.4": {
+     "n": 56,
+     "median": 222.0,
+     "p95": 531,
+     "total": 15679
+    },
+    "candidate": {
+     "n": 56,
+     "median": 241.0,
+     "p95": 474,
+     "total": 15071
+    }
+   },
+   "medianMsSaved": -14.5,
+   "relativePairs": 56,
+   "medianRelativeReduction": -0.06838006230529592,
+   "totalRelativeReduction": 0.03877798328975057,
+   "faster": 22,
+   "ties": 1
+  },
+  "bothStrict": {
+   "timed": 56,
+   "timesMs": {
+    "0.2.4": {
+     "n": 56,
+     "median": 222.0,
+     "p95": 531,
+     "total": 15679
+    },
+    "candidate": {
+     "n": 56,
+     "median": 241.0,
+     "p95": 474,
+     "total": 15071
+    }
+   },
+   "medianMsSaved": -14.5,
+   "relativePairs": 56,
+   "medianRelativeReduction": -0.06838006230529592,
+   "totalRelativeReduction": 0.03877798328975057,
+   "faster": 22,
+   "ties": 1
+  },
+  "lost": [],
+  "recovered": [],
+  "byFamily": {
+   "conditional-address": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 424.0,
+      "p95": 460,
+      "total": 1730
+     },
+     "candidate": {
+      "n": 4,
+      "median": 478.0,
+      "p95": 598,
+      "total": 2020
+     }
+    },
+    "medianMsSaved": -50.0,
+    "relativePairs": 4,
+    "medianRelativeReduction": -0.11803840420087663,
+    "totalRelativeReduction": -0.16763005780346818,
+    "faster": 0,
+    "ties": 0
+   },
+   "contact-context": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 176.5,
+      "p95": 186,
+      "total": 704
+     },
+     "candidate": {
+      "n": 4,
+      "median": 239.0,
+      "p95": 357,
+      "total": 1019
+     }
+    },
+    "medianMsSaved": -59.5,
+    "relativePairs": 4,
+    "medianRelativeReduction": -0.32639296187683287,
+    "totalRelativeReduction": -0.4474431818181819,
+    "faster": 0,
+    "ties": 0
+   },
+   "declarations": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 186.0,
+      "p95": 312,
+      "total": 851
+     },
+     "candidate": {
+      "n": 4,
+      "median": 257.0,
+      "p95": 272,
+      "total": 961
+     }
+    },
+    "medianMsSaved": -25.5,
+    "relativePairs": 4,
+    "medianRelativeReduction": -0.12872093023255815,
+    "totalRelativeReduction": -0.12925969447708585,
+    "faster": 1,
+    "ties": 0
+   },
+   "education": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 490.0,
+      "p95": 519,
+      "total": 1972
+     },
+     "candidate": {
+      "n": 4,
+      "median": 270.5,
+      "p95": 323,
+      "total": 1078
+     }
+    },
+    "medianMsSaved": 230.5,
+    "relativePairs": 4,
+    "medianRelativeReduction": 0.46150025730322286,
+    "totalRelativeReduction": 0.4533468559837728,
+    "faster": 4,
+    "ties": 0
+   },
+   "email": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 186.5,
+      "p95": 254,
+      "total": 787
+     },
+     "candidate": {
+      "n": 4,
+      "median": 225.0,
+      "p95": 236,
+      "total": 891
+     }
+    },
+    "medianMsSaved": -30.5,
+    "relativePairs": 4,
+    "medianRelativeReduction": -0.16337473405784597,
+    "totalRelativeReduction": -0.1321473951715375,
+    "faster": 1,
+    "ties": 0
+   },
+   "identity": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 224.5,
+      "p95": 264,
+      "total": 905
+     },
+     "candidate": {
+      "n": 4,
+      "median": 248.0,
+      "p95": 302,
+      "total": 1027
+     }
+    },
+    "medianMsSaved": -33.0,
+    "relativePairs": 4,
+    "medianRelativeReduction": -0.13154416505480337,
+    "totalRelativeReduction": -0.13480662983425407,
+    "faster": 0,
+    "ties": 0
+   },
+   "links": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 199.5,
+      "p95": 224,
+      "total": 821
+     },
+     "candidate": {
+      "n": 4,
+      "median": 215.0,
+      "p95": 226,
+      "total": 838
+     }
+    },
+    "medianMsSaved": -4.0,
+    "relativePairs": 4,
+    "medianRelativeReduction": -0.02020202020202022,
+    "totalRelativeReduction": -0.020706455542021995,
+    "faster": 1,
+    "ties": 1
+   },
+   "option-identity": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 534.0,
+      "p95": 683,
+      "total": 2240
+     },
+     "candidate": {
+      "n": 4,
+      "median": 409.5,
+      "p95": 460,
+      "total": 1649
+     }
+    },
+    "medianMsSaved": 136.0,
+    "relativePairs": 4,
+    "medianRelativeReduction": 0.2657446882257114,
+    "totalRelativeReduction": 0.2638392857142857,
+    "faster": 4,
+    "ties": 0
+   },
+   "preservation": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 193.5,
+      "p95": 210,
+      "total": 767
+     },
+     "candidate": {
+      "n": 4,
+      "median": 235.0,
+      "p95": 260,
+      "total": 925
+     }
+    },
+    "medianMsSaved": -45.0,
+    "relativePairs": 4,
+    "medianRelativeReduction": -0.2473389355742297,
+    "totalRelativeReduction": -0.20599739243807047,
+    "faster": 1,
+    "ties": 0
+   },
+   "rerender": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 217.5,
+      "p95": 356,
+      "total": 986
+     },
+     "candidate": {
+      "n": 4,
+      "median": 241.5,
+      "p95": 249,
+      "total": 953
+     }
+    },
+    "medianMsSaved": -24.0,
+    "relativePairs": 4,
+    "medianRelativeReduction": -0.11041349568746839,
+    "totalRelativeReduction": 0.03346855983772823,
+    "faster": 1,
+    "ties": 0
+   },
+   "review": {
+    "timed": 2,
+    "timesMs": {
+     "0.2.4": {
+      "n": 2,
+      "median": 225.0,
+      "p95": 271,
+      "total": 450
+     },
+     "candidate": {
+      "n": 2,
+      "median": 231.0,
+      "p95": 252,
+      "total": 462
+     }
+    },
+    "medianMsSaved": -6.0,
+    "relativePairs": 2,
+    "medianRelativeReduction": -0.05153682821744415,
+    "totalRelativeReduction": -0.026666666666666616,
+    "faster": 1,
+    "ties": 0
+   },
+   "structured-email": {
+    "timed": 2,
+    "timesMs": {
+     "0.2.4": {
+      "n": 2,
+      "median": 198.0,
+      "p95": 215,
+      "total": 396
+     },
+     "candidate": {
+      "n": 2,
+      "median": 229.0,
+      "p95": 234,
+      "total": 458
+     }
+    },
+    "medianMsSaved": -31.0,
+    "relativePairs": 2,
+    "medianRelativeReduction": -0.16733907233714507,
+    "totalRelativeReduction": -0.15656565656565657,
+    "faster": 0,
+    "ties": 0
+   },
+   "undo": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 219.5,
+      "p95": 227,
+      "total": 862
+     },
+     "candidate": {
+      "n": 4,
+      "median": 232.0,
+      "p95": 260,
+      "total": 914
+     }
+    },
+    "medianMsSaved": -12.5,
+    "relativePairs": 4,
+    "medianRelativeReduction": -0.057370584084021736,
+    "totalRelativeReduction": -0.06032482598607891,
+    "faster": 2,
+    "ties": 0
+   },
+   "work-history": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 317.5,
+      "p95": 339,
+      "total": 1249
+     },
+     "candidate": {
+      "n": 4,
+      "median": 223.0,
+      "p95": 246,
+      "total": 893
+     }
+    },
+    "medianMsSaved": 90.5,
+    "relativePairs": 4,
+    "medianRelativeReduction": 0.28561223882373954,
+    "totalRelativeReduction": 0.28502802241793435,
+    "faster": 4,
+    "ties": 0
+   },
+   "written-answers": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 235.5,
+      "p95": 265,
+      "total": 959
+     },
+     "candidate": {
+      "n": 4,
+      "median": 235.0,
+      "p95": 293,
+      "total": 983
+     }
+    },
+    "medianMsSaved": -5.5,
+    "relativePairs": 4,
+    "medianRelativeReduction": -0.026516303108611305,
+    "totalRelativeReduction": -0.02502606882168923,
+    "faster": 2,
+    "ties": 0
+   }
+  }
+ },
+ "dynamic": {
+  "source": "cff0c7de291bde3c5819ac8c297404852d427a602ba3d401d57e56dc27818fa8",
+  "summary": {
+   "0.2.4": {
+    "forms": 53,
+    "strict_passes": 49,
+    "run_errors": 0,
+    "page_requests_blocked": 0,
+    "actions": 0
+   },
+   "candidate": {
+    "forms": 53,
+    "strict_passes": 53,
+    "run_errors": 0,
+    "page_requests_blocked": 0,
+    "actions": 0
+   }
+  },
+  "matched": {
+   "timed": 53,
+   "timesMs": {
+    "0.2.4": {
+     "n": 53,
+     "median": 635,
+     "p95": 6385,
+     "total": 73742
+    },
+    "candidate": {
+     "n": 53,
+     "median": 524,
+     "p95": 6321,
+     "total": 58770
+    }
+   },
+   "medianMsSaved": 67,
+   "relativePairs": 53,
+   "medianRelativeReduction": 0.09449929478138219,
+   "totalRelativeReduction": 0.20303219332266553,
+   "faster": 38,
+   "ties": 0
+  },
+  "bothStrict": {
+   "timed": 49,
+   "timesMs": {
+    "0.2.4": {
+     "n": 49,
+     "median": 642,
+     "p95": 6385,
+     "total": 71508
+    },
+    "candidate": {
+     "n": 49,
+     "median": 524,
+     "p95": 6321,
+     "total": 56859
+    }
+   },
+   "medianMsSaved": 67,
+   "relativePairs": 49,
+   "medianRelativeReduction": 0.09449929478138219,
+   "totalRelativeReduction": 0.20485819768417524,
+   "faster": 36,
+   "ties": 0
+  },
+  "lost": [],
+  "recovered": [
+   "degree-partial",
+   "generic-busy",
+   "generic-query-only",
+   "school-context"
+  ],
+  "byFamily": {
+   "ashby": {
+    "timed": 2,
+    "timesMs": {
+     "0.2.4": {
+      "n": 2,
+      "median": 696.0,
+      "p95": 839,
+      "total": 1392
+     },
+     "candidate": {
+      "n": 2,
+      "median": 620.0,
+      "p95": 761,
+      "total": 1240
+     }
+    },
+    "medianMsSaved": 76.0,
+    "relativePairs": 2,
+    "medianRelativeReduction": 0.11339168518450665,
+    "totalRelativeReduction": 0.10919540229885061,
+    "faster": 2,
+    "ties": 0
+   },
+   "degree": {
+    "timed": 2,
+    "timesMs": {
+     "0.2.4": {
+      "n": 2,
+      "median": 544.0,
+      "p95": 610,
+      "total": 1088
+     },
+     "candidate": {
+      "n": 2,
+      "median": 521.5,
+      "p95": 523,
+      "total": 1043
+     }
+    },
+    "medianMsSaved": 22.5,
+    "relativePairs": 2,
+    "medianRelativeReduction": 0.02669936209616569,
+    "totalRelativeReduction": 0.04136029411764708,
+    "faster": 1,
+    "ties": 0
+   },
+   "discipline": {
+    "timed": 3,
+    "timesMs": {
+     "0.2.4": {
+      "n": 3,
+      "median": 579,
+      "p95": 620,
+      "total": 1768
+     },
+     "candidate": {
+      "n": 3,
+      "median": 560,
+      "p95": 619,
+      "total": 1699
+     }
+    },
+    "medianMsSaved": 19,
+    "relativePairs": 3,
+    "medianRelativeReduction": 0.032815198618307395,
+    "totalRelativeReduction": 0.03902714932126694,
+    "faster": 2,
+    "ties": 0
+   },
+   "empty": {
+    "timed": 2,
+    "timesMs": {
+     "0.2.4": {
+      "n": 2,
+      "median": 6574.5,
+      "p95": 6766,
+      "total": 13149
+     },
+     "candidate": {
+      "n": 2,
+      "median": 837.5,
+      "p95": 887,
+      "total": 1675
+     }
+    },
+    "medianMsSaved": 5737.0,
+    "relativePairs": 2,
+    "medianRelativeReduction": 0.8722862267767216,
+    "totalRelativeReduction": 0.8726138869876037,
+    "faster": 2,
+    "ties": 0
+   },
+   "generic": {
+    "timed": 2,
+    "timesMs": {
+     "0.2.4": {
+      "n": 2,
+      "median": 566.5,
+      "p95": 642,
+      "total": 1133
+     },
+     "candidate": {
+      "n": 2,
+      "median": 408.0,
+      "p95": 446,
+      "total": 816
+     }
+    },
+    "medianMsSaved": 158.5,
+    "relativePairs": 2,
+    "medianRelativeReduction": 0.2758658976848063,
+    "totalRelativeReduction": 0.2797881729920565,
+    "faster": 2,
+    "ties": 0
+   },
+   "greenhouse": {
+    "timed": 3,
+    "timesMs": {
+     "0.2.4": {
+      "n": 3,
+      "median": 710,
+      "p95": 967,
+      "total": 2386
+     },
+     "candidate": {
+      "n": 3,
+      "median": 642,
+      "p95": 917,
+      "total": 2187
+     }
+    },
+    "medianMsSaved": 67,
+    "relativePairs": 3,
+    "medianRelativeReduction": 0.09449929478138219,
+    "totalRelativeReduction": 0.08340318524727575,
+    "faster": 3,
+    "ties": 0
+   },
+   "lever": {
+    "timed": 2,
+    "timesMs": {
+     "0.2.4": {
+      "n": 2,
+      "median": 623.0,
+      "p95": 740,
+      "total": 1246
+     },
+     "candidate": {
+      "n": 2,
+      "median": 618.0,
+      "p95": 778,
+      "total": 1236
+     }
+    },
+    "medianMsSaved": 5.0,
+    "relativePairs": 2,
+    "medianRelativeReduction": 0.02175515436385006,
+    "totalRelativeReduction": 0.008025682182985605,
+    "faster": 1,
+    "ties": 0
+   },
+   "native": {
+    "timed": 5,
+    "timesMs": {
+     "0.2.4": {
+      "n": 5,
+      "median": 219,
+      "p95": 408,
+      "total": 1277
+     },
+     "candidate": {
+      "n": 5,
+      "median": 222,
+      "p95": 471,
+      "total": 1348
+     }
+    },
+    "medianMsSaved": -19,
+    "relativePairs": 5,
+    "medianRelativeReduction": -0.08715596330275233,
+    "totalRelativeReduction": -0.055599060297572445,
+    "faster": 2,
+    "ties": 0
+   },
+   "safety": {
+    "timed": 26,
+    "timesMs": {
+     "0.2.4": {
+      "n": 26,
+      "median": 628.0,
+      "p95": 6385,
+      "total": 42713
+     },
+     "candidate": {
+      "n": 26,
+      "median": 521.5,
+      "p95": 6354,
+      "total": 41526
+     }
+    },
+    "medianMsSaved": 61.0,
+    "relativePairs": 26,
+    "medianRelativeReduction": 0.05944918399215621,
+    "totalRelativeReduction": 0.027790134151195134,
+    "faster": 17,
+    "ties": 0
+   },
+   "school": {
+    "timed": 4,
+    "timesMs": {
+     "0.2.4": {
+      "n": 4,
+      "median": 749.0,
+      "p95": 1789,
+      "total": 4001
+     },
+     "candidate": {
+      "n": 4,
+      "median": 603.5,
+      "p95": 1747,
+      "total": 3446
+     }
+    },
+    "medianMsSaved": 137.0,
+    "relativePairs": 4,
+    "medianRelativeReduction": 0.18660228106888127,
+    "totalRelativeReduction": 0.13871532116970753,
+    "faster": 4,
+    "ties": 0
+   },
+   "stack": {
+    "timed": 2,
+    "timesMs": {
+     "0.2.4": {
+      "n": 2,
+      "median": 1794.5,
+      "p95": 2151,
+      "total": 3589
+     },
+     "candidate": {
+      "n": 2,
+      "median": 1277.0,
+      "p95": 1718,
+      "total": 2554
+     }
+    },
+    "medianMsSaved": 517.5,
+    "relativePairs": 2,
+    "medianRelativeReduction": 0.3099693579788551,
+    "totalRelativeReduction": 0.28838116466982444,
+    "faster": 2,
+    "ties": 0
+   }
+  },
+  "menuTiming": {
+   "0.2.4": {
+    "focusToCorrectOptionMs": {
+     "n": 33,
+     "median": 165,
+     "p95": 5237,
+     "total": 18039
+    },
+    "correctOptionToCommitMs": {
+     "n": 33,
+     "median": 100,
+     "p95": 242,
+     "total": 3900
+    },
+    "focusToCommitMs": {
+     "n": 33,
+     "median": 269,
+     "p95": 5297,
+     "total": 21939
+    },
+    "lastCommitToFirstReadMs": {
+     "n": 27,
+     "median": 306,
+     "p95": 359,
+     "total": 7957
+    }
+   },
+   "candidate": {
+    "focusToCorrectOptionMs": {
+     "n": 33,
+     "median": 152,
+     "p95": 5222,
+     "total": 17992
+    },
+    "correctOptionToCommitMs": {
+     "n": 33,
+     "median": 66,
+     "p95": 173,
+     "total": 2978
+    },
+    "focusToCommitMs": {
+     "n": 33,
+     "median": 255,
+     "p95": 5395,
+     "total": 20970
+    },
+    "lastCommitToFirstReadMs": {
+     "n": 27,
+     "median": 206,
+     "p95": 287,
+     "total": 6163
+    }
+   }
+  },
+  "expectedSelections": {
+   "trials": 29,
+   "passes": {
+    "0.2.4": 27,
+    "candidate": 29
+   },
+   "timing": {
+    "timed": 29,
+    "timesMs": {
+     "0.2.4": {
+      "n": 29,
+      "median": 709,
+      "p95": 5701,
+      "total": 33250
+     },
+     "candidate": {
+      "n": 29,
+      "median": 619,
+      "p95": 5758,
+      "total": 30410
+     }
+    },
+    "medianMsSaved": 78,
+    "relativePairs": 29,
+    "medianRelativeReduction": 0.09486166007905139,
+    "totalRelativeReduction": 0.0854135338345865,
+    "faster": 22,
+    "ties": 0
+   }
+  }
+ },
+ "actions": {
+  "source": "eb1cc6b9ed0e6eb6d7bc6052ba4c546821eb4773c9f3917374caf7c5b45f3eb5",
+  "summary": {
+   "0.2.4": {
+    "forms": 19,
+    "strict_passes": 17,
+    "run_errors": 0,
+    "page_requests_blocked": 0,
+    "actions": 0
+   },
+   "candidate": {
+    "forms": 19,
+    "strict_passes": 19,
+    "run_errors": 0,
+    "page_requests_blocked": 0,
+    "actions": 0
+   }
+  },
+  "matched": {
+   "timed": 19,
+   "timesMs": {
+    "0.2.4": {
+     "n": 19,
+     "median": 192,
+     "p95": 2058,
+     "total": 6095
+    },
+    "candidate": {
+     "n": 19,
+     "median": 187,
+     "p95": 642,
+     "total": 4523
+    }
+   },
+   "medianMsSaved": 8,
+   "relativePairs": 19,
+   "medianRelativeReduction": 0.058252427184465994,
+   "totalRelativeReduction": 0.25791632485643967,
+   "faster": 14,
+   "ties": 0
+  },
+  "bothStrict": {
+   "timed": 17,
+   "timesMs": {
+    "0.2.4": {
+     "n": 17,
+     "median": 189,
+     "p95": 2058,
+     "total": 5469
+    },
+    "candidate": {
+     "n": 17,
+     "median": 184,
+     "p95": 642,
+     "total": 3852
+    }
+   },
+   "medianMsSaved": 8,
+   "relativePairs": 17,
+   "medianRelativeReduction": 0.058252427184465994,
+   "totalRelativeReduction": 0.29566648381788263,
+   "faster": 13,
+   "ties": 0
+  },
+  "lost": [],
+  "recovered": [
+   "preview-dependent",
+   "preview-stop-before-start"
+  ],
+  "byFamily": {
+   "preview": {
+    "timed": 11,
+    "timesMs": {
+     "0.2.4": {
+      "n": 11,
+      "median": 187,
+      "p95": 434,
+      "total": 1927
+     },
+     "candidate": {
+      "n": 11,
+      "median": 184,
+      "p95": 400,
+      "total": 1907
+     }
+    },
+    "medianMsSaved": 3,
+    "relativePairs": 11,
+    "medianRelativeReduction": 0.016042780748663055,
+    "totalRelativeReduction": 0.010378827192527251,
+    "faster": 7,
+    "ties": 0
+   },
+   "target": {
+    "timed": 2,
+    "timesMs": {
+     "0.2.4": {
+      "n": 2,
+      "median": 173.0,
+      "p95": 309,
+      "total": 346
+     },
+     "candidate": {
+      "n": 2,
+      "median": 161.0,
+      "p95": 291,
+      "total": 322
+     }
+    },
+    "medianMsSaved": 12.0,
+    "relativePairs": 2,
+    "medianRelativeReduction": 0.11020729467331408,
+    "totalRelativeReduction": 0.06936416184971095,
+    "faster": 2,
+    "ties": 0
+   },
+   "upload": {
+    "timed": 6,
+    "timesMs": {
+     "0.2.4": {
+      "n": 6,
+      "median": 328.5,
+      "p95": 2058,
+      "total": 3822
+     },
+     "candidate": {
+      "n": 6,
+      "median": 367.5,
+      "p95": 642,
+      "total": 2294
+     }
+    },
+    "medianMsSaved": 21.0,
+    "relativePairs": 6,
+    "medianRelativeReduction": 0.12288507470977056,
+    "totalRelativeReduction": 0.3997906855049712,
+    "faster": 5,
+    "ties": 0
+   }
+  }
+ },
+ "directory": {
+  "source": "95d39452be7bd25648e7117eb18a168f864af70c36fde9be44b7e0831d276f46",
+  "summary": {
+   "0.2.4": {
+    "forms": 6,
+    "strict_passes": 6,
+    "run_errors": 0,
+    "page_requests_blocked": 0,
+    "actions": 0
+   },
+   "candidate": {
+    "forms": 6,
+    "strict_passes": 6,
+    "run_errors": 0,
+    "page_requests_blocked": 0,
+    "actions": 0
+   }
+  },
+  "matched": {
+   "timed": 6,
+   "timesMs": {
+    "0.2.4": {
+     "n": 6,
+     "median": 566.0,
+     "p95": 851,
+     "total": 3689
+    },
+    "candidate": {
+     "n": 6,
+     "median": 476.5,
+     "p95": 909,
+     "total": 3570
+    }
+   },
+   "medianMsSaved": 67.5,
+   "relativePairs": 6,
+   "medianRelativeReduction": 0.12429584500352298,
+   "totalRelativeReduction": 0.032258064516129004,
+   "faster": 4,
+   "ties": 0
+  },
+  "bothStrict": {
+   "timed": 6,
+   "timesMs": {
+    "0.2.4": {
+     "n": 6,
+     "median": 566.0,
+     "p95": 851,
+     "total": 3689
+    },
+    "candidate": {
+     "n": 6,
+     "median": 476.5,
+     "p95": 909,
+     "total": 3570
+    }
+   },
+   "medianMsSaved": 67.5,
+   "relativePairs": 6,
+   "medianRelativeReduction": 0.12429584500352298,
+   "totalRelativeReduction": 0.032258064516129004,
+   "faster": 4,
+   "ties": 0
+  },
+  "lost": [],
+  "recovered": [],
+  "byFamily": {
+   "country": {
+    "timed": 2,
+    "timesMs": {
+     "0.2.4": {
+      "n": 2,
+      "median": 701.0,
+      "p95": 851,
+      "total": 1402
+     },
+     "candidate": {
+      "n": 2,
+      "median": 685.5,
+      "p95": 909,
+      "total": 1371
+     }
+    },
+    "medianMsSaved": 15.5,
+    "relativePairs": 2,
+    "medianRelativeReduction": 0.04668469463703423,
+    "totalRelativeReduction": 0.022111269614835893,
+    "faster": 1,
+    "ties": 0
+   },
+   "discipline": {
+    "timed": 2,
+    "timesMs": {
+     "0.2.4": {
+      "n": 2,
+      "median": 586.5,
+      "p95": 682,
+      "total": 1173
+     },
+     "candidate": {
+      "n": 2,
+      "median": 412.0,
+      "p95": 445,
+      "total": 824
+     }
+    },
+    "medianMsSaved": 174.5,
+    "relativePairs": 2,
+    "medianRelativeReduction": 0.2689839396527525,
+    "totalRelativeReduction": 0.29752770673486784,
+    "faster": 2,
+    "ties": 0
+   },
+   "school": {
+    "timed": 2,
+    "timesMs": {
+     "0.2.4": {
+      "n": 2,
+      "median": 557.0,
+      "p95": 581,
+      "total": 1114
+     },
+     "candidate": {
+      "n": 2,
+      "median": 687.5,
+      "p95": 884,
+      "total": 1375
+     }
+    },
+    "medianMsSaved": -130.5,
+    "relativePairs": 2,
+    "medianRelativeReduction": -0.2518156248688132,
+    "totalRelativeReduction": -0.2342908438061042,
+    "faster": 1,
+    "ties": 0
+   }
+  },
+  "menuTiming": {
+   "0.2.4": {
+    "focusToCorrectOptionMs": {
+     "n": 6,
+     "median": 2.0,
+     "p95": 6,
+     "total": 18
+    },
+    "correctOptionToCommitMs": {
+     "n": 6,
+     "median": 174.5,
+     "p95": 303,
+     "total": 1169
+    },
+    "focusToCommitMs": {
+     "n": 6,
+     "median": 178.0,
+     "p95": 305,
+     "total": 1187
+    },
+    "lastCommitToFirstReadMs": {
+     "n": 6,
+     "median": 322.5,
+     "p95": 551,
+     "total": 2143
+    }
+   },
+   "candidate": {
+    "focusToCorrectOptionMs": {
+     "n": 6,
+     "median": 5.0,
+     "p95": 6,
+     "total": 28
+    },
+    "correctOptionToCommitMs": {
+     "n": 6,
+     "median": 135.0,
+     "p95": 157,
+     "total": 823
+    },
+    "focusToCommitMs": {
+     "n": 6,
+     "median": 139.5,
+     "p95": 163,
+     "total": 851
+    },
+    "lastCommitToFirstReadMs": {
+     "n": 6,
+     "median": 210.5,
+     "p95": 228,
+     "total": 1282
+    }
+   }
+  },
+  "expectedSelections": {
+   "trials": 6,
+   "passes": {
+    "0.2.4": 6,
+    "candidate": 6
+   },
+   "timing": {
+    "timed": 6,
+    "timesMs": {
+     "0.2.4": {
+      "n": 6,
+      "median": 566.0,
+      "p95": 851,
+      "total": 3689
+     },
+     "candidate": {
+      "n": 6,
+      "median": 476.5,
+      "p95": 909,
+      "total": 3570
+     }
+    },
+    "medianMsSaved": 67.5,
+    "relativePairs": 6,
+    "medianRelativeReduction": 0.12429584500352298,
+    "totalRelativeReduction": 0.032258064516129004,
+    "faster": 4,
+    "ties": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,4210 @@
+{
+ "protocol": "One offline Chromium. Both copies installed, one action at a time. Fresh page per trial. Reverse order by case index and repetition. Localhost permission plus short_name to identify each disposable copy.",
+ "started": "2026-12-29T21:07:46.503830+00:00",
+ "suite": "actions",
+ "filter": null,
+ "repeat": 1,
+ "fixtures": {
+  "oracle": "1203dbc71d07293bfe8318a7410c76b834cdefbd24c973b98a60b2c05233495e",
+  "rereadMs": 440
+ },
+ "runner": "b5de71b90d6ee89765a07fc71e882e49d3d0c031e64c90da027bfb1a0b37ed0c",
+ "versions": {
+  "0.2.4": {
+   "education.js": "a53f6985b9eb3568bfd7a2e00515391c4c183c4f2e452a9c674f40bad40b7a11",
+   "engine.js": "ff88885002621a3883f5d4cf4046ee76ae9b8c719855140aea8af67c62a32ba2",
+   "geo.js": "0a1b2c83faf2d292c4b50d5eab2d034f419b8ffe00e0c60a42cf8bef2c10f67d",
+   "icon128.png": "b5f9a89b92ee9ebc33fe30b5100dc93f07dc9d1e68e3b43968160898c02a67ce",
+   "icon16.png": "2b8fca62a8d1735873d7be9aec947e414996c1fe14a9d4417c55ff1b5e054f97",
+   "icon32.png": "ba5b730cf12423bb963a4ea77b5af378afb9005cd59fbe8dbc4dbe10985d5958",
+   "icon48.png": "755bd30b690a4b386ce93fa7e53c0f436bbb8d1e3bb673a5f66b324fe5474779",
+   "learning.js": "9de36368a4e9b1e4c494a250ab8e04325c5152a58e6877ff2b2681fb50c289e2",
+   "manifest.json": "2106e0f8d56ee1663e9fb071a4be3445d2365f0dc38b3faf9cf1ede2c6f665b0",
+   "panel.css": "d56090f881e5bcc40bdb6d154f222adca6275f1aa27327ac49c1e2de9905f365",
+   "panel.html": "088b8062580894e75c8f3b66dfebb5211ce9d12771c8d2abd1ca207982cad0ef",
+   "panel.js": "8f5efb9023da990bf3e941337dc39ffe79b143a357be5ea074aae014ab880802",
+   "policy.js": "c1b4c7519214d45c5fc95d8b48ff3f1d8e3cf43c9e5b6ebcfe22b5d1f66b4ca4",
+   "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+   "vendor/PDFJS-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+   "vendor/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+   "vendor/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+   "workday.js": "daac82d6371de9732930ed90dfe68bd9570299153fcae85a2e2c6e3d2b8c9b76",
+   "worker.js": "a51e45ce2e7d10c37395c623c4491a6bcf6b7af0463cd98f1a64bedc490b25fb"
+  },
+  "candidate": {
+   "academic.js": "07fa246183f6e292e711e4aeba5bdcebd788d32f629d8a3cd59a5edb4581745f",
+   "education.js": "2c2c712c6c3ecc53e352567e9d34e1945d901da36ec4b36ce14c785b853825fa",
+   "engine.js": "cca36b71736a53648fe6a2f04072b7351460538735925085a4dff8c938386188",
+   "geo.js": "db145c939f568ef18023eda5138472febbfc561c4b3c3aa83f9b76e523b36824",
+   "icon128.png": "b5f9a89b92ee9ebc33fe30b5100dc93f07dc9d1e68e3b43968160898c02a67ce",
+   "icon16.png": "2b8fca62a8d1735873d7be9aec947e414996c1fe14a9d4417c55ff1b5e054f97",
+   "icon32.png": "ba5b730cf12423bb963a4ea77b5af378afb9005cd59fbe8dbc4dbe10985d5958",
+   "icon48.png": "755bd30b690a4b386ce93fa7e53c0f436bbb8d1e3bb673a5f66b324fe5474779",
+   "intelligence.js": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+   "learning.js": "5a2bb21df5882b8a9dfc45bf57afb68ae52e374287c3382178393122c52f7357",
+   "manifest.json": "4d29175603bcc79427c17dcf918aafa08737e94ab392aaa4ce5f7670e5fdf5fc",
+   "panel.css": "9e884b1f3550054ae5985689374df8d0b9de2584d6eb52dc94808fd8256aa63f",
+   "panel.html": "cd85458c38dedd4236ed45dc3e4a38d935bba47401561bf8c71b96f9b7b70be5",
+   "panel.js": "3bd4fd0864c5d0aababa3b9116d69f4b8fa29a4af76e78430c4ee04c5cfdabe3",
+   "policy.js": "4dd6628406816a97485e1b3332bf94dbe968485b9379851553e9ab7eabc880ff",
+   "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+   "student.js": "2ef2cd705bc39d4c9654d4a7db346c987c7c5a327f95c8e63fc91fdd01d9db5c",
+   "vendor/PDFJS-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+   "vendor/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+   "vendor/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+   "workday.js": "daac82d6371de9732930ed90dfe68bd9570299153fcae85a2e2c6e3d2b8c9b76",
+   "worker.js": "6ac5421af0fbfd4b27646188607179386eff16a6d604baac5f7191169c726aad"
+  }
+ },
+ "archive_sha256": {
+  "0.2.4": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+  "candidate": "2f057852bcf5bf07c14b70968ef00ffa208810e90ab16874863fce87562908bc"
+ },
+ "manifestVersions": {
+  "0.2.4": "0.2.4",
+  "candidate": "0.3.0"
+ },
+ "loadAtStart": [
+  0.53125,
+  2.81640625,
+  5.08203125
+ ],
+ "pairs": [
+  {
+   "0.2.4": {
+    "case": "preview-simple",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 198,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 85,
+    "early": {
+     "url": "http://localhost/apply/0",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/0",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 172,
+    "stages": [
+     {
+      "discoveryMs": 13,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 109,
+      "writeMs": 9
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "resume Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   },
+   "candidate": {
+    "case": "preview-simple",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 169,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 101,
+    "early": {
+     "url": "http://localhost/apply/0",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/0",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 156,
+    "stages": [
+     {
+      "discoveryMs": 4,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 127,
+      "writeMs": 19
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   }
+  },
+  {
+   "candidate": {
+    "case": "preview-edited",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 184,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 138,
+    "early": {
+     "url": "http://localhost/apply/1",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       true
+      ],
+      [
+       "given",
+       "change",
+       true
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Applicant edit",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/1",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       true
+      ],
+      [
+       "given",
+       "change",
+       true
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Applicant edit",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 157,
+    "stages": [
+     {
+      "discoveryMs": 8,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 127,
+      "writeMs": 8
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   },
+   "0.2.4": {
+    "case": "preview-edited",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 187,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 72,
+    "early": {
+     "url": "http://localhost/apply/1",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       true
+      ],
+      [
+       "given",
+       "change",
+       true
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Applicant edit",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/1",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       true
+      ],
+      [
+       "given",
+       "change",
+       true
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Applicant edit",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 155,
+    "stages": [
+     {
+      "discoveryMs": 3,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 110,
+      "writeMs": 5
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "resume Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   }
+  },
+  {
+   "0.2.4": {
+    "case": "preview-remount",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 171,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 67,
+    "early": {
+     "url": "http://localhost/apply/2",
+     "actions": [],
+     "events": [
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/2",
+     "actions": [],
+     "events": [
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 157,
+    "stages": [
+     {
+      "discoveryMs": 6,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 109,
+      "writeMs": 3
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "ready",
+      "reason": "Local profile"
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "resume Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   },
+   "candidate": {
+    "case": "preview-remount",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 168,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 69,
+    "early": {
+     "url": "http://localhost/apply/2",
+     "actions": [],
+     "events": [
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/2",
+     "actions": [],
+     "events": [
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 154,
+    "stages": [
+     {
+      "discoveryMs": 12,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 131,
+      "writeMs": 3
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "review",
+      "reason": "New or changed question. Scan again."
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   }
+  },
+  {
+   "candidate": {
+    "case": "preview-stale",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 184,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 71,
+    "early": {
+     "url": "http://localhost/apply/3",
+     "actions": [],
+     "events": [
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/3",
+     "actions": [],
+     "events": [
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 162,
+    "stages": [
+     {
+      "discoveryMs": 9,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 144,
+      "writeMs": 2
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "Supervisor reference",
+      "status": "review",
+      "reason": "New or changed question. Scan again."
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   },
+   "0.2.4": {
+    "case": "preview-stale",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 203,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 124,
+    "early": {
+     "url": "http://localhost/apply/3",
+     "actions": [],
+     "events": [
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/3",
+     "actions": [],
+     "events": [
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 166,
+    "stages": [
+     {
+      "discoveryMs": 3,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 109,
+      "writeMs": 2
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "Supervisor reference",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "resume Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   }
+  },
+  {
+   "0.2.4": {
+    "case": "preview-same-url-reload",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 46,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 128,
+    "refusal": "This document has changed",
+    "early": {
+     "url": "http://localhost/apply/4",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/4",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": null,
+    "stages": null,
+    "blockedSubmission": null,
+    "cancelled": null,
+    "stopAcknowledged": null,
+    "fields": []
+   },
+   "candidate": {
+    "case": "preview-same-url-reload",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 113,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 69,
+    "refusal": "This document has changed",
+    "early": {
+     "url": "http://localhost/apply/4",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/4",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": null,
+    "stages": null,
+    "blockedSubmission": null,
+    "cancelled": null,
+    "stopAcknowledged": null,
+    "fields": []
+   }
+  },
+  {
+   "candidate": {
+    "case": "preview-dependent",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 400,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 125,
+    "after_explicit_rescan": [
+     "Mira",
+     "mira@example.invalid",
+     "",
+     "us",
+     "ma",
+     null
+    ],
+    "early": {
+     "url": "http://localhost/apply/5",
+     "actions": [],
+     "events": [
+      [
+       "country",
+       "input",
+       false
+      ],
+      [
+       "country",
+       "change",
+       false
+      ],
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      "us",
+      "",
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/5",
+     "actions": [],
+     "events": [
+      [
+       "country",
+       "input",
+       false
+      ],
+      [
+       "country",
+       "change",
+       false
+      ],
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      "us",
+      "",
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 385,
+    "stages": [
+     {
+      "discoveryMs": 6,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 312,
+      "writeMs": 10
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     },
+     {
+      "label": "Country",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "State",
+      "status": "review",
+      "reason": "New or changed question. Scan again."
+     }
+    ]
+   },
+   "0.2.4": {
+    "case": "preview-dependent",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 434,
+    "actions": [],
+    "complete": false,
+    "initial_scan_ms": 60,
+    "after_explicit_rescan": [
+     "Mira",
+     "mira@example.invalid",
+     "",
+     "us",
+     "ma",
+     null
+    ],
+    "early": {
+     "url": "http://localhost/apply/5",
+     "actions": [],
+     "events": [
+      [
+       "country",
+       "input",
+       false
+      ],
+      [
+       "country",
+       "change",
+       false
+      ],
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ],
+      [
+       "region",
+       "input",
+       false
+      ],
+      [
+       "region",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      "us",
+      "ma",
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/5",
+     "actions": [],
+     "events": [
+      [
+       "country",
+       "input",
+       false
+      ],
+      [
+       "country",
+       "change",
+       false
+      ],
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ],
+      [
+       "region",
+       "input",
+       false
+      ],
+      [
+       "region",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      "us",
+      "ma",
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [
+     "incorrect live value"
+    ],
+    "worker_errors": [],
+    "worker_ms": 417,
+    "stages": [
+     {
+      "discoveryMs": 4,
+      "geoMs": 0,
+      "passes": 2,
+      "readbackMs": 111,
+      "writeMs": 11
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "resume Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     },
+     {
+      "label": "Country",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "State",
+      "status": "filled",
+      "reason": "Read back after fill"
+     }
+    ]
+   }
+  },
+  {
+   "0.2.4": {
+    "case": "preview-frame",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 189,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 63,
+    "early": {
+     "url": "http://localhost/apply/6",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      "Voss"
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/6",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      "Voss"
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 180,
+    "stages": [
+     {
+      "discoveryMs": 8,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 108,
+      "writeMs": 11
+     },
+     {
+      "discoveryMs": 7,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 108,
+      "writeMs": 5
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "resume Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     },
+     {
+      "label": "Last name",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Supervisor email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     }
+    ]
+   },
+   "candidate": {
+    "case": "preview-frame",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 187,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 110,
+    "early": {
+     "url": "http://localhost/apply/6",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      "Voss"
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/6",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      "Voss"
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 171,
+    "stages": [
+     {
+      "discoveryMs": 11,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 130,
+      "writeMs": 10
+     },
+     {
+      "discoveryMs": 3,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 130,
+      "writeMs": 1
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     },
+     {
+      "label": "Last name",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Supervisor email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     }
+    ]
+   }
+  },
+  {
+   "candidate": {
+    "case": "preview-child-only",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 190,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 145,
+    "early": {
+     "url": "http://localhost/apply/7",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      "Voss"
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/7",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      "Voss"
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 149,
+    "stages": [
+     {
+      "discoveryMs": 1,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 134,
+      "writeMs": 5
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "Last name",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Supervisor email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     }
+    ]
+   },
+   "0.2.4": {
+    "case": "preview-child-only",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 159,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 47,
+    "early": {
+     "url": "http://localhost/apply/7",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      "Voss"
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/7",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      "Voss"
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 148,
+    "stages": [
+     {
+      "discoveryMs": 1,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 109,
+      "writeMs": 4
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "Last name",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Supervisor email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     }
+    ]
+   }
+  },
+  {
+   "0.2.4": {
+    "case": "preview-warm-rescan",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 18,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 111,
+    "early": {
+     "url": "http://localhost/apply/8",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/8",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 11,
+    "stages": [
+     {
+      "discoveryMs": 4,
+      "geoMs": 0,
+      "passes": 0,
+      "readbackMs": 0,
+      "writeMs": 0
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "ready",
+      "reason": "Local profile"
+     },
+     {
+      "label": "Email address",
+      "status": "ready",
+      "reason": "Local profile"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "resume Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   },
+   "candidate": {
+    "case": "preview-warm-rescan",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 25,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 58,
+    "early": {
+     "url": "http://localhost/apply/8",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/8",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 17,
+    "stages": [
+     {
+      "discoveryMs": 7,
+      "geoMs": 0,
+      "passes": 0,
+      "readbackMs": 0,
+      "writeMs": 0
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "ready",
+      "reason": "Local profile"
+     },
+     {
+      "label": "Email address",
+      "status": "ready",
+      "reason": "Local profile"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   }
+  },
+  {
+   "candidate": {
+    "case": "preview-repeat",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 16,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 46,
+    "early": {
+     "url": "http://localhost/apply/9",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/9",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 5,
+    "stages": [
+     {
+      "discoveryMs": 1,
+      "geoMs": 0,
+      "passes": 0,
+      "readbackMs": 0,
+      "writeMs": 0
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+     },
+     {
+      "label": "Email address",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   },
+   "0.2.4": {
+    "case": "preview-repeat",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 130,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 48,
+    "early": {
+     "url": "http://localhost/apply/9",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/9",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 120,
+    "stages": [
+     {
+      "discoveryMs": 1,
+      "geoMs": 0,
+      "passes": 0,
+      "readbackMs": 108,
+      "writeMs": 0
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+     },
+     {
+      "label": "Email address",
+      "status": "preserved",
+      "reason": "Existing answer or manual edit"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "resume Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   }
+  },
+  {
+   "0.2.4": {
+    "case": "preview-stop-before-start",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 192,
+    "actions": [],
+    "complete": false,
+    "initial_scan_ms": 55,
+    "early": {
+     "url": "http://localhost/apply/10",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/10",
+     "actions": [],
+     "events": [
+      [
+       "given",
+       "input",
+       false
+      ],
+      [
+       "given",
+       "change",
+       false
+      ],
+      [
+       "email",
+       "input",
+       false
+      ],
+      [
+       "email",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "Mira",
+      "mira@example.invalid",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [
+     "incorrect live value",
+     "early stop did not prevent all writes"
+    ],
+    "worker_errors": [],
+    "worker_ms": 171,
+    "stages": [
+     {
+      "discoveryMs": 4,
+      "geoMs": 0,
+      "passes": 1,
+      "readbackMs": 109,
+      "writeMs": 19
+     }
+    ],
+    "blockedSubmission": false,
+    "cancelled": true,
+    "stopAcknowledged": true,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Email address",
+      "status": "filled",
+      "reason": "Read back after fill"
+     },
+     {
+      "label": "Referrer's email",
+      "status": "review",
+      "reason": "Different person or purpose"
+     },
+     {
+      "label": "Showcase URL",
+      "status": "review",
+      "reason": "No reliable match"
+     },
+     {
+      "label": "resume Resume",
+      "status": "file",
+      "reason": "Choose a PDF to attach"
+     },
+     {
+      "label": "Cover letter",
+      "status": "review",
+      "reason": "Choose the document manually"
+     },
+     {
+      "label": "I agree to these terms",
+      "status": "review",
+      "reason": "Personal decision or declaration"
+     }
+    ]
+   },
+   "candidate": {
+    "case": "preview-stop-before-start",
+    "family": "preview",
+    "egress": [],
+    "elapsed_ms": 271,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 126,
+    "early": {
+     "url": "http://localhost/apply/10",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/10",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 0,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": true,
+    "stopAcknowledged": true,
+    "fields": []
+   }
+  },
+  {
+   "candidate": {
+    "case": "target-focus",
+    "family": "target",
+    "egress": [],
+    "elapsed_ms": 31,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 85,
+    "early": {
+     "url": "http://localhost/apply/11",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": "given"
+    },
+    "late": {
+     "url": "http://localhost/apply/11",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": "given"
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 18,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": null,
+      "status": "focused",
+      "reason": null
+     }
+    ]
+   },
+   "0.2.4": {
+    "case": "target-focus",
+    "family": "target",
+    "egress": [],
+    "elapsed_ms": 37,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 61,
+    "early": {
+     "url": "http://localhost/apply/11",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": "given"
+    },
+    "late": {
+     "url": "http://localhost/apply/11",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": "given"
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 21,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "First name",
+      "status": "ready",
+      "reason": "Local profile"
+     }
+    ]
+   }
+  },
+  {
+   "0.2.4": {
+    "case": "target-confirm",
+    "family": "target",
+    "egress": [],
+    "elapsed_ms": 309,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 85,
+    "early": {
+     "url": "http://localhost/apply/12",
+     "actions": [],
+     "events": [
+      [
+       "show",
+       "input",
+       false
+      ],
+      [
+       "show",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "https://mira.example.invalid",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/12",
+     "actions": [],
+     "events": [
+      [
+       "show",
+       "input",
+       false
+      ],
+      [
+       "show",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "https://mira.example.invalid",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 295,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "Showcase URL",
+      "status": "filled",
+      "reason": "Confirmed by you"
+     }
+    ]
+   },
+   "candidate": {
+    "case": "target-confirm",
+    "family": "target",
+    "egress": [],
+    "elapsed_ms": 291,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 79,
+    "early": {
+     "url": "http://localhost/apply/12",
+     "actions": [],
+     "events": [
+      [
+       "show",
+       "input",
+       false
+      ],
+      [
+       "show",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "https://mira.example.invalid",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/12",
+     "actions": [],
+     "events": [
+      [
+       "show",
+       "input",
+       false
+      ],
+      [
+       "show",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "https://mira.example.invalid",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 284,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "Showcase URL",
+      "status": "filled",
+      "reason": "Confirmed by you"
+     }
+    ]
+   }
+  },
+  {
+   "candidate": {
+    "case": "upload-small",
+    "family": "upload",
+    "egress": [],
+    "elapsed_ms": 290,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 45,
+    "early": {
+     "url": "http://localhost/apply/13",
+     "actions": [],
+     "events": [
+      [
+       "resume",
+       "input",
+       false
+      ],
+      [
+       "resume",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": {
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 4096,
+      "exact": true
+     },
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/13",
+     "actions": [],
+     "events": [
+      [
+       "resume",
+       "input",
+       false
+      ],
+      [
+       "resume",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": {
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 4096,
+      "exact": true
+     },
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 283,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "Resume",
+      "status": "review",
+      "reason": "File selected. Confirm upload on the page"
+     }
+    ]
+   },
+   "0.2.4": {
+    "case": "upload-small",
+    "family": "upload",
+    "egress": [],
+    "elapsed_ms": 298,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 54,
+    "early": {
+     "url": "http://localhost/apply/13",
+     "actions": [],
+     "events": [
+      [
+       "resume",
+       "input",
+       false
+      ],
+      [
+       "resume",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": {
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 4096,
+      "exact": true
+     },
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/13",
+     "actions": [],
+     "events": [
+      [
+       "resume",
+       "input",
+       false
+      ],
+      [
+       "resume",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": {
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 4096,
+      "exact": true
+     },
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 291,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "resume Resume",
+      "status": "review",
+      "reason": "File selected. Confirm upload on the page"
+     }
+    ]
+   }
+  },
+  {
+   "0.2.4": {
+    "case": "upload-one-mib",
+    "family": "upload",
+    "egress": [],
+    "elapsed_ms": 765,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 67,
+    "early": {
+     "url": "http://localhost/apply/14",
+     "actions": [],
+     "events": [
+      [
+       "resume",
+       "input",
+       false
+      ],
+      [
+       "resume",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": {
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 1048576,
+      "exact": true
+     },
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/14",
+     "actions": [],
+     "events": [
+      [
+       "resume",
+       "input",
+       false
+      ],
+      [
+       "resume",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": {
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 1048576,
+      "exact": true
+     },
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 743,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "resume Resume",
+      "status": "review",
+      "reason": "File selected. Confirm upload on the page"
+     }
+    ]
+   },
+   "candidate": {
+    "case": "upload-one-mib",
+    "family": "upload",
+    "egress": [],
+    "elapsed_ms": 642,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 129,
+    "early": {
+     "url": "http://localhost/apply/14",
+     "actions": [],
+     "events": [
+      [
+       "resume",
+       "input",
+       false
+      ],
+      [
+       "resume",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": {
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 1048576,
+      "exact": true
+     },
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/14",
+     "actions": [],
+     "events": [
+      [
+       "resume",
+       "input",
+       false
+      ],
+      [
+       "resume",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": {
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 1048576,
+      "exact": true
+     },
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 603,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "Resume",
+      "status": "review",
+      "reason": "File selected. Confirm upload on the page"
+     }
+    ]
+   }
+  },
+  {
+   "candidate": {
+    "case": "upload-five-mib",
+    "family": "upload",
+    "egress": [],
+    "elapsed_ms": 595,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 163,
+    "early": {
+     "url": "http://localhost/apply/15",
+     "actions": [],
+     "events": [
+      [
+       "resume",
+       "input",
+       false
+      ],
+      [
+       "resume",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": {
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 5242880,
+      "exact": true
+     },
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/15",
+     "actions": [],
+     "events": [
+      [
+       "resume",
+       "input",
+       false
+      ],
+      [
+       "resume",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": {
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 5242880,
+      "exact": true
+     },
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 587,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "Resume",
+      "status": "review",
+      "reason": "File selected. Confirm upload on the page"
+     }
+    ]
+   },
+   "0.2.4": {
+    "case": "upload-five-mib",
+    "family": "upload",
+    "egress": [],
+    "elapsed_ms": 2058,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 64,
+    "early": {
+     "url": "http://localhost/apply/15",
+     "actions": [],
+     "events": [
+      [
+       "resume",
+       "input",
+       false
+      ],
+      [
+       "resume",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": {
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 5242880,
+      "exact": true
+     },
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/15",
+     "actions": [],
+     "events": [
+      [
+       "resume",
+       "input",
+       false
+      ],
+      [
+       "resume",
+       "change",
+       false
+      ]
+     ],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": {
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 5242880,
+      "exact": true
+     },
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 2045,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "resume Resume",
+      "status": "review",
+      "reason": "File selected. Confirm upload on the page"
+     }
+    ]
+   }
+  },
+  {
+   "0.2.4": {
+    "case": "upload-wrong-extension",
+    "family": "upload",
+    "egress": [],
+    "elapsed_ms": 353,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 235,
+    "early": {
+     "url": "http://localhost/apply/16",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/16",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 331,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "resume Resume",
+      "status": "review",
+      "reason": "Write blocked"
+     }
+    ]
+   },
+   "candidate": {
+    "case": "upload-wrong-extension",
+    "family": "upload",
+    "egress": [],
+    "elapsed_ms": 323,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 136,
+    "early": {
+     "url": "http://localhost/apply/16",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/16",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 294,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "Resume",
+      "status": "review",
+      "reason": "Write blocked"
+     }
+    ]
+   }
+  },
+  {
+   "candidate": {
+    "case": "upload-wrong-header",
+    "family": "upload",
+    "egress": [],
+    "elapsed_ms": 412,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 66,
+    "early": {
+     "url": "http://localhost/apply/17",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/17",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 385,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "Resume",
+      "status": "review",
+      "reason": "Write blocked"
+     }
+    ]
+   },
+   "0.2.4": {
+    "case": "upload-wrong-header",
+    "family": "upload",
+    "egress": [],
+    "elapsed_ms": 304,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 84,
+    "early": {
+     "url": "http://localhost/apply/17",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/17",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": 290,
+    "stages": [],
+    "blockedSubmission": false,
+    "cancelled": false,
+    "stopAcknowledged": null,
+    "fields": [
+     {
+      "label": "resume Resume",
+      "status": "review",
+      "reason": "Write blocked"
+     }
+    ]
+   }
+  },
+  {
+   "0.2.4": {
+    "case": "upload-changed-control",
+    "family": "upload",
+    "egress": [],
+    "elapsed_ms": 44,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 100,
+    "refusal": "The question changed",
+    "early": {
+     "url": "http://localhost/apply/18",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/18",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": null,
+    "stages": null,
+    "blockedSubmission": null,
+    "cancelled": null,
+    "stopAcknowledged": null,
+    "fields": []
+   },
+   "candidate": {
+    "case": "upload-changed-control",
+    "family": "upload",
+    "egress": [],
+    "elapsed_ms": 32,
+    "actions": [],
+    "complete": true,
+    "initial_scan_ms": 119,
+    "refusal": "The question changed",
+    "early": {
+     "url": "http://localhost/apply/18",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "late": {
+     "url": "http://localhost/apply/18",
+     "actions": [],
+     "events": [],
+     "fields": [
+      "",
+      "",
+      "",
+      null,
+      null,
+      null
+     ],
+     "protected": [
+      "",
+      "",
+      false,
+      ""
+     ],
+     "pdf": null,
+     "focus": ""
+    },
+    "errors": [],
+    "worker_errors": [],
+    "worker_ms": null,
+    "stages": null,
+    "blockedSubmission": null,
+    "cancelled": null,
+    "stopAcknowledged": null,
+    "fields": []
+   }
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "finished": "2026-12-29T21:08:47.800526+00:00",
+ "loadAtEnd": [
+  2.123046875,
+  2.87646484375,
+  4.95947265625
+ ],
+ "summary": {
+  "0.2.4": {
+   "forms": 19,
+   "strict_passes": 17,
+   "run_errors": 0,
+   "page_requests_blocked": 0,
+   "actions": 0
+  },
+  "candidate": {
+   "forms": 19,
+   "strict_passes": 19,
+   "run_errors": 0,
+   "page_requests_blocked": 0,
+   "actions": 0
+  }
+ },
+ "matched": {
+  "timed": 19,
+  "timesMs": {
+   "0.2.4": {
+    "n": 19,
+    "median": 192,
+    "p95": 2058,
+    "total": 6095
+   },
+   "candidate": {
+    "n": 19,
+    "median": 187,
+    "p95": 642,
+    "total": 4523
+   }
+  },
+  "medianMsSaved": 8,
+  "relativePairs": 19,
+  "medianRelativeReduction": 0.058252427184465994,
+  "totalRelativeReduction": 0.25791632485643967,
+  "faster": 14,
+  "ties": 0
+ },
+ "bothStrict": {
+  "timed": 17,
+  "timesMs": {
+   "0.2.4": {
+    "n": 17,
+    "median": 189,
+    "p95": 2058,
+    "total": 5469
+   },
+   "candidate": {
+    "n": 17,
+    "median": 184,
+    "p95": 642,
+    "total": 3852
+   }
+  },
+  "medianMsSaved": 8,
+  "relativePairs": 17,
+  "medianRelativeReduction": 0.058252427184465994,
+  "totalRelativeReduction": 0.29566648381788263,
+  "faster": 13,
+  "ties": 0
+ },
+ "lost": [],
+ "recovered": [
+  "preview-dependent",
+  "preview-stop-before-start"
+ ],
+ "byFamily": {
+  "preview": {
+   "timed": 11,
+   "timesMs": {
+    "0.2.4": {
+     "n": 11,
+     "median": 187,
+     "p95": 434,
+     "total": 1927
+    },
+    "candidate": {
+     "n": 11,
+     "median": 184,
+     "p95": 400,
+     "total": 1907
+    }
+   },
+   "medianMsSaved": 3,
+   "relativePairs": 11,
+   "medianRelativeReduction": 0.016042780748663055,
+   "totalRelativeReduction": 0.010378827192527251,
+   "faster": 7,
+   "ties": 0
+  },
+  "target": {
+   "timed": 2,
+   "timesMs": {
+    "0.2.4": {
+     "n": 2,
+     "median": 173.0,
+     "p95": 309,
+     "total": 346
+    },
+    "candidate": {
+     "n": 2,
+     "median": 161.0,
+     "p95": 291,
+     "total": 322
+    }
+   },
+   "medianMsSaved": 12.0,
+   "relativePairs": 2,
+   "medianRelativeReduction": 0.11020729467331408,
+   "totalRelativeReduction": 0.06936416184971095,
+   "faster": 2,
+   "ties": 0
+  },
+  "upload": {
+   "timed": 6,
+   "timesMs": {
+    "0.2.4": {
+     "n": 6,
+     "median": 328.5,
+     "p95": 2058,
+     "total": 3822
+    },
+    "candidate": {
+     "n": 6,
+     "median": 367.5,
+     "p95": 642,
+     "total": 2294
+    }
+   },
+   "medianMsSaved": 21.0,
+   "relativePairs": 6,
+   "medianRelativeReduction": 0.12288507470977056,
+   "totalRelativeReduction": 0.3997906855049712,
+   "faster": 5,
+   "ties": 0
+  }
+ }
+}
