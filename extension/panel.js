@@ -541,7 +541,11 @@ async function operate(mode,f=null,card=null,decision=''){
       const scanned=await send({mode:'scan'});
       if(epoch!==run)return;
       data=scanned;
-    }else if(mode==='fill'){data=result;filter=result.fields.some(pending)?'pending':'all';window.scrollTo(0,0)}
+    }else if(mode==='fill'){
+      // A scan cannot see inside a closed menu. Remember what this fill tried and left blank.
+      const tried=new Set(data.fields.filter(x=>x.status==='ready').map(rowKey));
+      for(const x of result.fields)if(x.status==='review'&&tried.has(rowKey(x)))x.unfilled=true;
+      data=result;filter=result.fields.some(pending)?'pending':'all';window.scrollTo(0,0)}
     else{
       const row=result.fields?.[0];
       if(result.cancelled||stopEpoch===run){
@@ -592,6 +596,11 @@ async function operate(mode,f=null,card=null,decision=''){
         }
       }
       scanned.lostAnswers=retained<previous.length;
+      const unfilled=data.fields.filter(x=>x.unfilled);
+      for(const x of scanned.fields){
+        const old=x.status==='ready'&&unfilled.find(v=>samePrompt(v,x));
+        if(old)Object.assign(x,{status:'review',reason:old.reason,unfilled:true});
+      }
       data=scanned;
     }
     lastAction=mode==='undo'?'undo':'fill';

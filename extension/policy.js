@@ -273,6 +273,16 @@ const commonWords='a an and applicant applicants are as at best by can candidate
 const contactWords=new Set((commonWords+' address area available calling cell cellphone cellular code correspondence country daytime dial digits e email emailaddress emailconfirm confirmemail format international mail mobile national no number per phone phonenumber prefix reach tel telephone text university college school student academic edu use using correo electronico telefono courriel telefon numero adresse adresselectronique electronique mailadresse telefonnummer telefone rufnummer de').split(' '));
 const residenceWords=new Set((commonWords+' address am based canadian city country countries district live living located location physical province region reside residing residence residency state that today town zip postal code canada united states usa u s ciudad pais provincia pays ville stadt land de en ou actual localidad lieu localisation ubicacion localizacao atual emplacement').split(' '));
 const nameWords=new Set((commonWords+' name names legal first middle last family given surname initial initials forename firstname lastname fullname fname lname students student chosen nickname as appears it shown printed on document documents id card government identification resume cv exactly use go called s nom prenom prefere usuel d usage voornaam achternaam nombre proprio completo complet vollstandiger nome vorname de pila primeiro apellido apellidos nachname famille sobrenome').split(' '));
+const titleWords=new Set((commonWords+' job title role position occupation work professional official internship latest recent most last present name employed if any hold do').split(' '));
+// “In your current role” places a different question. It does not ask for the title.
+const aroundTitle=/\b(?:in|by|can|with|on|to|us)\b|\bdo you (?!(?:currently |now )?hold\b)/;
+// Normalizing drops the apostrophe, so read owners from the original text.
+const ownWord=/^(?:students?|applicants?|candidates?|bachelors?|masters?|associates?|what|who|where|it|that|driver|school|university|college|institution|employer|company|organi[sz]ation)$/i;
+const people=/\b(?:manager|supervisor|boss|spouse|husband|wife|partner|parent|guardian|relative|friend|colleague|recruiter|mentor|counselor|referrer|referee|reference|roommate)s?\b/;
+function anotherOwner({label,group,section}){
+  const owners=Array.from(clean(label).matchAll(/(\p{L}+)(?:['’]s|(?<=s)['’])(?![\p{L}\p{N}])/gu),m=>m[1]);
+  return owners.some(w=>!ownWord.test(w))||[group,section].some(x=>/['’]/.test(x||'')&&people.test(norm(x.replace(/['’]s?(?!\p{L})/gu,' '))));
+}
 const personalName=new Set(['firstName','lastName','fullName','preferredFullName','preferredName','middleName','middleInitial']);
 const personalContact=new Set(['email','schoolEmail','phone','phoneCode']);
 const personalResidence=new Set(['city','state','location','country','cityAndState','cityAndCountry','residence']);
@@ -282,9 +292,66 @@ function usState(value,part){
   const code=aliases(value,'state')[0]?.toUpperCase();
   return states.find(row=>row[0]===code)?.[part==='code'?0:1]||'';
 }
+// A full question can ask for the same fact as a short label. Reduce it only when
+// every word fits one of these shapes, so an extra owner, place or time stops it.
+const oneOf=(...x)=>'(?:'+x.join('|')+')';
+const nowWord=oneOf('currently','presently','now','right now','today','at present','at the moment');
+const opening='(?:please )?'+oneOf('(?:enter|provide|list|specify|indicate|select|choose|confirm|share|state) ','(?:what|who|which)(?: is|s) ','')+'(?:the )?(?:name of )?(?:your |the )?';
+const latest=oneOf('(?:current|present)(?: (?:or )?(?:most recent|latest|last)| or (?:previous|prior|former))?','(?:most recent|latest)(?: or (?:current|present))?');
+const firm=oneOf('employer','company','organi[sz]ation'),post=oneOf('(?:job|position|role) title','title','position','role');
+const homeVerb=oneOf('live','reside','living','residing','located','based');
+const inUS='in (?:the )?(?:us|u s|usa|u s a|united states(?: of america)?)';
+const places=[['country','Country of residence'],['(?:city|town)(?: and)? (?:state|province)(?: or province)?','City and state'],
+  ['state(?: or province)?','State of residence'],['(?:city|town)','City of residence']];
+const shapes=[
+  ['Current employer',opening+latest+' '+firm+'(?: name)?(?: if (?:employed|applicable|any))?'],
+  ['Current employer','(?:who|(?:what|which) '+firm+') (?:do|are) you (?:'+nowWord+' )?(?:work(?:ing)? (?:for|at)|employed (?:by|at|with))(?: '+nowWord+')?'],
+  ['Current employer',opening+firm+' (?:that |where |which )?you '+nowWord+' work(?: for| at)?'],
+  ['Current job title',opening+latest+' '+post+'(?: if (?:employed|applicable|any))?'],
+  ['Current job title',opening+'(?:job|position|role) title (?:at|with) (?:your )?'+latest+' '+firm],
+  ['Current job title','(?:what|which) '+post+' do you '+nowWord+' hold'],
+  ...places.flatMap(([place,label])=>[
+    [label,'(?:in )?(?:what|which) '+place+' (?:do|are) you (?:'+nowWord+' )?'+homeVerb+'(?: in)?(?: '+nowWord+')?'],
+    [label,opening+'(?:(?:current|present) )?'+place+' (?:in which |where |that |which )?you (?:are )?(?:'+nowWord+' )?'+homeVerb+'(?: in)?(?: '+nowWord+')?'],
+    [label,opening+'(?:(?:current|present) )?'+place+' of (?:(?:current|present) )?residence'],
+    [label,'where (?:do|are) you (?:'+nowWord+' )?'+homeVerb+'(?: '+nowWord+')? '+place],
+  ]),
+].map(([label,shape])=>[label,new RegExp('^'+shape+'$')]);
+const onlyInUS=new RegExp('^if (?:(?:you(?: are|re)?|youre) )?(?:'+nowWord+' )?(?:'+homeVerb+' )?'+inUS+' ');
+function shortForm(label){
+  const q=norm(label).replace(/ (?:required|optional)$/,''),rest=q.replace(onlyInUS,'');
+  const found=shapes.find(([,shape])=>shape.test(rest));
+  // The condition is about where the applicant lives, so it cannot scope a job.
+  return !found||rest!==q&&/^Current/.test(found[0])?null:{label:found[0],us:rest!==q};
+}
 function ownedFact(input){
+  const answer=ownedLabel(input);
+  if(!['manual','unknown'].includes(answer.policy))return answer;
+  const short=shortForm(input.label);
+  if(short){
+    // Section, group, hint and nearby notes still have to pass every check.
+    const again=ownedLabel({...input,label:short.label});
+    if(again.policy!=='fact')return answer;
+    if(short.us){
+      if(again.addressCountry&&again.addressCountry!=='United States')return answer;
+      again.addressCountry='United States';
+    }
+    return again;
+  }
+  // A bare “Portfolio” box takes the link. Any note beside it may ask for prose.
+  if(input.kind==='textarea'&&/^(?:your )?portfolio(?: (?:url|link))?(?: (?:required|optional))?$/.test(norm(input.label))&&
+     !clean(input.placeContext))return ownedLabel({...input,kind:'text',label:'Portfolio'});
+  return answer;
+}
+function ownedLabel(input){
   const answer=classify(input);
   if(answer.policy!=='fact')return answer;
+  if(anotherOwner(input))return {key:'',policy:'manual',reason:'This may describe another person',differentOwner:true};
+  if(answer.key==='jobTitle'){
+    const title=norm(input.label);
+    if(title.split(' ').some(w=>w&&!/^\d+$/.test(w)&&!titleWords.has(w))||aroundTitle.test(title))
+      return {key:'',policy:'manual',reason:'Check what this question asks about the job'};
+  }
   if(addressKeys.has(answer.key)){
     const raw=[input.label,input.group,input.section,input.hint,input.placeContext].join(' '),scope=norm(raw);
     const ca=/\b(?:canada|canadian)\b/.test(scope),us=/\b(?:u s|usa|united states)\b/.test(scope)||/\bUS\b/.test(raw);

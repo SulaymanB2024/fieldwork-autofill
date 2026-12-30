@@ -232,6 +232,9 @@ function describe(e,peers,checking=false,inventory){
     const help=[attr(e,'title'),attr(e,'aria-description'),attr(e,'placeholder')];
     for(const key of attr(e,'aria-describedby').split(/\s+/).filter(Boolean)){
       const linked=e.getRootNode().getElementById(key);
+      // An ID that names nothing describes nothing, such as an error not shown yet.
+      // One found only outside this root is a note the control fails to reach.
+      if(!linked&&!document.getElementById(key))continue;
       if(linked?.matches?.('[aria-live],[role=status]'))continue;
       help.push(linked?.textContent?.trim()??null);
     }
