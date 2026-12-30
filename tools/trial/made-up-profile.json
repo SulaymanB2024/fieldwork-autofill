@@ -1,0 +1,45 @@
+{
+ "firstName": "Jordan",
+ "lastName": "Testerly",
+ "email": "jordan.testerly@example.com",
+ "schoolEmail": "jtesterly@example.edu",
+ "phone": "+12025550147",
+ "phoneCode": "+1",
+ "phoneCountry": "United States",
+ "student": true,
+ "degreeLevel": "Bachelor's",
+ "expectedGraduation": "2028-05",
+ "location": "Columbus, OH",
+ "address": "100 Sample Street",
+ "city": "Columbus",
+ "state": "OH",
+ "postalCode": "43215",
+ "country": "United States",
+ "linkedin": "https://www.linkedin.com/in/jordan-testerly-example",
+ "github": "https://github.com/jordan-testerly-example",
+ "website": "https://jordantesterly.example.com",
+ "portfolio": "https://jordantesterly.example.com",
+ "company": "Acme Sample Co",
+ "jobTitle": "Data Analyst Intern",
+ "education": [
+  {
+   "school": "The Ohio State University",
+   "schoolCountry": "United States",
+   "degree": "Bachelor of Science",
+   "major": "Economics",
+   "endDate": "2028-05",
+   "graduationTerm": "Spring 2028",
+   "gpa": "3.62",
+   "gpaScale": "4.0"
+  }
+ ],
+ "experience": [
+  {
+   "company": "Acme Sample Co",
+   "jobTitle": "Data Analyst Intern",
+   "location": "Columbus, OH",
+   "startDate": "2026-05",
+   "current": true
+  }
+ ]
+}

@@ -2,7 +2,20 @@
 
 **Goal, in Sulayman's words:** "We're going to be testing the browser extension, and having you work on engineering and improvements + R&D". Later: **"Codex is off, it's only you"**, so Claude now owns fixes to `extension/`.
 
-## Now
+## PAUSED on December 29, 2026
+Sulayman: "Push all changes to git, and pause this project". Do not start trials, fixes or submissions until they say to resume. This replaces "Always be running trials" for now.
+
+**Start here on resuming:** branch `claude/fw-autofill-misses-97ec5b`, commit `1cd04fc`, based on 0.3.3 (`0ea8deb`). It is the best version so far: not merged, not published, no version bump or ZIP.
+- Its chat reported 14 of 14 in `tests/misses.py`, 59 review cases with 0 wrong, and every other check passing except `verify_release.py`, which needs a new frozen archive.
+- On the ten real forms, the commit before it (`0b78816`) got 75 right, 0 wrong, 88 blank.
+- **Not checked:** `1cd04fc` on real forms. It should fill the one Greenhouse School menu `0b78816` missed.
+- **First step:** rerun that form, then the ten, with `tools/trial/`. Then follow "Next test" below, using this branch.
+
+**Do not use:** 0.3.3 puts the applicant's job title into other questions, such as a manager's or spouse's title. `claude/fix-0.3.3` fills their details under a manager heading. `main` is still 0.2.4 with six serious bugs. Whether 0.3.1 shares the job title fault was not checked.
+
+**Only on this Mac:** `.private/` (relay keys, Sulayman's profile, résumé and real answers), kept out of git on purpose. The relay Worker is still deployed on Cloudflare, idle.
+
+## Before the pause
 - **Do not merge `claude/fix-0.3.3`:** under a "Your manager's details" heading it answers full employer and country questions with the applicant's own. Found by another Claude and confirmed. Its patch (`claude/fw-autofill-misses-97ec5b`, `0b78816`) does not, and scored 75 / 0 / 88 on the ten forms; it still misses one Greenhouse School menu.
 - **Fix branch:** `claude/fix-0.3.3`, commit `3ac1656`, pushed. Based on 0.3.3 (`0ea8deb`). Not merged, not published, version number not bumped, no ZIP. Worktree `.runtime/fix`; built copy `.runtime/fieldwork-fix`.
 - Fixes: Greenhouse education menus fill again; an unanswered dropdown stays in Review after attach; plain employer, title, country and city/state questions fill.
@@ -20,7 +33,7 @@
 - No real application has been confirmed as submitted.
 
 ## Next test
-Add the bare-prompt skip to `0b78816` (one line, in `engine.js`), rerun the forms, decide on the two address blanks, then bump the version, build the ZIP and run `make -k evidence` and `bench/ats/run.py` before any merge.
+The bare-prompt skip is in `1cd04fc`. Rerun the forms, decide on the two address blanks, then bump the version, build the ZIP and run `make -k evidence` and `bench/ats/run.py` before any merge.
 
 ## Open decisions, all Sulayman's
 1. Merge or publish the fix. Nobody has approved this.
