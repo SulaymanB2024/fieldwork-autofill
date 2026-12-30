@@ -1,0 +1,299 @@
+{
+ "employer": "Liquid AI",
+ "title": "Member of Technical Staff - Research Engineer - Omni",
+ "board": "liquidai",
+ "site": "Ashby",
+ "listing_id": "422e4003-4da1-4015-8888-62d3123e8843",
+ "url": "https://jobs.ashbyhq.com/liquid-ai/d3522c8d-a2ec-498e-b8d7-02fdf5211f2c/application",
+ "employer_id": "U2e1d848ed006e0e5",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC047",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:14:06.677138+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone Number",
+   "id": "8b66cab7-1e52-4bd7-aabd-61cc77cbebbe",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "c7fc17e7-0342-43f3-816f-f00cfbbec89d",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|San Francisco / Bay area",
+   "id": "60efacae-d20f-4908-aa0d-d7bdbd4de535_ce563b1e-3c62-495c-b550-9d99b738e586-labeled-radio-0",
+   "label": "San Francisco / Bay area",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "San Francisco / Bay area",
+    "Boston metro area",
+    "Other US location (open to relocation)",
+    "Other US location (remote only)",
+    "Outside the US (open to relocation)",
+    "Outside the US (remote only)"
+   ],
+   "options": 6
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "checkbox|LinkedIn",
+   "id": "60efacae-d20f-4908-aa0d-d7bdbd4de535_f169cf6f-0bfe-455c-80cb-264a3118c27c-labeled-checkbox-0",
+   "label": "LinkedIn",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "LinkedIn"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Twitter/X",
+   "id": "60efacae-d20f-4908-aa0d-d7bdbd4de535_f169cf6f-0bfe-455c-80cb-264a3118c27c-labeled-checkbox-1",
+   "label": "Twitter/X",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Twitter/X"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Hugging Face",
+   "id": "60efacae-d20f-4908-aa0d-d7bdbd4de535_f169cf6f-0bfe-455c-80cb-264a3118c27c-labeled-checkbox-2",
+   "label": "Hugging Face",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Hugging Face"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Research Paper",
+   "id": "60efacae-d20f-4908-aa0d-d7bdbd4de535_f169cf6f-0bfe-455c-80cb-264a3118c27c-labeled-checkbox-3",
+   "label": "Research Paper",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Research Paper"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Referral",
+   "id": "60efacae-d20f-4908-aa0d-d7bdbd4de535_f169cf6f-0bfe-455c-80cb-264a3118c27c-labeled-checkbox-4",
+   "label": "Referral",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Recruiter",
+   "id": "60efacae-d20f-4908-aa0d-d7bdbd4de535_f169cf6f-0bfe-455c-80cb-264a3118c27c-labeled-checkbox-5",
+   "label": "Recruiter",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Recruiter"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Other",
+   "id": "60efacae-d20f-4908-aa0d-d7bdbd4de535_f169cf6f-0bfe-455c-80cb-264a3118c27c-labeled-checkbox-6",
+   "label": "Other",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Other"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "radio|Male",
+   "id": "9ce4ede3-6b5b-432a-887b-0877dff62cb0__systemfield_eeoc_gender-labeled-radio-0",
+   "label": "Male",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "radio|Hispanic or Latino",
+   "id": "9ce4ede3-6b5b-432a-887b-0877dff62cb0__systemfield_eeoc_race-labeled-radio-0",
+   "label": "Hispanic or Latino",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Hispanic or Latino",
+    "White (Not Hispanic or Latino)",
+    "Black or African American (Not Hispanic or Latino)",
+    "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "Asian (Not Hispanic or Latino)",
+    "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "Two or More Races (Not Hispanic or Latino)",
+    "Decline to self-identify"
+   ],
+   "options": 8
+  },
+  {
+   "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+   "id": "9ce4ede3-6b5b-432a-887b-0877dff62cb0__systemfield_eeoc_veteran_status-labeled-radio-0",
+   "label": "I identify as one or more of the classifications of protected veteran listed above",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I identify as one or more of the classifications of protected veteran listed above",
+    "I am not a protected veteran",
+    "I decline to self-identify for protected veteran status"
+   ],
+   "options": 3
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 554,
+ "loadMs": 4171,
+ "resolved": "https://jobs.ashbyhq.com/liquid-ai/d3522c8d-a2ec-498e-b8d7-02fdf5211f2c/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:14:11.557700+00:00"
+}

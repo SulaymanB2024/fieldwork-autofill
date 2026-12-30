@@ -1,0 +1,272 @@
+{
+ "employer": "SuperApp",
+ "title": "Software Engineer - Early Careers",
+ "board": "superapp",
+ "site": "Greenhouse",
+ "listing_id": "4c4a65e7-1bd3-4404-96f6-9c585d5fc314",
+ "url": "https://job-boards.greenhouse.io/superapp/jobs/8813982002",
+ "employer_id": "U6500f0c3a7acdcd6",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC122",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:12:06.769890+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|Graduation Date",
+   "id": "question_38358216002",
+   "label": "Graduation Date*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Target Start Date",
+   "id": "question_38358217002",
+   "label": "Target Start Date*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Area of Interest",
+   "id": "question_38358218002",
+   "label": "Area of Interest*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_38358219002",
+   "label": "LinkedIn Profile*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Github Profile",
+   "id": "question_38358220002",
+   "label": "Github Profile*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Future sponsorship needed?",
+   "id": "question_39419096002",
+   "label": "Future sponsorship needed?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Gender",
+   "id": "gender",
+   "label": "Gender",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Are you Hispanic/Latino?",
+   "id": "hispanic_ethnicity",
+   "label": "Are you Hispanic/Latino?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Veteran Status",
+   "id": "veteran_status",
+   "label": "Veteran Status",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1802,
+ "loadMs": 3914,
+ "resolved": "https://job-boards.greenhouse.io/superapp/jobs/8813982002",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:12:11.660197+00:00"
+}

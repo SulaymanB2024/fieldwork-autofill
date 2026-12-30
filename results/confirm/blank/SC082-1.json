@@ -1,0 +1,422 @@
+{
+ "employer": "Maven Securities",
+ "title": "Graduate Floor Trader",
+ "board": "emergingtalent",
+ "site": "Greenhouse",
+ "listing_id": "45a2b445-1d5d-40f7-ad7b-110c434896d3",
+ "url": "https://job-boards.greenhouse.io/emergingtalent/jobs/8352764",
+ "employer_id": "U1ea466656666639d",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC082",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:12:32.182343+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "id": "preferred_name",
+   "label": "Preferred First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|How did you hear about this job?",
+   "id": "question_70454811",
+   "label": "How did you hear about this job?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Have you applied to any of our 2027 Intern or Graduate programs?",
+   "id": "question_70454812",
+   "label": "Have you applied to any of our 2027 Intern or Graduate programs?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|What is your nationality?",
+   "id": "question_70454813",
+   "label": "What is your nationality? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Do you require sponsorship to work in the US now or in the future?",
+   "id": "question_70454814",
+   "label": "Do you require sponsorship to work in the US now or in the future?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current or most recent qualification - Institution (if applicable).",
+   "id": "question_70454816",
+   "label": "Current or most recent qualification - Institution (if applicable). *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current or most recent qualification - Institution: If selected 'Other', please put the name of your institution below.",
+   "id": "question_70454817",
+   "label": "Current or most recent qualification - Institution: If selected 'Other', please put the name of your institution below.",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current or most recent qualification - Degree Subject (if applicable).",
+   "id": "question_70454818",
+   "label": "Current or most recent qualification - Degree Subject (if applicable).*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current or most recent qualification - year or expected year of completion.",
+   "id": "question_70454819",
+   "label": "Current or most recent qualification - year or expected year of completion.*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|If you require any support or adjustments during the recruitment process for any reason including those related to a disability, please indicate yes here and we will be in contact. This does",
+   "id": "question_70454820",
+   "label": "If you require any support or adjustments during the recruitment process for any reason including those related to a disability, please indicate yes here and we will be in contact. This does not include any support needed for visa sponsorship.*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "textarea|If you have selected yes to the question above, please provide further details.",
+   "id": "question_70454821",
+   "label": "If you have selected yes to the question above, please provide further details.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Recruitment Privacy Notice",
+   "id": "question_70454822",
+   "label": "Recruitment Privacy Notice *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|What is your cumulative GPA from your current school or most recent place of study?",
+   "id": "question_70454823",
+   "label": "What is your cumulative GPA from your current school or most recent place of study?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Which gender do you identify with?",
+   "id": "29788",
+   "label": "Which gender do you identify with?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|What is your sexual orientation",
+   "id": "29789",
+   "label": "What is your sexual orientation",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|What is your ethnic group?",
+   "id": "29790",
+   "label": "What is your ethnic group?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|What type of school did you mainly attend between the ages of 11 and 16?",
+   "id": "29791",
+   "label": "What type of school did you mainly attend between the ages of 11 and 16?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|If you went to university (college in the USA) or home country equivalent, were you the first of your family to do so?",
+   "id": "29792",
+   "label": "If you went to university (college in the USA) or home country equivalent, were you the first of your family to do so?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1186,
+ "loadMs": 2683,
+ "resolved": "https://job-boards.greenhouse.io/emergingtalent/jobs/8352764",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:12:36.267089+00:00"
+}

@@ -1,0 +1,448 @@
+{
+ "site": "Greenhouse",
+ "board": "tenstorrentuniversity",
+ "employer": "Tenstorrent",
+ "title": "Hardware Intern - AI HW & System on a Chip",
+ "listing_id": "e6f9e297-654b-4ab5-a79f-6d9f4d7f38dc",
+ "url": "https://job-boards.greenhouse.io/tenstorrentuniversity/jobs/5256568007",
+ "employer_id": "Ue310aa99de38067e",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR073",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:12:45.373239+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|School",
+   "id": "school--0",
+   "label": "School*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Discipline",
+   "id": "discipline--0",
+   "label": "Discipline*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Current level of education pursuing",
+   "id": "question_13055398007",
+   "label": "Current level of education pursuing*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_13055399007",
+   "label": "LinkedIn Profile*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Website or Github",
+   "id": "question_13055400007",
+   "label": "Website or Github",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|What is your current cumulative GPA or overall academic score?",
+   "id": "question_13055401007",
+   "label": "What is your current cumulative GPA or overall academic score?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Please upload a copy of your unofficial transcript.",
+   "id": "question_13055402007",
+   "label": "Please upload a copy of your unofficial transcript. *",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "transcript",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|When do you expect to graduate from your studies?",
+   "id": "question_13055403007",
+   "label": "When do you expect to graduate from your studies?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|What internship terms(s) are you able to work 40 hours/week in office for? Please check all that apply.",
+   "id": "question_13055404007[]",
+   "label": "What internship terms(s) are you able to work 40 hours/week in office for? Please check all that apply. *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|What length of internship are you available for?",
+   "id": "question_13055405007[]_35620731007",
+   "label": "What length of internship are you available for? *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "3 Months",
+    "6 Months",
+    "9 Months",
+    "12 Months",
+    "16 Months"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "text|Are you open to working/relocating to these locations?",
+   "id": "question_13055407007[]",
+   "label": "Are you open to working/relocating to these locations? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|What is your earliest available start date?",
+   "id": "question_13055409007",
+   "label": "What is your earliest available start date?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Are you part of an official Co-op Program with your school?",
+   "id": "question_13055410007",
+   "label": "Are you part of an official Co-op Program with your school?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|How did you hear about the role?",
+   "id": "question_13055411007",
+   "label": "How did you hear about the role?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|If you selected \"Other,\" please specify how you heard about us",
+   "id": "question_13055412007",
+   "label": "If you selected \"Other,\" please specify how you heard about us",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Are you legally eligible to work in Canada?",
+   "id": "question_13055413007",
+   "label": "Are you legally eligible to work in Canada?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|I have read and understand the Export Control statement included in the job description above.",
+   "id": "question_13055414007",
+   "label": "I have read and understand the Export Control statement included in the job description above.*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|List down your top 2 teams of preference?",
+   "id": "question_13055473007[]_35623242007",
+   "label": "List down your top 2 teams of preference?",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "AI Hardware: We design and develop the core AI accelerator IP, including compute, data movement, and other spe",
+    "SOC : Our team is where everything comes together. We design and verify the integration of all subsystems and "
+   ],
+   "options": 2
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 860,
+ "loadMs": 2929,
+ "resolved": "https://job-boards.greenhouse.io/tenstorrentuniversity/jobs/5256568007",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:12:49.404454+00:00"
+}

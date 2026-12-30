@@ -1,0 +1,227 @@
+{
+ "employer": "Freetrade",
+ "title": "Junior iOS Engineer",
+ "board": "freetrade",
+ "site": "Ashby",
+ "listing_id": "0f206c87-5327-4d11-90a0-52913f549a3f",
+ "url": "https://jobs.ashbyhq.com/freetrade/a9d99b17-bd4f-4151-bd36-b269e718bbc8/application",
+ "employer_id": "Uf965616f73376682",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC117",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:12:25.450836+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|First name",
+   "id": "_systemfield_name",
+   "label": "First name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Last name",
+   "id": "c88d64de-bd84-447f-ad9a-c247ae41f3c4",
+   "label": "Last name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone number",
+   "id": "bca58890-5bc0-46c8-901e-8fc05002a7ea",
+   "label": "Phone number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|LinkedIn URL",
+   "id": "494daf56-4fd8-4bbe-b908-9bf2fd35559b",
+   "label": "LinkedIn URL",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|Why are you interested in working at Freetrade?",
+   "id": "075a72a6-a775-4733-86bf-31d3d7455639",
+   "label": "Why are you interested in working at Freetrade?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|We work in a hybrid setup, with three in-office days per week at our main hub (WeWork, 145 City Rd, London EC1V 1AZ). Our dedicated office days are Monday, Tuesday, and Thursday, with the re",
+   "id": "",
+   "label": "We work in a hybrid setup, with three in-office days per week at our main hub (WeWork, 145 City Rd, London EC1V 1AZ). Our dedicated office days are Monday, Tuesday, and Thursday, with the remaining days worked remotely. Would you be able to commit to these in-office days, and are",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|Notice period:",
+   "id": "92d28bdf-56d3-4537-9b41-ceb21bde4268",
+   "label": "Notice period:",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "number|Gross salary expectation in GBP:",
+   "id": "65170335-3c23-490f-9b6d-e0acb78c26b9",
+   "label": "Gross salary expectation in GBP:",
+   "type": "number",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|British/ UK Citizen",
+   "id": "6a13ee8e-9fe8-4d30-b958-fa2ec8e5c894_325c2e47-8907-4252-bc48-c7a5976797c3-labeled-radio-0",
+   "label": "British/ UK Citizen",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "British/ UK Citizen",
+    "Indefinite Leave to Remain (ILR) / Settled Status",
+    "Skilled Worker visa",
+    "Student / Graduate visa",
+    "Family / Dependant visa",
+    "Refugee / Humanitarian Protection",
+    "None, will require sponsorship"
+   ],
+   "options": 7
+  },
+  {
+   "uid": "text|Where are you currently based (city and country)?",
+   "id": "25e3ca98-fea9-4a29-b02f-ca9a895670e7",
+   "label": "Where are you currently based (city and country)?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1041,
+ "loadMs": 4581,
+ "resolved": "https://jobs.ashbyhq.com/freetrade/a9d99b17-bd4f-4151-bd36-b269e718bbc8/application",
+ "submitLabel": "SUBMIT APPLICATION",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:12:30.398533+00:00"
+}

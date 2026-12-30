@@ -1,0 +1,417 @@
+{
+ "employer": "Old Mission",
+ "title": "Floor Trader New Grad",
+ "board": "oldmissioncapital",
+ "site": "Ashby",
+ "listing_id": "0af222fe-d297-4bd0-b4d2-f9bdfb0708ac",
+ "url": "https://jobs.ashbyhq.com/old-mission-capital/f41d3ded-526b-49e2-9cad-21223b048161/application",
+ "employer_id": "Uc9bfec656cba31ce",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC016",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:11:50.193019+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Legal Name",
+   "id": "_systemfield_name",
+   "label": "Legal Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred Name (if different from legal name)",
+   "id": "62baccf6-b3b6-46df-89f4-b0a02329e5b5",
+   "label": "Preferred Name (if different from legal name)",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|University Email Address",
+   "id": "_systemfield_email",
+   "label": "University Email Address",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "4e5ec923-1249-4856-b6fa-f03641a70e56",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "tel|Phone Number",
+   "id": "cf3319dd-98da-4cbe-ad10-514f4d806e47",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Location",
+   "id": "",
+   "label": "Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Education History",
+   "id": "",
+   "label": "Education History",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Education History#2",
+   "id": "_systemfield_education_history-degree",
+   "label": "Education History",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "subLabel": "Degree"
+  },
+  {
+   "uid": "text|Education History#3",
+   "id": "_systemfield_education_history-major",
+   "label": "Education History",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "subLabel": "Field of Study"
+  },
+  {
+   "uid": "select-one|Education History",
+   "id": "",
+   "label": "Education History",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Month...",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November"
+   ],
+   "options": 13
+  },
+  {
+   "uid": "select-one|Education History#2",
+   "id": "",
+   "label": "Education History",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Year...",
+    "2027",
+    "2026",
+    "2025",
+    "2024",
+    "2023",
+    "2022",
+    "2021",
+    "2020",
+    "2019",
+    "2018",
+    "2017"
+   ],
+   "options": 121
+  },
+  {
+   "uid": "select-one|Education History#3",
+   "id": "",
+   "label": "Education History",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Month...",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November"
+   ],
+   "options": 13
+  },
+  {
+   "uid": "select-one|Education History#4",
+   "id": "",
+   "label": "Education History",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Year...",
+    "2027",
+    "2026",
+    "2025",
+    "2024",
+    "2023",
+    "2022",
+    "2021",
+    "2020",
+    "2019",
+    "2018",
+    "2017"
+   ],
+   "options": 121
+  },
+  {
+   "uid": "checkbox|Education History",
+   "id": "_systemfield_education_history-isCurrent",
+   "label": "Education History",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Still Student?"
+   ],
+   "subLabel": "Still Student?",
+   "options": 1
+  },
+  {
+   "uid": "text|Current Grade Point Average",
+   "id": "ba9a8b80-3b3d-43e7-970b-6b4c2a702a81",
+   "label": "Current Grade Point Average",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|SAT/ACT Score",
+   "id": "f4ca86b5-fcdf-4710-8944-605066ebcd88",
+   "label": "SAT/ACT Score",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Are you currently eligible to work in the United States of America?",
+   "id": "",
+   "label": "Are you currently eligible to work in the United States of America?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Do you now or in the future require visa sponsorship/work authorization to continue working in the United States?",
+   "id": "",
+   "label": "Do you now or in the future require visa sponsorship/work authorization to continue working in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|Please provide visa status and expiration (if applicable)",
+   "id": "40dd2f27-a15a-46ec-bf42-6e978914db43",
+   "label": "Please provide visa status and expiration (if applicable)",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "url|LinkedIn Profile",
+   "id": "020afb31-cca1-4e9a-a6ac-5a76018c16ac",
+   "label": "LinkedIn Profile",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 994,
+ "loadMs": 4407,
+ "resolved": "https://jobs.ashbyhq.com/old-mission-capital/f41d3ded-526b-49e2-9cad-21223b048161/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:11:55.310196+00:00"
+}

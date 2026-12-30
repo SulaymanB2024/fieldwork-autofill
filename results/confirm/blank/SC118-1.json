@@ -1,0 +1,563 @@
+{
+ "employer": "Starbridge",
+ "title": "Software Engineer - Federal",
+ "board": "starbridge",
+ "site": "Ashby",
+ "listing_id": "fbcc1432-da10-41dc-8e7a-16058604cc38",
+ "url": "https://jobs.ashbyhq.com/starbridge/7a86e5d3-0871-4a1f-a65d-bfadb7be3b4d/application",
+ "employer_id": "U2f01e3802f926c33",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC118",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:13:31.979829+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone Number",
+   "id": "95d6969a-ee8f-456e-ac9e-c22e74631048",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "url|LinkedIn",
+   "id": "7ad1afb8-2288-401a-b362-7249eb5e34e6",
+   "label": "LinkedIn",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Location",
+   "id": "",
+   "label": "Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "_systemfield_resume",
+   "label": "Resume/CV",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|What exceptional work have you done?",
+   "id": "aae81259-ef56-4f73-aac6-d1b3c11bb03b",
+   "label": "What exceptional work have you done?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Are you based in NYC / willing to relocate to NYC?",
+   "id": "",
+   "label": "Are you based in NYC / willing to relocate to NYC?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Are you able to work onsite five days a week at our Chelsea Piers office?",
+   "id": "",
+   "label": "Are you able to work onsite five days a week at our Chelsea Piers office?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|This role requires U.S. citizenship because it involves privileged access to our FedRAMP environment. Are you a U.S. citizen?",
+   "id": "",
+   "label": "This role requires U.S. citizenship because it involves privileged access to our FedRAMP environment. Are you a U.S. citizen?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Under 30",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_cf0f1bc7-7ce6-4eb3-aebc-b6562141cb68-labeled-radio-0",
+   "label": "Under 30",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Under 30",
+    "30-39",
+    "40-49",
+    "50-59",
+    "60 or older",
+    "I prefer not to answer"
+   ],
+   "options": 6
+  },
+  {
+   "uid": "radio|Man",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_8d7dcc65-3a0b-476a-b679-574b869780bb-labeled-radio-0",
+   "label": "Man",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Man",
+    "Woman",
+    "Non-Binary",
+    "Another Gender Identity",
+    "I prefer not to answer"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "radio|Yes",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_0a90dc7e-908c-449f-9151-95612d844b10-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No",
+    "I prefer not to answer"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "checkbox|Bisexual",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-0",
+   "label": "Bisexual",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Bisexual"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Lesbian",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-1",
+   "label": "Lesbian",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Lesbian"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Gay",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-2",
+   "label": "Gay",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Gay"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Queer",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-3",
+   "label": "Queer",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Queer"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Heterosexual / straight",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-4",
+   "label": "Heterosexual / straight",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Heterosexual / straight"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Other",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-5",
+   "label": "Other",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Other",
+    "Other"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "checkbox|I prefer not to answer",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-6",
+   "label": "I prefer not to answer",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I prefer not to answer",
+    "I prefer not to answer",
+    "I prefer not to answer"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "checkbox|Asian or Asian American",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-0",
+   "label": "Asian or Asian American",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Asian or Asian American"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Black or African American",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-1",
+   "label": "Black or African American",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Black or African American"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Hispanic or Latine",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-2",
+   "label": "Hispanic or Latine",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Hispanic or Latine"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Indigenous or Native American",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-3",
+   "label": "Indigenous or Native American",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Indigenous or Native American"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Native Hawaiian or Other Pacific Islander",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-4",
+   "label": "Native Hawaiian or Other Pacific Islander",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Native Hawaiian or Other Pacific Islander"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|White",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_1e21d43f-548e-481a-aa5f-f048c73f3de3-labeled-checkbox-5",
+   "label": "White",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "White"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Person with disability",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-0",
+   "label": "Person with disability",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Person with disability"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Neurodiverse",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-1",
+   "label": "Neurodiverse",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Neurodiverse"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Veteran",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-2",
+   "label": "Veteran",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Veteran"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Parent",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-3",
+   "label": "Parent",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Parent"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Refugee or immigrant",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-4",
+   "label": "Refugee or immigrant",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Refugee or immigrant"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|None of the above",
+   "id": "13e694b4-afee-42a5-94b2-b2732e6d6bdc_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-5",
+   "label": "None of the above",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "None of the above"
+   ],
+   "options": 1
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 468,
+ "loadMs": 3981,
+ "resolved": "https://jobs.ashbyhq.com/starbridge/7a86e5d3-0871-4a1f-a65d-bfadb7be3b4d/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:13:36.576873+00:00"
+}

@@ -1,0 +1,209 @@
+{
+ "employer": "Gradient Robotics",
+ "title": "Electrical Engineer",
+ "board": "gradientrobotics",
+ "site": "Ashby",
+ "listing_id": "7900b65d-9f07-4d31-b68f-cfa6cc770e37",
+ "url": "https://jobs.ashbyhq.com/gradientrobotics/543e35d0-bca3-4b3f-bb09-1075355c9232/application",
+ "employer_id": "Ue5e1d073c42fc922",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC062",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:12:15.542509+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "url|Linkedin URL",
+   "id": "bb909b0d-486a-4806-8824-a0f32511f1f5",
+   "label": "Linkedin URL",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Tell me about a time you had to design a creative circuit: a unique electrical task where you couldn’t just buy an IC or find a reference design online. What did it need to do, and how does ",
+   "id": "e8cff8d2-4961-4ab5-99ad-190a7fa7d945",
+   "label": "Tell me about a time you had to design a creative circuit: a unique electrical task where you couldn’t just buy an IC or find a reference design online. What did it need to do, and how does the circuit work?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Portfolio Link",
+   "id": "22c11a43-9e21-483c-aea2-95780dc76795",
+   "label": "Portfolio Link",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "radio|U.S. citizen or lawful permanent resident (Green Card holder)",
+   "id": "b7bfe132-0a25-4cec-858e-cbeb55fc5cf8_41957cee-0114-43e6-9b71-cbff3c323660-labeled-radio-0",
+   "label": "U.S. citizen or lawful permanent resident (Green Card holder)",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "U.S. citizen or lawful permanent resident (Green Card holder)",
+    "Temporary work authorization (H-1B, O-1, TN, E-3, OPT, etc.)",
+    "No current U.S. work authorization"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "toggle|If you selected temporary work authorization, what type do you hold?",
+   "id": "",
+   "label": "If you selected temporary work authorization, what type do you hold?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Are you able to work onsite in our San Francisco office 5 days per week?",
+   "id": "",
+   "label": "Are you able to work onsite in our San Francisco office 5 days per week?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Immediately",
+   "id": "b7bfe132-0a25-4cec-858e-cbeb55fc5cf8_f1411ad4-266c-4983-8f66-eba6c808e76f-labeled-radio-0",
+   "label": "Immediately",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Immediately",
+    "Within 2 weeks",
+    "Within 1 month",
+    "More than 1 month",
+    "Other (please specify in the next question)"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "text|If you selected \"Other,\" please specify your expected start timeline.",
+   "id": "19a688fb-6765-465e-b8bf-390e28344ab8",
+   "label": "If you selected \"Other,\" please specify your expected start timeline.",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 888,
+ "loadMs": 5084,
+ "resolved": "https://jobs.ashbyhq.com/gradientrobotics/543e35d0-bca3-4b3f-bb09-1075355c9232/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:12:20.926569+00:00"
+}

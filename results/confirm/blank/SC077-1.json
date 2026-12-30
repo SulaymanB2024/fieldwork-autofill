@@ -1,0 +1,463 @@
+{
+ "employer": "Cogent Security",
+ "title": "Forward Deployed Agent Engineer - Early Career",
+ "board": "cogentsecurity",
+ "site": "Ashby",
+ "listing_id": "3e1957cd-768a-47fc-9140-cae0d35bb273",
+ "url": "https://jobs.ashbyhq.com/cogent-security/0ee6520e-8da8-4498-9580-57e9ff255d21/application",
+ "employer_id": "U07831630a157dea8",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC077",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:12:35.982269+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Legal Name",
+   "id": "_systemfield_name",
+   "label": "Legal Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred Name (if applicable)",
+   "id": "9ffd3f29-8d6b-4a3a-b565-fa244b7ae388",
+   "label": "Preferred Name (if applicable)",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone Number",
+   "id": "a091527b-88ac-4dc2-8f64-346db04200f3",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Education History",
+   "id": "",
+   "label": "Education History",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Education History#2",
+   "id": "_systemfield_education_history-degree",
+   "label": "Education History",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "subLabel": "Degree"
+  },
+  {
+   "uid": "text|Education History#3",
+   "id": "_systemfield_education_history-major",
+   "label": "Education History",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "subLabel": "Field of Study"
+  },
+  {
+   "uid": "select-one|Education History",
+   "id": "",
+   "label": "Education History",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Month...",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November"
+   ],
+   "options": 13
+  },
+  {
+   "uid": "select-one|Education History#2",
+   "id": "",
+   "label": "Education History",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Year...",
+    "2027",
+    "2026",
+    "2025",
+    "2024",
+    "2023",
+    "2022",
+    "2021",
+    "2020",
+    "2019",
+    "2018",
+    "2017"
+   ],
+   "options": 121
+  },
+  {
+   "uid": "select-one|Education History#3",
+   "id": "",
+   "label": "Education History",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Month...",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November"
+   ],
+   "options": 13
+  },
+  {
+   "uid": "select-one|Education History#4",
+   "id": "",
+   "label": "Education History",
+   "type": "select-one",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Year...",
+    "2027",
+    "2026",
+    "2025",
+    "2024",
+    "2023",
+    "2022",
+    "2021",
+    "2020",
+    "2019",
+    "2018",
+    "2017"
+   ],
+   "options": 121
+  },
+  {
+   "uid": "checkbox|Education History",
+   "id": "_systemfield_education_history-isCurrent",
+   "label": "Education History",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Still Student?"
+   ],
+   "subLabel": "Still Student?",
+   "options": 1
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Linkedin Profile (write N/A if you don't have one)",
+   "id": "8cdf1e2f-2433-4df7-b95a-8e6afc3ef4e2",
+   "label": "Linkedin Profile (write N/A if you don't have one)",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Where are you based from today?",
+   "id": "",
+   "label": "Where are you based from today?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Yes, I can work in New York",
+   "id": "7f89c290-7a1d-4b24-9ddb-36e4aeac1289_88bd5afd-c25c-4766-9c73-c261eb64db33-labeled-checkbox-0",
+   "label": "Yes, I can work in New York",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes, I can work in New York"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Yes, but I would require relocation",
+   "id": "7f89c290-7a1d-4b24-9ddb-36e4aeac1289_88bd5afd-c25c-4766-9c73-c261eb64db33-labeled-checkbox-1",
+   "label": "Yes, but I would require relocation",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes, but I would require relocation"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|No, not interested working in person or relocation",
+   "id": "7f89c290-7a1d-4b24-9ddb-36e4aeac1289_88bd5afd-c25c-4766-9c73-c261eb64db33-labeled-checkbox-2",
+   "label": "No, not interested working in person or relocation",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "No, not interested working in person or relocation"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "toggle|Do you currently, or will you in the future, need visa sponsorship to work in the United States (e.g. H-1B)?",
+   "id": "",
+   "label": "Do you currently, or will you in the future, need visa sponsorship to work in the United States (e.g. H-1B)?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|Why Cogent?",
+   "id": "e4e85083-a9a3-4cb5-8165-a4246d45907e",
+   "label": "Why Cogent?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|While Cogent doesn't have set working hours, as a Series A startup in an increasingly competitive field, nights and weekend hours are not uncommon. Are you ready for or excited to work in th",
+   "id": "0c9fe102-88fd-467d-ab76-57668648516f",
+   "label": "While Cogent doesn't have set working hours, as a Series A startup in an increasingly competitive field, nights and weekend hours are not uncommon. Are you ready for or excited to work in this type of environment?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Tell us about a project that you're especially proud of.",
+   "id": "258fc197-b185-4e1c-8944-a7ffc95e1ddb",
+   "label": "Tell us about a project that you're especially proud of.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Immediately (Fall 2026)",
+   "id": "7f89c290-7a1d-4b24-9ddb-36e4aeac1289_5d0d3b15-9dde-4b7c-b733-197812f881d1-labeled-radio-0",
+   "label": "Immediately (Fall 2026)",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Immediately (Fall 2026)",
+    "Winter 2026",
+    "Spring 2027",
+    "Summer 2027"
+   ],
+   "options": 4
+  },
+  {
+   "uid": "textarea|Anything else you want to share?",
+   "id": "68f56dcc-0811-4e6d-b7a8-ee9a3e0c5ecf",
+   "label": "Anything else you want to share?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1470,
+ "loadMs": 5922,
+ "resolved": "https://jobs.ashbyhq.com/cogent-security/0ee6520e-8da8-4498-9580-57e9ff255d21/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:12:42.592967+00:00"
+}

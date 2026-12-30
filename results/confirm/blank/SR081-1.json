@@ -1,0 +1,292 @@
+{
+ "site": "Ashby",
+ "board": "rivianvwtech",
+ "employer": "Rivian and Volkswagen Group Technologies",
+ "title": "Data Engineering Intern - AI & Analytics",
+ "listing_id": "8e681b5c-c521-40e4-a535-69fa07742503",
+ "url": "https://jobs.ashbyhq.com/rivianvw.tech/bd4056f5-e391-4d27-9314-70122a4fa34c/application",
+ "employer_id": "U7aed8ad357ad7e9b",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR081",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:13:36.581425+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred first name",
+   "id": "6d1c0b7e-b76d-43ae-85fa-b9f654b85654",
+   "label": "Preferred first name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "9b33c921-1291-4d68-b5e1-bad13b2f8619",
+   "label": "Phone",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Phone",
+   "id": "communicationConsent",
+   "label": "Phone",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes - I consent to receiving text messages",
+    "No - I do not consent to receiving text messages"
+   ],
+   "subLabel": "Yes - I consent to receiving text messages",
+   "options": 2
+  },
+  {
+   "uid": "url|LinkedIn URL",
+   "id": "b983cda4-8487-414b-89b9-b63387a80baa",
+   "label": "LinkedIn URL",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "url|Other website",
+   "id": "0ab96319-70e4-46d5-b1b6-1397561d3798",
+   "label": "Other website",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Location",
+   "id": "",
+   "label": "Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "radio|Yes - I have US work authorization as a Citizen or US Permanent Resident / Green Card Holder",
+   "id": "b941eed1-ac82-47c7-ab19-f4a916105f1d_3f1b1f18-d991-4020-9dd4-0ba015430b55-labeled-radio-0",
+   "label": "Yes - I have US work authorization as a Citizen or US Permanent Resident / Green Card Holder",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes - I have US work authorization as a Citizen or US Permanent Resident / Green Card Holder",
+    "Yes - I have US work authorization via a non-immigrant visa (e.g. F-1, H-1B, L-1, TN)",
+    "No - I am not currently authorized to work in the US"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "radio|Yes",
+   "id": "b941eed1-ac82-47c7-ab19-f4a916105f1d_bdf18853-af87-40cc-bd1e-1ca2ad5e4a3b-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Is your most recent country of (1) citizenship or (2) permanent residency one of the following countries: North Korea; Syria; Iran; or Cuba?",
+   "id": "",
+   "label": "Is your most recent country of (1) citizenship or (2) permanent residency one of the following countries: North Korea; Syria; Iran; or Cuba?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Yes - I am a previous intern",
+   "id": "b941eed1-ac82-47c7-ab19-f4a916105f1d_97a2b234-670a-422f-b84c-beaf394e666f-labeled-radio-0",
+   "label": "Yes - I am a previous intern",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes - I am a previous intern",
+    "Yes - I am a previous full-time employee",
+    "Yes - I am a previous contractor",
+    "Yes - I am a previous VW Group Partner",
+    "No - I have never worked at RV Tech, Rivian, or as a VW Group Partner"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "radio|Yes - I am a current contractor or contingent worker",
+   "id": "b941eed1-ac82-47c7-ab19-f4a916105f1d_bc81c732-6c3b-4d60-b423-45c0ec490bae-labeled-radio-0",
+   "label": "Yes - I am a current contractor or contingent worker",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes - I am a current contractor or contingent worker",
+    "No - I am not a current contractor or contingent worker"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Yes#2",
+   "id": "b941eed1-ac82-47c7-ab19-f4a916105f1d_5da7c802-7caa-451b-b6a7-56d9ee5eb500-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "checkbox|Yes",
+   "id": "b941eed1-ac82-47c7-ab19-f4a916105f1d_fd058313-c6ba-49ab-8740-be5af58f6c29-labeled-checkbox-0",
+   "label": "Yes",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "Yes"
+   ],
+   "options": 2
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 392,
+ "loadMs": 4650,
+ "resolved": "https://jobs.ashbyhq.com/rivianvw.tech/bd4056f5-e391-4d27-9314-70122a4fa34c/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:13:41.963200+00:00"
+}

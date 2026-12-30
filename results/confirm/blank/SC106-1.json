@@ -1,0 +1,480 @@
+{
+ "employer": "Everlaw",
+ "title": "Software Engineer 1",
+ "board": "everlaw",
+ "site": "Greenhouse",
+ "listing_id": "8adee4fc-765b-4e1a-8de9-ec518bf68f19",
+ "url": "https://job-boards.greenhouse.io/everlaw/jobs/4705236006",
+ "employer_id": "U83c0612c6e15bfbf",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC106",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:11:52.224229+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|First Name",
+   "id": "first_name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Last Name",
+   "id": "last_name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Email",
+   "id": "email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Country",
+   "id": "country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone",
+   "id": "phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Location (City)",
+   "id": "candidate-location",
+   "label": "Location (City)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume/CV",
+   "id": "resume",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "cover_letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "question_8627931006",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Website",
+   "id": "question_8627932006",
+   "label": "Website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|What is your favorite programming language and why?",
+   "id": "question_8627933006",
+   "label": "What is your favorite programming language and why?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Please attach a sample (can be an individual file or zip/gzip of multiple files) of some code you've written, along with a README file or comment describing the sample.",
+   "id": "question_8627934006",
+   "label": "Please attach a sample (can be an individual file or zip/gzip of multiple files) of some code you've written, along with a README file or comment describing the sample.",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "other",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Please confirm the city AND state you currently reside in:",
+   "id": "question_8627935006",
+   "label": "Please confirm the city AND state you currently reside in:*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Is there a nickname, preferred name, or chosen name we should call you by?",
+   "id": "question_8627936006",
+   "label": "Is there a nickname, preferred name, or chosen name we should call you by?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Are you authorized to work in the United States without restrictions?",
+   "id": "question_8627937006",
+   "label": "Are you authorized to work in the United States without restrictions?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Will you now or in the future require any type of sponsorship for employment visa status (e.g. H1-B status)?)",
+   "id": "question_8627938006",
+   "label": "Will you now or in the future require any type of sponsorship for employment visa status (e.g. H1-B status)?)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Would you be willing and able to adhere to Everlaw's coordinated hybrid work schedule of three days per week (M/W/Th) in our Oakland HQ? (With reasonable exceptions and flexibility)",
+   "id": "question_8627977006",
+   "label": "Would you be willing and able to adhere to Everlaw's coordinated hybrid work schedule of three days per week (M/W/Th) in our Oakland HQ? (With reasonable exceptions and flexibility)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Please provide your cumulative undergraduate GPA (if applicable)",
+   "id": "question_8627978006",
+   "label": "Please provide your cumulative undergraduate GPA (if applicable) *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Please enter you cumulative graduate GPA (if applicable)",
+   "id": "question_8627979006",
+   "label": "Please enter you cumulative graduate GPA (if applicable)",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Have you previously worked in the e-discovery or legal tech/services industry?",
+   "id": "question_8627939006",
+   "label": "Have you previously worked in the e-discovery or legal tech/services industry?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Are you subject to a non-compete agreement, non-disclosure agreement, confidentiality agreement, or other similar restrictive covenant agreement that could prohibit your being able to perfor",
+   "id": "question_8627940006",
+   "label": "Are you subject to a non-compete agreement, non-disclosure agreement, confidentiality agreement, or other similar restrictive covenant agreement that could prohibit your being able to perform the duties associated with the position you are applying for?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|I understand, affirm, and agree that I am strictly prohibited from taking, using, or disclosing any information, electronic or otherwise, that any current or former employer treats or charac",
+   "id": "question_8627941006",
+   "label": "I understand, affirm, and agree that I am strictly prohibited from taking, using, or disclosing any information, electronic or otherwise, that any current or former employer treats or characterizes as trade secret, confidential, or proprietary. This prohibition applies to all sta",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|By agreeing to the affirmations above, I acknowledge my continuing legal obligations to my current and former employers. If I am subject to any prior written agreements that may restrict my ",
+   "id": "question_8627942006",
+   "label": "By agreeing to the affirmations above, I acknowledge my continuing legal obligations to my current and former employers. If I am subject to any prior written agreements that may restrict my ability to perform the duties of the position for which I am applying, I will detail those",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Additional Information",
+   "id": "question_8627943006",
+   "label": "Additional Information",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|​​How did you hear about Everlaw?",
+   "id": "question_8627944006",
+   "label": "​​How did you hear about Everlaw?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|​​If you selected Other, Career Fair, or Agency, please specify here",
+   "id": "question_8627945006",
+   "label": "​​If you selected Other, Career Fair, or Agency, please specify here",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Gender",
+   "id": "gender",
+   "label": "Gender",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Are you Hispanic/Latino?",
+   "id": "hispanic_ethnicity",
+   "label": "Are you Hispanic/Latino?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Veteran Status",
+   "id": "veteran_status",
+   "label": "Veteran Status",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|By checking this box, I agree to allow Everlaw to store and process my data for the purpose of considering my eligibility regarding my current application for employment.",
+   "id": "gdpr_processing_consent_given_1",
+   "label": "By checking this box, I agree to allow Everlaw to store and process my data for the purpose of considering my eligibility regarding my current application for employment.*",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "aria",
+    "label"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [
+    "By checking this box, I agree to allow Everlaw to store and process my data for the purpose of considering my "
+   ],
+   "options": 1
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1451,
+ "loadMs": 3042,
+ "resolved": "https://job-boards.greenhouse.io/everlaw/jobs/4705236006",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:11:56.028197+00:00"
+}

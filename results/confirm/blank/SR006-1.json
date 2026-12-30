@@ -1,0 +1,232 @@
+{
+ "site": "Ashby",
+ "board": "mercor",
+ "employer": "Mercor",
+ "title": "Data Science Intern",
+ "listing_id": "deb8d6fe-4590-448f-b1b0-387c585b3b65",
+ "url": "https://jobs.ashbyhq.com/mercor/11516609-e54b-4087-87c2-e84a8bafbb5a/application",
+ "employer_id": "Uc94603a33644fa46",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR006",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:12:00.758788+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Where are you currently located?",
+   "id": "",
+   "label": "Where are you currently located?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn URL",
+   "id": "dabf600b-4b2c-46ce-8b54-ba1b4619be7d",
+   "label": "LinkedIn URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Mercor follows an on-site work culture. Are you willing to work in the office Monday-Friday?",
+   "id": "",
+   "label": "Mercor follows an on-site work culture. Are you willing to work in the office Monday-Friday?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|What is your earliest potential start date?",
+   "id": "",
+   "label": "What is your earliest potential start date?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Are you located in San Francisco or NYC, and/or willing to relocate?",
+   "id": "",
+   "label": "Are you located in San Francisco or NYC, and/or willing to relocate?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "checkbox|San Francisco HQ - 181 Fremont Street",
+   "id": "a4f72249-d52e-4683-a7a6-05ed657a220c_3bcb2b24-b577-4b92-a629-bb0ed40de579-labeled-checkbox-0",
+   "label": "San Francisco HQ - 181 Fremont Street",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "San Francisco HQ - 181 Fremont Street"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|New York City - 1 World Trade",
+   "id": "a4f72249-d52e-4683-a7a6-05ed657a220c_3bcb2b24-b577-4b92-a629-bb0ed40de579-labeled-checkbox-1",
+   "label": "New York City - 1 World Trade",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "New York City - 1 World Trade"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "toggle|Will you require work sponsorship now and/or in the future?",
+   "id": "",
+   "label": "Will you require work sponsorship now and/or in the future?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Are you legally authorized to work in the United States?",
+   "id": "",
+   "label": "Are you legally authorized to work in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1615,
+ "loadMs": 7464,
+ "resolved": "https://jobs.ashbyhq.com/mercor/11516609-e54b-4087-87c2-e84a8bafbb5a/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:12:09.199548+00:00"
+}

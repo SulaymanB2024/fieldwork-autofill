@@ -1,0 +1,205 @@
+{
+ "employer": "Metaview",
+ "title": "Product Staff Engineer",
+ "board": "metaview",
+ "site": "Ashby",
+ "listing_id": "9fad232c-43cc-403b-9475-b965f64e9c1f",
+ "url": "https://jobs.ashbyhq.com/metaview/d9f94564-9404-4010-8d9a-413d6a1a6c14/application",
+ "employer_id": "Ubc7cc3fb8a3376de",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC111",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:14:11.559069+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|LinkedIn",
+   "id": "2b4764a2-0a59-4672-aa4d-dda4d31c865d",
+   "label": "LinkedIn",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current Location",
+   "id": "",
+   "label": "Current Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "toggle|This role is in-office in San Francisco. Are you able to work onsite at least 3 days a week ?",
+   "id": "",
+   "label": "This role is in-office in San Francisco. Are you able to work onsite at least 3 days a week ?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|In a word or two, what kind of engineer are you? (e.g., Frontend, Backend, Fullstack, Product, Infra, Design / Design Engineer)",
+   "id": "6973aed6-7bea-4408-8fea-4b316a248a08",
+   "label": "In a word or two, what kind of engineer are you? (e.g., Frontend, Backend, Fullstack, Product, Infra, Design / Design Engineer)",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|What's one of your favorite software products, and what would you change about it?",
+   "id": "243b8910-dc07-4b6f-9723-f7812a67cb58",
+   "label": "What's one of your favorite software products, and what would you change about it?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|What's your default coding agent / AI setup, and how do you use it day-to-day?",
+   "id": "c30ec007-e468-4d4f-b6f9-dcebc4ea8637",
+   "label": "What's your default coding agent / AI setup, and how do you use it day-to-day?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Soon — I'm looking to make a change in the next 2–6 weeks.",
+   "id": "5a5f4176-67d8-4d8a-874b-5bfb6c47e3b2_f269ee08-be79-406f-aa10-14cec2ed5994-labeled-radio-0",
+   "label": "Soon — I'm looking to make a change in the next 2–6 weeks.",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Soon — I'm looking to make a change in the next 2–6 weeks.",
+    "Early stages — exploring; wouldn't move for 6+ weeks."
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|What's something you've built and shipped that you're proud of? What was your role, and who used it? Drop any links that show your work — GitHub, portfolio, personal site, X, a live project.",
+   "id": "c8cb1521-aca6-4c77-b11c-0d86a943902c",
+   "label": "What's something you've built and shipped that you're proud of? What was your role, and who used it? Drop any links that show your work — GitHub, portfolio, personal site, X, a live project.",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 652,
+ "loadMs": 4272,
+ "resolved": "https://jobs.ashbyhq.com/metaview/d9f94564-9404-4010-8d9a-413d6a1a6c14/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:14:16.620157+00:00"
+}

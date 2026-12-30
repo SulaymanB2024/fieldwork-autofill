@@ -1,0 +1,518 @@
+{
+ "site": "Ashby",
+ "board": "basepower",
+ "employer": "Base Power",
+ "title": "Hardware Engineer Intern",
+ "listing_id": "aeaab060-7a4f-416c-b880-15a875365837",
+ "url": "https://jobs.ashbyhq.com/base-power/805b2e2d-d067-4b40-8284-35d6f2a313a4/application",
+ "employer_id": "Ue583b92fafadbe94",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR037",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:13:41.968917+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone Number",
+   "id": "02f259e0-638a-4666-8d16-40ca9babe772",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Phone Number",
+   "id": "communicationConsent",
+   "label": "Phone Number",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes - I consent to receiving text messages",
+    "No - I do not consent to receiving text messages"
+   ],
+   "subLabel": "Yes - I consent to receiving text messages",
+   "options": 2
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|LinkedIn Profile URL",
+   "id": "377a260e-064d-4a74-9504-a2d9397cb56a",
+   "label": "LinkedIn Profile URL",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Website",
+   "id": "1f42106e-d905-4d96-80c2-ef613a3646cd",
+   "label": "Website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Current Location",
+   "id": "",
+   "label": "Current Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Tell us why you're a good fit for this position.",
+   "id": "62e3ed36-74c8-489c-b9a0-fdceff015a41",
+   "label": "Tell us why you're a good fit for this position.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|This role is fully in-office, five days a week. Are you able to meet this requirement, and/or are you open to relocating to meet this requirement?",
+   "id": "",
+   "label": "This role is fully in-office, five days a week. Are you able to meet this requirement, and/or are you open to relocating to meet this requirement?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|Will you require sponsorship for employment now or in the future?",
+   "id": "",
+   "label": "Will you require sponsorship for employment now or in the future?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Base Power Company website",
+   "id": "5e959e34-e47b-4b69-af09-8abc60f2b2a6_00b79a1b-67bd-4377-9a11-9b43d8ebe0aa-labeled-checkbox-0",
+   "label": "Base Power Company website",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Base Power Company website"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|LinkedIn",
+   "id": "5e959e34-e47b-4b69-af09-8abc60f2b2a6_00b79a1b-67bd-4377-9a11-9b43d8ebe0aa-labeled-checkbox-1",
+   "label": "LinkedIn",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "LinkedIn"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Job Board (e.g., Indeed, Built In, AngelList, Handshake, 12Twenty, etc.)",
+   "id": "5e959e34-e47b-4b69-af09-8abc60f2b2a6_00b79a1b-67bd-4377-9a11-9b43d8ebe0aa-labeled-checkbox-2",
+   "label": "Job Board (e.g., Indeed, Built In, AngelList, Handshake, 12Twenty, etc.)",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Job Board (e.g., Indeed, Built In, AngelList, Handshake, 12Twenty, etc.)"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Base employee or recruiter",
+   "id": "5e959e34-e47b-4b69-af09-8abc60f2b2a6_00b79a1b-67bd-4377-9a11-9b43d8ebe0aa-labeled-checkbox-3",
+   "label": "Base employee or recruiter",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Base employee or recruiter"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Referral (friend, peer, professor, etc.)",
+   "id": "5e959e34-e47b-4b69-af09-8abc60f2b2a6_00b79a1b-67bd-4377-9a11-9b43d8ebe0aa-labeled-checkbox-4",
+   "label": "Referral (friend, peer, professor, etc.)",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Career fair or on-campus event",
+   "id": "5e959e34-e47b-4b69-af09-8abc60f2b2a6_00b79a1b-67bd-4377-9a11-9b43d8ebe0aa-labeled-checkbox-5",
+   "label": "Career fair or on-campus event",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Career fair or on-campus event"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Social media (e.g., Instagram, Twitter, TikTok)",
+   "id": "5e959e34-e47b-4b69-af09-8abc60f2b2a6_00b79a1b-67bd-4377-9a11-9b43d8ebe0aa-labeled-checkbox-6",
+   "label": "Social media (e.g., Instagram, Twitter, TikTok)",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Social media (e.g., Instagram, Twitter, TikTok)"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|News article, podcast, or media mention",
+   "id": "5e959e34-e47b-4b69-af09-8abc60f2b2a6_00b79a1b-67bd-4377-9a11-9b43d8ebe0aa-labeled-checkbox-7",
+   "label": "News article, podcast, or media mention",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "News article, podcast, or media mention"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Other",
+   "id": "5e959e34-e47b-4b69-af09-8abc60f2b2a6_00b79a1b-67bd-4377-9a11-9b43d8ebe0aa-labeled-checkbox-8",
+   "label": "Other",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Other"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "text|If you were referred to Base, please share the name of your referrer.",
+   "id": "7acc57c2-c71d-4610-9fe4-116970393c6d",
+   "label": "If you were referred to Base, please share the name of your referrer.",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|University",
+   "id": "4cd7a35e-e2c7-4af6-ab28-63686c0f49cc",
+   "label": "University",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Degree",
+   "id": "54790b87-10b7-4e4d-9b6e-760a3bbb33b7",
+   "label": "Degree",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Graduation Date",
+   "id": "",
+   "label": "Graduation Date",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "checkbox|Spring 2027 (January 11th - April 30th, 2027)",
+   "id": "5e959e34-e47b-4b69-af09-8abc60f2b2a6_68553096-9d49-4212-9bc1-56525c6bfd44-labeled-checkbox-0",
+   "label": "Spring 2027 (January 11th - April 30th, 2027)",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Spring 2027 (January 11th - April 30th, 2027)"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Summer 2027 (May 10th - August 20th, 2027)",
+   "id": "5e959e34-e47b-4b69-af09-8abc60f2b2a6_68553096-9d49-4212-9bc1-56525c6bfd44-labeled-checkbox-1",
+   "label": "Summer 2027 (May 10th - August 20th, 2027)",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Summer 2027 (May 10th - August 20th, 2027)"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "toggle|Are you currently a Freshman or Sophomore in an undergraduate program?",
+   "id": "",
+   "label": "Are you currently a Freshman or Sophomore in an undergraduate program?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|Male",
+   "id": "8f56be30-4f77-436d-aa9a-565dc682a03c__systemfield_eeoc_gender-labeled-radio-0",
+   "label": "Male",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Male",
+    "Female",
+    "Decline to self-identify"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "radio|Hispanic or Latino",
+   "id": "8f56be30-4f77-436d-aa9a-565dc682a03c__systemfield_eeoc_race-labeled-radio-0",
+   "label": "Hispanic or Latino",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Hispanic or Latino",
+    "White (Not Hispanic or Latino)",
+    "Black or African American (Not Hispanic or Latino)",
+    "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+    "Asian (Not Hispanic or Latino)",
+    "American Indian or Alaska Native (Not Hispanic or Latino)",
+    "Two or More Races (Not Hispanic or Latino)",
+    "Decline to self-identify"
+   ],
+   "options": 8
+  },
+  {
+   "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+   "id": "8f56be30-4f77-436d-aa9a-565dc682a03c__systemfield_eeoc_veteran_status-labeled-radio-0",
+   "label": "I identify as one or more of the classifications of protected veteran listed above",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I identify as one or more of the classifications of protected veteran listed above",
+    "I am not a protected veteran",
+    "I decline to self-identify for protected veteran status"
+   ],
+   "options": 3
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 814,
+ "loadMs": 4278,
+ "resolved": "https://jobs.ashbyhq.com/base-power/805b2e2d-d067-4b40-8284-35d6f2a313a4/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:13:47.013603+00:00"
+}

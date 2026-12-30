@@ -1,0 +1,473 @@
+{
+ "employer": "Beamery",
+ "title": "Data Scientist",
+ "board": "beamery",
+ "site": "Ashby",
+ "listing_id": "24548b28-12f5-40b4-835b-33620773536d",
+ "url": "https://jobs.ashbyhq.com/beamery/5ce07b84-9eff-40a1-98c9-19bec35dd95e/application",
+ "employer_id": "Ud4cb8595dccc7209",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC048",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:13:53.154505+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Full Name",
+   "id": "_systemfield_name",
+   "label": "Full Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Contact Number",
+   "id": "87a8eb62-b0e2-481c-8474-581081b57d38",
+   "label": "Contact Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Profile [Resume or LinkedIn Profile]",
+   "id": "_systemfield_resume",
+   "label": "Profile [Resume or LinkedIn Profile]",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "file|Cover Letter and technical introduction",
+   "id": "4eb940cd-ea2a-46bf-931a-70e4cda2e55c",
+   "label": "Cover Letter and technical introduction",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Location",
+   "id": "",
+   "label": "Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|What is your salary expectation for this role?",
+   "id": "c34fb85d-f7f9-46cc-a048-6130a5593aeb",
+   "label": "What is your salary expectation for this role?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Yes, I have authorization to work in the UK",
+   "id": "c36880b7-6b31-4e41-964c-0f5087066b58_ca373897-572a-4ba3-ad2f-74a0cf3a3fb9-labeled-radio-0",
+   "label": "Yes, I have authorization to work in the UK",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes, I have authorization to work in the UK",
+    "No, I do not have Authorization to work in the UK without employer sponsorship"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "text|Are you available to work in Central London 3 days per week?",
+   "id": "626d7acc-a04d-497b-a5a5-edbebea0d8d2",
+   "label": "Are you available to work in Central London 3 days per week?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|When are you hoping to start your next role?",
+   "id": "50be71a5-9680-43df-aae7-863a11942ca2",
+   "label": "When are you hoping to start your next role?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Under 21",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_cf0f1bc7-7ce6-4eb3-aebc-b6562141cb68-labeled-radio-0",
+   "label": "Under 21",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Under 21",
+    "22-29",
+    "30-39",
+    "40-49",
+    "50 or older",
+    "I prefer not to answer"
+   ],
+   "options": 6
+  },
+  {
+   "uid": "radio|Male",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_8d7dcc65-3a0b-476a-b679-574b869780bb-labeled-radio-0",
+   "label": "Male",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Male",
+    "Female",
+    "Non-Binary",
+    "Another Gender Identity",
+    "I prefer not to answer"
+   ],
+   "options": 5
+  },
+  {
+   "uid": "radio|Yes",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_0a90dc7e-908c-449f-9151-95612d844b10-labeled-radio-0",
+   "label": "Yes",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No",
+    "I prefer not to answer"
+   ],
+   "options": 3
+  },
+  {
+   "uid": "checkbox|Bisexual",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-0",
+   "label": "Bisexual",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Bisexual"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Lesbian",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-1",
+   "label": "Lesbian",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Lesbian"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Gay",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-2",
+   "label": "Gay",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Gay"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Queer",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-3",
+   "label": "Queer",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Queer"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Heterosexual / straight",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-4",
+   "label": "Heterosexual / straight",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Heterosexual / straight"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Other",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-5",
+   "label": "Other",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Other"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|I prefer not to answer",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a63b6f87-d090-40f0-a462-bf5bb03f5e45-labeled-checkbox-6",
+   "label": "I prefer not to answer",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I prefer not to answer",
+    "I prefer not to answer"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "checkbox|Person with disability",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-0",
+   "label": "Person with disability",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Person with disability"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Neurodiverse",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-1",
+   "label": "Neurodiverse",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Neurodiverse"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Veteran",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-2",
+   "label": "Veteran",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Veteran"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Parent",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-3",
+   "label": "Parent",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Parent"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|Refugee or immigrant",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-4",
+   "label": "Refugee or immigrant",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Refugee or immigrant"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "checkbox|None of the above",
+   "id": "6b90ec14-cf56-4e76-bc4d-4a4b522d8d49_a76e67f9-eeb8-4d06-a9a5-b1596a9726e7-labeled-checkbox-5",
+   "label": "None of the above",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "None of the above"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "radio|I agree",
+   "id": "f7c3711e-329a-4c0a-b7b8-60f41d103549__systemfield_data_consent_ack-labeled-radio-0",
+   "label": "I agree",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I agree",
+    "No, I do not agree"
+   ],
+   "options": 2
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 592,
+ "loadMs": 4703,
+ "resolved": "https://jobs.ashbyhq.com/beamery/5ce07b84-9eff-40a1-98c9-19bec35dd95e/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:13:58.272401+00:00"
+}

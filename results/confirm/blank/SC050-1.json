@@ -1,0 +1,212 @@
+{
+ "employer": "SpAItial",
+ "title": "Research Engineer - 3D World Models",
+ "board": "spaitial",
+ "site": "Ashby",
+ "listing_id": "45370022-82fa-4ecf-a427-d2585613cc56",
+ "url": "https://jobs.ashbyhq.com/spaitial/e3eaeee7-27db-4fa9-9e72-505d24457603/application",
+ "employer_id": "Uf8af2afc9cb455d0",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC050",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:13:27.793697+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Location",
+   "id": "",
+   "label": "Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "radio|Yes - London or Munich",
+   "id": "da4d2c79-8ad7-44cc-9112-cdb5f7e1117d_4d030d1f-5470-4c1f-afbb-ef933548f293-labeled-radio-0",
+   "label": "Yes - London or Munich",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes - London or Munich",
+    "Yes - London Only (Select if currently in London Area)",
+    "Yes - Munich Only (Select if currently in Munich Area)",
+    "No."
+   ],
+   "options": 4
+  },
+  {
+   "uid": "toggle|Right to work in the UK?",
+   "id": "",
+   "label": "Right to work in the UK?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Right to work in Germany?",
+   "id": "",
+   "label": "Right to work in Germany?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "number|Years of work experience?",
+   "id": "352f35b3-0426-4cc8-80ed-46992f7def48",
+   "label": "Years of work experience?",
+   "type": "number",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Please upload your most relevent university transcripts.",
+   "id": "057fd507-fae8-4998-b6ea-4612c058c271",
+   "label": "Please upload your most relevent university transcripts.",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "transcript",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|Please summarize your relevant experience for this role or add any additional relevant context.",
+   "id": "9e343594-4457-42a7-847c-0bae6540e4f9",
+   "label": "Please summarize your relevant experience for this role or add any additional relevant context.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Please describe in two sentences the most complex 3D project you have worked on, including the scale of data and GPUs used.",
+   "id": "bebec5d3-2171-45c4-b9fc-d0a0cac15c5e",
+   "label": "Please describe in two sentences the most complex 3D project you have worked on, including the scale of data and GPUs used.",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 617,
+ "loadMs": 3839,
+ "resolved": "https://jobs.ashbyhq.com/spaitial/e3eaeee7-27db-4fa9-9e72-505d24457603/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:13:31.978494+00:00"
+}

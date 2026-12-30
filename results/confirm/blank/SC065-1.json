@@ -1,0 +1,253 @@
+{
+ "employer": "Options Technology",
+ "title": "PHP/SQL Web Developer",
+ "board": "optionsit",
+ "site": "Ashby",
+ "listing_id": "ab0b03b0-bca9-4a7a-9a92-ed44ec9b0054",
+ "url": "https://jobs.ashbyhq.com/options-it/cb8e50e4-5ef8-4140-bcb6-2193e047cfb8/application",
+ "employer_id": "Ufc08e004dd4f0378",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC065",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:14:16.628652+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Contact Number",
+   "id": "e2cb963b-b63f-4a8b-a240-adbea25383fb",
+   "label": "Contact Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Home Address Line 1",
+   "id": "59b37603-5898-4fec-8a1f-58c012f71dae",
+   "label": "Home Address Line 1",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Home Address Line 2",
+   "id": "133b2a08-6a43-46f2-a987-76ac886dd312",
+   "label": "Home Address Line 2",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Town/City",
+   "id": "70165cb5-f200-4752-bb46-3d89b4d1360d",
+   "label": "Town/City",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Post Code / Zip Code",
+   "id": "26b180ea-37ed-4f1f-8bc8-d76ba2f56433",
+   "label": "Post Code / Zip Code",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "file|Cover letter/Supporting documents",
+   "id": "fd1c686d-2cb1-43a2-8a30-bdf3bb8f9ec7",
+   "label": "Cover letter/Supporting documents",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "textarea|Salary expectation",
+   "id": "b91ca92a-fd40-42b1-af21-b9e1657b50af",
+   "label": "Salary expectation",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "textarea|Notice period/Availability date",
+   "id": "e6f5b830-7e65-4817-bb79-ce44537e65b7",
+   "label": "Notice period/Availability date",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Are you legally eligible to work full-time, permanently in this jobs location?",
+   "id": "",
+   "label": "Are you legally eligible to work full-time, permanently in this jobs location?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "textarea|How did you hear about Options?",
+   "id": "5abb245a-d6a7-4def-b608-14d8f1dca060",
+   "label": "How did you hear about Options?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|I agree",
+   "id": "f8f49834-946b-456c-88d4-bf40bcc5fa12__systemfield_data_consent_ack-labeled-radio-0",
+   "label": "I agree",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I agree",
+    "No, I do not agree"
+   ],
+   "options": 2
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 661,
+ "loadMs": 4037,
+ "resolved": "https://jobs.ashbyhq.com/options-it/cb8e50e4-5ef8-4140-bcb6-2193e047cfb8/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:14:21.172644+00:00"
+}

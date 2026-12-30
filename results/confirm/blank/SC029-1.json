@@ -1,0 +1,193 @@
+{
+ "employer": "Spear AI",
+ "title": "Junior Technician",
+ "board": "spearai",
+ "site": "Ashby",
+ "listing_id": "32e6d43c-c969-41a3-962e-033f5dc58898",
+ "url": "https://jobs.ashbyhq.com/spear-ai/ff031229-baad-4c65-b733-3f49096ca7e4/application",
+ "employer_id": "U8ebc95096908b74e",
+ "cohort": "primary",
+ "market": "graduate",
+ "wave": 1,
+ "page_id": "SC029",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:12:09.200551+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Full name",
+   "id": "_systemfield_name",
+   "label": "Full name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email address",
+   "id": "_systemfield_email",
+   "label": "Email address",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "url|Website",
+   "id": "b3d76300-5ec1-48c0-9179-e2496e7303b9",
+   "label": "Website",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "url|GitHub URL",
+   "id": "7b40c4ac-f9fb-4e2a-bdab-3daa76d12fb1",
+   "label": "GitHub URL",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "url|LinkedIn URL",
+   "id": "f4bfe849-710c-4e9a-9440-5df9cd6c088e",
+   "label": "LinkedIn URL",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Are you a U.S. citizen?",
+   "id": "",
+   "label": "Are you a U.S. citizen?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Do you have immediate family members who are citizens of or reside in foreign countries?",
+   "id": "",
+   "label": "Do you have immediate family members who are citizens of or reside in foreign countries?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Are you willing to obtain a Secret or Top Secret U.S. clearance?",
+   "id": "",
+   "label": "Are you willing to obtain a Secret or Top Secret U.S. clearance?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "radio|No",
+   "id": "ce606437-72a9-4469-a9b6-cc7b979c19db_6fafb694-dbe8-42fe-a633-44440614d336-labeled-radio-0",
+   "label": "No",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "No",
+    "Yes, Top Secret SCI with polygraph",
+    "Yes, Top Secret SCI",
+    "Yes, Top Secret",
+    "Yes, Secret"
+   ],
+   "options": 5
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 880,
+ "loadMs": 5512,
+ "resolved": "https://jobs.ashbyhq.com/spear-ai/ff031229-baad-4c65-b733-3f49096ca7e4/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:12:15.537904+00:00"
+}

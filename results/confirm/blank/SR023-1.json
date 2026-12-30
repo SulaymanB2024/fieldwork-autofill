@@ -1,0 +1,268 @@
+{
+ "site": "Ashby",
+ "board": "illumio",
+ "employer": "Illumio",
+ "title": "Product Management Intern - Solution Economics",
+ "listing_id": "d4d02a87-3f6c-4b9a-b614-18bdc7e716cd",
+ "url": "https://jobs.ashbyhq.com/illumio/96759634-4161-4931-9cf3-5933035be101/application",
+ "employer_id": "U712a797a542af16c",
+ "wave": 1,
+ "cohort": "primary",
+ "market": "returning",
+ "page_id": "SR023",
+ "attempt": 1,
+ "startedUTC": "2026-12-30T02:12:42.603493+00:00",
+ "status": "application",
+ "fields": [
+  {
+   "uid": "text|Name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Preferred Name",
+   "id": "c4ea4e0f-bcf0-4f7c-a4d4-f8c927afc986",
+   "label": "Preferred Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "email|Email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "tel|Phone Number",
+   "id": "d805170d-de0d-49e2-af22-f283dc3c0630",
+   "label": "Phone Number",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|Phone Number",
+   "id": "communicationConsent",
+   "label": "Phone Number",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes - I consent to receiving text messages",
+    "No - I do not consent to receiving text messages"
+   ],
+   "subLabel": "Yes - I consent to receiving text messages",
+   "options": 2
+  },
+  {
+   "uid": "file|Resume",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": [],
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "file|Cover Letter",
+   "id": "2594cd96-6a8f-4f94-9c2b-6ada7ee5a68c",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [],
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Location",
+   "id": "",
+   "label": "Location",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": true,
+   "choices": []
+  },
+  {
+   "uid": "text|Zip Code",
+   "id": "94d5a50b-def7-4520-a398-82aae5de471e",
+   "label": "Zip Code",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "radio|I Acknowledge/Accept this Statement",
+   "id": "6a68e716-55c7-450c-8387-b333e3d8940e_11047db5-3b91-4652-b3e8-61dac50806f9-labeled-radio-0",
+   "label": "I Acknowledge/Accept this Statement",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I Acknowledge/Accept this Statement"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "radio|I Acknowledge/Accept this Statement#2",
+   "id": "6a68e716-55c7-450c-8387-b333e3d8940e_270d49ec-9f30-4398-8c7f-45e179815991-labeled-radio-0",
+   "label": "I Acknowledge/Accept this Statement",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "I Acknowledge/Accept this Statement"
+   ],
+   "options": 1
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "id": "e9a40a07-0a56-4c8f-a3c4-47f665288800",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "text|Website",
+   "id": "eaf876c9-5b06-4463-a0ff-f296709fa7a4",
+   "label": "Website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "choices": []
+  },
+  {
+   "uid": "toggle|Are you authorized to work lawfully in the country for the position in which you are applying within Illumio?",
+   "id": "",
+   "label": "Are you authorized to work lawfully in the country for the position in which you are applying within Illumio?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  },
+  {
+   "uid": "toggle|Will you now or in the future require Illumio to commence (‘sponsor’) an immigration case in order to employ you?",
+   "id": "",
+   "label": "Will you now or in the future require Illumio to commence (‘sponsor’) an immigration case in order to employ you?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false,
+   "choices": [
+    "Yes",
+    "No"
+   ],
+   "options": 2
+  }
+ ],
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 766,
+ "loadMs": 5442,
+ "resolved": "https://jobs.ashbyhq.com/illumio/96759634-4161-4931-9cf3-5933035be101/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "submitAttempts": 0,
+ "finishedUTC": "2026-12-30T02:12:49.564141+00:00"
+}
