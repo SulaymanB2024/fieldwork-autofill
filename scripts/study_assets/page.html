@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@SCRIPT_HASH@@'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Fieldwork · Autofill study</title>
+  <style>@@STYLE@@</style>
+</head>
+<body>
+  <a class="skip" href="#results">Skip controls</a>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor"/>
+          <path d="M8 24V8H24V12H12V15H21V19H12V24Z" fill="var(--paper)"/>
+          <circle cx="23" cy="23" r="3" fill="var(--lime)"/>
+        </svg>
+        Fieldwork
+      </div>
+      <span class="status">Offline study <span>·</span> @@DATE@@ UTC</span>
+      <button id="export" class="download" type="button" disabled>Save JSON
+        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <span class="kicker">Application autofill</span>
+        <h1>How much work is left?</h1>
+      </div>
+      <p>Real job forms, a synthetic student profile and an offline résumé check. No applications submitted.</p>
+    </div>
+    <div class="controls" aria-label="Comparison controls" role="group">
+      <label>Sample<select id="cohort"></select></label>
+      <label>Platform<select id="board"></select></label>
+      <label>Compare with 0.2.4<select id="version"></select></label>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <p id="scope" class="scope"></p>
+    <p id="announcer" class="sr" role="status" aria-live="polite"></p>
+    <section id="results" class="hero" tabindex="-1" aria-labelledby="outcome"></section>
+    <section class="spread block">
+      <div class="left">
+        <div class="eyebrow">01 / Coverage</div>
+        <h2>What stayed filled?</h2>
+        <div id="comparison"></div>
+        <p class="subnote">A field earns credit only after independent readback. Unobserved attempts stay in the denominator. The stricter check also requires stable control identity and verified required defaults.</p>
+      </div>
+      <aside class="side">
+        <div class="eyebrow">02 / Student effort</div>
+        <h2>Time saved per opening</h2>
+        <label class="method">Manual workflow<select id="workflow"></select></label>
+        <div id="effort"></div>
+        <details><summary>What the estimate covers</summary><div id="assumptions"></div></details>
+      </aside>
+    </section>
+    <section class="spread block">
+      <div class="left">
+        <div class="eyebrow">03 / Friction</div>
+        <h2>Why forms stopped</h2>
+        <p class="description">One primary obstacle per opening. Later requirements may remain even after the first obstacle is cleared.</p>
+        <div id="obstacles"></div>
+      </div>
+      <div class="side">
+        <div class="eyebrow">04 / Required input</div>
+        <h2>What students still decide</h2>
+        <p class="description">Forms with work beyond the profile or résumé. A form can appear under several topics.</p>
+        <div id="topics"></div>
+      </div>
+    </section>
+    <section class="spread block">
+      <div class="left">
+        <div class="eyebrow">05 / Answer quality</div>
+        <h2>Misses by profile field</h2>
+        <div id="fields"></div>
+      </div>
+      <div class="side">
+        <div class="eyebrow">06 / Software speed</div>
+        <h2>How long the tools took</h2>
+        <div id="speed"></div>
+      </div>
+    </section>
+    <section class="block access">
+      <div class="eyebrow">07 / Workday</div>
+      <h2>Guest access ends at the first step</h2>
+      <p class="description">These two Workday surveys stay separate from the filters above. A sign-in screen cannot earn credit. No step was advanced and full completion is unknown.</p>
+      <div id="workday"></div>
+    </section>
+    <section class="block methods">
+      <h2>Reading the evidence</h2>
+      <details>
+        <summary>What “complete” means here</summary>
+        <p>All required controls passed the local checks. The rules also check for unexpected edits, missing controls, validation errors and whether a required résumé stayed selected. A site can clear a selected file when the offline upload fails. A local pass cannot show that an employer accepted the file or application.</p>
+        <p>“Assume résumé works” relaxes the file requirement alone. The profile ceiling counts forms where the observed required questions need nothing beyond the stored facts and résumé. Both estimates rely on the original inventory. A new answer can reveal another question.</p>
+      </details>
+      <details>
+        <summary>What was sampled and how it was scored</summary>
+        <p>Public application links came from pinned SimplifyJobs internship and new graduate indexes. These compare Fieldwork builds. The labels describe the source of the job links. No competitor product was timed here.</p>
+        <p>Openings and eligible controls were fixed from blank forms. Each build used a fresh profile with the same invented data. Only controlled location and education lookups could run during entry. The test used a separate observer and retained unmeasured attempts. Signed-in workflows, server acceptance, writing, and benefits from a personal history are outside this measurement.</p>
+        <p>Field counts weight a large form more than a short one. Whole-form rates weight each eligible opening equally. The first four views of the original study overlap. Never add them. The three fresh groups are disjoint. The board mix differs across samples.</p>
+      </details>
+      <details>
+        <summary>Data and verification</summary>
+        <p>This offline snapshot has no background connection. Save JSON exports all views and source digests. The companion openings.ndjson contains one de-identified record per assigned opening and build. The private repository keeps the underlying observations and verification scripts.</p>
+        <div id="proof"></div>
+      </details>
+    </section>
+    <noscript>Enable JavaScript to change samples. The companion study.json contains all results without scripts.</noscript>
+    <p id="failure" role="alert" hidden>These results could not be reconciled. Use the verified JSON and check the report manifest.</p>
+  </main>
+  <footer class="wrap"><span>Fieldwork</span><span>Engineering study · Private snapshot</span></footer>
+  <script id="data" type="application/json">@@DATA@@</script>
+  <script>@@SCRIPT@@</script>
+</body>
+</html>
