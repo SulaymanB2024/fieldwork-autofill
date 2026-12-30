@@ -1,0 +1,483 @@
+{
+  "version": "0.3.3",
+  "sources": {
+    "academic.js": "bf0312f30edafa638bf2315ccb4dcf6411537a88a3d2767a29a19b2778d0a718",
+    "education.js": "2c2c712c6c3ecc53e352567e9d34e1945d901da36ec4b36ce14c785b853825fa",
+    "engine.js": "9914a5da34c707e6a0101042333fac0e555ad31d74d7ac4677c4fadede79084e",
+    "geo.js": "db145c939f568ef18023eda5138472febbfc561c4b3c3aa83f9b76e523b36824",
+    "icon128.png": "b5f9a89b92ee9ebc33fe30b5100dc93f07dc9d1e68e3b43968160898c02a67ce",
+    "icon16.png": "2b8fca62a8d1735873d7be9aec947e414996c1fe14a9d4417c55ff1b5e054f97",
+    "icon32.png": "ba5b730cf12423bb963a4ea77b5af378afb9005cd59fbe8dbc4dbe10985d5958",
+    "icon48.png": "755bd30b690a4b386ce93fa7e53c0f436bbb8d1e3bb673a5f66b324fe5474779",
+    "intelligence.js": "f9b660a1626f5b584d80f7a1be9fc6d611faf3f81ed21f755270f478c62d809a",
+    "learning.js": "10065b2e8cc0f509db2ca1372253f033bbfe2b98e411897ab012879a7afe472f",
+    "manifest.json": "669c5372e773b7b2188a2d960ac7eef2f59ddf077ff496a1163bcb40af4aacbf",
+    "panel.css": "8607cddf4c281cc1055c2d644e02cdaf600ef00149dbd33f1b6588ab3139969e",
+    "panel.html": "ee9f93b03af8ba2386b7fd7ffede91e8248d0d2d2f437ec50353a7abf1f30ac3",
+    "panel.js": "b9ea5326ade2aa38af658c416a7a2e87557be080b4ecf15495005b6987230211",
+    "policy.js": "8f00fd1d8ff156a4c9d4f560b21b971eb3e5a98ef904095b8448a3f0a42a0656",
+    "resume.js": "19b3c6c841c437431f725a28a9357a2f2c952f9e373342a1010d823f6eb42078",
+    "student.js": "e0d0ce29704b1da0e09775b6831259bdced093a0062bddc343c381a57fff3055",
+    "vendor/PDFJS-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "vendor/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
+    "vendor/pdf.worker.min.mjs": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5",
+    "workday.js": "c2c16b4dad50ce9fe142e60924ae8bd90f08cde9dea44b6f414d50e3551c88b0",
+    "worker.js": "a64e15d5a2959ea20911b1f16c829a14f452d338f61098c28155f059970c71c3"
+  },
+  "browser": "151.0.7922.34",
+  "offline": true,
+  "checks": {
+    "ashby-normal": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Location"
+        ],
+        "filled": 1,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [
+          "Boston, Massachusetts, United States"
+        ],
+        "queries": 1,
+        "value": "Boston, Massachusetts, United States",
+        "offline": true
+      }
+    },
+    "ashby-new-owner": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "",
+        "offline": true
+      }
+    },
+    "ashby-other-person": {
+      "passed": true,
+      "receipt": {
+        "ready": 0,
+        "errors": 0,
+        "offered": [],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 0,
+        "value": "",
+        "offline": true
+      }
+    },
+    "ashby-outside-instruction": {
+      "passed": true,
+      "receipt": {
+        "ready": 0,
+        "errors": 0,
+        "offered": [],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 0,
+        "value": "",
+        "offline": true
+      }
+    },
+    "ashby-help-added": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "",
+        "offline": true
+      }
+    },
+    "ashby-specific-aria": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "",
+        "offline": true
+      }
+    },
+    "ashby-existing": {
+      "passed": true,
+      "receipt": {
+        "ready": 0,
+        "errors": 0,
+        "offered": [
+          "Location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 0,
+        "value": "Existing response",
+        "offline": true
+      }
+    },
+    "ashby-manual-edit": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "Edited response",
+        "offline": true
+      }
+    },
+    "ashby-focus-loss": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "",
+        "offline": true
+      }
+    },
+    "ashby-duplicate": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "",
+        "offline": true
+      }
+    },
+    "ashby-portal": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Location"
+        ],
+        "filled": 1,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [
+          "Boston, Massachusetts, United States"
+        ],
+        "queries": 1,
+        "value": "Boston, Massachusetts, United States",
+        "offline": true
+      }
+    },
+    "ashby-portal-other": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "",
+        "offline": true
+      }
+    },
+    "ashby-portal-removed": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "",
+        "offline": true
+      }
+    },
+    "ashby-hidden-start": {
+      "passed": true,
+      "receipt": {
+        "ready": 0,
+        "errors": 0,
+        "offered": [],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 0,
+        "value": "",
+        "offline": true
+      }
+    },
+    "lever-normal": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Current location"
+        ],
+        "filled": 1,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [
+          "Boston, MA, USA"
+        ],
+        "queries": 1,
+        "value": "Boston, MA, USA",
+        "offline": true
+      }
+    },
+    "lever-new-owner": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Current location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "",
+        "offline": true
+      }
+    },
+    "lever-other-person": {
+      "passed": true,
+      "receipt": {
+        "ready": 0,
+        "errors": 0,
+        "offered": [],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 0,
+        "value": "",
+        "offline": true
+      }
+    },
+    "lever-outside-instruction": {
+      "passed": true,
+      "receipt": {
+        "ready": 0,
+        "errors": 0,
+        "offered": [],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 0,
+        "value": "",
+        "offline": true
+      }
+    },
+    "lever-help-added": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Current location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "",
+        "offline": true
+      }
+    },
+    "lever-specific-aria": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Current location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "",
+        "offline": true
+      }
+    },
+    "lever-existing": {
+      "passed": true,
+      "receipt": {
+        "ready": 0,
+        "errors": 0,
+        "offered": [
+          "Current location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 0,
+        "value": "Existing response",
+        "offline": true
+      }
+    },
+    "lever-manual-edit": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Current location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "Edited response",
+        "offline": true
+      }
+    },
+    "lever-focus-loss": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Current location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "",
+        "offline": true
+      }
+    },
+    "lever-duplicate": {
+      "passed": true,
+      "receipt": {
+        "ready": 1,
+        "errors": 0,
+        "offered": [
+          "Current location"
+        ],
+        "filled": 0,
+        "blocked": false
+      },
+      "observed": {
+        "submits": 0,
+        "chosen": [],
+        "queries": 1,
+        "value": "",
+        "offline": true
+      }
+    }
+  }
+}
