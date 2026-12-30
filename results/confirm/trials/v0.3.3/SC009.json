@@ -1,0 +1,1287 @@
+{
+ "page_id": "SC009",
+ "employer": "Rothera",
+ "site": "Greenhouse",
+ "market": "graduate",
+ "expectedUrl": "https://job-boards.greenhouse.io/rotheramarketsllc/jobs/4474583009",
+ "oracle_sha256": "7c12118d2e452c2fde31193ea3934b9b804e048dfed858795b95c3b3fd33b05a",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "test",
+ "version": "0.3.3",
+ "archive": "175bf7ce0c1abd08ef828191ea8b30adcd9916de5d0a8a5b245933e89ff88c0b",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:43:50.017711+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 0,
+  "city": [],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 744,
+ "loadMs": 2073,
+ "resolved": "https://job-boards.greenhouse.io/rotheramarketsllc/jobs/4474583009",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Website",
+   "label": "Website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currently based in Chicago?",
+   "label": "This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currently based in Chicago?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis without the need for current or future ",
+   "label": "Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis without the need for current or future company sponsorship or government reporting?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?",
+   "label": "How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Which of the following best describes your experience writing SQL queries?",
+   "label": "Which of the following best describes your experience writing SQL queries?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?",
+   "label": "How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "checkbox|Which of the following financial concepts or market structures do you have prior academic, personal, or professional familiarity with? (Select all that apply)",
+   "label": "Which of the following financial concepts or market structures do you have prior academic, personal, or professional familiarity with? (Select all that apply) *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 1116,
+ "diagnostic": {
+  "engineMs": 1102,
+  "stages": [
+   {
+    "discoveryMs": 59,
+    "geoMs": 0,
+    "passes": 1,
+    "readbackMs": 131,
+    "writeMs": 777
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "First Name",
+    "firstName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Last Name",
+    "lastName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Preferred First Name",
+    "preferredName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Phone",
+    "phone",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Resume/CV",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "Cover Letter",
+    "",
+    "review",
+    "Choose the document manually"
+   ],
+   [
+    "LinkedIn Profile",
+    "linkedin",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Website",
+    "website",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currentl",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Which of the following best describes your experience writing SQL queries?",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?",
+    "",
+    "review",
+    "Specialized experience needs your confirmation"
+   ],
+   [
+    "Prediction / Event-based contracts",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Derivatives (Options, Futures, Swaps)",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "CFTC regulations or exchange listing procedures (e.g., self-certification)",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Order book dynamics and liquidity metrics",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "None of the above",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Country",
+    "country",
+    "filled",
+    "Read back after fill"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "Morgan",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "Mo",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country",
+   "type": "text",
+   "value": "",
+   "selected": "+1",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "flag": "iti__flag iti__us"
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone",
+   "type": "tel",
+   "value": "(617) 555-0138",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Website",
+   "label": "Website",
+   "type": "text",
+   "value": "https://example.org",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currently based in Chicago?",
+   "label": "This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currently based in Chicago?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis without the need for current or future ",
+   "label": "Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis without the need for current or future company sponsorship or government reporting?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?",
+   "label": "How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Which of the following best describes your experience writing SQL queries?",
+   "label": "Which of the following best describes your experience writing SQL queries?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?",
+   "label": "How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "checkbox|Which of the following financial concepts or market structures do you have prior academic, personal, or professional familiarity with? (Select all that apply)",
+   "label": "Which of the following financial concepts or market structures do you have prior academic, personal, or professional familiarity with? (Select all that apply) *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "Morgan",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "Mo",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country",
+   "type": "text",
+   "value": "",
+   "selected": "+1",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true,
+   "flag": "iti__flag iti__us"
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone",
+   "type": "tel",
+   "value": "(617) 555-0138",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Website",
+   "label": "Website",
+   "type": "text",
+   "value": "https://example.org",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currently based in Chicago?",
+   "label": "This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currently based in Chicago?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis without the need for current or future ",
+   "label": "Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis without the need for current or future company sponsorship or government reporting?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?",
+   "label": "How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Which of the following best describes your experience writing SQL queries?",
+   "label": "Which of the following best describes your experience writing SQL queries?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?",
+   "label": "How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "checkbox|Which of the following financial concepts or market structures do you have prior academic, personal, or professional familiarity with? (Select all that apply)",
+   "label": "Which of the following financial concepts or market structures do you have prior academic, personal, or professional familiarity with? (Select all that apply) *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 2934,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume/CV",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 311,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": false,
+   "targetExact": false,
+   "fileNamed": false,
+   "invalid": false,
+   "pending": true,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|First Name",
+     "label": "First Name*",
+     "type": "text",
+     "value": "Morgan",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Last Name",
+     "label": "Last Name*",
+     "type": "text",
+     "value": "Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Preferred First Name",
+     "label": "Preferred First Name",
+     "type": "text",
+     "value": "Mo",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Email",
+     "label": "Email*",
+     "type": "text",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Country",
+     "label": "Country",
+     "type": "text",
+     "value": "",
+     "selected": "+1",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true,
+     "flag": "iti__flag iti__us"
+    },
+    {
+     "uid": "tel|Phone",
+     "label": "Phone",
+     "type": "tel",
+     "value": "(617) 555-0138",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": true
+    },
+    {
+     "uid": "text|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Website",
+     "label": "Website",
+     "type": "text",
+     "value": "https://example.org",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currently based in Chicago?",
+     "label": "This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currently based in Chicago?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis without the need for current or future ",
+     "label": "Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis without the need for current or future company sponsorship or government reporting?**",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?",
+     "label": "How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Which of the following best describes your experience writing SQL queries?",
+     "label": "Which of the following best describes your experience writing SQL queries?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?",
+     "label": "How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "checkbox|Which of the following financial concepts or market structures do you have prior academic, personal, or professional familiarity with? (Select all that apply)",
+     "label": "Which of the following financial concepts or market structures do you have prior academic, personal, or professional familiarity with? (Select all that apply) *",
+     "type": "checkbox",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "fieldset",
+      "class",
+      "label"
+     ],
+     "valid": false,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": false,
+   "targetExact": false,
+   "fileNamed": false,
+   "invalid": false,
+   "pending": true,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|First Name",
+     "label": "First Name*",
+     "type": "text",
+     "value": "Morgan",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Last Name",
+     "label": "Last Name*",
+     "type": "text",
+     "value": "Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Preferred First Name",
+     "label": "Preferred First Name",
+     "type": "text",
+     "value": "Mo",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Email",
+     "label": "Email*",
+     "type": "text",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Country",
+     "label": "Country",
+     "type": "text",
+     "value": "",
+     "selected": "+1",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true,
+     "flag": "iti__flag iti__us"
+    },
+    {
+     "uid": "tel|Phone",
+     "label": "Phone",
+     "type": "tel",
+     "value": "(617) 555-0138",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": true
+    },
+    {
+     "uid": "text|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Website",
+     "label": "Website",
+     "type": "text",
+     "value": "https://example.org",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currently based in Chicago?",
+     "label": "This is an in-office hybrid role based in Chicago, IL with an expectation to be in the office on Tuesdays, Wednesdays, and Thursdays. Are you currently based in Chicago?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis without the need for current or future ",
+     "label": "Our positions do not offer visa sponsorship. Are you legally authorized to work in the United States for any employer on a full-time, indefinite basis without the need for current or future company sponsorship or government reporting?**",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?",
+     "label": "How would you rate your hands-on proficiency with Python for data extraction, manipulation, and analysis (e.g., using libraries like Pandas, NumPy)?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Which of the following best describes your experience writing SQL queries?",
+     "label": "Which of the following best describes your experience writing SQL queries?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?",
+     "label": "How many years of full-time, professional or relevant internship experience do you have in analytics, data science, product, or quantitative finance?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "checkbox|Which of the following financial concepts or market structures do you have prior academic, personal, or professional familiarity with? (Select all that apply)",
+     "label": "Which of the following financial concepts or market structures do you have prior academic, personal, or professional familiarity with? (Select all that apply) *",
+     "type": "checkbox",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "fieldset",
+      "class",
+      "label"
+     ],
+     "valid": false,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2160
+ },
+ "finishedUTC": "2026-12-30T02:43:59.014862+00:00"
+}

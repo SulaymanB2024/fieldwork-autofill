@@ -1,0 +1,1204 @@
+{
+ "page_id": "SR061",
+ "employer": "Cloudflare",
+ "site": "Greenhouse",
+ "market": "returning",
+ "expectedUrl": "https://job-boards.greenhouse.io/cloudflare/jobs/8274790",
+ "oracle_sha256": "67b885f8730b702ad7f9bfc75544cdfd85e1ae74dad02c1ed7aeaa3910050461",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "returning",
+ "version": "0.2.4",
+ "archive": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+ "phase": "cold",
+ "status": "invalid_run",
+ "startedUTC": "2026-12-30T02:43:19.492657+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 1,
+  "city": [
+   {
+    "host": "api-geocode-earth-proxy.greenhouse.io",
+    "status": 200
+   }
+  ],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 1,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [
+   [
+    "mousedown",
+    "Boston, Massachusetts, United States"
+   ],
+   [
+    "click",
+    "Boston, Massachusetts, United States"
+   ]
+  ],
+  "samePage": true,
+  "attempts": 1,
+  "eventTypes": [
+   "submit"
+  ]
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1370,
+ "loadMs": 2700,
+ "resolved": "https://job-boards.greenhouse.io/cloudflare/jobs/8274790",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Location (City)",
+   "label": "Location (City)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|Legal Name (if different than above)",
+   "label": "Legal Name (if different than above)",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Linkedin Profile",
+   "label": "Linkedin Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|How did you hear about this job?",
+   "label": "How did you hear about this job?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Do you now or will you in the future require immigration sponsorship to work at Cloudflare?",
+   "label": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you a student in F-1 status who plans to work pursuant to curricular practical training (CPT), or optional practical training (OPT)?",
+   "label": "Are you a student in F-1 status who plans to work pursuant to curricular practical training (CPT), or optional practical training (OPT)?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you currently enrolled in a university or program and will return to the program upon completion of internship?",
+   "label": "Are you currently enrolled in a university or program and will return to the program upon completion of internship?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|If you are currently enrolled in a university or program, when do you expect to graduate or complete your program? (Select the closest date.)",
+   "label": "If you are currently enrolled in a university or program, when do you expect to graduate or complete your program? (Select the closest date.)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|If you are enrolled in university, what degree are you currently pursuing?",
+   "label": "If you are enrolled in university, what degree are you currently pursuing? *",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|A successful internship may lead to consideration for a full-time opportunity. If you were to receive a full-time offer, when would you be available to start?",
+   "label": "A successful internship may lead to consideration for a full-time opportunity. If you were to receive a full-time offer, when would you be available to start?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you available for a 12-week full-time (40 hours per week) internship during your select term(s)?",
+   "label": "Are you available for a 12-week full-time (40 hours per week) internship during your select term(s)?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you able to work in our Austin office 3–5 days a week?",
+   "label": "Are you able to work in our Austin office 3–5 days a week?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "textarea|Why are you interested in Cloudflare's Product Manager Internship? What products or features are you interested in working on?",
+   "label": "Why are you interested in Cloudflare's Product Manager Internship? What products or features are you interested in working on?**",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "checkbox|Please review and acknowledge Cloudflare's Candidate Privacy Policy (cloudflare.com/candidate-privacy-notice/).",
+   "label": "Please review and acknowledge Cloudflare's Candidate Privacy Policy (cloudflare.com/candidate-privacy-notice/). *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "text|Gender",
+   "label": "Gender",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you Hispanic/Latino?",
+   "label": "Are you Hispanic/Latino?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Veteran Status",
+   "label": "Veteran Status",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  }
+ ],
+ "started": true,
+ "workerMs": 4135,
+ "diagnostic": {
+  "engineMs": 4043,
+  "stages": [
+   {
+    "discoveryMs": 34,
+    "geoMs": 1061,
+    "passes": 1,
+    "readbackMs": 115,
+    "writeMs": 2461
+   },
+   {
+    "discoveryMs": 2,
+    "geoMs": 0,
+    "passes": 0,
+    "readbackMs": 416,
+    "writeMs": 0
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "If you are currently enrolled in a university or program, when do you expect to graduate or complete your program? (Select the closest date.)",
+    "endDate",
+    "review",
+    "Menu needs a unique selection on the page"
+   ],
+   [
+    "First Name",
+    "firstName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Last Name",
+    "lastName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Phone",
+    "phone",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Legal Name (if different than above)",
+    "",
+    "review",
+    "Context needed"
+   ],
+   [
+    "Linkedin Profile",
+    "linkedin",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "How did you hear about this job?",
+    "",
+    "review",
+    "Context needed"
+   ],
+   [
+    "Do you now or will you in the future require immigration sponsorship to work at Cloudflare?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Are you a student in F-1 status who plans to work pursuant to curricular practical training (CPT), or optional practical training (OPT)?",
+    "",
+    "review",
+    "Review manually"
+   ],
+   [
+    "Are you currently enrolled in a university or program and will return to the program upon completion of internship?",
+    "",
+    "review",
+    "Review manually"
+   ],
+   [
+    "A successful internship may lead to consideration for a full-time opportunity. If you were to receive a full-time offer, when would you be available t",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Are you available for a 12-week full-time (40 hours per week) internship during your select term(s)?",
+    "",
+    "review",
+    "Review manually"
+   ],
+   [
+    "Are you able to work in our Austin office 3–5 days a week?",
+    "",
+    "review",
+    "Review manually"
+   ],
+   [
+    "Why are you interested in Cloudflare's Product Manager Internship? What products or features are you interested in working on?",
+    "",
+    "review",
+    "Different person or purpose"
+   ],
+   [
+    "Acknowledge/Confirm",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Gender",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Are you Hispanic/Latino?",
+    "",
+    "review",
+    "Review manually"
+   ],
+   [
+    "Veteran Status",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Country",
+    "country",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "If you are enrolled in university, what degree are you currently pursuing?",
+    "degree",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Location (City)",
+    "city",
+    "filled",
+    "Read back after fill"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "Morgan",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "+1",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "flag": "iti__flag iti__us"
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "(617) 555-0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Location (City)",
+   "label": "Location (City)*",
+   "type": "text",
+   "value": "",
+   "selected": "Boston, Massachusetts, United States",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|Legal Name (if different than above)",
+   "label": "Legal Name (if different than above)",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Linkedin Profile",
+   "label": "Linkedin Profile",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|How did you hear about this job?",
+   "label": "How did you hear about this job?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Do you now or will you in the future require immigration sponsorship to work at Cloudflare?",
+   "label": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you a student in F-1 status who plans to work pursuant to curricular practical training (CPT), or optional practical training (OPT)?",
+   "label": "Are you a student in F-1 status who plans to work pursuant to curricular practical training (CPT), or optional practical training (OPT)?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you currently enrolled in a university or program and will return to the program upon completion of internship?",
+   "label": "Are you currently enrolled in a university or program and will return to the program upon completion of internship?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|If you are currently enrolled in a university or program, when do you expect to graduate or complete your program? (Select the closest date.)",
+   "label": "If you are currently enrolled in a university or program, when do you expect to graduate or complete your program? (Select the closest date.)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|If you are enrolled in university, what degree are you currently pursuing?",
+   "label": "If you are enrolled in university, what degree are you currently pursuing? *",
+   "type": "text",
+   "value": "",
+   "selected": "Bachelor's",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|A successful internship may lead to consideration for a full-time opportunity. If you were to receive a full-time offer, when would you be available to start?",
+   "label": "A successful internship may lead to consideration for a full-time opportunity. If you were to receive a full-time offer, when would you be available to start?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you available for a 12-week full-time (40 hours per week) internship during your select term(s)?",
+   "label": "Are you available for a 12-week full-time (40 hours per week) internship during your select term(s)?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you able to work in our Austin office 3–5 days a week?",
+   "label": "Are you able to work in our Austin office 3–5 days a week?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "textarea|Why are you interested in Cloudflare's Product Manager Internship? What products or features are you interested in working on?",
+   "label": "Why are you interested in Cloudflare's Product Manager Internship? What products or features are you interested in working on?**",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "checkbox|Please review and acknowledge Cloudflare's Candidate Privacy Policy (cloudflare.com/candidate-privacy-notice/).",
+   "label": "Please review and acknowledge Cloudflare's Candidate Privacy Policy (cloudflare.com/candidate-privacy-notice/). *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "text|Gender",
+   "label": "Gender",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you Hispanic/Latino?",
+   "label": "Are you Hispanic/Latino?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Veteran Status",
+   "label": "Veteran Status",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 1,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "Morgan",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "+1",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "flag": "iti__flag iti__us"
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "(617) 555-0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Location (City)",
+   "label": "Location (City)*",
+   "type": "text",
+   "value": "",
+   "selected": "Boston, Massachusetts, United States",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|Legal Name (if different than above)",
+   "label": "Legal Name (if different than above)",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Linkedin Profile",
+   "label": "Linkedin Profile",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|How did you hear about this job?",
+   "label": "How did you hear about this job?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Do you now or will you in the future require immigration sponsorship to work at Cloudflare?",
+   "label": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you a student in F-1 status who plans to work pursuant to curricular practical training (CPT), or optional practical training (OPT)?",
+   "label": "Are you a student in F-1 status who plans to work pursuant to curricular practical training (CPT), or optional practical training (OPT)?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you currently enrolled in a university or program and will return to the program upon completion of internship?",
+   "label": "Are you currently enrolled in a university or program and will return to the program upon completion of internship?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|If you are currently enrolled in a university or program, when do you expect to graduate or complete your program? (Select the closest date.)",
+   "label": "If you are currently enrolled in a university or program, when do you expect to graduate or complete your program? (Select the closest date.)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|If you are enrolled in university, what degree are you currently pursuing?",
+   "label": "If you are enrolled in university, what degree are you currently pursuing? *",
+   "type": "text",
+   "value": "",
+   "selected": "Bachelor's",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|A successful internship may lead to consideration for a full-time opportunity. If you were to receive a full-time offer, when would you be available to start?",
+   "label": "A successful internship may lead to consideration for a full-time opportunity. If you were to receive a full-time offer, when would you be available to start?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you available for a 12-week full-time (40 hours per week) internship during your select term(s)?",
+   "label": "Are you available for a 12-week full-time (40 hours per week) internship during your select term(s)?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you able to work in our Austin office 3–5 days a week?",
+   "label": "Are you able to work in our Austin office 3–5 days a week?**",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "textarea|Why are you interested in Cloudflare's Product Manager Internship? What products or features are you interested in working on?",
+   "label": "Why are you interested in Cloudflare's Product Manager Internship? What products or features are you interested in working on?**",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "checkbox|Please review and acknowledge Cloudflare's Candidate Privacy Policy (cloudflare.com/candidate-privacy-notice/).",
+   "label": "Please review and acknowledge Cloudflare's Candidate Privacy Policy (cloudflare.com/candidate-privacy-notice/). *",
+   "type": "checkbox",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "fieldset",
+    "class",
+    "label"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "text|Gender",
+   "label": "Gender",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Are you Hispanic/Latino?",
+   "label": "Are you Hispanic/Latino?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Veteran Status",
+   "label": "Veteran Status",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 1,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 6004,
+ "finishedUTC": "2026-12-30T02:43:30.229158+00:00"
+}

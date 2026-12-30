@@ -1,0 +1,927 @@
+{
+ "page_id": "SR039",
+ "employer": "Spaceium",
+ "site": "Greenhouse",
+ "market": "returning",
+ "expectedUrl": "https://job-boards.greenhouse.io/spaceium/jobs/4258525009",
+ "oracle_sha256": "feb80cd37743cc8092d3665d16d6f61fc2589de131e89ece2b57de66519c3fb0",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "returning",
+ "version": "0.3.3",
+ "archive": "175bf7ce0c1abd08ef828191ea8b30adcd9916de5d0a8a5b245933e89ff88c0b",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:42:09.731324+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 0,
+  "city": [],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 819,
+ "loadMs": 2222,
+ "resolved": "https://job-boards.greenhouse.io/spaceium/jobs/4258525009",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Any exciting projects that you have worked on",
+   "label": "Any exciting projects that you have worked on*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Are you a Canadian citizen or permanent resident of Canada?",
+   "label": "Are you a Canadian citizen or permanent resident of Canada?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Do you hold citizenship of any country other than Canada? If yes, please list which one(s).",
+   "label": "Do you hold citizenship of any country other than Canada? If yes, please list which one(s).*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 1090,
+ "diagnostic": {
+  "engineMs": 1049,
+  "stages": [
+   {
+    "discoveryMs": 74,
+    "geoMs": 0,
+    "passes": 1,
+    "readbackMs": 166,
+    "writeMs": 444
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "First Name",
+    "firstName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Last Name",
+    "lastName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Phone",
+    "phone",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Resume/CV",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "Cover Letter",
+    "",
+    "review",
+    "Choose the document manually"
+   ],
+   [
+    "LinkedIn Profile",
+    "linkedin",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Any exciting projects that you have worked on",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Are you a Canadian citizen or permanent resident of Canada?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Do you hold citizenship of any country other than Canada? If yes, please list which one(s).",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Country",
+    "country",
+    "filled",
+    "Read back after fill"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "Morgan",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "+1",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "flag": "iti__flag iti__us"
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "(617) 555-0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Any exciting projects that you have worked on",
+   "label": "Any exciting projects that you have worked on*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Are you a Canadian citizen or permanent resident of Canada?",
+   "label": "Are you a Canadian citizen or permanent resident of Canada?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Do you hold citizenship of any country other than Canada? If yes, please list which one(s).",
+   "label": "Do you hold citizenship of any country other than Canada? If yes, please list which one(s).*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "Morgan",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "+1",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "flag": "iti__flag iti__us"
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "(617) 555-0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Any exciting projects that you have worked on",
+   "label": "Any exciting projects that you have worked on*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Are you a Canadian citizen or permanent resident of Canada?",
+   "label": "Are you a Canadian citizen or permanent resident of Canada?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Do you hold citizenship of any country other than Canada? If yes, please list which one(s).",
+   "label": "Do you hold citizenship of any country other than Canada? If yes, please list which one(s).*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 2924,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume/CV",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 320,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": false,
+   "targetExact": false,
+   "fileNamed": false,
+   "invalid": false,
+   "pending": true,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|First Name",
+     "label": "First Name*",
+     "type": "text",
+     "value": "Morgan",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Last Name",
+     "label": "Last Name*",
+     "type": "text",
+     "value": "Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Email",
+     "label": "Email*",
+     "type": "text",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Country",
+     "label": "Country*",
+     "type": "text",
+     "value": "",
+     "selected": "+1",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true,
+     "flag": "iti__flag iti__us"
+    },
+    {
+     "uid": "tel|Phone",
+     "label": "Phone*",
+     "type": "tel",
+     "value": "(617) 555-0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": true
+    },
+    {
+     "uid": "text|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Any exciting projects that you have worked on",
+     "label": "Any exciting projects that you have worked on*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Are you a Canadian citizen or permanent resident of Canada?",
+     "label": "Are you a Canadian citizen or permanent resident of Canada?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Do you hold citizenship of any country other than Canada? If yes, please list which one(s).",
+     "label": "Do you hold citizenship of any country other than Canada? If yes, please list which one(s).*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": false,
+   "targetExact": false,
+   "fileNamed": false,
+   "invalid": false,
+   "pending": true,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|First Name",
+     "label": "First Name*",
+     "type": "text",
+     "value": "Morgan",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Last Name",
+     "label": "Last Name*",
+     "type": "text",
+     "value": "Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Email",
+     "label": "Email*",
+     "type": "text",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Country",
+     "label": "Country*",
+     "type": "text",
+     "value": "",
+     "selected": "+1",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true,
+     "flag": "iti__flag iti__us"
+    },
+    {
+     "uid": "tel|Phone",
+     "label": "Phone*",
+     "type": "tel",
+     "value": "(617) 555-0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": true
+    },
+    {
+     "uid": "text|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Any exciting projects that you have worked on",
+     "label": "Any exciting projects that you have worked on*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Are you a Canadian citizen or permanent resident of Canada?",
+     "label": "Are you a Canadian citizen or permanent resident of Canada?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Do you hold citizenship of any country other than Canada? If yes, please list which one(s).",
+     "label": "Do you hold citizenship of any country other than Canada? If yes, please list which one(s).*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2146
+ },
+ "finishedUTC": "2026-12-30T02:42:18.912654+00:00"
+}
