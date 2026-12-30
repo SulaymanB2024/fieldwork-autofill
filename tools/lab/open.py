@@ -5,7 +5,7 @@
 
 The browser keeps running after this script ends. Logins stay in .runtime/lab/<mode>-browser.
 """
-import argparse, asyncio, json, shutil, subprocess, time, urllib.request
+import argparse, asyncio, hashlib, json, shutil, subprocess, time, urllib.request
 from pathlib import Path
 from playwright.async_api import async_playwright
 
@@ -14,7 +14,7 @@ TREE = HERE.parents[1]
 MAIN = Path(subprocess.check_output(['git', '-C', str(TREE), 'rev-parse', '--path-format=absolute', '--git-common-dir'], text=True).strip()).parent
 LAB = MAIN / '.runtime/lab'
 CHROME = next((MAIN / '.runtime/browsers').glob('chromium-*/chrome-mac-arm64/*.app/Contents/MacOS/*'))
-FORM = 'https://job-boards.greenhouse.io/embed/job_app?for=robinhood&token=8421830'
+FORM = 'https://job-boards.greenhouse.io/embed/job_app?for=brex&token=8935242002'
 
 
 def test_copy(mode):
@@ -65,8 +65,8 @@ def start(mode):
     raise SystemExit('The test browser did not start.')
 
 
-async def fieldwork_id(ctx):
-    for _ in range(40):
+async def fieldwork_id(ctx, mode=None):
+    for _ in range(40 if mode is None else 6):
         for w in ctx.service_workers:
             try:
                 if (await w.evaluate('chrome.runtime.getManifest().name')).startswith('Fieldwork ('):
@@ -74,7 +74,35 @@ async def fieldwork_id(ctx):
             except Exception:
                 pass
         await asyncio.sleep(0.5)
-    raise SystemExit('Fieldwork did not load in the test browser.')
+    # A sleeping worker isn't listed. Chrome derives an unpacked extension's id from its folder.
+    out = LAB / 'demo-extension' if mode is None else LAB / f'{mode}-extension'
+    ext = ''.join(chr(97 + int(c, 16)) for c in hashlib.sha256(str(out).encode()).hexdigest()[:32])
+    page = await ctx.new_page()
+    try:
+        await page.goto(f'chrome-extension://{ext}/panel.html')
+        return ext
+    except Exception:
+        raise SystemExit('Fieldwork did not load in the test browser.')
+    finally:
+        await page.close()
+
+
+async def close_browser(b, ctx, port):
+    """Chrome switches a reloaded test extension off, so new code needs a restart. Returns the tabs to reopen."""
+    tabs = list(dict.fromkeys(p.url for p in ctx.pages if p.url.startswith('https://') and 'error=true' not in p.url))
+    cdp = await b.new_browser_cdp_session()
+    try:
+        await cdp.send('Browser.close')
+    except Exception:
+        pass
+    for _ in range(40):
+        await asyncio.sleep(0.5)
+        try:
+            urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f'http://127.0.0.1:{port}/json/version', timeout=2).read()
+        except OSError:
+            await asyncio.sleep(1.5)
+            return tabs
+    raise SystemExit('The open test browser did not close. Quit it, then run this again.')
 
 
 async def load_person(ctx, ext, mode):
@@ -111,16 +139,24 @@ async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('urls', nargs='*')
     ap.add_argument('--real', action='store_true')
+    ap.add_argument('--restart', action='store_true', help='restart an open --real browser to load new code; unsent form entries are lost')
     a = ap.parse_args()
     mode = 'real' if a.real else 'demo'
     port, fresh = start(mode)
+    tabs = []
     async with async_playwright() as pw:
+        if not fresh and (mode == 'demo' or a.restart):
+            b = await pw.chromium.connect_over_cdp(f'http://127.0.0.1:{port}')
+            tabs = await close_browser(b, b.contexts[0], port)
+            port, fresh = start(mode)
         b = await pw.chromium.connect_over_cdp(f'http://127.0.0.1:{port}')
         ctx = b.contexts[0]
-        ext = await fieldwork_id(ctx)
+        ext = await fieldwork_id(ctx, mode)
+        if not fresh:
+            print('Already open with the code it started with. Add --restart to load new code.')
         await load_person(ctx, ext, mode)
         page = None
-        for u in a.urls or [FORM]:
+        for u in list(dict.fromkeys(tabs + (a.urls or [FORM]))):
             page = next((p for p in ctx.pages if p.url == u), None)
             if page:
                 continue

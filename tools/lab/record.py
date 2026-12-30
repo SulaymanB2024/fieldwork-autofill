@@ -30,7 +30,7 @@ async def main():
             await lab['load_person'](ctx, eid, 'demo')
             app = await ctx.new_page()
             await app.goto(URL, wait_until='domcontentloaded', timeout=60000)
-            await app.wait_for_selector('input[type=email], #email', state='attached', timeout=30000)
+            await app.wait_for_selector('input[type=email], #email, [name=email]', state='attached', timeout=30000)
             await app.wait_for_timeout(5000)
             top = 'document.querySelector("#first_name,input[type=email]").getBoundingClientRect().top+scrollY-120'
             await app.evaluate(f'scrollTo(0,{top})')
