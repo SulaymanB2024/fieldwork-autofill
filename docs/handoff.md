@@ -35,7 +35,7 @@
 
 - "Blank" includes essays, demographic and other questions the profile cannot answer. The send block also stops Greenhouse résumé uploads and Ashby location lookups, so those blanks say nothing about the extension. Workable and BambooHR listings returned 403 from this Mac and were not tried.
 - New findings, sent to Codex with synthetic reproductions (relay 43): after "Attach to this page" an empty required dropdown leaves Review; employer, city-and-state and country-of-residence wordings are left blank although the profile has them.
-- The August 2024 university start date used on the Greenhouse forms is inferred; Sulayman has been asked. Skip submissions that need it until they answer.
+- Sulayman has since confirmed the university start date used on the Greenhouse forms (relayed by the previous lead), so it no longer blocks a submission.
 - Employers, answers, harness (`form.py`) and open questions: `.private/trial/`.
 
 ## Open decisions, all Sulayman's
