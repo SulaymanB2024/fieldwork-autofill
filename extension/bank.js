@@ -295,7 +295,7 @@ function pick(options,c,value,p){
     // Internships.com, then a plain "job board", then "Other". Naming any other site would be untrue.
     const rival=/\b(?:linked ?in|indeed|glassdoor|handshake|zip ?recruiter|monster|built ?in|google|wellfound|angel ?list|simplify|ripple ?match|way ?up|otta|the muse|company|career|our)\b/;
     const campus=/\b(?<!non )(?:school|university|college|campus|alumni|diversity|internal|company|career center)\b/;
-    return take(opts.filter(x=>/\binternships? ?com\b|\bchegg\b/.test(x.n)))||opts.find(x=>!campus.test(x.n)&&/\bjob ?(?:board|site|search site|posting site|listing|portal)s?\b/.test(x.n)&&(!rival.test(x.n)||/^(?:(?:online|external|other|third party) )?job ?(?:board|site|portal)s?\b/.test(x.n)&&/\b(?:e ?g|such as|etc|or|like|example)\b/.test(x.n)))?.o||
+    return take(opts.filter(x=>/\binternships? ?com\b|\bchegg\b/.test(x.n)))||opts.find(x=>!campus.test(x.n)&&/\bjob ?(?:board|site|search site|posting site|listing|portal)s?\b/.test(x.n)&&(!rival.test(x.n)||/^(?:an? )?(?:(?:online|external|other|third party) )?job ?(?:board|site|portal)s?\b/.test(x.n)&&(/\b(?:e ?g|such as|etc|or|like|example)\b/.test(x.n)||(x.n.match(RegExp(rival,'g'))||[]).length>1)))?.o||
       opts.find(x=>/^(?:other|not listed|none of the above)$/.test(x.n))?.o||opts.find(x=>/^other\b/.test(x.n)&&!/\b(?:employee|referr|conference|event|social|school|university|company)/.test(x.n))?.o||null;
   }
   if(words[c]){
