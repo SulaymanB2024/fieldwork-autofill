@@ -1,0 +1,960 @@
+{
+ "page_id": "SR076",
+ "employer": "Skydio",
+ "site": "Ashby",
+ "market": "returning",
+ "expectedUrl": "https://jobs.ashbyhq.com/skydio/f1a72f5b-6157-47c1-8de9-379a32c7419f/application",
+ "oracle_sha256": "1b149925f6a40ca02c62658ef6d5cf5945ba7eb76965fcc0df8950922f444ff5",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "returning",
+ "version": "0.2.4",
+ "archive": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:25:36.998920+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 10,
+  "city": [],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 594,
+ "loadMs": 4341,
+ "resolved": "https://jobs.ashbyhq.com/skydio/f1a72f5b-6157-47c1-8de9-379a32c7419f/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Phone",
+   "label": "Phone",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Website",
+   "label": "Website",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|How did you find out about Skydio?",
+   "label": "How did you find out about Skydio?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Would you be able to work 4-5 day a week in office at our San Mateo location?",
+   "label": "Would you be able to work 4-5 day a week in office at our San Mateo location?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Male",
+   "label": "Male",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Hispanic or Latino",
+   "label": "Hispanic or Latino",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+   "label": "I identify as one or more of the classifications of protected veteran listed above",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 405,
+ "diagnostic": {
+  "engineMs": 341,
+  "stages": [
+   {
+    "discoveryMs": 35,
+    "geoMs": 0,
+    "passes": 1,
+    "readbackMs": 108,
+    "writeMs": 76
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "Name",
+    "fullName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "_systemfield_resume Resume",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "Phone",
+    "phone",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "cover_letter Cover Letter",
+    "",
+    "review",
+    "Choose the document manually"
+   ],
+   [
+    "LinkedIn Profile",
+    "linkedin",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Website",
+    "website",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "How did you find out about Skydio?",
+    "",
+    "review",
+    "Context needed"
+   ],
+   [
+    "Would you be able to work 4-5 day a week in office at our San Mateo location?",
+    "",
+    "review",
+    "Review manually"
+   ],
+   [
+    "Male",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Hispanic or Latino",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "I identify as one or more of the classifications of protected veteran listed above",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Phone",
+   "label": "Phone",
+   "type": "text",
+   "value": "+1 617 555 0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Website",
+   "label": "Website",
+   "type": "text",
+   "value": "https://example.org",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|How did you find out about Skydio?",
+   "label": "How did you find out about Skydio?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Would you be able to work 4-5 day a week in office at our San Mateo location?",
+   "label": "Would you be able to work 4-5 day a week in office at our San Mateo location?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Male",
+   "label": "Male",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Hispanic or Latino",
+   "label": "Hispanic or Latino",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+   "label": "I identify as one or more of the classifications of protected veteran listed above",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Phone",
+   "label": "Phone",
+   "type": "text",
+   "value": "+1 617 555 0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Website",
+   "label": "Website",
+   "type": "text",
+   "value": "https://example.org",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|How did you find out about Skydio?",
+   "label": "How did you find out about Skydio?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Would you be able to work 4-5 day a week in office at our San Mateo location?",
+   "label": "Would you be able to work 4-5 day a week in office at our San Mateo location?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Male",
+   "label": "Male",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Hispanic or Latino",
+   "label": "Hispanic or Latino",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+   "label": "I identify as one or more of the classifications of protected veteran listed above",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 2260,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 313,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|Phone",
+     "label": "Phone",
+     "type": "text",
+     "value": "+1 617 555 0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Website",
+     "label": "Website",
+     "type": "text",
+     "value": "https://example.org",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|How did you find out about Skydio?",
+     "label": "How did you find out about Skydio?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Would you be able to work 4-5 day a week in office at our San Mateo location?",
+     "label": "Would you be able to work 4-5 day a week in office at our San Mateo location?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|Male",
+     "label": "Male",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|Hispanic or Latino",
+     "label": "Hispanic or Latino",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+     "label": "I identify as one or more of the classifications of protected veteran listed above",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|Phone",
+     "label": "Phone",
+     "type": "text",
+     "value": "+1 617 555 0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Website",
+     "label": "Website",
+     "type": "text",
+     "value": "https://example.org",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|How did you find out about Skydio?",
+     "label": "How did you find out about Skydio?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Would you be able to work 4-5 day a week in office at our San Mateo location?",
+     "label": "Would you be able to work 4-5 day a week in office at our San Mateo location?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|Male",
+     "label": "Male",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|Hispanic or Latino",
+     "label": "Hispanic or Latino",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|I identify as one or more of the classifications of protected veteran listed above",
+     "label": "I identify as one or more of the classifications of protected veteran listed above",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2262
+ },
+ "finishedUTC": "2026-12-30T02:25:47.686860+00:00"
+}

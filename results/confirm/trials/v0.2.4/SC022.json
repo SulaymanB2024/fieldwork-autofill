@@ -1,0 +1,696 @@
+{
+ "page_id": "SC022",
+ "employer": "Ollama",
+ "site": "Ashby",
+ "market": "graduate",
+ "expectedUrl": "https://jobs.ashbyhq.com/ollama/ccc3a04f-e173-41e3-9d31-29789ece0c68/application",
+ "oracle_sha256": "6ed43fc26a7c5db2a3f1b1c2169453abb50e707f1f1610abf79992376cf53144",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "test",
+ "version": "0.2.4",
+ "archive": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:27:41.409224+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 6,
+  "city": [],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 777,
+ "loadMs": 3592,
+ "resolved": "https://jobs.ashbyhq.com/ollama/ccc3a04f-e173-41e3-9d31-29789ece0c68/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "radio|In the SF / Palo Alto area now and able to come into the office",
+   "label": "In the SF / Palo Alto area now and able to come into the office",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|No, I'm eligible to work indefinitely without employer sponsorship",
+   "label": "No, I'm eligible to work indefinitely without employer sponsorship",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "url|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "url",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "text|How did you hear about this role?",
+   "label": "How did you hear about this role?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Optional: Anything else you would like to share?",
+   "label": "Optional: Anything else you would like to share?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 288,
+ "diagnostic": {
+  "engineMs": 274,
+  "stages": [
+   {
+    "discoveryMs": 24,
+    "geoMs": 0,
+    "passes": 1,
+    "readbackMs": 108,
+    "writeMs": 55
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "Name",
+    "fullName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "_systemfield_resume Resume",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "LinkedIn Profile",
+    "linkedin",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "How did you hear about this role?",
+    "",
+    "review",
+    "Context needed"
+   ],
+   [
+    "Optional: Anything else you would like to share?",
+    "essay",
+    "essay",
+    "Draft separately. Writing is optional"
+   ],
+   [
+    "In the SF / Palo Alto area now and able to come into the office",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "No, I'm eligible to work indefinitely without employer sponsorship",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "radio|In the SF / Palo Alto area now and able to come into the office",
+   "label": "In the SF / Palo Alto area now and able to come into the office",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|No, I'm eligible to work indefinitely without employer sponsorship",
+   "label": "No, I'm eligible to work indefinitely without employer sponsorship",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "url|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "url",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|How did you hear about this role?",
+   "label": "How did you hear about this role?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Optional: Anything else you would like to share?",
+   "label": "Optional: Anything else you would like to share?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "radio|In the SF / Palo Alto area now and able to come into the office",
+   "label": "In the SF / Palo Alto area now and able to come into the office",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|No, I'm eligible to work indefinitely without employer sponsorship",
+   "label": "No, I'm eligible to work indefinitely without employer sponsorship",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "url|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "url",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|How did you hear about this role?",
+   "label": "How did you hear about this role?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Optional: Anything else you would like to share?",
+   "label": "Optional: Anything else you would like to share?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 2096,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 306,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "radio|In the SF / Palo Alto area now and able to come into the office",
+     "label": "In the SF / Palo Alto area now and able to come into the office",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|No, I'm eligible to work indefinitely without employer sponsorship",
+     "label": "No, I'm eligible to work indefinitely without employer sponsorship",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "url|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "url",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|How did you hear about this role?",
+     "label": "How did you hear about this role?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Optional: Anything else you would like to share?",
+     "label": "Optional: Anything else you would like to share?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "radio|In the SF / Palo Alto area now and able to come into the office",
+     "label": "In the SF / Palo Alto area now and able to come into the office",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|No, I'm eligible to work indefinitely without employer sponsorship",
+     "label": "No, I'm eligible to work indefinitely without employer sponsorship",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "url|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "url",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|How did you hear about this role?",
+     "label": "How did you hear about this role?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Optional: Anything else you would like to share?",
+     "label": "Optional: Anything else you would like to share?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2154
+ },
+ "finishedUTC": "2026-12-30T02:27:50.721950+00:00"
+}

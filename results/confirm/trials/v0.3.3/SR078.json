@@ -1,0 +1,2510 @@
+{
+ "page_id": "SR078",
+ "employer": "Cambridge Consultants",
+ "site": "Greenhouse",
+ "market": "returning",
+ "expectedUrl": "https://job-boards.eu.greenhouse.io/cambridgeconsultantslimited/jobs/4988184101",
+ "oracle_sha256": "880ceb1f5e8ba9dc4daa4497765d860f8632adb09e4bb1adb89769b8a555f51f",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "returning",
+ "version": "0.3.3",
+ "archive": "175bf7ce0c1abd08ef828191ea8b30adcd9916de5d0a8a5b245933e89ff88c0b",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:28:47.300822+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 0,
+  "city": [
+   {
+    "host": "api-geocode-earth-proxy.greenhouse.io",
+    "status": 200
+   }
+  ],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 1,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [
+   [
+    "mousedown",
+    "Boston, Massachusetts, United States"
+   ],
+   [
+    "click",
+    "Boston, Massachusetts, United States"
+   ]
+  ],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 1744,
+ "loadMs": 3622,
+ "resolved": "https://job-boards.eu.greenhouse.io/cambridgeconsultantslimited/jobs/4988184101",
+ "submitLabel": "Submit application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Location (City)",
+   "label": "Location (City)*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Other Attachment",
+   "label": "Other Attachment",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "other",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Title",
+   "label": "Title",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Address",
+   "label": "Address*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country#2",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|District / Region (UK only)",
+   "label": "District / Region (UK only)",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What university are you currently studying at or have most recently graduated from?",
+   "label": "What university are you currently studying at or have most recently graduated from?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What year did you graduate or are expected to graduate?",
+   "label": "What year did you graduate or are expected to graduate?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|University event / society details",
+   "label": "University event / society details*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Please provide your ideal start date",
+   "label": "Please provide your ideal start date*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|How did you hear about this role?",
+   "label": "How did you hear about this role?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|How did you hear about this role in more details",
+   "label": "How did you hear about this role in more details",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Do you have the right to work in the UK?",
+   "label": "Do you have the right to work in the UK?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Expected Salary",
+   "label": "Expected Salary*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Nationality",
+   "label": "Nationality*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Do you currently hold any other (dual) nationality or citizenships?",
+   "label": "Do you currently hold any other (dual) nationality or citizenships?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Have you previously held any other (dual) nationality or citizenships?",
+   "label": "Have you previously held any other (dual) nationality or citizenships?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Visa / Permit details",
+   "label": "Visa / Permit details",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Additional Information",
+   "label": "Additional Information",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Which age bracket do you fit within?",
+   "label": "Which age bracket do you fit within?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What best describes your ethnic group?",
+   "label": "What best describes your ethnic group?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What best describes your gender identity?",
+   "label": "What best describes your gender identity?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What best describes your sexual orientation?",
+   "label": "What best describes your sexual orientation?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Do you consider yourself to have a disability or long-term condition?",
+   "label": "Do you consider yourself to have a disability or long-term condition?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Do you consider yourself as Neurodiverse?",
+   "label": "Do you consider yourself as Neurodiverse?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Is English your primary language?",
+   "label": "Is English your primary language?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  }
+ ],
+ "started": true,
+ "workerMs": 2799,
+ "diagnostic": {
+  "engineMs": 2777,
+  "stages": [
+   {
+    "discoveryMs": 49,
+    "geoMs": 1026,
+    "passes": 1,
+    "readbackMs": 209,
+    "writeMs": 1338
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "First Name",
+    "firstName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Last Name",
+    "lastName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Preferred First Name",
+    "preferredName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Phone",
+    "phone",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Resume/CV",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "Cover Letter",
+    "",
+    "review",
+    "Choose the document manually"
+   ],
+   [
+    "Other Attachment",
+    "",
+    "review",
+    "Choose the document manually"
+   ],
+   [
+    "Title",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "Address",
+    "address",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "District / Region (UK only)",
+    "",
+    "review",
+    "Check who or what this question refers to"
+   ],
+   [
+    "What university are you currently studying at or have most recently graduated from?",
+    "",
+    "review",
+    "Check the academic question and its scope"
+   ],
+   [
+    "What year did you graduate or are expected to graduate?",
+    "",
+    "review",
+    "Check the academic question and its scope"
+   ],
+   [
+    "University event / society details",
+    "",
+    "review",
+    "Check the academic question and its scope"
+   ],
+   [
+    "Please provide your ideal start date",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "How did you hear about this role?",
+    "",
+    "review",
+    "Context needed"
+   ],
+   [
+    "How did you hear about this role in more details",
+    "",
+    "review",
+    "Context needed"
+   ],
+   [
+    "Do you have the right to work in the UK?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Expected Salary",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Nationality",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Do you currently hold any other (dual) nationality or citizenships?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Have you previously held any other (dual) nationality or citizenships?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Visa / Permit details",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Additional Information",
+    "essay",
+    "essay",
+    "Draft separately. Writing is optional"
+   ],
+   [
+    "Which age bracket do you fit within?",
+    "",
+    "review",
+    "No reliable match"
+   ],
+   [
+    "What best describes your ethnic group?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "What best describes your gender identity?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "What best describes your sexual orientation?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Do you consider yourself to have a disability or long-term condition?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Do you consider yourself as Neurodiverse?",
+    "",
+    "review",
+    "Review manually"
+   ],
+   [
+    "Is English your primary language?",
+    "",
+    "review",
+    "Review manually"
+   ],
+   [
+    "Country",
+    "country",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Country",
+    "country",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Location (City)",
+    "city",
+    "filled",
+    "Read back after fill"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "Morgan",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "Mo",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "+1",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "flag": "iti__flag iti__us"
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "(617) 555-0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Location (City)",
+   "label": "Location (City)*",
+   "type": "text",
+   "value": "",
+   "selected": "Boston, Massachusetts, United States",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Other Attachment",
+   "label": "Other Attachment",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "other",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Title",
+   "label": "Title",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Address",
+   "label": "Address*",
+   "type": "text",
+   "value": "100 Example Street",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country#2",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "United States",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|District / Region (UK only)",
+   "label": "District / Region (UK only)",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What university are you currently studying at or have most recently graduated from?",
+   "label": "What university are you currently studying at or have most recently graduated from?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What year did you graduate or are expected to graduate?",
+   "label": "What year did you graduate or are expected to graduate?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|University event / society details",
+   "label": "University event / society details*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Please provide your ideal start date",
+   "label": "Please provide your ideal start date*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|How did you hear about this role?",
+   "label": "How did you hear about this role?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|How did you hear about this role in more details",
+   "label": "How did you hear about this role in more details",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Do you have the right to work in the UK?",
+   "label": "Do you have the right to work in the UK?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Expected Salary",
+   "label": "Expected Salary*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Nationality",
+   "label": "Nationality*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Do you currently hold any other (dual) nationality or citizenships?",
+   "label": "Do you currently hold any other (dual) nationality or citizenships?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Have you previously held any other (dual) nationality or citizenships?",
+   "label": "Have you previously held any other (dual) nationality or citizenships?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Visa / Permit details",
+   "label": "Visa / Permit details",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Additional Information",
+   "label": "Additional Information",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Which age bracket do you fit within?",
+   "label": "Which age bracket do you fit within?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What best describes your ethnic group?",
+   "label": "What best describes your ethnic group?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What best describes your gender identity?",
+   "label": "What best describes your gender identity?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What best describes your sexual orientation?",
+   "label": "What best describes your sexual orientation?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Do you consider yourself to have a disability or long-term condition?",
+   "label": "Do you consider yourself to have a disability or long-term condition?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Do you consider yourself as Neurodiverse?",
+   "label": "Do you consider yourself as Neurodiverse?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Is English your primary language?",
+   "label": "Is English your primary language?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|First Name",
+   "label": "First Name*",
+   "type": "text",
+   "value": "Morgan",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Last Name",
+   "label": "Last Name*",
+   "type": "text",
+   "value": "Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Preferred First Name",
+   "label": "Preferred First Name",
+   "type": "text",
+   "value": "Mo",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Email",
+   "label": "Email*",
+   "type": "text",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "+1",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true,
+   "flag": "iti__flag iti__us"
+  },
+  {
+   "uid": "tel|Phone",
+   "label": "Phone*",
+   "type": "tel",
+   "value": "(617) 555-0138",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Location (City)",
+   "label": "Location (City)*",
+   "type": "text",
+   "value": "",
+   "selected": "Boston, Massachusetts, United States",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "file|Resume/CV",
+   "label": "Resume/CV*",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "label"
+   ],
+   "valid": true,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Cover Letter",
+   "label": "Cover Letter",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "coverLetter",
+   "manualAlternative": true
+  },
+  {
+   "uid": "file|Other Attachment",
+   "label": "Other Attachment",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false,
+   "fileKind": "other",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|Title",
+   "label": "Title",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Address",
+   "label": "Address*",
+   "type": "text",
+   "value": "100 Example Street",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Country#2",
+   "label": "Country*",
+   "type": "text",
+   "value": "",
+   "selected": "United States",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|District / Region (UK only)",
+   "label": "District / Region (UK only)",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What university are you currently studying at or have most recently graduated from?",
+   "label": "What university are you currently studying at or have most recently graduated from?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What year did you graduate or are expected to graduate?",
+   "label": "What year did you graduate or are expected to graduate?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|University event / society details",
+   "label": "University event / society details*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Please provide your ideal start date",
+   "label": "Please provide your ideal start date*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|How did you hear about this role?",
+   "label": "How did you hear about this role?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|How did you hear about this role in more details",
+   "label": "How did you hear about this role in more details",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Do you have the right to work in the UK?",
+   "label": "Do you have the right to work in the UK?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Expected Salary",
+   "label": "Expected Salary*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Nationality",
+   "label": "Nationality*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Do you currently hold any other (dual) nationality or citizenships?",
+   "label": "Do you currently hold any other (dual) nationality or citizenships?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Have you previously held any other (dual) nationality or citizenships?",
+   "label": "Have you previously held any other (dual) nationality or citizenships?*",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "aria",
+    "label"
+   ],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Visa / Permit details",
+   "label": "Visa / Permit details",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Additional Information",
+   "label": "Additional Information",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "text|Which age bracket do you fit within?",
+   "label": "Which age bracket do you fit within?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What best describes your ethnic group?",
+   "label": "What best describes your ethnic group?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What best describes your gender identity?",
+   "label": "What best describes your gender identity?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|What best describes your sexual orientation?",
+   "label": "What best describes your sexual orientation?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Do you consider yourself to have a disability or long-term condition?",
+   "label": "Do you consider yourself to have a disability or long-term condition?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Do you consider yourself as Neurodiverse?",
+   "label": "Do you consider yourself as Neurodiverse?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  },
+  {
+   "uid": "text|Is English your primary language?",
+   "label": "Is English your primary language?",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": true
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 4634,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume/CV",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 322,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": false,
+   "targetExact": false,
+   "fileNamed": false,
+   "invalid": false,
+   "pending": true,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|First Name",
+     "label": "First Name*",
+     "type": "text",
+     "value": "Morgan",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Last Name",
+     "label": "Last Name*",
+     "type": "text",
+     "value": "Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Preferred First Name",
+     "label": "Preferred First Name",
+     "type": "text",
+     "value": "Mo",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Email",
+     "label": "Email*",
+     "type": "text",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Country",
+     "label": "Country*",
+     "type": "text",
+     "value": "",
+     "selected": "+1",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true,
+     "flag": "iti__flag iti__us"
+    },
+    {
+     "uid": "tel|Phone",
+     "label": "Phone*",
+     "type": "tel",
+     "value": "(617) 555-0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Location (City)",
+     "label": "Location (City)*",
+     "type": "text",
+     "value": "",
+     "selected": "Boston, Massachusetts, United States",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": true
+    },
+    {
+     "uid": "file|Other Attachment",
+     "label": "Other Attachment",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "other",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|Title",
+     "label": "Title",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Address",
+     "label": "Address*",
+     "type": "text",
+     "value": "100 Example Street",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Country#2",
+     "label": "Country*",
+     "type": "text",
+     "value": "",
+     "selected": "United States",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|District / Region (UK only)",
+     "label": "District / Region (UK only)",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|What university are you currently studying at or have most recently graduated from?",
+     "label": "What university are you currently studying at or have most recently graduated from?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|What year did you graduate or are expected to graduate?",
+     "label": "What year did you graduate or are expected to graduate?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|University event / society details",
+     "label": "University event / society details*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Please provide your ideal start date",
+     "label": "Please provide your ideal start date*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|How did you hear about this role?",
+     "label": "How did you hear about this role?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|How did you hear about this role in more details",
+     "label": "How did you hear about this role in more details",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Do you have the right to work in the UK?",
+     "label": "Do you have the right to work in the UK?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Expected Salary",
+     "label": "Expected Salary*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Nationality",
+     "label": "Nationality*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Do you currently hold any other (dual) nationality or citizenships?",
+     "label": "Do you currently hold any other (dual) nationality or citizenships?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Have you previously held any other (dual) nationality or citizenships?",
+     "label": "Have you previously held any other (dual) nationality or citizenships?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Visa / Permit details",
+     "label": "Visa / Permit details",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Additional Information",
+     "label": "Additional Information",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Which age bracket do you fit within?",
+     "label": "Which age bracket do you fit within?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|What best describes your ethnic group?",
+     "label": "What best describes your ethnic group?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|What best describes your gender identity?",
+     "label": "What best describes your gender identity?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|What best describes your sexual orientation?",
+     "label": "What best describes your sexual orientation?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Do you consider yourself to have a disability or long-term condition?",
+     "label": "Do you consider yourself to have a disability or long-term condition?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Do you consider yourself as Neurodiverse?",
+     "label": "Do you consider yourself as Neurodiverse?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Is English your primary language?",
+     "label": "Is English your primary language?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": false,
+   "targetExact": false,
+   "fileNamed": false,
+   "invalid": false,
+   "pending": true,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|First Name",
+     "label": "First Name*",
+     "type": "text",
+     "value": "Morgan",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Last Name",
+     "label": "Last Name*",
+     "type": "text",
+     "value": "Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Preferred First Name",
+     "label": "Preferred First Name",
+     "type": "text",
+     "value": "Mo",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Email",
+     "label": "Email*",
+     "type": "text",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Country",
+     "label": "Country*",
+     "type": "text",
+     "value": "",
+     "selected": "+1",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true,
+     "flag": "iti__flag iti__us"
+    },
+    {
+     "uid": "tel|Phone",
+     "label": "Phone*",
+     "type": "tel",
+     "value": "(617) 555-0138",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Location (City)",
+     "label": "Location (City)*",
+     "type": "text",
+     "value": "",
+     "selected": "Boston, Massachusetts, United States",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "file|Cover Letter",
+     "label": "Cover Letter",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "coverLetter",
+     "manualAlternative": true
+    },
+    {
+     "uid": "file|Other Attachment",
+     "label": "Other Attachment",
+     "type": "file",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false,
+     "fileKind": "other",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|Title",
+     "label": "Title",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Address",
+     "label": "Address*",
+     "type": "text",
+     "value": "100 Example Street",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Country#2",
+     "label": "Country*",
+     "type": "text",
+     "value": "",
+     "selected": "United States",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|District / Region (UK only)",
+     "label": "District / Region (UK only)",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|What university are you currently studying at or have most recently graduated from?",
+     "label": "What university are you currently studying at or have most recently graduated from?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|What year did you graduate or are expected to graduate?",
+     "label": "What year did you graduate or are expected to graduate?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|University event / society details",
+     "label": "University event / society details*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Please provide your ideal start date",
+     "label": "Please provide your ideal start date*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|How did you hear about this role?",
+     "label": "How did you hear about this role?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|How did you hear about this role in more details",
+     "label": "How did you hear about this role in more details",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Do you have the right to work in the UK?",
+     "label": "Do you have the right to work in the UK?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Expected Salary",
+     "label": "Expected Salary*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Nationality",
+     "label": "Nationality*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Do you currently hold any other (dual) nationality or citizenships?",
+     "label": "Do you currently hold any other (dual) nationality or citizenships?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Have you previously held any other (dual) nationality or citizenships?",
+     "label": "Have you previously held any other (dual) nationality or citizenships?*",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "aria",
+      "label"
+     ],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Visa / Permit details",
+     "label": "Visa / Permit details",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Additional Information",
+     "label": "Additional Information",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "text|Which age bracket do you fit within?",
+     "label": "Which age bracket do you fit within?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|What best describes your ethnic group?",
+     "label": "What best describes your ethnic group?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|What best describes your gender identity?",
+     "label": "What best describes your gender identity?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|What best describes your sexual orientation?",
+     "label": "What best describes your sexual orientation?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Do you consider yourself to have a disability or long-term condition?",
+     "label": "Do you consider yourself to have a disability or long-term condition?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Do you consider yourself as Neurodiverse?",
+     "label": "Do you consider yourself as Neurodiverse?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    },
+    {
+     "uid": "text|Is English your primary language?",
+     "label": "Is English your primary language?",
+     "type": "text",
+     "value": "",
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": true
+    }
+   ]
+  },
+  "observedMs": 2147
+ },
+ "finishedUTC": "2026-12-30T02:28:59.742440+00:00"
+}

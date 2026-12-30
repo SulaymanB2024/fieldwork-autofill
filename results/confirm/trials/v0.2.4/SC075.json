@@ -1,0 +1,731 @@
+{
+ "page_id": "SC075",
+ "employer": "Altis",
+ "site": "Ashby",
+ "market": "internship",
+ "expectedUrl": "https://jobs.ashbyhq.com/altis/f791ece4-24ba-4c08-bdad-6f2e5a6c90d7/application",
+ "oracle_sha256": "4b1ebefb9d6b5ea27621fa33e78b2b61bca986410c152e40e741a1ffafc13181",
+ "sealed_sha256": "989e24080d6e53691bd95b098f05be0a5c672221a8d0fe789159f6a5d31ec106",
+ "plan_sha256": "4c11aff3933c30c1ca31c2b365e7196ba76962ffc71ffeace07fa40a1c7d0e47",
+ "split": "test",
+ "version": "0.2.4",
+ "archive": "83854931cd22bc099232c69c296d97c631dbf16e8a19766e9475c966a12b775e",
+ "phase": "cold",
+ "status": "ran",
+ "startedUTC": "2026-12-30T02:27:22.473016+00:00",
+ "audit": {
+  "sealed": true,
+  "blocked": 6,
+  "city": [],
+  "education": [],
+  "initialSubmitEvents": 0,
+  "allowedCities": 0,
+  "allowedEducation": 0,
+  "fileResponses": 0,
+  "fileRequestsBlocked": 0,
+  "cityEvents": [],
+  "samePage": true,
+  "attempts": 0,
+  "offline": true,
+  "eventTypes": []
+ },
+ "browser": "151.0.7922.34",
+ "http": 200,
+ "domMs": 540,
+ "loadMs": 3799,
+ "resolved": "https://jobs.ashbyhq.com/altis/f791ece4-24ba-4c08-bdad-6f2e5a6c90d7/application",
+ "submitLabel": "Submit Application",
+ "submitVisible": true,
+ "before": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  },
+  {
+   "uid": "toggle|This role requires working from our New York City office 4–5 days per week. Are you comfortable with this in-office schedule?",
+   "label": "This role requires working from our New York City office 4–5 days per week. Are you comfortable with this in-office schedule?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Yes",
+   "label": "Yes",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you now, or will you in the future, require sponsorship to work in the United States?",
+   "label": "Do you now, or will you in the future, require sponsorship to work in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Are we in an AI bubble?",
+   "label": "Are we in an AI bubble?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  }
+ ],
+ "started": true,
+ "workerMs": 268,
+ "diagnostic": {
+  "engineMs": 254,
+  "stages": [
+   {
+    "discoveryMs": 21,
+    "geoMs": 0,
+    "passes": 1,
+    "readbackMs": 108,
+    "writeMs": 53
+   }
+  ],
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "claims": [
+   [
+    "Name",
+    "fullName",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Email",
+    "email",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "_systemfield_resume Resume",
+    "resume",
+    "file",
+    "Choose a PDF to attach"
+   ],
+   [
+    "LinkedIn Profile",
+    "linkedin",
+    "filled",
+    "Read back after fill"
+   ],
+   [
+    "Are we in an AI bubble?",
+    "",
+    "review",
+    "Review manually"
+   ],
+   [
+    "This role requires working from our New York City office 4–5 days per week. Are you comfortable with this in-office schedule?",
+    "",
+    "review",
+    "Job-specific location needs review"
+   ],
+   [
+    "Do you now, or will you in the future, require sponsorship to work in the United States?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ],
+   [
+    "Are you legally authorized to work in the US?",
+    "",
+    "review",
+    "Personal decision or declaration"
+   ]
+  ]
+ },
+ "early": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|This role requires working from our New York City office 4–5 days per week. Are you comfortable with this in-office schedule?",
+   "label": "This role requires working from our New York City office 4–5 days per week. Are you comfortable with this in-office schedule?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Yes",
+   "label": "Yes",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you now, or will you in the future, require sponsorship to work in the United States?",
+   "label": "Do you now, or will you in the future, require sponsorship to work in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Are we in an AI bubble?",
+   "label": "Are we in an AI bubble?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  }
+ ],
+ "earlyReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "after": [
+  {
+   "uid": "text|Name",
+   "label": "Name",
+   "type": "text",
+   "value": "Morgan Testwell",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "email|Email",
+   "label": "Email",
+   "type": "email",
+   "value": "morgan.testwell+qa@example.invalid",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "file|Resume",
+   "label": "Resume",
+   "type": "file",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false,
+   "fileKind": "resume",
+   "manualAlternative": false
+  },
+  {
+   "uid": "text|LinkedIn Profile",
+   "label": "LinkedIn Profile",
+   "type": "text",
+   "value": "https://www.linkedin.com/in/testwell-example",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|This role requires working from our New York City office 4–5 days per week. Are you comfortable with this in-office schedule?",
+   "label": "This role requires working from our New York City office 4–5 days per week. Are you comfortable with this in-office schedule?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "radio|Yes",
+   "label": "Yes",
+   "type": "radio",
+   "value": [],
+   "selected": "",
+   "required": false,
+   "requiredEvidence": [],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "toggle|Do you now, or will you in the future, require sponsorship to work in the United States?",
+   "label": "Do you now, or will you in the future, require sponsorship to work in the United States?",
+   "type": "toggle",
+   "value": [],
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "class"
+   ],
+   "valid": true,
+   "combo": false
+  },
+  {
+   "uid": "textarea|Are we in an AI bubble?",
+   "label": "Are we in an AI bubble?",
+   "type": "textarea",
+   "value": "",
+   "selected": "",
+   "required": true,
+   "requiredEvidence": [
+    "native",
+    "class"
+   ],
+   "valid": false,
+   "combo": false
+  }
+ ],
+ "afterReview": {
+  "invalid": 0,
+  "errors": 0,
+  "submitEvents": 0,
+  "online": true
+ },
+ "finalSubmitVisible": true,
+ "observedMs": 2095,
+ "pdf": {
+  "mode": "extension",
+  "offers": 1,
+  "targets": 1,
+  "uid": "file|Resume",
+  "errors": 0,
+  "cancelled": false,
+  "blockedSubmission": false,
+  "actionMs": 290,
+  "early": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|This role requires working from our New York City office 4–5 days per week. Are you comfortable with this in-office schedule?",
+     "label": "This role requires working from our New York City office 4–5 days per week. Are you comfortable with this in-office schedule?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|Yes",
+     "label": "Yes",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Do you now, or will you in the future, require sponsorship to work in the United States?",
+     "label": "Do you now, or will you in the future, require sponsorship to work in the United States?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Are we in an AI bubble?",
+     "label": "Are we in an AI bubble?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    }
+   ]
+  },
+  "late": {
+   "events": [
+    {
+     "target": true,
+     "exact": true
+    }
+   ],
+   "connected": true,
+   "targetExact": true,
+   "fileNamed": true,
+   "invalid": false,
+   "pending": false,
+   "otherFile": false,
+   "offline": true,
+   "review": {
+    "invalid": 0,
+    "errors": 0,
+    "submitEvents": 0,
+    "online": false
+   },
+   "submitVisible": true,
+   "fields": [
+    {
+     "uid": "text|Name",
+     "label": "Name",
+     "type": "text",
+     "value": "Morgan Testwell",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "email|Email",
+     "label": "Email",
+     "type": "email",
+     "value": "morgan.testwell+qa@example.invalid",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "file|Resume",
+     "label": "Resume",
+     "type": "file",
+     "value": "<attached>",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false,
+     "fileKind": "resume",
+     "manualAlternative": false
+    },
+    {
+     "uid": "text|LinkedIn Profile",
+     "label": "LinkedIn Profile",
+     "type": "text",
+     "value": "https://www.linkedin.com/in/testwell-example",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|This role requires working from our New York City office 4–5 days per week. Are you comfortable with this in-office schedule?",
+     "label": "This role requires working from our New York City office 4–5 days per week. Are you comfortable with this in-office schedule?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "radio|Yes",
+     "label": "Yes",
+     "type": "radio",
+     "value": [],
+     "selected": "",
+     "required": false,
+     "requiredEvidence": [],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "toggle|Do you now, or will you in the future, require sponsorship to work in the United States?",
+     "label": "Do you now, or will you in the future, require sponsorship to work in the United States?",
+     "type": "toggle",
+     "value": [],
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "class"
+     ],
+     "valid": true,
+     "combo": false
+    },
+    {
+     "uid": "textarea|Are we in an AI bubble?",
+     "label": "Are we in an AI bubble?",
+     "type": "textarea",
+     "value": "",
+     "selected": "",
+     "required": true,
+     "requiredEvidence": [
+      "native",
+      "class"
+     ],
+     "valid": false,
+     "combo": false
+    }
+   ]
+  },
+  "observedMs": 2134
+ },
+ "finishedUTC": "2026-12-30T02:27:31.864369+00:00"
+}
