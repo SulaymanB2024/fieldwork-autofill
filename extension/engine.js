@@ -909,22 +909,40 @@ function connected(f){
 function safeChoice(e){
   return !e.closest('a,button:not([type="button"]),[role="link"],[type="submit"],[type="reset"]');
 }
+// One rendered frame, so queued framework updates land. Hidden tabs use the timer.
+const frame=()=>new Promise(done=>{
+  const timer=setTimeout(done,34);
+  globalThis.requestAnimationFrame?.(()=>{clearTimeout(timer);setTimeout(done,0)});
+});
+// Resolve once the node stops changing for `ms`, or at `until`.
+function quiet(node,ms,until){
+  return new Promise(done=>{
+    let timer;
+    const observer=new MutationObserver(wait);
+    function wait(){clearTimeout(timer);timer=setTimeout(finish,Math.max(0,Math.min(ms,until-performance.now())))}
+    function finish(){observer.disconnect();done()}
+    if(node)observer.observe(node,{subtree:true,childList:true,characterData:true,attributes:true});
+    wait();
+  });
+}
 // Wait on the active widget, including portalled options. The timeout covers a
 // late-mounted owner, property-only changes and cancelled or dropped responses.
 function menuWatch(token,e,box){
   let busy=null,emptySince=0;
   function reset(){busy=null;emptySince=0}
-  function empty(){
+  // `complete`: the whole list showed before the search, so typing only filtered it.
+  function empty(complete){
     const b=box();
     if(b&&attr(b,'aria-busy')==='true')busy=b;
     // A blank list, or a transient message during debounce, is not final.
-    if(!b||busy!==b||attr(b,'aria-busy')!=='false'||!visible(b)||
-        b.querySelector('[role=option]')||!b.querySelector('[role=status]')||
+    const finished=b&&busy===b&&attr(b,'aria-busy')==='false'&&!!b.querySelector('[role=status]');
+    const filtered=complete&&!busy&&!b?.hasAttribute('aria-busy');
+    if(!(finished||filtered)||!visible(b)||b.querySelector('[role=option],[role=progressbar],progress')||
         !/^no (?:options|matches|results)(?: found| available)?$/.test(norm(text(b)))){
       emptySince=0;return false;
     }
     emptySince ||= performance.now();
-    return performance.now()-emptySince>=500;
+    return performance.now()-emptySince>=(finished?500:300);
   }
   function next(ms){
     if(ms<=0||token.cancelled||location.href!==token.url)return Promise.resolve();
@@ -1019,7 +1037,7 @@ async function combo(f,token){
   const existing=new Set(all(root,'[role=listbox]').filter(visible));
   const box=()=>comboBox(e,existing);
   const watch=menuWatch(token,e,box);
-  let typed=false,picked=false,ambiguous=false;
+  let typed=false,picked=false,ambiguous=false,listed=false;
   const focused=()=>root.activeElement===e||!e.matches('input,button,[tabindex]')&&
     (!root.activeElement||root.activeElement===e.ownerDocument.body);
   const current=()=>connected(f)&&!token.cancelled&&location.href===token.url&&
@@ -1035,7 +1053,8 @@ async function combo(f,token){
   };
   try{
     e.focus({preventScroll:true});
-    if(attr(e,'aria-expanded')!=='true')await watch.next(52);
+    // Give focus handlers a frame to open an input's menu; buttons get longer.
+    if(attr(e,'aria-expanded')!=='true')await (e.matches('input')?frame():watch.next(52));
     if(!current())return false;
     if(attr(e,'aria-expanded')!=='true'){
       trigger(e,'mousedown');
@@ -1053,7 +1072,10 @@ async function combo(f,token){
       if(ambiguous)break;
       if(hit){
         const old=hit.e,owner=box();
-        await pause(Math.max(50,Math.ceil(changedAt+105-performance.now())));
+        // A list that was already there needs only to stop changing. Search
+        // results can arrive in parts, so they keep the longer wait.
+        if(typed)await pause(Math.max(50,Math.ceil(changedAt+105-performance.now())));
+        else{await frame();await quiet(owner,32,changedAt+105)}
         if(!current()||!sameQuestion(f))return false;
         const stable=()=>{
           const next=choice();
@@ -1075,7 +1097,8 @@ async function combo(f,token){
             if(current()&&stable())trigger(old,'click');
           }
           picked=true;
-          if(!testValue(f))await pause(70);
+          // Go on as soon as the answer reads back.
+          for(const by=performance.now()+70;!testValue(f)&&!token.cancelled&&performance.now()<by;)await frame();
         }finally{
           if(typed)for(const name of ['input','change'])e.removeEventListener(name,committed);
         }
@@ -1088,12 +1111,13 @@ async function combo(f,token){
         // month into a short filter. A visible year can still be selected.
         if(f.academic?.key==='endDate'&&(
           openOptions(box(),f).length||e.maxLength>=0&&e.maxLength<f.value.length))break;
+        listed=!!box()?.querySelector('[role=option]')&&!box().hasAttribute('aria-busy');
         watch.reset();changedAt=performance.now();
         typed=true;setNative(e,'value',f.value);
         e.dispatchEvent(new InputEvent('input',{bubbles:true,composed:true,inputType:'insertText',data:f.value}));
         continue;
       }
-      if(typed&&watch.empty())break;
+      if(typed&&watch.empty(listed))break;
       const now=performance.now();
       await watch.next(Math.min(now<searchAt?searchAt-now:150,end-now));
     }
@@ -1184,14 +1208,24 @@ function attached(f){
   for(let n;n=walk.nextNode();)if(clean(n.data).includes(name)&&visible(n.parentElement))return true;
   return false;
 }
+// Wake when the page changes instead of waiting out the whole interval.
+function changedOr(node,ms){
+  return new Promise(done=>{
+    let soon;
+    const observer=new MutationObserver(()=>{soon||=setTimeout(finish,30)});
+    const timer=setTimeout(finish,ms);
+    function finish(){clearTimeout(timer);clearTimeout(soon);observer.disconnect();done()}
+    observer.observe(node,{subtree:true,childList:true,characterData:true,attributes:true});
+  });
+}
 // Give the site time to take the file. Uploads finish after the chooser changes, usually within a few seconds.
 async function uploaded(f,token){
   const row=f.e.closest('[role=group],.ashby-application-form-field-entry,li.application-question,.file-upload,.field,fieldset')||f.e.parentElement;
   const began=performance.now(),spent=()=>performance.now()-began;
   const working=()=>!f.e.isConnected||!!row?.isConnected&&!!row.querySelector('[role=progressbar],progress,[aria-busy=true]');
-  while(!token.cancelled&&location.href===token.url&&!attached(f)&&spent()<(working()?12000:1500))await pause(150);
+  while(!token.cancelled&&location.href===token.url&&!attached(f)&&spent()<(working()?12000:1500))await changedOr(document.body,150);
   if(attached(f))return {status:'filled',reason:'Attached. The page shows this file.'};
-  if(!f.e.isConnected||working())return {status:'review',reason:'Still uploading. Check the résumé on the page.'};
+  if(!f.e.isConnected||working())return {status:'review',reason:`Still uploading. Check the ${f.key==='resume'?'résumé':'file'} on the page.`};
   if(f.e.files?.[0]?.name!==f.value)return {status:'review',reason:'The site did not keep this file. Attach it on the page.'};
   if(attr(f.e,'aria-invalid')==='true'||/\b(?:failed|too large|not supported|unsupported|try again|error)\b/i.test(row?.innerText||''))
     return {status:'review',reason:'The site reported a problem with this file.'};
@@ -1245,7 +1279,8 @@ async function write(f,token){
   }else if(kind==='file'){
     if(!pdfCompatible(e)||!fileVisible(e)||existingUpload(e))return false;
     const current=describe(e);
-    if(current.policy!=='file'||current.key!=='resume'||signature(current)!==f.signature)return false;
+    if(current.policy!=='file'||current.key!==f.key||!['resume','coverLetter'].includes(current.key)||
+       signature(current)!==f.signature)return false;
     const file=token.file,bin=pdfBytes(file);
     if(!bin)return false;
     const dt=new DataTransfer();
@@ -1605,13 +1640,20 @@ async function drive(p,o={}){
         if(f.kind==='select'&&signature(f)!==f.signature)continue;
         attempted.add(f.id);
         f.oldIndex=f.e.selectedIndex; f.originalPhone=p.phone; f.code=p.phoneCode;
+        const progress=()=>{
+          if(!globalThis.fieldworkProgress)return;
+          try{
+            const total=attempted.size+queue.filter(q=>!attempted.has(q.id)).length;
+            globalThis.fieldworkProgress?.({done:attempted.size,total,label:f.label});
+          }catch{}
+        };
         const duplicate=[...written.values()].find(w=>!w.e.isConnected&&w.signature===f.signature&&w.row===f.row);
-        if(duplicate){out.set(f.id,info(f,'review','Replaced control. Check the new value'));continue}
+        if(duplicate){out.set(f.id,info(f,'review','Replaced control. Check the new value'));progress();continue}
         try{
           const startWrite=performance.now();
           const done=await write(f,token);
           timing[rank(f)===20?'geoMs':'writeMs']+=Math.round(performance.now()-startWrite);
-          if(!done){out.set(f.id,info(f,'review',f.kind==='combo'?'Menu needs a unique selection on the page':'Page changed during fill'));continue}
+          if(!done){out.set(f.id,info(f,'review',f.kind==='combo'?'Menu needs a unique selection on the page':'Page changed during fill'));progress();continue}
           remember(f,batch);written.set(f.id,f);changes++;
           const interactive=['combo','select','radio','radiogroup','toggle','checkbox'].includes(f.kind)||FWGeo.handles(f);
           settleBy=Math.max(settleBy,performance.now()+(interactive?185:125));
@@ -1620,6 +1662,7 @@ async function drive(p,o={}){
           if((['country','current'].includes(f.key)||f.kind==='select')&&f!==queue.at(-1))await pause(44);
           else if(changes%4===0||interactive)await pause(0);
         }catch(e){out.set(f.id,info(f,'review','Control unavailable'))}
+        progress();
       }
       // Redirect pending work to newly mounted controls without adding
       // another full delay. The readback deadline still covers the whole batch.
