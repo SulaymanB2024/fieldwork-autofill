@@ -99,14 +99,46 @@ function collect(){
   }
   return p;
 }
+// Answers asked once and used on every site.
+const askTitles={work:'Work',family:'Family',declare:'Usual declarations',personal:'About you',optional:'If you want'};
+const askNotes={personal:'Fieldwork never guesses these. Leave any blank and it will stop and ask you on the form.',declare:'These are set to the usual answers. Change any that are wrong for you.'};
+function askRow(a,v){
+  if(a.options&&a.options.length===2)return `<div class="ask" role="group" aria-label="${esc(a.label)}"><span>${esc(a.label)}</span><span class="seg">${a.options.map(o=>`<label><input type="radio" name="ask-${a.key}" value="${esc(o)}" data-ask="${a.key}" ${v===o?'checked':''}><span>${esc(o)}</span></label>`).join('')}</span></div>`;
+  if(a.options)return `<label class="ask"><span>${esc(a.label)}</span><select data-ask="${a.key}"><option value="">${a.value?'Choose':'Ask me'}</option>${a.options.map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+  return `<label>${esc(a.label)}${a.hint?`<div class="sub">${esc(a.hint)}</div>`:''}<input type="${a.date?'date':'text'}" data-ask="${a.key}" maxlength="300" value="${esc(v||'')}"></label>`;
+}
+function showUsual(){
+  const saved=profile.answers||{},now=saved.confirmed?saved:{...FWBank.defaults(),...saved};
+  $('#asks').innerHTML=Object.entries(askTitles).map(([g,title])=>`<div class="card asks"><h3>${title}</h3>${askNotes[g]?`<div class="sub">${askNotes[g]}</div>`:''}${FWBank.asks.filter(a=>a.group===g).map(a=>askRow(a,now[a.key])).join('')}</div>`).join('');
+}
+async function saveUsual(){
+  const answers={confirmed:new Date().toISOString().slice(0,10)};
+  for(const e of $$('#asks [data-ask]')){
+    if(e.type==='radio'&&!e.checked)continue;
+    const v=e.value.trim();if(v)answers[e.dataset.ask]=v;
+  }
+  await lockedEdit(async()=>{
+    const saved=(await chrome.storage.local.get('profile')).profile||{};
+    if(snapshot(saved)!==snapshot(profile))throw Error('Another panel changed the profile. Open your answers again.');
+    const next={...profile,answers};
+    ownSave=snapshot(next);
+    await chrome.storage.local.set({profile:next});
+    profile=next;editingBase=snapshot(profile);
+  });
+  data=null;navigate('app');notify('Saved. Used on every site from now on.',2600);
+  await inspect();
+}
 function navigate(to,deferAppRender=false){
   if(busy||guiding)return;
   if(to!=='app')clearReview();
-  route=to;for(const id of ['app','profile','manage'])$('#'+id).hidden=id!==to;
+  route=to;for(const id of ['app','profile','usual','manage'])$('#'+id).hidden=id!==to;
   $('#fillTab').setAttribute('aria-pressed',to==='app');$('#profileTab').setAttribute('aria-pressed',to==='profile');
   if(to==='profile'){
     if(!dirty)editor(profile);showResume();
     foot(btn('discard','Reload saved','secondary')+btn('save','Save profile '+svg('go')),'Changing your name or email clears the previous PDF and saved answers.');
+  }else if(to==='usual'){
+    showUsual();
+    foot(btn('back','Later','secondary')+btn('saveUsual','Looks right '+svg('go')),'You check everything again before you submit.');
   }else if(to==='manage'){
     foot(btn('back','Back to application','secondary'));
     $('#localSuggestions').checked=localSuggestions;
@@ -126,6 +158,8 @@ async function saveProfile(){
   }
   const next=collect();if(!Object.keys(next).length)return notify('Add a name or another fact before saving.');
   if(pendingPdf&&!acceptsDraft(pendingPdf.owner,next))return notify('Identity changed. Choose the PDF again or discard the selection before saving.',7000);
+  // Usual answers belong to one person. A new name or email starts them over.
+  if(profile.answers&&sameOwner(profile,next))next.answers=profile.answers;
   const pending=pendingPdf;
   saving=true;
   try{
@@ -150,8 +184,11 @@ async function saveProfile(){
     await inspect();
   }finally{saving=false;ownSave=''}
 }
-const statuses={ready:'Ready',filled:'Filled',suggested:'Confirm first',essay:'Writing',preserved:'Kept',review:'Review',file:'Attachment',undone:'Undone'};
-const pending=f=>['suggested','review','file'].includes(f.status);
+const statuses={ready:'Ready',filled:'Filled',suggested:'Confirm first',essay:'Writing',preserved:'Kept',review:'Review',file:'Attachment',undone:'Undone',covered:'Not needed'};
+const usual=()=>!!profile.answers?.confirmed;
+// Once the student has set their usual answers, an optional box with nothing to put in it is not a task.
+const spare=f=>usual()&&f.status==='review'&&!f.required&&!f.value&&!f.quickChoice&&['unknown','fact'].includes(f.policy)&&['text','textarea','url'].includes(f.kind);
+const pending=f=>['suggested','review','file'].includes(f.status)&&!spare(f);
 const manualRequired=f=>f.required&&(pending(f)||f.status==='essay');
 let guideAfter='',guiding=false,guideToken='';
 const rowKey=f=>f.documentId+'/'+f.id;
@@ -261,7 +298,7 @@ function reviewCards(fields,sorted,model){
 function fieldCard(f,i,proposal=null){
   const saved=f.source==='saved',family=f.policy==='suggest';
   let html=`<div class="qhead"><div><span class="status ${esc(f.status)}">${statuses[f.status]||'Review'}${f.required?' · Required':''}</span><h3>${esc(f.label)}</h3></div>${btn('focus:'+i,svg('aim'),'icon','aria-label="Show field on page" title="Show on page"')}</div>`;
-  if(f.value&&f.status!=='suggested')html+=`<div class="value">${esc(f.value)}</div>`;
+  if((f.said||f.value)&&f.status!=='suggested')html+=`<div class="value">${esc(f.said||f.value)}</div>`;
   html+=`<div class="sub">${esc(f.reason)}${f.record!=null&&f.record>=0?' · Record '+(f.record+1):''}</div>`;
   if(f.quickChoice&&f.status==='review'){
     html+='<div class="answer stack" data-choice><div class="sub">Your choice goes on the page now. Fieldwork won’t remember it.</div><div class="pair">'+
@@ -289,7 +326,7 @@ function uniqueResume(result){
   if(!result||result.cancelled||result.blockedSubmission||result.errors?.length||result.blocked?.length)return null;
   const matches=result.fields.filter(x=>x.kind==='file'&&x.key==='resume');
   const f=matches[0];
-  return matches.length===1&&f.status==='file'&&f.required&&f.frameId===0&&f.documentId?f:null;
+  return matches.length===1&&f.status==='file'&&f.frameId===0&&f.documentId?f:null;
 }
 async function savedPdf(){
   const {resume,resumeRevision:revision,profile:saved}=await chrome.storage.local.get(['resume','resumeRevision','profile']);
@@ -316,15 +353,14 @@ function render(){
   }else{
     const post=lastAction==='fill',k=post?filled:ready,n=fields.length;
     sum.innerHTML=`<div class="lead"><div class="summary"><div><div class="sub">${post?'Read back on this page':'Application preview'}</div><h1>${k} ${post?'filled':'ready to fill'}</h1></div><div class="ring" style="--pct:${k*100/n}%"><div>${k}/${n}</div></div></div><div class="counts">${[[review,'Review'],[kept,'Kept'],[essays,'Writing']].map(([v,l])=>`<div><strong>${v}</strong><span class="sub">${l}</span></div>`).join('')}</div></div>`;
-    if(!post&&ready&&!busy&&resumeName&&resumeRevision&&uniqueResume(data)){
-      const host=new URL(tab.url).hostname;
-      sum.insertAdjacentHTML('beforeend',`<div class="card stack" id="withPdf">
-        <div><strong>${esc(resumeName)}</strong><div class="sub">Required résumé · ${esc(host)}</div></div>
-        ${btn('fillPdf','Fill and attach this PDF','secondary')}
-        <div class="sub">This site may upload the file immediately. Use Fill below to leave it out.</div>
-      </div>`);
+    if(!usual()&&!busy){
+      // Name the gain on this page. A question counts only when the usual answers cover it.
+      const more=count(f=>['review','suggested'].includes(f.status)&&FWBank.concept(f.label,{options:(f.options||[]).map(label=>({label}))}));
+      if(more||count(f=>['review','suggested'].includes(f.status)&&f.kind!=='file'))sum.insertAdjacentHTML('beforeend',`<div class="card stack" id="askOnce"><div><h3>${more>1?`Employers ask ${more} of these every time`:'Employers ask the same questions every time'}</h3><div class="sub">Answer them once and Fieldwork fills them on every site.</div></div>${btn('usual','Set my usual answers','secondary')}</div>`);
     }
-    const groups=[['all','All',()=>true],['pending','Review',pending],['profile',post?'Filled':'Ready',f=>post?f.status==='filled':f.status==='ready'],['essay','Writing',f=>f.status==='essay']];
+    const checks=post?fields.map((f,i)=>[f,i]).filter(([f])=>f.status==='filled'&&f.check):[];
+    if(checks.length)sum.insertAdjacentHTML('beforeend',`<div class="card" id="checks"><h3>Check these ${checks.length}</h3><div class="sub">Filled from your usual answers. Fix any that don’t fit this employer.</div>${checks.map(([f,i])=>`<div class="checkrow"><div><div class="sub">${esc(f.label)}</div><b>${esc(f.said||f.value)}</b></div>${btn('focus:'+i,svg('aim'),'icon','aria-label="Show field on page" title="Show on page"')}</div>`).join('')}</div>`);
+    const groups=[['all','All',()=>true],['pending','Review',pending],['profile',post?'Filled':'Ready',f=>post?f.status==='filled':f.status==='ready'],['essay','Writing',f=>f.status==='essay'],...(usual()?[['spare','Optional',spare]]:[])];
     if(!count(groups.find(g=>g[0]===filter)?.[2]||(()=>false)))filter='all';
     $('#filters').innerHTML=groups.filter(([k,l,fn])=>count(fn)>0).map(([k,l,fn])=>btn('filter:'+k,l+' '+count(fn),'','aria-pressed="'+(filter===k)+'"')).join('');
     const fn=groups.find(g=>g[0]===filter)[2];
@@ -345,6 +381,8 @@ function render(){
   if(busy)foot(btn('cancel','Stop','secondary'),'Checking the page…');
   else if(left&&!ready&&lastAction==='fill')
     foot(undo+btn('nextRequired','Next required '+svg('go')),'Skip answered fields · Scan again after the form changes.');
+  else if(ready&&lastAction!=='fill'&&resumeName&&resumeRevision&&uniqueResume(data))
+    foot(btn('fill','Skip résumé','secondary')+btn('fillPdf',svg('fill')+' Fill '+ready+' + résumé'),'Sites may autosave. Fieldwork never submits.');
   else foot(undo+(ready?btn('fill',svg('fill')+' Fill '+ready+' blank'+(ready===1?'':'s')):btn('scan',svg('reload')+' Scan again')),ready?'Sites may autosave. Fieldwork never submits.':'Review the page before you submit.');
 }
 async function current(){return (await chrome.tabs.query({active:true,currentWindow:true}))[0]}
@@ -491,7 +529,7 @@ async function operate(mode,f=null,card=null,decision=''){
   if(epoch!==run)return;
   if(includePdf||mode==='attach'||mode==='undo')reviewDrafts.clear();
   if(mode==='decide'||mode==='apply')$('#notification').hidden=true;
-  busy=true;foot(btn('cancel','Stop','secondary'),'Checking this page…');
+  busy=true;foot(btn('cancel','Stop','secondary'),includePdf?'Filling and attaching your résumé…':'Checking this page…');
   try{
     let result=await send(opts);
     if(run!==epoch)return;
@@ -528,7 +566,7 @@ async function operate(mode,f=null,card=null,decision=''){
             if(response&&response.id===next.id&&response.documentId===next.documentId){
               Object.assign(next,response);
             }
-            message='Check the file on the site. Upload status is unverified.';
+            message=response?.status==='filled'?'Résumé attached. Check the answers, then submit.':response?.reason||'Check the résumé on the page.';
           }
         }catch(error){
           if(epoch!==run)return;
@@ -630,6 +668,8 @@ async function act(k,el){
     case 'decide':return operate(op,data?.fields[arg],el.closest('article'),answer);
     case 'scan':return inspect();
     case 'setup':navigate('profile');break;
+    case 'usual':navigate('usual');break;
+    case 'saveUsual':return saveUsual();
     case 'back':navigate('app');break;
     case 'save':return saveProfile();
     case 'discard':

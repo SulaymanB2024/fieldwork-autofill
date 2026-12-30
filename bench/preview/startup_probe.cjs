@@ -106,6 +106,13 @@ async function open(code,mode){
   const comparable=['ready','expired','noFields','reviewOnly','emptyProfile','profileMismatch','error','freshMemory','optedIn','rescan'];
   for(const mode of comparable){
     const old=await open(base,mode),cur=await open(candidate,mode);
+    if(/fillPdf/.test(old.ui['#summary'][0])){
+      // The saved résumé moved from its own card into the main button.
+      assert.match(cur.ui['#actions'][0],/data-action="fillPdf"/);
+      assert.ok(!cur.ui['#summary'][0].includes('fillPdf'));
+      for(const k of ['#actions','#summary']){delete cur.ui[k];delete old.ui[k]}
+      cur.pdf=true;
+    }
     assert.deepEqual(cur.ui,old.ui);assert.deepEqual(cur.messages,old.messages);assert.deepEqual(cur.writes,old.writes);
     assert.equal(cur.messages.length,['profileMismatch','emptyProfile'].includes(mode)?0:mode==='rescan'?2:1);
     for(const m of cur.messages){
@@ -120,7 +127,7 @@ async function open(code,mode){
     if(mode==='ready'){
       assert.deepEqual(old.rendered,[['scan',false],['cancel',true],['fill',false]]);
       assert.deepEqual(cur.rendered,[['cancel',true],['fill',false]]);
-      assert.match(cur.ui['#summary'][0],/data-action="fillPdf"/);
+      assert.ok(cur.pdf);
       console.log('Baseline',JSON.stringify(old.steps),JSON.stringify(old.rendered));
       console.log('Proposal',JSON.stringify(cur.steps),JSON.stringify(cur.rendered));
     }

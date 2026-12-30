@@ -28,7 +28,13 @@
     <label class="secondary filepicker">Choose a PDF<input type="file" id="pdf" accept=".pdf,application/pdf"></label>
     <div class="sub">Choose a PDF up to 5 MB. Review any contact details added to blank fields, then save your profile to keep it locally. Attachment always needs your click.</div>
    </div>
+   <div class="card spaced"><div><h3>Usual answers</h3><div class="sub">Work permission, declarations and other repeat questions.</div></div><button type="button" class="textButton" data-action="usual">Open</button></div>
    <form id="editor" autocomplete="off"></form>
+ </section>
+ <section id="usual" hidden>
+  <h1>Answer once. Use everywhere.</h1>
+  <p class="hint">These are the questions almost every employer asks. The usual answers are already picked.</p>
+  <div id="asks"></div>
  </section>
  <section id="manage" hidden>
   <h1>Data &amp; privacy</h1>
@@ -53,6 +59,6 @@
 </main>
 <div id="notification" role="status" aria-live="polite" hidden></div>
 <footer id="actions"></footer>
-<script src="learning.js"></script><script src="intelligence.js"></script><script src="resume.js"></script><script src="panel.js"></script>
+<script src="policy.js"></script><script src="bank.js"></script><script src="learning.js"></script><script src="intelligence.js"></script><script src="resume.js"></script><script src="panel.js"></script>
 </body>
 </html>

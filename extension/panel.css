@@ -53,3 +53,14 @@ footer{position:fixed;bottom:0;left:0;right:0;border-top:1px solid var(--line);b
 .filepicker input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .filepicker:focus-within{outline:3px solid #51a696}
 input[type=file]{max-width:100%}
+.asks h3{margin-bottom:4px}.asks .sub{margin:0 0 6px}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:.93rem;font-weight:450}
+.ask>span:first-child{flex:1;min-width:0}.ask select{width:auto;max-width:52%;margin:0;padding:7px 8px;font-size:.9rem}
+.asks>label:not(.ask){padding:10px 0;border-top:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid #c7d2cb;border-radius:9px;overflow:hidden;flex:none}
+.seg label{position:relative;font-weight:550}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;padding:6px 13px;color:var(--muted)}.seg input:checked+span{background:var(--green);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #51a696;outline-offset:-3px}
+#askOnce{margin-top:10px}#checks{margin-top:10px}#checks>.sub{margin-bottom:6px}
+.checkrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.checkrow>div{flex:1;min-width:0}.checkrow .sub{margin:0}.checkrow b{font-weight:600}
+.covered{color:#556174}.covered:before{background:#c3cbc7}

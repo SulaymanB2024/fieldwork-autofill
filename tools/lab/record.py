@@ -12,6 +12,10 @@ exec(compile(src, 'open.py', 'exec'), lab)
 URL = args[0] if args else lab['FORM']
 OUT = Path(args[1]) if len(args) > 1 else lab['LAB'] / 'fill.mp4'
 
+# The made-up applicant's own answers. The rest stay as preselected.
+PICKS = {'gender': 'Woman', 'pronouns': 'She/her', 'race': 'White', 'orientation': 'Straight', 'citizenship': 'Citizen',
+         **dict.fromkeys(['hispanic', 'lgbtq', 'transgender', 'disability', 'veteran', 'firstGen'], 'No')}
+
 
 async def main():
     with tempfile.TemporaryDirectory() as tmp:
@@ -34,7 +38,7 @@ async def main():
             await ui.set_viewport_size({'width': 400, 'height': 1000})
             await app.bring_to_front()
             await ui.goto(f'chrome-extension://{eid}/panel.html')
-            await ui.locator('[data-action="fill"]').wait_for(timeout=30000)
+            await ui.locator('[data-action^="fill"]').first.wait_for(timeout=30000)
             n, on = 0, True
             async def film():
                 nonlocal n
@@ -47,12 +51,24 @@ async def main():
                     await asyncio.sleep(0.02)
             camera = asyncio.create_task(film())
             await ui.wait_for_timeout(2000)
-            await ui.evaluate('document.querySelector(\'[data-action="fill"]\').style.outline="4px solid #f0a500"')
-            await ui.wait_for_timeout(900)
-            await ui.locator('[data-action="fill"]').click()
-            for _ in range(60):
+            async def press(action):
+                b = ui.locator(f'[data-action="{action}"]:visible').first
+                await b.evaluate('e=>e.style.outline="4px solid #f0a500"')
+                await ui.wait_for_timeout(900)
+                await b.click()
+            if await ui.locator('[data-action="usual"]:visible').count():
+                await press('usual')
+                for k, v in PICKS.items():
+                    await ui.select_option(f'select[data-ask="{k}"]', label=v)
+                for y in range(0, 1800, 60):
+                    await ui.evaluate(f'scrollTo(0,{y})')
+                    await ui.wait_for_timeout(60)
+                await press('saveUsual')
+                await ui.wait_for_timeout(2500)
+            await press('fillPdf' if await ui.locator('[data-action="fillPdf"]').count() else 'fill')
+            for _ in range(80):
                 await ui.wait_for_timeout(500)
-                if 'Checking the page' not in await ui.locator('body').inner_text(): break
+                if await ui.evaluate('!busy&&!!data&&lastAction==="fill"'): break
             await ui.wait_for_timeout(1500)
             text = await ui.locator('main').inner_text()
             h = await app.evaluate('document.documentElement.scrollHeight')

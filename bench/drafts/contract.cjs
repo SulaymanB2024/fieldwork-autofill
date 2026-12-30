@@ -96,7 +96,7 @@ function setup(fields=[ready,field]){
       const found=k.match(/^#review \[data-action="apply:(\d+)"\]$/)
       if(found)return buttons.get(Number(found[1]))||null
       if(!nodes.has(k))nodes.set(k,{
-        setAttribute(){},addEventListener(){},
+        setAttribute(){},addEventListener(){},insertAdjacentHTML(_,v){this.html=(this.html||"")+v},
         set innerHTML(v){
           this.html=v
           if(k!=='#review')return
@@ -127,6 +127,8 @@ function setup(fields=[ready,field]){
   const realm=vm.createContext({document,chrome,window:{scrollTo(){}},navigator:{locks:{request:(_,fn)=>fn()}},
     clearTimeout(){},setTimeout(){},initial:structuredClone(fields),state,
     FWIntelligence:{fit:()=>({predict:()=>state.proposal}),teach(item){state.taught=true;return item}}})
+  // The panel loads these two before learning.js; older builds have no bank.js.
+  for(const name of ['policy','bank'])try{vm.runInContext(source(name),realm)}catch(e){if(e.code!=='ENOENT')throw e}
   vm.runInContext(learning,realm)
   const begin=panel.indexOf('handle(async()=>{\n  const opening=epoch;')
   const end=panel.indexOf('function showResume()',begin)

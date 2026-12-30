@@ -175,6 +175,119 @@ function guestMobile(e,label){
     return input&&input.form===e.form&&visible(input)&&!input.disabled&&norm(attr(input,'aria-label'))===norm(key);
   });
 }
+// Answers the student gave once, reused on every site. Every description of a question in this
+// document consults the same set, so a later recheck reaches the same concept and choice.
+let student=null;
+const follow=new WeakMap();
+let hereUrl='',here=null;
+function employers(){
+  if(hereUrl===location.href&&here)return here;
+  const parts=location.pathname.split('/').filter(Boolean),host=location.hostname,found=[];
+  const board=new URLSearchParams(location.search).get('for');
+  if(board)found.push(board);
+  if(/(^|\.)(greenhouse\.io|lever\.co|ashbyhq\.com|smartrecruiters\.com|workable\.com)$/.test(host)&&parts[0]&&parts[0]!=='embed')found.push(parts[0]);
+  if(/myworkdayjobs\.com$|recruitee\.com$|bamboohr\.com$|icims\.com$/.test(host))found.push(host.split('.')[0].replace(/^careers-/,''));
+  const titled=clean(document.title).match(/\bat ([^|–—-]{2,50})/);
+  if(titled)found.push(titled[1]);
+  const site=document.querySelector('meta[property="og:site_name"]')?.content;
+  if(site&&!/greenhouse|lever|ashby|workday/i.test(site))found.push(site);
+  hereUrl=location.href;
+  return here=[...new Set(FWBank.names(found.join(',')))];
+}
+// The page's location line, then its job data, then a title that names a country.
+function jobPlace(){
+  const shown=text(document.querySelector('.job__location,.posting-categories .location,.posting-categories .sort-by-time,[data-automation-id=locations]'));
+  if(shown.replace(/\b(?:hybrid|remote|on-?site|in-?office|flexible|multiple locations|various)\b|[^\p{L}]/giu,''))return shown.slice(0,200);
+  for(const s of all(document,'script[type="application/ld+json"]'))try{
+    const spots=[].concat(JSON.parse(s.textContent)?.jobLocation||[]).map(x=>x?.address).filter(Boolean)
+      .map(a=>[a.addressLocality,a.addressRegion,typeof a.addressCountry==='string'?a.addressCountry:a.addressCountry?.name].filter(Boolean).join(', ')).filter(Boolean);
+    if(spots.length)return spots.join('; ').slice(0,200);
+  }catch{}
+  return FWBank.jobNations(document.title).length?document.title.slice(0,200):'';
+}
+// Radio and button groups often put the question beside the control, not in its label.
+function rowPrompt(e){
+  const row=e.closest('li.application-question,.ashby-application-form-field-entry');
+  if(!row)return '';
+  const title=row.querySelector('.application-label');
+  if(title)return labelText(title);
+  const walk=document.createTreeWalker(row,NodeFilter.SHOW_TEXT),parts=[];
+  for(let n;n=walk.nextNode();){
+    if(e.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING||e.closest('label')?.contains(n))break;
+    if(clean(n.data)&&visible(n.parentElement))parts.push(clean(n.data));
+  }
+  return clean(parts.join(' ')).slice(0,900);
+}
+// Boxes that belong to one question, such as a list of languages or a race question.
+function boxGroup(e,box){
+  const owner=box||e.closest('li.application-question,.ashby-application-form-field-entry');
+  const boxes=owner?all(owner,'input[type=checkbox]'):[];
+  return boxes.length>1?{owner,boxes}:null;
+}
+function known(e,kind,peers,label,group,sec,box){
+  if(!student?.answers?.confirmed||kind==='file'||kind==='password')return null;
+  if(follow.has(e))return follow.get(e);
+  const ctx={employers:employers(),place:jobPlace(),record:/\b(?:education|experience|employment|work history)\b/i.test(sec||'')};
+  if(kind==='checkbox'){
+    const many=boxGroup(e,box);
+    if(many){
+      const prompt=group||text(many.owner.querySelector('.application-label,.ashby-application-form-question-title,legend,label'));
+      ctx.options=many.boxes.map(b=>({e:b,label:clean(Array.from(b.labels||[]).map(labelText).join(' ')||attr(b,'aria-label')||b.value)}));
+      const got=prompt&&FWBank.resolve(prompt,student,ctx);
+      if(got?.concept==='languages'){
+        const mine=ctx.options.find(o=>o.e===e),spoken=FWBank.names(got.value).some(n=>FWBank.squash(mine.label).startsWith(n));
+        return spoken?{key:'ask:languages',policy:'fact',ask:'languages',answer:'true',basis:got.basis,check:true,said:mine.label}
+          :{key:'ask:languages',policy:'covered',reason:'Not one of your languages'};
+      }
+      const hit=got&&FWBank.pick(ctx.options,got.concept,got.value);
+      if(!hit)return null;
+      return hit.e===e?{key:'ask:'+got.concept,policy:'fact',ask:got.concept,answer:'true',basis:got.basis,check:got.check,said:hit.label}
+        :{key:'ask:'+got.concept,policy:'covered',reason:'Another choice answers this question'};
+    }
+    const alone=[group,label].filter((x,i,a)=>x&&a.indexOf(x)===i);
+    for(const prompt of [label,alone.join(' ')]){
+      const got=FWBank.resolve(prompt,student,ctx);
+      // One lone box can only say yes, so it must be a notice and never a question with a No.
+      if(got&&['notices','future'].includes(got.concept)&&got.value==='Yes')
+        return {key:'ask:'+got.concept,policy:'fact',ask:got.concept,answer:'true',basis:got.basis,check:true,said:'Agreed'};
+    }
+    return null;
+  }
+  const native=['select','radio','radiogroup','toggle'].includes(kind);
+  if(native)ctx.options=list({e,kind,peers});
+  let got=FWBank.resolve(label,student,ctx);
+  if(!got&&group&&group!==label)got=FWBank.resolve(group+' '+label,student,ctx);
+  if(!got||native&&!FWBank.pick(ctx.options,got.concept,got.value))return null;
+  if(kind==='date'&&!/^\d{4}-\d\d-\d\d$/.test(got.value)||kind==='number'&&!/^\d+(?:\.\d+)?$/.test(got.value)||['email','tel','url','month'].includes(kind))return null;
+  return {key:'ask:'+got.concept,policy:'fact',ask:got.concept,answer:got.value,basis:got.basis,check:got.check};
+}
+// "If yes, explain" needs nothing once the question before it is answered No.
+function settleFollowUps(fields){
+  let prior=null;const seen=new Set(fields.map(f=>f.e));
+  // The scan lists fields by type. The question before this one is a matter of page order.
+  const ordered=[...fields].sort((a,b)=>a.e.compareDocumentPosition(b.e)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+  for(const f of ordered){
+    const when=FWBank.followUp(f.label);
+    if(!when||!['text','textarea','combo','select'].includes(f.kind)){if(f.policy!=='covered')prior=f;continue}
+    if(f.before!=='')continue;
+    // A menu that already holds an answer can drop out of the scan. It is still the question before this one.
+    const between=all(document,'input[role=combobox]').filter(e=>e!==f.e&&!seen.has(e)&&e.compareDocumentPosition(f.e)&Node.DOCUMENT_POSITION_FOLLOWING&&
+      (!prior||prior.e.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING)&&selectedText(e)).at(-1);
+    if(between)prior={e:between,kind:'combo',options:[],before:selectedText(between)};
+    if(!prior)continue;
+    const said=prior.before!==''?(prior.kind==='select'?clean(prior.e.selectedOptions?.[0]?.label):prior.options.find(o=>o.value===prior.before||o.e.checked)?.label||prior.before):
+      prior.ask?(prior.match?.label||prior.value):'';
+    const kind=FWBank.kindOf(said);
+    const spare=when==='yes'&&kind==='no'||when==='no'&&kind==='yes'||when==='other'&&said&&!/\bother\b/i.test(said);
+    if(!spare){if(follow.delete(f.e))Object.assign(f,describe(f.e,f.peers));continue}
+    const note=f.required&&['text','textarea'].includes(f.kind)?
+      {key:'ask:followUp',policy:'fact',ask:'followUp',answer:'N/A',basis:'Not needed after “'+clean(said).slice(0,40)+'”'}:
+      {key:'ask:followUp',policy:'covered',reason:'Not needed after “'+clean(said).slice(0,40)+'”'};
+    follow.set(f.e,note);
+    Object.assign(f,note,{value:note.answer||'',source:'answers'});
+    if(f.signature)f.signature=signature(f);
+  }
+}
 function describe(e,peers,checking=false,inventory){
   const input=tag(e)==='input';
   const kind=peers?(tag(e)==='button'?'toggle':'radio'):tag(e)==='select'?'select':attr(e,'role')==='combobox'||attr(e,'aria-autocomplete')==='list'?'combo':input?e.type:e.isContentEditable?'rich':tag(e);
@@ -195,6 +308,7 @@ function describe(e,peers,checking=false,inventory){
       if(classify({label:question,kind}).key==='student')label=question;
     }
   }
+  if(kind==='radio'&&student?.answers?.confirmed&&!legend&&list({e,kind,peers}).some(o=>o.label===label))label=rowPrompt(e)||label;
   if(kind==='toggle'){
     const outer=e.parentElement?.parentElement;
     label=legend||text(outer?.querySelector('label,.ashby-application-form-question-title,legend'))||labelText(outer)||label;
@@ -257,6 +371,10 @@ function describe(e,peers,checking=false,inventory){
     inventory?.protectedForms.set(owner,protectedForm);
   }
   if(protectedForm||e.closest('[role=search],nav,header,footer')||/^(sign in|log in|create account|subscribe|job alerts)/i.test(clean(attr(e.form,'aria-label'))))q={key:'',policy:'manual',reason:'Outside application scope'};
+  if(q.reason!=='Outside application scope'&&['manual','unknown','suggest','essay'].includes(q.policy)&&!q.differentOwner){
+    const saved=known(e,kind,peers,label,group,sec,box);
+    if(saved)q=saved;
+  }
   const semantic=norm(label||e.name||e.id||'');
   const required=!!(upload?.required||e.required||attr(e,'aria-required')==='true'||peers?.some(p=>p.required)||
     attr(box,'aria-required')==='true'||entry?.querySelector('.ashby-application-form-question-title-required')||
@@ -572,6 +690,7 @@ function assignRows(fields,p){
   }
 }
 function fact(f,p){
+  if(f.ask){f.source='answers';return f.answer}
   const student=FWStudent.answer(f,p);
   if(student){
     f.reason=student.reason;
@@ -659,6 +778,7 @@ function fact(f,p){
   return v===0?'0':v===true?'true':v===false?'false':String(v??'').trim();
 }
 function snapshot(p,memory=[],localSuggestions=false){
+  student=p;
   const fields=tree();assignRows(fields,p);
   const here=scope();
   for(const f of fields){
@@ -709,6 +829,7 @@ function snapshot(p,memory=[],localSuggestions=false){
       if(!f.match&&f.value)f.reason='No unique matching choice';
     }
   }
+  if(p?.answers?.confirmed)settleFollowUps(fields);
   // Repeated identical prompts in one document cannot establish ownership
   // of a remembered answer. Keep these controls for page-level review.
   const seen=new Set(),duplicates=new Set();
@@ -826,6 +947,7 @@ function openOptions(box,f){
   return options;
 }
 function optionFor(opts,f){
+  if(f.ask)return FWBank.pick(opts,f.ask,f.value);
   // Never break a geographic tie by falling back to one literal spelling.
   const qualified=f.key==='location'||f.key==='cityAndState'||f.key==='city'&&
     (f.kind==='combo'||opts.some(o=>o.label.includes(',')));
@@ -935,7 +1057,7 @@ async function combo(f,token){
 function allowed(f){
   if(f.policy!=='fact'||!f.value||f.before!==''||!connected(f))return false;
   if(FWWorkday.handles(f))return true;
-  if(f.kind==='checkbox')return f.key==='current'&&f.value==='true';
+  if(f.kind==='checkbox')return (f.key==='current'||!!f.ask)&&f.value==='true';
   if(f.kind==='select'||f.kind==='radio'||f.kind==='radiogroup'||f.kind==='toggle')return !!f.match&&!f.e.multiple;
   if(!['text','email','tel','url','number','date','month','textarea','combo'].includes(f.kind))return false;
   // The semantic key stays unchanged so the preview signature is still verifiable.
@@ -996,7 +1118,29 @@ function testValue(f){
   }
   return after===f.value;
 }
+// The site shows the chosen file by name once it has it, often after removing the input.
+function attached(f){
+  const name=clean(f.value);
+  if(!name||f.e.isConnected&&f.e.files?.[0]?.name!==name)return false;
+  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  for(let n;n=walk.nextNode();)if(clean(n.data).includes(name)&&visible(n.parentElement))return true;
+  return false;
+}
+// Give the site time to take the file. Uploads finish after the chooser changes, usually within a few seconds.
+async function uploaded(f,token){
+  const row=f.e.closest('[role=group],.ashby-application-form-field-entry,li.application-question,.file-upload,.field,fieldset')||f.e.parentElement;
+  const began=performance.now(),spent=()=>performance.now()-began;
+  const working=()=>!f.e.isConnected||!!row?.isConnected&&!!row.querySelector('[role=progressbar],progress,[aria-busy=true]');
+  while(!token.cancelled&&location.href===token.url&&!attached(f)&&spent()<(working()?12000:1500))await pause(150);
+  if(attached(f))return {status:'filled',reason:'Attached. The page shows this file.'};
+  if(!f.e.isConnected||working())return {status:'review',reason:'Still uploading. Check the résumé on the page.'};
+  if(f.e.files?.[0]?.name!==f.value)return {status:'review',reason:'The site did not keep this file. Attach it on the page.'};
+  if(attr(f.e,'aria-invalid')==='true'||/\b(?:failed|too large|not supported|unsupported|try again|error)\b/i.test(row?.innerText||''))
+    return {status:'review',reason:'The site reported a problem with this file.'};
+  return {status:'filled',reason:'Attached to the form. The site shows no file name.'};
+}
 function validate(f){
+  if(f.kind==='file'&&attached(f))return '';
   if(!f.e.isConnected)return 'Control replaced. Scan again';
   if(changed.has(f.e)&&f.kind!=='file')return 'Manually edited. Check the page';
   if(f.kind==='radio'&&!connected(f))return 'Question changed. Check your answer on the page';
@@ -1088,6 +1232,7 @@ function info(f,status,reason){
     item.options=f.options.map(x=>x.label).slice(0,150);item.memoryId=f.memoryId;
   }
   if(f.record)item.record=f.row;
+  if(f.ask)Object.assign(item,{concept:f.ask,check:!!f.check,said:f.said||f.match?.label||f.chosen||f.value});
   if(status==='review'&&!f.before&&quickChoice(f))item.quickChoice=true;
   // After a single answer the panel rescans the page. A matching DOM ID
   // alone does not prove a prior answer survived dependent field updates.
@@ -1110,6 +1255,7 @@ function info(f,status,reason){
 }
 function disposition(f){
   if(f.before!==''||changed.has(f.e)||f.peers?.some(p=>changed.has(p)))return info({...f,value:''},'preserved','Existing answer or manual edit');
+  if(f.policy==='covered')return info(f,'covered',f.reason);
   if(f.policy==='essay')return info(f,'essay','Draft separately. Writing is optional');
   if(f.policy==='suggest')return info(f,'suggested',f.reason);
   if(f.policy==='file')return info(f,'file','Choose a PDF to attach');
@@ -1284,6 +1430,7 @@ async function focusPreview(o,token){
 }
 async function drive(p,o={}){
   const mode=o.mode||'scan';
+  if(p&&mode!=='cancel'&&mode!=='undo')student=p;
   if(mode==='cancel'){
     // A delayed Stop for a completed operation must not stop a later fill.
     if(active&&(!o.operation||o.operation===active.operation)){active.cancelled=true;active.wake?.()}
@@ -1309,8 +1456,11 @@ async function drive(p,o={}){
     function checkPreview(fields){
       if(!approved)return;
       for(const f of fields){
-        if(attempted.has(f.id))continue;
+        // A question marked not needed is never written, so it can't go stale.
+        if(attempted.has(f.id)||f.policy==='covered')continue;
         const prior=signatures.get(f.id);
+        // An answer can reveal another question. The student's usual answers already cover it.
+        if(f.ask&&!prior&&!approved.has(f.id))continue;
         if(!approved.has(f.id)||prior?.url!==token.url||prior.signature!==f.signature||prior.before!==f.before){
           excluded.add(f.id);
           f.policy='manual';f.reason='New or changed question. Scan again.';
@@ -1356,6 +1506,11 @@ async function drive(p,o={}){
       await pause(270);
       if(token.cancelled||document.hidden||location.href!==token.url){
         verifiedWrites.delete(f.e);
+        return {fields:[],cancelled:true,undos:tx.length+Number(batch.length>0)};
+      }
+      if(mode==='attach'&&attemptedWrite){
+        const end=await uploaded(f,token);
+        if(!token.cancelled&&location.href===token.url)return {fields:[info(f,end.status,end.reason)],undos:tx.length+Number(batch.length>0)};
         return {fields:[],cancelled:true,undos:tx.length+Number(batch.length>0)};
       }
       const problem=attemptedWrite?validate(f):'Write blocked';

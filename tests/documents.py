@@ -89,13 +89,12 @@ async def suite(pw,folder):
                 await ui.locator('#rescan').click()
             await expect(ui.locator('[data-action=fill]')).to_be_visible()
             action=ui.locator('[data-action=fillPdf]')
-            offer=k in ('normal','noFile','remount','change','changedSavedPdf')
+            offer=k in ('normal','optional','noFile','remount','change','changedSavedPdf')
             assert (await action.count()==1)==offer,k
             activity=await app.evaluate('()=>[window.events.length,navigator.onLine]')
             assert activity==[0,False],activity
             if offer:
-                await expect(ui.locator('#withPdf')).to_contain_text(FILE.name)
-                await expect(ui.locator('#withPdf')).to_contain_text('localhost')
+                await expect(action).to_contain_text('résumé')
             if k=='changedSavedPdf':
                 # Same name, different revision. A stale preview does not authorize this.
                 await worker.evaluate("async()=>chrome.storage.local.set({resumeRevision:'B'})")
@@ -111,9 +110,9 @@ async def suite(pw,folder):
                 other:document.querySelector('#cover').files.length,
                 sha256:!pick?null:[...new Uint8Array(await crypto.subtle.digest('SHA-256',await pick.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('')};
             }''')
-            assert got['events']==(['resume'] if k=='normal' else []), (k,got)
+            assert got['events']==(['resume'] if k in ('normal','optional') else []), (k,got)
             assert got['other']==got['submits']==0
-            if k=='normal':
+            if k in ('normal','optional'):
                 assert got['sha256']==hashlib.sha256(FILE.read_bytes()).hexdigest() and got['name']==FILE.name
             else:
                 assert got['sha256'] is None
