@@ -156,7 +156,10 @@ async def main(write):
                 filled = await command("fill",preview=preview)
                 after = await page.evaluate(READ)
                 await page.locator("#phone").fill("12025550111")
-                undone = await command("undo")
+                # Carry the same receipt as the panel. Never ask the worker to undo
+                # whichever transaction happens to be on top in each document.
+                assert filled["undos"]==1 and filled["undoHead"]
+                undone = await command("undo",undoHead=filled["undoHead"],undoTrail=filled["undoTrail"])
                 restored = await page.evaluate(READ)
                 report = {
                     "version":manifest["version"], "sources":sources, "chromium":ctx.browser.version,
