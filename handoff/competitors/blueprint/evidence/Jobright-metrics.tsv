@@ -1,0 +1,14 @@
+J58	helper-app.41ea2652.js	r.length>0||0===t.length,i=n?r:t	Visible progress uses required labels when present, otherwise all registered labels, with normalized membership.
+J59	helper-app.41ea2652.js	completion_percentage:Math.round(M)	Cancel logs a rounded percentage based on visible progress and a current field.
+J60	helper-app.41ea2652.js	autofill_stuck_after_30s	A timer records long-running fill state and its eventual ending with duration.
+J61	helper-app.41ea2652.js	o==y.HTTP_STATUS_CODES.CLIENT_REQUEST_TIMEOUT?	Run handler separates timeout, no elements, credit and blocked outcomes.
+J62	helper-app.41ea2652.js	Array.isArray(t.fieldRequiredStatus)&&Array.isArray(t.filledFields)&&Array.isArray(t.missingFields)	Completion predicate validates three arrays rather than an accuracy threshold.
+J63	helper-app.41ea2652.js	filledCount:p.length,requiredCount:c.length	Status counts use distinct intersections against raw label-array lengths and elapsed phase timestamps.
+J64	helper-app.41ea2652.js	["totalFields","requiredFields","filledFields","missingFields","filledRequiredFields"]	Reporting filter strips designated sections and file labels and can recompute retained counts.
+J65	helper-app.41ea2652.js	this.preservedDynamicFieldLabels.has((0,w.normalizeFieldLabel)(e))	Base finalization filters preserved guarded values from the outgoing filled-field list.
+J66	helper-app.41ea2652.js	autofillSnapshot:p,submitSnapshot:a,additionalAutofillData:f	Submit-pair path snapshots again and advances the comparison baseline for later clicks.
+J67	helper-app.41ea2652.js	s=["field-error-msg","helper-text--error"]	One submit click path tests for two local error classes before sending status.
+J68	helper-app.41ea2652.js	status:"pending"};A(e,M)	Separate ATS click flow registers a pending attempt with site and job context.
+J69	helper-app.41ea2652.js	action:"confirm",attemptId:t.attemptId,pageUrl:f	Confirmation includes the attempt identifier and site-specific rule evidence.
+J70	helper-app.41ea2652.js	if(a<.9||f>.1||!i||0===i.length)	The rating flow uses required fill and snapshot modification thresholds before waiting for success.
+J71	helper-app.41ea2652.js	autofill_starrating_click	Rating interactions capture a score, with distinct five-star and lower-score branches.

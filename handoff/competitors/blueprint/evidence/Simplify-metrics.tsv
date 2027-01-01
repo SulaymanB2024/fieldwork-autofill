@@ -1,0 +1,13 @@
+S56	contentScriptMain.js	method:"trackAnalyticsEvent"	The content helper distinguishes analytics events from the separate user-event helper.
+S57	background.js	zd=async({name:e,event:t	Background analytics processing is conditional and can attach extension version, config version and platform.
+S58	contentScriptMain.js	name:"fill",event	The fill event covers filled, paused and error status, including wall time and diagnostic summaries.
+S59	contentScriptMain.js	manualHiddenOverlapMs:a	Engine duration subtracts manual and hidden intervals and adds back their bounded overlap.
+S60	contentScriptMain.js	deadWaitCount:0	Timing rollup counts status-bearing rows and records slowest paths with dead wait included.
+S61	contentScriptMain.js	p1=e=>{const t=[]	Question diagnostics are capped at 40 tracked questions with truncated labels and reasons.
+S62	contentScriptMain.js	f.fillableCount+=1	Progress eligibility depends on relevance, selection, fill state, manual flags and waiting conditions.
+S63	contentScriptMain.js	f.filledCount/f.fillableCount	Complete-without-error can display 100 percent when only some fields were filled.
+S64	contentScriptMain.js	name:"ai_autofill_value_readback_mismatch"	Early Copilot readback mismatch within the first two seconds can establish a separate baseline.
+S65	contentScriptMain.js	name:"ai_autofill_value_changed"	Later changes compare with readback or fill and a snapshot flag suppresses repeated reporting.
+S66	contentScriptMain.js	failureSignature:a.signature	The page reports advanced or failed with a failure signature, attempt count and form digest.
+S67	background.js	?"analyticOnly":"noRecord"	Background recording distinguishes submitted, analyticOnly and noRecord and includes answer counts.
+S68	background.js	name:"submission_duplicate_lane_skipped"	The recent-submission check uses a 30-second window and key selection varies by application path.

@@ -1,0 +1,231 @@
+{
+ "status": "Proposed independent benchmark. There is no live telemetry from these vendors.",
+ "entry": "Begin once a test profile exists and the person requests a fill on an authorized synthetic application. Include attempts that end before field discovery. Stop before submission.",
+ "design": {
+  "profiles": {
+   "P1": "Complete, one role, one school, approved document.",
+   "P2": "Two roles at the same employer with distinct dates and similarly named schools.",
+   "P3": "Cross-country history and accented names. Eligibility decisions remain manual.",
+   "P4": "Missing optional URLs and salary, explicit false and numeric zero.",
+   "P5": "Corrected prefilled title, two attachment revisions with the same filename and a manually cleared control."
+  },
+  "trial_plan": "24 site-specific scenarios times five profiles, two matched arms per profile. Randomized order within pairs. The other 127 mechanism-specific tests are a separate regression pool. No trial-plan row has been executed.",
+  "controls": [
+   "Freeze fixture version, external scoring key, browser version, profile, document and comparable feature tier within a pair. Use one active extension at a time in fresh isolated profiles.",
+   "Use the expected conditional graph, including descendants that the product failed to reveal. Do not erase a required miss by following the product down an incorrect branch.",
+   "Lock automatic versus user-only eligibility, existing values, known intentional blanks and invariants before the run. Include at least one eligible required blank in planned pairs.",
+   "Record unsupported, canceled, failed and timed-out starts. Keep technical preflight failures separate. Preserve the first checkpoint before help.",
+   "Compare within pair, then average within site, then equally across sites. Report discordant pairs. Resample scenario clusters within site for exploratory uncertainty. Six clusters per site are insufficient for a general superiority claim."
+  ]
+ },
+ "contract": {
+  "keys": {
+   "run": "random run ID for one explicit start",
+   "step": "stable test form plus step ID",
+   "occurrence": "step, section, source record and local question occurrence. Held constant across legitimate remounts.",
+   "binding": "document and live element revision. Changes on remount.",
+   "attempt": "per-occurrence operation number",
+   "revision": "profile, policy, option set and parent dependency revisions"
+  },
+  "states": [
+   [
+    "discovered",
+    "snapshot",
+    "eligible | already_present | needs_person | blocked"
+   ],
+   [
+    "eligible",
+    "resolve",
+    "proposed | abstained | canceled"
+   ],
+   [
+    "proposed",
+    "check ownership and current revisions",
+    "issued | superseded | preserved"
+   ],
+   [
+    "issued",
+    "read live value",
+    "provisional | rejected | unknown"
+   ],
+   [
+    "provisional",
+    "observe after settlement and validation",
+    "retained | revoked | unknown"
+   ],
+   [
+    "retained",
+    "edit, rerender, delayed validation or invalidation",
+    "preserved_edit | revoked | needs_recheck"
+   ],
+   [
+    "revoked",
+    "fresh inventory and safe retry budget",
+    "eligible | needs_person"
+   ],
+   [
+    "any",
+    "record final external judgement separately",
+    "correct | wrong | absent | unobservable | excluded_by_key"
+   ]
+  ],
+  "invariants": [
+   "Keep attempts append-only. Reduce by occurrence at each checkpoint. Preserve wrong-ever even if repaired.",
+   "A candidate, issued write, provisional readback and retained value are distinct. A retained string can still be wrong.",
+   "A pre-existing value contributes to presence only. An assisted repair never improves the frozen automatic result.",
+   "A refusal, policy skip or missing data needs its own reason. An unsupported eligible control remains in the denominator."
+  ],
+  "telemetry_allowlist": [
+   "random_run_id",
+   "ephemeral_occurrence_id",
+   "attempt_number",
+   "elapsed_ms",
+   "adapter_family",
+   "adapter_revision",
+   "control_kind",
+   "required_state",
+   "initial_presence",
+   "source_kind",
+   "transition",
+   "reason_code",
+   "membership_changed",
+   "rebind_count",
+   "retry_count",
+   "manual_ms",
+   "hidden_ms",
+   "overlap_ms",
+   "service_bytes_when_observable"
+  ],
+  "exclude": [
+   "names",
+   "raw question text",
+   "answers",
+   "files",
+   "profile contents",
+   "employer URLs",
+   "stable user or job identifiers",
+   "freeform logs",
+   "raw DOM and screenshots"
+  ],
+  "oracle": "Use synthetic ground truth and independent local readback in the lab. Only aggregate judgments leave that evaluator. Real product instrumentation can measure retained results, errors and repairs. It cannot establish semantic correctness on its own."
+ },
+ "checks": [
+  "Before write",
+  "After widget commit or blur",
+  "After stable rerender, step boundary or test deadline",
+  "At 120 seconds or earlier terminal review before human repair",
+  "After deliberate review and applicant-only answers"
+ ],
+ "populations": {
+  "A": "All unique started runs including unsupported outcomes.",
+  "E": "Originally blank, eligible automatic occurrences required by the independent branch key, including optional targets designated for automation.",
+  "R": "Required subset of E.",
+  "V": "Occurrences in E retaining an independently correct automated value at the frozen checkpoint.",
+  "T": "Distinct occurrences in E with an attempted write.",
+  "P": "Initially correct pre-existing occurrences.",
+  "Q": "All active required occurrences, including manual decisions and pre-existing controls."
+ },
+ "formulas": [
+  [
+   "verified_auto_coverage",
+   "|V| / |E|",
+   "lab"
+  ],
+  [
+   "verified_required_coverage",
+   "|V intersect R| / |R|",
+   "lab"
+  ],
+  [
+   "verified_attempt_yield",
+   "|V intersect T| / |T|",
+   "lab"
+  ],
+  [
+   "wrong_ever_rate",
+   "distinct attempted eligible occurrences ever judged wrong / |T|",
+   "lab"
+  ],
+  [
+   "automation_miss",
+   "|E minus T| / |E|",
+   "lab"
+  ],
+  [
+   "unobservable_share",
+   "external judgement unknown in E / |E|",
+   "lab"
+  ],
+  [
+   "retention_failure",
+   "initial matches subsequently lost / initial matches with independent recheck",
+   "lab or instrumented"
+  ],
+  [
+   "recheck_coverage",
+   "initial matches with independent recheck / initial matches",
+   "lab or instrumented"
+  ],
+  [
+   "preservation_failure",
+   "distinct members of P wrongly changed by automation / |P|",
+   "lab"
+  ],
+  [
+   "required_presence",
+   "present and valid required occurrences / |Q|",
+   "instrumented proxy"
+  ],
+  [
+   "reviewable_120s",
+   "runs reaching review with all required items resolved by 120s / |A|",
+   "lab"
+  ],
+  [
+   "repair_free_completion",
+   "starts reaching review by deadline with nonempty R, all R in V, no eligible correction needed and zero unsafe events / |A|",
+   "lab primary"
+  ],
+  [
+   "repairs_per_start",
+   "distinct occurrences requiring user correction summed over starts / |A|",
+   "lab"
+  ],
+  [
+   "unsafe_events",
+   "count of unauthorized writes, wrong subject, unintended changes, silent replacement, duplicate mutations or automated declarations across all states",
+   "lab hard stop"
+  ],
+  [
+   "engine_ms",
+   "wall time minus duration of union of manual and hidden intervals",
+   "instrumented"
+  ],
+  [
+   "radio_group_count",
+   "one occurrence per question, independent of option count",
+   "both"
+  ],
+  [
+   "service_cost",
+   "observed billed units or calls and payload bytes per run, grouped by stage. Do not equate bytes with tokens.",
+   "when available"
+  ]
+ ],
+ "reporting": "A zero denominator yields null and its reason. Undefined metrics do not count as perfect runs. Split by site, control type, initial state and profile variant. Report total starts, counts, unknowns, p50 and p95 for successful timings alongside timeouts. Classify manual-only decisions separately. No submission or interview inference.",
+ "example": {
+  "status": "illustrative arithmetic only",
+  "starting_required": 10,
+  "initial_correct": 3,
+  "user_only": 1,
+  "eligible_required": 6,
+  "attempted_required": 5,
+  "rechecked_correct": 4,
+  "retained_but_wrong": 1,
+  "unattempted_required": 1,
+  "verified_required_coverage": "4/6",
+  "verified_attempt_yield": "4/5",
+  "required_presence_before_help": "8/10 if all five retained values pass widget validation",
+  "repair_free_completion": "0/1"
+ }
+}

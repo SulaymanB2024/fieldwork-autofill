@@ -1,0 +1,25 @@
+id,site,challenge,change,acceptance,source
+W1,Workday,Country switch,Switch country while a state reply is pending,Discard the stale state and re-evaluate jurisdiction while preserving email,J19
+W2,Workday,Reordered jobs,Reverse two records for the same employer,Bind by meaning or ask without deleting or swapping existing data,S29
+W3,Workday,Delayed addition,Delay an added row beyond acknowledgment,One new row at most and no blind second add,S28
+W4,Workday,Current position,Toggle current role to hide the end date,Remove it from active requirements and preserve the start date,J36
+W5,Workday,Degree rejection,Clear the degree after school and discipline settle,Withdraw credit and retry the eligible degree alone,J34
+W6,Workday,Existing résumé,Reject a proposed replacement,Preserve the existing attachment unless replacement is explicitly approved,J37
+G1,Greenhouse,Lost location,Keep visible city text but remove selected ID,Withdraw verified status and request a confirmed choice,J23
+G2,Greenhouse,Alternate layout,Open a different employer-specific form layout,Detect the correct active root and avoid duplicate hidden controls,S13
+G3,Greenhouse,Late school,Resolve a discipline before school for one row,Keep both results without overwriting another property,J44
+G4,Greenhouse,Duplicate labels,Add a second City above a pending answer,Only fill a uniquely bound record or request review,S10
+G5,Greenhouse,File rejection,Expose text fallback with different existing text,Preserve the text and keep attachment outcome unresolved,S43
+G6,Greenhouse,Conditional question,Reveal one new required follow-up,Include new instance in the denominator and keep old confirmed values,J14
+A1,Ashby,Repeated binary prompts,Supply incompatible values for identical labels without IDs,Keep destinations separate and refuse an ambiguous binding,J45
+A2,Ashby,Hidden follow-up,Hide a field while its answer is pending,Cancel the obsolete change and log removal of the target,J15
+A3,Ashby,School lookup failure,Simulate a transient lookup failure,Distinguish transport error from no match and preserve other rows,J46
+A4,Ashby,Extra saved row,Provide one more existing row than the applicant profile,No silent trimming of an existing record,J47
+A5,Ashby,Lost save,Reset a field after apparent save,Revoke optimism and require another check,J25
+A6,Ashby,Manual edit,Edit a field before a reply returns,Preserve the user's value even if it is blank,S24
+L1,Lever,Contact fields,Provide ordinary complete contact details,Exact name and email plus formatted phone survive rerender,S69
+L2,Lever,Missing public URL,Ask whether the applicant has a portfolio with no URL on file,Distinguish unknown from explicit No,S73
+L3,Lever,Unavailable choices,Offer no choice matching the profile,No first-choice guess and show a review reason,J21
+L4,Lever,Empty list,Provide an empty history list,Do not manufacture an employer or erase an existing entry,J73
+L5,Lever,File remount,Replace the file element before receipt,Reacquire one matching target or ask and never upload twice,S38
+L6,Lever,Applicant declaration,Include a required attestation,Require deliberate review without signing or submitting,S46

@@ -1,0 +1,148 @@
+id,product,version,pass,file,start_byte,end_byte,line,anchor,observation
+J72,Jobright,1.29.1,profile,helper-app.41ea2652.js,3409321,3409363,842,"function $(e,t){let r=e.data?.profile_data",Response initializer combines snake and camel profile objects. Later camel properties win on collisions.
+J73,Jobright,1.29.1,profile,helper-app.41ea2652.js,3409547,3409599,842,"education:M(o,[""Education"",""education"",""EDUCATION""])","Ordered aliases feed education and employment arrays. The preceding helper returns the first array, even if empty."
+J74,Jobright,1.29.1,profile,helper-app.41ea2652.js,3409836,3409872,842,l.fillDataList=e.data.fill_data_list,Raw answer entries survive. Conflicting values for a repeated exact name invalidate the simple regular lookup.
+J75,Jobright,1.29.1,profile,helper-app.41ea2652.js,3411162,3411193,842,Invalid answer array for label:,"Shared lookup accepts finite scalar types and scalar arrays, trims text and drops blank items."
+J01,Jobright,1.29.1,first,contents.d42e7fcf.js,7222,7275,1,"async function Y(){await (0,o.injectRuntimeWithRetry)",Loader delegates helper injection and checks bootstrap readiness.
+J02,Jobright,1.29.1,first,helper-app.41ea2652.js,4760064,4760097,882,let eD={taxcreditco:o.TaxCreditCo,Factory table has 79 keys in this build and creates one target-specific class.
+J03,Jobright,1.29.1,first,helper-app.41ea2652.js,3324701,3324739,842,resolveGreenhouseCustomSource)(e.href),Target detection includes a distinct Greenhouse custom URL branch.
+J04,Jobright,1.29.1,first,helper-app.41ea2652.js,3366786,3366851,842,"fillCancel.wrap(async()=>{let t=await (0,o.beginSiteRulesSession)",Base fill opens a per-site rule session.
+J05,Jobright,1.29.1,first,helper-app.41ea2652.js,1983027,1983056,399,if(o.minExtensionVersion&&0>l,Resolver overlays eligible remote tables on built-ins with a version floor.
+J06,Jobright,1.29.1,first,helper-app.41ea2652.js,3368154,3368217,842,"await this.handleResumeUpload(),await this.fillRegularFields(n)","Default pipeline orchestrates answers, upload, regular fields, history and dependent questions."
+J07,Jobright,1.29.1,first,helper-app.41ea2652.js,3401682,3401729,842,"e?.optionsMode===""searchable""&&delete t.options","Serializer strips local fields, normalizes numeric type and omits options for searchable fields."
+J08,Jobright,1.29.1,first,helper-app.41ea2652.js,3406497,3406532,842,"elements:e.map(C),parser:""internal""",Requested elements include site source and optional job and résumé identifiers.
+J09,Jobright,1.29.1,first,helper-app.41ea2652.js,3406173,3406215,842,404===e.status||405===e.status)r=await i(),Configured streaming can fall back to the ordinary background answer request.
+J10,Jobright,1.29.1,first,static/background/index.js,143146,143184,1,"/swan/autofill/fill-v2`,{method:""POST""",Background sends an option-filtered answer request to a remote service.
+J11,Jobright,1.29.1,first,helper-app.41ea2652.js,3410725,3410761,842,Ambiguous matching fields for label:,Shared handler prefers exact label keys and rejects ambiguous normalized alternatives.
+J12,Jobright,1.29.1,first,helper-app.41ea2652.js,3362910,3362956,842,"[""data-test-id"",""name"",""id"",""aria-labelledby""]","Dependent question identity combines normalized label, type and first available element marker."
+J13,Jobright,1.29.1,first,helper-app.41ea2652.js,6334661,6334725,986,"this.comboQuestionSettleMaxWaitMs=2e3,this.initialReferralScopes",HiringThing enables three conditional rounds with a quiet window and deadline.
+J14,Jobright,1.29.1,first,helper-app.41ea2652.js,3376410,3376486,842,"let i=await this.extractComboQuestionRules(),o=this.getNewComboQuestionRules",Later rounds merge newly observed and late-ready rules and filter before requesting.
+J15,Jobright,1.29.1,first,helper-app.41ea2652.js,6324284,6324356,986,captureHiringThingReferral)(e);return t?{editTargets:[t.sourceContainer],"Referral detail guard captures source scope, ownership and closure."
+J16,Jobright,1.29.1,first,helper-app.41ea2652.js,3465164,3465217,842,e.value===this.initialValue&&this.hasCurrentOptions(),"Dynamic guard checks trusted edits and revalidates ownership, value and option identity."
+J17,Jobright,1.29.1,first,helper-app.41ea2652.js,3466938,3466977,842,!this.userEdited&&this.validValue()===u,Delayed native readback checks retained state and classifies outcomes.
+J18,Jobright,1.29.1,first,helper-app.41ea2652.js,7228375,7228419,1057,"t&&r&&n?""MM/DD/YYYY"":t&&n?""MM/YYYY"":n?""YYYY""","Workday infers date granularity from month, day and year subcontrols."
+J19,Jobright,1.29.1,first,helper-app.41ea2652.js,7131353,7131400,1050,[MyWorkday][Country] refreshed-dependent-fields,"After setting country, Workday re-extracts rules and conditionally requests new answers."
+J20,Jobright,1.29.1,first,helper-app.41ea2652.js,7180224,7180260,1050,"threshold:n?.7:.5,normalize:e=>ew(e)","Workday search ranks exact, expanded and optionally fuzzy matches with mode-specific thresholds."
+J21,Jobright,1.29.1,first,helper-app.41ea2652.js,5787559,5787584,965,u?null:s?.bestMatch??null,Fuzzy matcher normalizes edit distance and abstains on a top-score tie.
+J22,Jobright,1.29.1,first,helper-app.41ea2652.js,6079547,6079615,977,"this.startEducationResolvePrefetch(),await this.fillRegularFields(r)","Greenhouse starts education lookup before regular fields, then runs runtime validation."
+J23,Jobright,1.29.1,first,helper-app.41ea2652.js,6082755,6082790,977,r.nativeOptionId===e.nativeOptionId,"Greenhouse checks root, displayed location and option identity before retaining a selection."
+J24,Jobright,1.29.1,first,helper-app.41ea2652.js,5197719,5197769,896,"await this.finishDomProgress(),this.saveBlocked=!0","Ashby requests save verification when active, then reconciles progress with DOM state."
+J25,Jobright,1.29.1,first,helper-app.41ea2652.js,5301059,5301103,896,(await Promise.all(e.map(v))).every(Boolean),Ashby groups expected controls by normalized label and can revoke filled progress.
+J26,Jobright,1.29.1,probes,helper-app.41ea2652.js,7120164,7120190,1050,"(0,g.preclickAddButtons)()","Workday waits for page and profile, attempts early country then prepares history rows."
+J27,Jobright,1.29.1,probes,helper-app.41ea2652.js,7203501,7203524,1050,"e&&(await tL(),0===tN()","On My Experience the work and education helpers target section Delete controls, then seed empty groups."
+J28,Jobright,1.29.1,probes,helper-app.41ea2652.js,7205564,7205626,1057,"await t$(e.education.length),await tq(e.workExperience.length)",Both growth loops re-count rows and stop when they fail to grow.
+J29,Jobright,1.29.1,probes,helper-app.41ea2652.js,7131804,7131889,1050,"g.expandForm)(this.answer)}),await this.taskQueue.run();let d=await (0,T.getEduRules)",After expansion Workday re-queries both kinds of history rules and starts independent work.
+J30,Jobright,1.29.1,probes,helper-app.41ea2652.js,3417328,3417372,842,No record found for employment rule at index,Shared employment execution pairs rows positionally and continues past absent records.
+J31,Jobright,1.29.1,probes,helper-app.41ea2652.js,7156956,7156997,1050,"""school""===t?e.type===o.FIELD_TYPE.SEARCH",Resolver restricts school operations by widget and separately accepts discipline.
+J32,Jobright,1.29.1,probes,helper-app.41ea2652.js,7163290,7163366,1050,"let o=t[i]?.children??[],a=o.filter(e=>w(e));if(0===a.length)return r;let l=",Record-index and child lookups run in parallel and reduce results onto their own record.
+J33,Jobright,1.29.1,probes,helper-app.41ea2652.js,7164450,7164481,1050,"await r();let s=await a;n(),o?.",The deferred education scheduler waits after independent work and falls back on lookup errors.
+J34,Jobright,1.29.1,probes,helper-app.41ea2652.js,7121093,7121141,1050,"""degree""===e.fieldType&&(""mismatched""===e.status",Workday retries degree validation only for empty or mismatched results with candidates.
+J35,Jobright,1.29.1,probes,helper-app.41ea2652.js,7137329,7137397,1050,[MyWorkday] Education runtime validation still has unresolved fields,Unresolved required education checks can revoke section success.
+J36,Jobright,1.29.1,probes,helper-app.41ea2652.js,7281290,7281324,1059,"let a=s(o,""I currently work here"")",Snapshot alignment distinguishes indexed education from employment positions and removes inapplicable end dates.
+J37,Jobright,1.29.1,probes,helper-app.41ea2652.js,7278006,7278067,1059,"f=s.timeoutMs??15e3,m=s.pollIntervalMs??100,g=s.settleMs??150",Upload path validates one nonempty file and can replace previous attachments before dispatch.
+J38,Jobright,1.29.1,probes,helper-app.41ea2652.js,7277103,7277141,1059,"a===t.normalize(""NFC"").trim()&&l&&g(l)","Progress, visible errors, filename and successful upload controls participate in the acceptance check."
+J39,Jobright,1.29.1,probes,helper-app.41ea2652.js,7279266,7279292,1059,"""accepted""!==v(p(),h.name)",Even an assigned file must pass another acceptance check after settling.
+J40,Jobright,1.29.1,probes,helper-app.41ea2652.js,7123479,7123523,1050,"a=this.getMissedComboQuestionRetryRules(e,n)",Workday merges new conditional answers with retries of eligible old fields.
+J41,Jobright,1.29.1,probes,helper-app.41ea2652.js,6080290,6080330,977,async getEducationResolvePrefetchRules(),Greenhouse derives prefetch labels from the first education rule and retains lookup tasks for this fill.
+J42,Jobright,1.29.1,probes,helper-app.41ea2652.js,6123008,6123066,977,[Greenhouse][Education] Failed to resolve prefetched field,Each cached resolution failure can resolve to null independently.
+J43,Jobright,1.29.1,probes,helper-app.41ea2652.js,6075149,6075203,977,"this.applyEducationResolvePrefetchForRule(e.label,t,r)",Education is configured to consume ready transforms first on Greenhouse.
+J44,Jobright,1.29.1,probes,helper-app.41ea2652.js,3414816,3414855,842,"a.splice(e,1);if(""rejected""===n.status)",Shared education helper consumes ready results by record index and merges changed values.
+J45,Jobright,1.29.1,probes,helper-app.41ea2652.js,5194526,5194557,896,t.every(e=>null==e.elementIndex,Ashby checks duplicate-label fallback by unique index or unanimous unindexed binary answers.
+J46,Jobright,1.29.1,probes,helper-app.41ea2652.js,5220633,5220664,896,"let n=`${t}|${u(r)}`,i=a.get(n)","Ashby caches pending school lookups per tenant and normalized school, including null outcomes."
+J47,Jobright,1.29.1,probes,helper-app.41ea2652.js,5233592,5233623,896,[Ashby][Education] safety break,Ashby waits for row growth and attempts to trim excess rows from the end.
+J48,Jobright,1.29.1,probes,helper-app.41ea2652.js,2106345,2106380,399,n.signal.aborted&&!(e instanceof p),Field skip and run cancellation have separate abort signals and error paths.
+J49,Jobright,1.29.1,probes,helper-app.41ea2652.js,3369931,3369997,842,canFillRegularAnswersIncrementally(){return this.fillRegularFields,The default incremental gate compares handler identities and rejects an adapter formatter.
+J50,Jobright,1.29.1,probes,helper-app.41ea2652.js,3371028,3371092,842,if(!this.streamRegularWindow){this.streamedRegularOperations.set,Deferred regular operations distinguish duplicate display labels by element index.
+J51,Jobright,1.29.1,probes,helper-app.41ea2652.js,3371720,3371752,842,this.streamedRegularRules.add(u),Immediate operations mark a rule before queuing it.
+J52,Jobright,1.29.1,probes,helper-app.41ea2652.js,3373648,3373681,842,!this.streamedRegularRules.has(e),The ordinary pass filters marked rules and can retrieve deferred operations.
+J53,Jobright,1.29.1,probes,helper-app.41ea2652.js,3467632,3467671,842,[AutofillStreamTasks] field task failed,"Stream tasks serialize through a promise tail, storing cancellation separately from ordinary errors."
+J54,Jobright,1.29.1,probes,helper-app.41ea2652.js,3372180,3372216,842,[BaseFiller] partial Autofill stream,The base path drains tasks and warns on partial stream completion.
+J55,Jobright,1.29.1,probes,helper-app.41ea2652.js,3459875,3459908,842,captureEpoch(){return this.epoch},A tracking accumulator accepts current answers for the captured epoch.
+J56,Jobright,1.29.1,probes,helper-app.41ea2652.js,3373399,3373508,842,getFalconResponseAnswerForTracking(){return this.falconResponseAccumulator.current()}async handleResumeUpload,The tracking reader consumes the accumulator. This does not establish write correctness.
+J58,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,3045116,3045148,842,"r.length>0||0===t.length,i=n?r:t","Visible progress uses required labels when present, otherwise all registered labels, with normalized membership."
+J59,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,3017750,3017785,836,completion_percentage:Math.round(M),Cancel logs a rounded percentage based on visible progress and a current field.
+J60,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,9173667,9173691,1217,autofill_stuck_after_30s,A timer records long-running fill state and its eventual ending with duration.
+J61,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,4011709,4011755,842,o==y.HTTP_STATUS_CODES.CLIENT_REQUEST_TIMEOUT?,"Run handler separates timeout, no elements, credit and blocked outcomes."
+J62,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,1843370,1843469,399,Array.isArray(t.fieldRequiredStatus)&&Array.isArray(t.filledFields)&&Array.isArray(t.missingFields),Completion predicate validates three arrays rather than an accuracy threshold.
+J63,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,3396261,3396304,842,"filledCount:p.length,requiredCount:c.length",Status counts use distinct intersections against raw label-array lengths and elapsed phase timestamps.
+J64,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,2066071,2066157,399,"[""totalFields"",""requiredFields"",""filledFields"",""missingFields"",""filledRequiredFields""]",Reporting filter strips designated sections and file labels and can recompute retained counts.
+J65,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,3381138,3381204,842,"this.preservedDynamicFieldLabels.has((0,w.normalizeFieldLabel)(e))",Base finalization filters preserved guarded values from the outgoing filled-field list.
+J66,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,3379431,3379491,842,"autofillSnapshot:p,submitSnapshot:a,additionalAutofillData:f",Submit-pair path snapshots again and advances the comparison baseline for later clicks.
+J67,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,3397942,3397984,842,"s=[""field-error-msg"",""helper-text--error""]",One submit click path tests for two local error classes before sending status.
+J68,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,3243271,3243295,842,"status:""pending""};A(e,M)",Separate ATS click flow registers a pending attempt with site and job context.
+J69,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,3232156,3232204,842,"action:""confirm"",attemptId:t.attemptId,pageUrl:f",Confirmation includes the attempt identifier and site-specific rule evidence.
+J70,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,3453981,3454013,842,if(a<.9||f>.1||!i||0===i.length),The rating flow uses required fill and snapshot modification thresholds before waiting for success.
+J71,Jobright,1.29.1,afterfill,helper-app.41ea2652.js,4208804,4208829,842,autofill_starrating_click,"Rating interactions capture a score, with distinct five-star and lower-score branches."
+S69,Simplify,3.1.20,profile,contentScriptMain.js,1510292,1510319,1,n=e.preferredValueKeys?.map,"The mapped resolver chooses preferred strings, lists and keyed profile data after explicit-value handling."
+S70,Simplify,3.1.20,profile,contentScriptMain.js,1510609,1510628,1,o=e.valueIsStandIn?,Stand-in fallback considers the posting currency and preferred strings. Arrays entirely nullish are treated as absent.
+S71,Simplify,3.1.20,profile,contentScriptMain.js,1507059,1507082,1,"T5=(e,t,n,a)=>{if(!e?.[",Derived values are withheld if a nonempty live string differs.
+S72,Simplify,3.1.20,profile,contentScriptMain.js,1512635,1512662,1,"w.profileValueOnly||UJ(j,k)","The scanner distinguishes fillability, manual designation and requirement after looking up a profile value."
+S73,Simplify,3.1.20,profile,contentScriptMain.js,2815359,2815382,1,"wRe=(e,t)=>{const n=gRe",A narrow two-option question about a web profile maps a populated string to yes and absent data to no.
+S74,Simplify,3.1.20,profile,contentScriptMain.js,2823957,2823987,1,"h=wRe(o,a),f=h||o.userEditedAt",Tracked questions can use a local profile mapping or a language mapping before a remote fallback.
+S75,Simplify,3.1.20,profile,contentScriptMain.js,1261476,1261516,1,a=t?.fieldNameAliases?.[n.toLowerCase()],Display normalization and configured dependencies inform disabled field checks.
+S01,Simplify,3.1.20,first,background.js,2171711,2171727,1,trigger-autofill,Keyboard command dispatches triggerFill to frame 0.
+S02,Simplify,3.1.20,first,contentScriptMain.js,4326583,4326598,1,"triggerFill""===",Content listener checks fill status and requests a user-initiated fill with continuous setting.
+S03,Simplify,3.1.20,first,contentScriptMain.js,280701,280745,1,"fetch(H.runtime.getURL(""remoteConfig.json""))",Default configuration loader reads the packaged asset.
+S04,Simplify,3.1.20,first,contentScriptMain.js,289357,289369,1,e=await Mg(),Incomplete configuration after background or stored reads leads to the packaged fallback.
+S05,Simplify,3.1.20,first,remoteConfig.json,1,24,1,"""ATS"":{""NintendoLegacy""","ATS object used for the counts of rule entries, mapped tuples and tracked selectors."
+S06,Simplify,3.1.20,first,contentScriptMain.js,2884413,2884461,1,"s.ATSKey=a,s.ATSConfig=r,s.matchedBy=""dom-probe""","URL and exclusion checks, optional identity and container checks, and embedded DOM alternatives."
+S07,Simplify,3.1.20,first,contentScriptMain.js,2774738,2774758,1,m=yield*P5({ATSKey:d,"Mapped scan precedes tracked scan and shares its status, input and element maps."
+S08,Simplify,3.1.20,first,contentScriptMain.js,761015,761027,1,function*Z$(,"Templated paths receive indexes, lengths and values plus optional fallback substitutions."
+S09,Simplify,3.1.20,first,contentScriptMain.js,1512764,1512777,1,"type:""mapped""","Mapped record stores key path, projected value, frame, hash, required, fillable and manual state."
+S10,Simplify,3.1.20,first,contentScriptMain.js,2775920,2775935,1,S>1?`${A}#${S}`,Tracked question key incorporates a label occurrence suffix. Options and node ownership are checked.
+S11,Simplify,3.1.20,first,remoteConfig.json,56706753,56706779,1,"""Workday"":{""defaultMethod""","Workday settings include React defaults, paced writes, name paths and nested experience actions."
+S12,Simplify,3.1.20,first,contentScriptMain.js,1513620,1513655,1,"claimExtraEntries:!0,refindPerEntry",Recognized Workday experience rows trigger re-finding for each entry.
+S13,Simplify,3.1.20,first,remoteConfig.json,9170339,9170363,1,"""staleInvalidFlags"":true",Greenhouse fallback marks invalid flags as potentially stale and lists scoped field and action paths.
+S14,Simplify,3.1.20,first,contentScriptMain.js,2999742,2999772,1,e.ATSConfig?.staleInvalidFlags,One advance-blocking check can ignore the adapter’s stale invalid flag.
+S15,Simplify,3.1.20,first,contentScriptMain.js,1208724,1208740,1,"react:async(e,t)",React method routes files and explicit events separately and allows conditional DOM fallback.
+S16,Simplify,3.1.20,first,contentScriptMain.js,730691,730720,1,__simplify__updateFilledInput,React bridge correlates page replies by attempt and field key.
+S17,Simplify,3.1.20,first,pageScript.js,87288,87311,1,No React event handlers,"Page-side writer requires event handlers and dispatches input, change and blur on a native select branch."
+S18,Simplify,3.1.20,first,contentScriptMain.js,1209624,1209656,1,scrollListboxToExactOption:async,Bounded paging and exact or allowlisted suffix matches for a virtualized list.
+S19,Simplify,3.1.20,first,contentScriptMain.js,1242970,1242996,1,"r.inputSelector.time||0,aC","Writer computes a deadline, dispatches actions or a method, then checks method results and timeouts."
+S20,Simplify,3.1.20,first,contentScriptMain.js,1418731,1418774,1,f.unconfirmedGroupEntry=e?.unconfirmedEntry,An unconfirmed group can block final completion despite handled fields.
+S21,Simplify,3.1.20,first,contentScriptMain.js,2817285,2817294,1,TRe=async,Tracked questions route to the unified Copilot handler or legacy requestGPTValues based on a flag.
+S22,Simplify,3.1.20,first,background.js,2138354,2138374,1,buildCopilotRequest:,"Unified builder includes question, context, job and policy with mode-specific option handling."
+S23,Simplify,3.1.20,first,background.js,2135455,2135463,1,"B6(e,20)","Unified requester chunks and retries batches, then selectively retries internal-error slots."
+S24,Simplify,3.1.20,first,contentScriptMain.js,1325913,1325928,1,userEditedAt!==,"Late-answer check compares edit state, filled state, context and the ordered option list."
+S25,Simplify,3.1.20,first,contentScriptMain.js,2823666,2823675,1,"n=YJ(o,t)",Caller applies late-answer guard when preserveUserEdits is enabled and logs the drop reason.
+S26,Simplify,3.1.20,probes,contentScriptMain.js,1309652,1309679,1,workdayExperienceUrl:window,"Workday experience adapter handles a specific section layout and retains the scope, row and page URL."
+S27,Simplify,3.1.20,probes,pageScript.js,106283,106309,1,Invalid extra-row position,"Page helper distinguishes checking, ensuring and locating profile-unbound rows."
+S28,Simplify,3.1.20,probes,pageScript.js,107970,108015,1,Earlier profile rows must be reconciled first,A pending insertion blocks a second dispatch and gaps block out-of-order additions.
+S29,Simplify,3.1.20,probes,pageScript.js,107342,107374,1,Logical Add outcome is ambiguous,The row ID sequence must append exactly one entry with the old prefix intact and no thrown dispatch.
+S30,Simplify,3.1.20,probes,pageScript.js,107748,107781,1,The bound logical row was removed,A fresh pass may rebuild bindings after removal if no addition is pending.
+S31,Simplify,3.1.20,probes,pageScript.js,116492,116509,1,expectedScope!==e,Collection scope mismatch produces changed before the ensure operation runs.
+S32,Simplify,3.1.20,probes,contentScriptMain.js,1319480,1319518,1,Work experience changed while autofill,"Bounded Workday preparation checks cancellation, URL, scope, matching row ID and connectivity."
+S33,Simplify,3.1.20,probes,contentScriptMain.js,1516347,1516353,1,d<v+50,Extra-entry discovery is bounded and receives undefined profile data.
+S34,Simplify,3.1.20,probes,contentScriptMain.js,1241281,1241313,1,a=e.inputSelector.awaitRemountMs,Generic mapped field writer can resolve a stale node and optionally wait for remount.
+S35,Simplify,3.1.20,probes,remoteConfig.json,43318595,43318617,1,"""awaitRemountMs"":12000",Oracle Cloud experience employer-name rule sets a 12-second remount budget.
+S36,Simplify,3.1.20,probes,contentScriptMain.js,171904,171933,1,otherMatchingInputs.has(a[0]),Generic file target search rejects ambiguous replacements and previously competing inputs.
+S37,Simplify,3.1.20,probes,contentScriptMain.js,182135,182153,1,"Ls.set(e,t)})(m,l)",File writer records the generated file and its owning control before checking receipt.
+S38,Simplify,3.1.20,probes,contentScriptMain.js,180211,180230,1,"Kc=async(e,t,n,a,i)","Confirmation branches on control connectivity, replacement identity and observable receipt signals."
+S39,Simplify,3.1.20,probes,contentScriptMain.js,177158,177187,1,"dc(r.scope.input,r.scope)===e","Receipt reuse checks source, names, current target, on-page evidence and local invalid state."
+S40,Simplify,3.1.20,probes,contentScriptMain.js,820164,820183,1,"v&&""Greenhouse""===t",Specific Greenhouse recovery requires a connected control with a tracked file after the initial writer succeeds.
+S41,Simplify,3.1.20,probes,contentScriptMain.js,817128,817165,1,"TI=async({input:e,normalizedProfile:t",Greenhouse detects a particular upload error and offers a text fallback after a short observation window.
+S42,Simplify,3.1.20,probes,contentScriptMain.js,802309,802326,1,"MP=async(e,t,n)=>",Résumé text lookup prefers a matching preview and can fall back to the matching candidate résumé.
+S43,Simplify,3.1.20,probes,contentScriptMain.js,817665,817692,1,i.value.trim()&&i.value!==t,Different nonempty textarea content is preserved and treated as handled by this helper.
+S44,Simplify,3.1.20,probes,remoteConfig.json,62941165,62941203,1,"""profileCorrectionPromptEnabled"":false",Correction prompt defaults off in this snapshot with eight eligible keys.
+S45,Simplify,3.1.20,probes,contentScriptMain.js,1406222,1406253,1,profileCorrectionWritableKeys??,"Correction builder checks eligible keys, a unique live response and a genuine difference."
+S46,Simplify,3.1.20,probes,contentScriptMain.js,1405320,1405346,1,"abstain:""inconsistent_map""",Resolver abstains on ambiguity or conflicting maps and handles inversions in boolean question wording.
+S47,Simplify,3.1.20,probes,contentScriptMain.js,1482330,1482368,1,!0===r?.profileCorrectionPromptEnabled,Correction prompt is conditional on both configuration and user preference.
+S48,Simplify,3.1.20,probes,contentScriptMain.js,1325349,1325376,1,"HJ=(e,{includeOptions:t=!1}","Request identity serializes label, section and form context. Optional choices are sorted."
+S49,Simplify,3.1.20,probes,contentScriptMain.js,1325572,1325607,1,"zJ=({trackedInput:e,prefetchMiss:t}","Follow-up eligibility requires choices, no existing answer and no edit, with exclusions."
+S50,Simplify,3.1.20,probes,contentScriptMain.js,2829722,2829757,1,$.current.reaskedWithOptions.has(r),The gated follow-up deduplicates by context and requests with edit preservation.
+S51,Simplify,3.1.20,probes,remoteConfig.json,62940964,62940998,1,"""jevRealtimeAutofillEnabled"":false",The packaged realtime switch is disabled.
+S52,Simplify,3.1.20,probes,remoteConfig.json,62941045,62941082,1,"""optionsCatalogPrefetchEnabled"":false",The packaged option catalog prefetch switch is disabled.
+S53,Simplify,3.1.20,probes,contentScriptMain.js,1325818,1325833,1,"qJ=(e,t=!1)=>!t",Only certain drop reasons permit another attempt when the applicant has not skipped.
+S56,Simplify,3.1.20,afterfill,contentScriptMain.js,245665,245693,1,"method:""trackAnalyticsEvent""",The content helper distinguishes analytics events from the separate user-event helper.
+S57,Simplify,3.1.20,afterfill,background.js,206641,206665,1,"zd=async({name:e,event:t","Background analytics processing is conditional and can attach extension version, config version and platform."
+S58,Simplify,3.1.20,afterfill,contentScriptMain.js,1481131,1481148,1,"name:""fill"",event","The fill event covers filled, paused and error status, including wall time and diagnostic summaries."
+S59,Simplify,3.1.20,afterfill,contentScriptMain.js,1410885,1410908,1,manualHiddenOverlapMs:a,Engine duration subtracts manual and hidden intervals and adds back their bounded overlap.
+S60,Simplify,3.1.20,afterfill,contentScriptMain.js,1411353,1411368,1,deadWaitCount:0,Timing rollup counts status-bearing rows and records slowest paths with dead wait included.
+S61,Simplify,3.1.20,afterfill,contentScriptMain.js,1412551,1412568,1,p1=e=>{const t=[],Question diagnostics are capped at 40 tracked questions with truncated labels and reasons.
+S62,Simplify,3.1.20,afterfill,contentScriptMain.js,1417677,1417695,1,f.fillableCount+=1,"Progress eligibility depends on relevance, selection, fill state, manual flags and waiting conditions."
+S63,Simplify,3.1.20,afterfill,contentScriptMain.js,1419272,1419301,1,f.filledCount/f.fillableCount,Complete-without-error can display 100 percent when only some fields were filled.
+S64,Simplify,3.1.20,afterfill,contentScriptMain.js,1381137,1381179,1,"name:""ai_autofill_value_readback_mismatch""",Early Copilot readback mismatch within the first two seconds can establish a separate baseline.
+S65,Simplify,3.1.20,afterfill,contentScriptMain.js,1381748,1381780,1,"name:""ai_autofill_value_changed""",Later changes compare with readback or fill and a snapshot flag suppresses repeated reporting.
+S66,Simplify,3.1.20,afterfill,contentScriptMain.js,1465612,1465640,1,failureSignature:a.signature,"The page reports advanced or failed with a failure signature, attempt count and form digest."
+S67,Simplify,3.1.20,afterfill,background.js,250604,250630,1,"?""analyticOnly"":""noRecord""","Background recording distinguishes submitted, analyticOnly and noRecord and includes answer counts."
+S68,Simplify,3.1.20,afterfill,background.js,254488,254528,1,"name:""submission_duplicate_lane_skipped""",The recent-submission check uses a 30-second window and key selection varies by application path.

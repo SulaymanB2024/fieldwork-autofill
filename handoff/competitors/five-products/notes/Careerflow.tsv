@@ -1,0 +1,26 @@
+C01	contentScript.bundle.js	getFormSelectors(expectedFormSelectorsVersion)	A stale or missing form selector cache triggers a service fetch using an expected version.
+C02	contentScript.bundle.js	if (urlRegex.test(getHostUrl()))	RootWrapper matches URL patterns, stores a chosen form and locates submission controls.
+C03	contentScript.bundle.js	var runAutofill =	Panel request tests for a chosen selector, delegates to populateJobForm and reports lifecycle status.
+C04	contentScript.bundle.js	AutoFillManager.prototype.checkIfCacheExpired	Configuration and profile refresh use a one-hour timestamp and account comparison.
+C05	contentScript.bundle.js	AutoFillManager.prototype.retrieveUserRelatedData	Profile detail, role, LinkedIn data, questionnaire and location are combined where available.
+C06	contentScript.bundle.js	AutoFillManager.prototype.retrieveAndSetFormFilledData	Reads label and structured answer histories, with empty-map fallback on error.
+C07	contentScript.bundle.js	AutoFillManager.prototype.execute =	After preparing data, fillBasicData determines which of two extraction flows runs.
+C08	contentScript.bundle.js	BaseQuestionExtractor.prototype.execute	Question containers use the first configured CSS query.
+C09	contentScript.bundle.js	BaseLabelExtractor.prototype.extractLabelText	First label text and fallback child nodes supply label candidates.
+C10	contentScript.bundle.js	AutoFillManager.prototype.createJobFormQuestionInstance =	Raw and cleaned labels, DOM references, profile and maps become one record per labelled question.
+C11	contentScript.bundle.js	cleanedLabelTextToInstanceMapping[transformedLabelText]	One record per transformed label receives a category from a batch lookup.
+C12	contentScript.bundle.js	keys: cleanedLabelTexts	Category service receives an array of cleaned keys by POST.
+C13	contentScript.bundle.js	var executeAutoFillHandlerUsingManualSelector	Ordered handlers optionally consult saved answers, then categories, then configured selectors.
+C14	contentScript.bundle.js	questionAnswer = exactMatchedKeyData || normalizedMatchedKeyData	Exact lowercase trimmed label has priority over a match with required markers removed.
+C15	contentScript.bundle.js	CategoryBasedHandler.prototype.getAnswer	Categories address profile fields with optional value translation, including mappings for sensitive questions.
+C16	contentScript.bundle.js	SystemValueHandler.prototype.getAnswer	Selector fallback compares a matched node's parent to the first extracted field before profile lookup.
+C17	contentScript.bundle.js	var parsedSelector = JSON.parse((_c = formSelector	Structured selectors carry resume paths, named fields and optional nested section actions.
+C18	contentScript.bundle.js	ThirdPartyPrevDataMapping.prototype.getAnswer	Structured flow maps section and field keys into historical values, with a separate profile lookup handler below.
+C19	contentScript.bundle.js	AutoFillManager.prototype.uploadResumeCombined	Resolves a CSS or XPath file input and optionally polls for a completion marker.
+C20	contentScript.bundle.js	autofillFieldFillerInstance.fillFields(filledJobFormQuestionInstance[0])	Each resolved question is passed serially to the shared writer after a 100 ms pause.
+C21	contentScript.bundle.js	BaseAutofillFieldFiller.prototype.fillFields	Writer branches on current value, selected index and checked state and returns no per-control success record.
+C22	contentScript.bundle.js	BaseAutofillFieldFiller.prototype.setDropdownValue	Select options allow exact value, exact text or prefix matches during a full option scan.
+C23	contentScript.bundle.js	BaseAutofillFieldFiller.prototype.setInputBoxValue	Empty input writes set the property and attribute, emit events and annotate a parent node.
+C24	contentScript.bundle.js	var submitButtonClickHandler =	Click on a configured button invokes form-data collection independently of ATS acceptance.
+C25	contentScript.bundle.js	postData.globalUserFormFilledData	Feedback path prepares answer maps and a policy flag for a post alongside URL and size-limited HTML.
+C26	contentScript.bundle.js	tabUrl.match('jobs.lever.co/	Lever apply view reconstructs the listing URL for a separate job information iframe.

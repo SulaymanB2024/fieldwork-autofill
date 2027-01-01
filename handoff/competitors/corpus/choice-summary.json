@@ -1,0 +1,858 @@
+{
+ "method": "Isolated JavaScript helper replay, with reviewed source slices and simple object shims. See slices.json for delimiters and adaptations, including settings.",
+ "unit": "One ordered list of two fully visible choices. Same 32 cases twice, with a and b reversed. The two orders are paired. All 16 answerable cases have gold identity a. The 16 other cases call for abstention.",
+ "assumptions": [
+  "Literal and equivalent cases have one allowed answer. Ambiguous and absent cases require abstention. The oracle is editorial and is supplied in full.",
+  "Identities a and b are immutable. Options expose labels as text and data-automation-label, and opaque values bucketa and bucketb. No hidden context is supplied. Each branch uses its own interface.",
+  "SP_options returns strings. A duplicate returned label is recorded as label_only, a proposal with unresolved identity. An unchanged label need not resolve to an unchanged option ID.",
+  "A null selection means no option chosen at this stage. It does not establish what any fallback would do.",
+  "Two JR settings are sensitivity runs. JR_default is the helper default. The surrounding Workday route has its own cases, thresholds and normalizer.",
+  "The cases deliberately overrepresent collisions and hard negatives. No random sampling, confidence intervals, latency estimates or product ranking."
+ ],
+ "formulas": {
+  "precision_on_proposals": "correct_pick / (correct_pick + wrong_available + proposed_when_should_abstain)",
+  "correct_given_available": "correct_pick / (correct_pick + missed_available + wrong_available)",
+  "proposal_rate_when_should_abstain": "proposed_when_should_abstain / (proposed_when_should_abstain + abstain_as_required)",
+  "changed_on_reversal": "case IDs where a, b, label_only or null differs between orders",
+  "correct_decision_both_orders": "number of distinct cases whose two outcomes both equal the oracle",
+  "zero_denominator": null
+ },
+ "results": [
+  {
+   "slice": "JR_default",
+   "product": "Jobright",
+   "scope": "Isolated Levenshtein helper with built-in trim and case folding. Default threshold 1.",
+   "overall": {
+    "ordered_trials": 64,
+    "correct_pick": 16,
+    "missed_available": 16,
+    "wrong_available": 0,
+    "abstain_as_required": 32,
+    "proposed_when_should_abstain": 0,
+    "precision_on_proposals": 1.0,
+    "correct_given_available": 0.5,
+    "proposal_rate_when_should_abstain": 0.0,
+    "changed_on_reversal": [],
+    "correct_decision_both_orders": 24
+   },
+   "by_family": {
+    "literal": {
+     "ordered_trials": 16,
+     "correct_pick": 16,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 1.0,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 8
+    },
+    "equivalent": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 16,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": null,
+     "correct_given_available": 0.0,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 0
+    },
+    "ambiguous": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 16,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": null,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.0,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 8
+    },
+    "absent": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 16,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": null,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.0,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 8
+    }
+   }
+  },
+  {
+   "slice": "JR_070",
+   "product": "Jobright",
+   "scope": "Isolated Levenshtein helper with built-in trim and case folding. Sensitivity setting 0.7. The Workday caller has other matching stages and a different normalizer.",
+   "overall": {
+    "ordered_trials": 64,
+    "correct_pick": 22,
+    "missed_available": 10,
+    "wrong_available": 0,
+    "abstain_as_required": 26,
+    "proposed_when_should_abstain": 6,
+    "precision_on_proposals": 0.78571,
+    "correct_given_available": 0.6875,
+    "proposal_rate_when_should_abstain": 0.1875,
+    "changed_on_reversal": [],
+    "correct_decision_both_orders": 24
+   },
+   "by_family": {
+    "literal": {
+     "ordered_trials": 16,
+     "correct_pick": 16,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 1.0,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 8
+    },
+    "equivalent": {
+     "ordered_trials": 16,
+     "correct_pick": 6,
+     "missed_available": 10,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 0.375,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 3
+    },
+    "ambiguous": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 14,
+     "proposed_when_should_abstain": 2,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.125,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 7
+    },
+    "absent": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 12,
+     "proposed_when_should_abstain": 4,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.25,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 6
+    }
+   }
+  },
+  {
+   "slice": "JR_050",
+   "product": "Jobright",
+   "scope": "Isolated Levenshtein helper with built-in trim and case folding. Sensitivity setting 0.5. The Workday caller has other matching stages and a different normalizer.",
+   "overall": {
+    "ordered_trials": 64,
+    "correct_pick": 24,
+    "missed_available": 6,
+    "wrong_available": 2,
+    "abstain_as_required": 22,
+    "proposed_when_should_abstain": 10,
+    "precision_on_proposals": 0.66667,
+    "correct_given_available": 0.75,
+    "proposal_rate_when_should_abstain": 0.3125,
+    "changed_on_reversal": [],
+    "correct_decision_both_orders": 23
+   },
+   "by_family": {
+    "literal": {
+     "ordered_trials": 16,
+     "correct_pick": 16,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 1.0,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 8
+    },
+    "equivalent": {
+     "ordered_trials": 16,
+     "correct_pick": 8,
+     "missed_available": 6,
+     "wrong_available": 2,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 0.8,
+     "correct_given_available": 0.5,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 4
+    },
+    "ambiguous": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 14,
+     "proposed_when_should_abstain": 2,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.125,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 7
+    },
+    "absent": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 8,
+     "proposed_when_should_abstain": 8,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.5,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 4
+    }
+   }
+  },
+  {
+   "slice": "SI_page",
+   "product": "Simplify",
+   "scope": "One fully visible page of the exact-option action. Single target without synonyms. Use label attribute for each option. Stop before click.",
+   "overall": {
+    "ordered_trials": 64,
+    "correct_pick": 26,
+    "missed_available": 6,
+    "wrong_available": 0,
+    "abstain_as_required": 28,
+    "proposed_when_should_abstain": 4,
+    "precision_on_proposals": 0.86667,
+    "correct_given_available": 0.8125,
+    "proposal_rate_when_should_abstain": 0.125,
+    "changed_on_reversal": [
+     "D21",
+     "D22"
+    ],
+    "correct_decision_both_orders": 27
+   },
+   "by_family": {
+    "literal": {
+     "ordered_trials": 16,
+     "correct_pick": 16,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 1.0,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 8
+    },
+    "equivalent": {
+     "ordered_trials": 16,
+     "correct_pick": 10,
+     "missed_available": 6,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 0.625,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 5
+    },
+    "ambiguous": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 12,
+     "proposed_when_should_abstain": 4,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.25,
+     "changed_on_reversal": [
+      "D21",
+      "D22"
+     ],
+     "correct_decision_both_orders": 6
+    },
+    "absent": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 16,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": null,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.0,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 8
+    }
+   }
+  },
+  {
+   "slice": "JW_local",
+   "product": "JobWizard",
+   "scope": "One round of generic choice ranking, bundled fallback functions, p() returns null. No external scorer, aliases, location restriction or exact-only flag.",
+   "overall": {
+    "ordered_trials": 64,
+    "correct_pick": 30,
+    "missed_available": 2,
+    "wrong_available": 0,
+    "abstain_as_required": 24,
+    "proposed_when_should_abstain": 8,
+    "precision_on_proposals": 0.78947,
+    "correct_given_available": 0.9375,
+    "proposal_rate_when_should_abstain": 0.25,
+    "changed_on_reversal": [
+     "D21",
+     "D22"
+    ],
+    "correct_decision_both_orders": 27
+   },
+   "by_family": {
+    "literal": {
+     "ordered_trials": 16,
+     "correct_pick": 16,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 1.0,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 8
+    },
+    "equivalent": {
+     "ordered_trials": 16,
+     "correct_pick": 14,
+     "missed_available": 2,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 0.875,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 7
+    },
+    "ambiguous": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 12,
+     "proposed_when_should_abstain": 4,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.25,
+     "changed_on_reversal": [
+      "D21",
+      "D22"
+     ],
+     "correct_decision_both_orders": 6
+    },
+    "absent": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 12,
+     "proposed_when_should_abstain": 4,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.25,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 6
+    }
+   }
+  },
+  {
+   "slice": "CH_rank",
+   "product": "Chegg",
+   "scope": "Positive typeahead winner loop over a nonempty list. A null result indicates no winning option. No inference about whether free text remains.",
+   "overall": {
+    "ordered_trials": 64,
+    "correct_pick": 30,
+    "missed_available": 0,
+    "wrong_available": 2,
+    "abstain_as_required": 4,
+    "proposed_when_should_abstain": 28,
+    "precision_on_proposals": 0.5,
+    "correct_given_available": 0.9375,
+    "proposal_rate_when_should_abstain": 0.875,
+    "changed_on_reversal": [
+     "D14",
+     "D16",
+     "D17",
+     "D18",
+     "D19",
+     "D20",
+     "D21",
+     "D22",
+     "D23",
+     "D24",
+     "D29"
+    ],
+    "correct_decision_both_orders": 16
+   },
+   "by_family": {
+    "literal": {
+     "ordered_trials": 16,
+     "correct_pick": 16,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 1.0,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 8
+    },
+    "equivalent": {
+     "ordered_trials": 16,
+     "correct_pick": 14,
+     "missed_available": 0,
+     "wrong_available": 2,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 0.875,
+     "correct_given_available": 0.875,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [
+      "D14",
+      "D16"
+     ],
+     "correct_decision_both_orders": 6
+    },
+    "ambiguous": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 16,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 1.0,
+     "changed_on_reversal": [
+      "D17",
+      "D18",
+      "D19",
+      "D20",
+      "D21",
+      "D22",
+      "D23",
+      "D24"
+     ],
+     "correct_decision_both_orders": 0
+    },
+    "absent": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 4,
+     "proposed_when_should_abstain": 12,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.75,
+     "changed_on_reversal": [
+      "D29"
+     ],
+     "correct_decision_both_orders": 2
+    }
+   }
+  },
+  {
+   "slice": "EN_popup",
+   "product": "Enhancv",
+   "scope": "Lazy popup option resolver, with all supplied rows returned by the popup query.",
+   "overall": {
+    "ordered_trials": 64,
+    "correct_pick": 26,
+    "missed_available": 6,
+    "wrong_available": 0,
+    "abstain_as_required": 10,
+    "proposed_when_should_abstain": 22,
+    "precision_on_proposals": 0.54167,
+    "correct_given_available": 0.8125,
+    "proposal_rate_when_should_abstain": 0.6875,
+    "changed_on_reversal": [
+     "D17",
+     "D18",
+     "D19",
+     "D20",
+     "D21",
+     "D22",
+     "D23"
+    ],
+    "correct_decision_both_orders": 18
+   },
+   "by_family": {
+    "literal": {
+     "ordered_trials": 16,
+     "correct_pick": 16,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 1.0,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 8
+    },
+    "equivalent": {
+     "ordered_trials": 16,
+     "correct_pick": 10,
+     "missed_available": 6,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 0.625,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 5
+    },
+    "ambiguous": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 2,
+     "proposed_when_should_abstain": 14,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.875,
+     "changed_on_reversal": [
+      "D17",
+      "D18",
+      "D19",
+      "D20",
+      "D21",
+      "D22",
+      "D23"
+     ],
+     "correct_decision_both_orders": 1
+    },
+    "absent": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 8,
+     "proposed_when_should_abstain": 8,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.5,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 4
+    }
+   }
+  },
+  {
+   "slice": "FA_native",
+   "product": "FastApply",
+   "scope": "Native select through the final candidate before any focus or dispatch. Supplied nonsemantic option values are identical across tools.",
+   "overall": {
+    "ordered_trials": 64,
+    "correct_pick": 31,
+    "missed_available": 0,
+    "wrong_available": 1,
+    "abstain_as_required": 0,
+    "proposed_when_should_abstain": 32,
+    "precision_on_proposals": 0.48438,
+    "correct_given_available": 0.96875,
+    "proposal_rate_when_should_abstain": 1.0,
+    "changed_on_reversal": [
+     "D14",
+     "D17",
+     "D18",
+     "D19",
+     "D20",
+     "D21",
+     "D22",
+     "D23",
+     "D24",
+     "D27"
+    ],
+    "correct_decision_both_orders": 15
+   },
+   "by_family": {
+    "literal": {
+     "ordered_trials": 16,
+     "correct_pick": 16,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 1.0,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 8
+    },
+    "equivalent": {
+     "ordered_trials": 16,
+     "correct_pick": 15,
+     "missed_available": 0,
+     "wrong_available": 1,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 0.9375,
+     "correct_given_available": 0.9375,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [
+      "D14"
+     ],
+     "correct_decision_both_orders": 7
+    },
+    "ambiguous": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 16,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 1.0,
+     "changed_on_reversal": [
+      "D17",
+      "D18",
+      "D19",
+      "D20",
+      "D21",
+      "D22",
+      "D23",
+      "D24"
+     ],
+     "correct_decision_both_orders": 0
+    },
+    "absent": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 16,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 1.0,
+     "changed_on_reversal": [
+      "D27"
+     ],
+     "correct_decision_both_orders": 0
+    }
+   }
+  },
+  {
+   "slice": "SP_options",
+   "product": "SpeedyApply",
+   "scope": "One satisfied synthetic keyword rule with response set to query. Original helper returns text. A non-unique returned label is counted as a proposal with unresolved identity.",
+   "overall": {
+    "ordered_trials": 64,
+    "correct_pick": 31,
+    "missed_available": 0,
+    "wrong_available": 1,
+    "abstain_as_required": 6,
+    "proposed_when_should_abstain": 26,
+    "precision_on_proposals": 0.53448,
+    "correct_given_available": 0.96875,
+    "proposal_rate_when_should_abstain": 0.8125,
+    "changed_on_reversal": [
+     "D04",
+     "D17",
+     "D18",
+     "D19",
+     "D20",
+     "D23",
+     "D24",
+     "D26"
+    ],
+    "correct_decision_both_orders": 18
+   },
+   "by_family": {
+    "literal": {
+     "ordered_trials": 16,
+     "correct_pick": 15,
+     "missed_available": 0,
+     "wrong_available": 1,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 0.9375,
+     "correct_given_available": 0.9375,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [
+      "D04"
+     ],
+     "correct_decision_both_orders": 7
+    },
+    "equivalent": {
+     "ordered_trials": 16,
+     "correct_pick": 16,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 1.0,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 8
+    },
+    "ambiguous": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 16,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 1.0,
+     "changed_on_reversal": [
+      "D17",
+      "D18",
+      "D19",
+      "D20",
+      "D23",
+      "D24"
+     ],
+     "correct_decision_both_orders": 0
+    },
+    "absent": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 6,
+     "proposed_when_should_abstain": 10,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.625,
+     "changed_on_reversal": [
+      "D26"
+     ],
+     "correct_decision_both_orders": 3
+    }
+   }
+  },
+  {
+   "slice": "HU_option",
+   "product": "Huntr",
+   "scope": "Option search with a text() and each() shim over plain objects. No DOM setter or callbacks.",
+   "overall": {
+    "ordered_trials": 64,
+    "correct_pick": 24,
+    "missed_available": 8,
+    "wrong_available": 0,
+    "abstain_as_required": 8,
+    "proposed_when_should_abstain": 24,
+    "precision_on_proposals": 0.5,
+    "correct_given_available": 0.75,
+    "proposal_rate_when_should_abstain": 0.75,
+    "changed_on_reversal": [
+     "D17",
+     "D18",
+     "D19",
+     "D20",
+     "D21",
+     "D22",
+     "D23",
+     "D24"
+    ],
+    "correct_decision_both_orders": 16
+   },
+   "by_family": {
+    "literal": {
+     "ordered_trials": 16,
+     "correct_pick": 14,
+     "missed_available": 2,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 0.875,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 7
+    },
+    "equivalent": {
+     "ordered_trials": 16,
+     "correct_pick": 10,
+     "missed_available": 6,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 0,
+     "precision_on_proposals": 1.0,
+     "correct_given_available": 0.625,
+     "proposal_rate_when_should_abstain": null,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 5
+    },
+    "ambiguous": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 0,
+     "proposed_when_should_abstain": 16,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 1.0,
+     "changed_on_reversal": [
+      "D17",
+      "D18",
+      "D19",
+      "D20",
+      "D21",
+      "D22",
+      "D23",
+      "D24"
+     ],
+     "correct_decision_both_orders": 0
+    },
+    "absent": {
+     "ordered_trials": 16,
+     "correct_pick": 0,
+     "missed_available": 0,
+     "wrong_available": 0,
+     "abstain_as_required": 8,
+     "proposed_when_should_abstain": 8,
+     "precision_on_proposals": 0.0,
+     "correct_given_available": null,
+     "proposal_rate_when_should_abstain": 0.5,
+     "changed_on_reversal": [],
+     "correct_decision_both_orders": 4
+    }
+   }
+  }
+ ]
+}

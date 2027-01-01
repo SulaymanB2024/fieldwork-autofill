@@ -1,0 +1,216 @@
+[
+ {
+  "product": "Simplify",
+  "version": "3.1.20",
+  "store": "https://chromewebstore.google.com/detail/simplify-copilot-autofill/pbanhockgagggenencehbnadejlgchfc",
+  "crx_sha256": "ff183fcd2da5f6799c7eda2a729de29b2f27fef49c6976911463bdd399b224f5",
+  "extension_id": "pbanhockgagggenencehbnadejlgchfc",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/Simplify",
+  "cohort": "first",
+  "findings": 73,
+  "rea_functions": 46,
+  "choice_slices": [
+   "SI_page"
+  ],
+  "diagnostic_slices": [
+   "SI_url",
+   "SI_time"
+  ]
+ },
+ {
+  "product": "Jobright",
+  "version": "1.29.1",
+  "store": "https://chromewebstore.google.com/detail/jobright-autofill-%E2%80%93-insta/odcnpipkhjegpefkfplmedhmkmmhmoko",
+  "crx_sha256": "b3cfdc40e070faff56cc4b4df329696a289f9d2000ecd4ec3f32f33c87b76bf0",
+  "extension_id": "odcnpipkhjegpefkfplmedhmkmmhmoko",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/Jobright",
+  "cohort": "first",
+  "findings": 74,
+  "rea_functions": 69,
+  "choice_slices": [
+   "JR_default",
+   "JR_070",
+   "JR_050"
+  ],
+  "diagnostic_slices": [
+   "JR_progress",
+   "JR_fact"
+  ]
+ },
+ {
+  "product": "SpeedyApply",
+  "version": "2.29.0",
+  "store": "https://chromewebstore.google.com/detail/speedyapply-job-applicati/mbgjopdedgonlbpikjfibkccpmhjbnag",
+  "crx_sha256": "6550288da6c97d4c6ada8b303311aaefb33db3a9e5fbe3ca8772ca9eb4b56501",
+  "extension_id": "mbgjopdedgonlbpikjfibkccpmhjbnag",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/SpeedyApply",
+  "cohort": "first",
+  "findings": 31,
+  "rea_functions": 24,
+  "choice_slices": [
+   "SP_options"
+  ],
+  "diagnostic_slices": []
+ },
+ {
+  "product": "Huntr",
+  "version": "2.0.45",
+  "store": "https://chromewebstore.google.com/detail/huntr-job-search-tracker/mihdfbecejheednfigjpdacgeilhlmnf",
+  "crx_sha256": "b02a3bc65134f99ea42fbd301206ab39c350d2cd933a4b7bb738617c8f5ef9b4",
+  "extension_id": "mihdfbecejheednfigjpdacgeilhlmnf",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/Huntr",
+  "cohort": "first",
+  "findings": 25,
+  "rea_functions": 19,
+  "choice_slices": [
+   "HU_option"
+  ],
+  "diagnostic_slices": []
+ },
+ {
+  "product": "Careerflow",
+  "version": "2.20.14",
+  "store": "https://chromewebstore.google.com/detail/careerflow-ai-job-applica/iadokddofjgcgjpjlfhngclhpmaelnli",
+  "crx_sha256": "56f7774a94a9cfeef60bd9055d30226fa8c4b3d23c1e4d3ab513a042413d3d84",
+  "extension_id": "iadokddofjgcgjpjlfhngclhpmaelnli",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/Careerflow",
+  "cohort": "first",
+  "findings": 26,
+  "rea_functions": 15,
+  "choice_slices": [],
+  "diagnostic_slices": []
+ },
+ {
+  "product": "JobWizard",
+  "version": "1.1.64",
+  "store": "https://chromewebstore.google.com/detail/autofill-job-applications/kbhgdbfkbgkokgkkdhnnlmkhnokjmfib",
+  "crx_sha256": "6be4db009222cf13502983d52069753053c6600910aeac17bdd4576d66a1ad17",
+  "extension_id": "kbhgdbfkbgkokgkkdhnnlmkhnokjmfib",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/JobWizard",
+  "cohort": "expansion",
+  "findings": 14,
+  "rea_functions": 9,
+  "choice_slices": [
+   "JW_local"
+  ],
+  "diagnostic_slices": []
+ },
+ {
+  "product": "JobFill",
+  "version": "1.7.51",
+  "store": "https://chromewebstore.google.com/detail/autofill-smartly-jobfill/kbgfilncepjeoodogmebahnloidgaibg",
+  "crx_sha256": "a56b8cb0fb81fb1751339f869cf35e2bdf2f87e978975cf3f8f35ca3c53d957a",
+  "extension_id": "kbgfilncepjeoodogmebahnloidgaibg",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/JobFill",
+  "cohort": "expansion",
+  "findings": 18,
+  "rea_functions": 12,
+  "choice_slices": [],
+  "diagnostic_slices": [
+   "JF_key",
+   "JF_text"
+  ]
+ },
+ {
+  "product": "Enhancv",
+  "version": "1.3.57",
+  "store": "https://chromewebstore.google.com/detail/job-applications-tracker/ojfdbbfppbmahphbcchcodhfnkhoejoc",
+  "crx_sha256": "1c24c75c518e7cb99309d9e02a8e7cf9b7570f57adafa3255e7af0ce7166eb64",
+  "extension_id": "ojfdbbfppbmahphbcchcodhfnkhoejoc",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/Enhancv",
+  "cohort": "expansion",
+  "findings": 16,
+  "rea_functions": 16,
+  "choice_slices": [
+   "EN_popup"
+  ],
+  "diagnostic_slices": []
+ },
+ {
+  "product": "FastApply",
+  "version": "10.27",
+  "store": "https://chromewebstore.google.com/detail/fastapply-free-ai-automat/aokdahpjojkcjlnlbjlecolfcnhjndnd",
+  "crx_sha256": "6654a6e8cb075f60767ee8d2aa74faff43e6968c1d76f2b95a695e7bfcfae435",
+  "extension_id": "aokdahpjojkcjlnlbjlecolfcnhjndnd",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/FastApply",
+  "cohort": "expansion",
+  "findings": 16,
+  "rea_functions": 8,
+  "choice_slices": [
+   "FA_native"
+  ],
+  "diagnostic_slices": []
+ },
+ {
+  "product": "OwlApply",
+  "version": "2.5.0",
+  "store": "https://chromewebstore.google.com/detail/owlapply-ai-autofill-job/pbglgmekagjpmeiifbhkdbabcinndalm",
+  "crx_sha256": "bfce4ef39608640a6c58a9e4b95d57aa0efbbbb53f5c38e286caa41bb9eec913",
+  "extension_id": "pbglgmekagjpmeiifbhkdbabcinndalm",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/OwlApply",
+  "cohort": "expansion",
+  "findings": 14,
+  "rea_functions": 10,
+  "choice_slices": [],
+  "diagnostic_slices": []
+ },
+ {
+  "product": "Zippia",
+  "version": "2.9.4.61222",
+  "store": "https://chromewebstore.google.com/detail/zippia-autofill-job-appli/jilkhjfakcninakdpdaphnljmkibpmki",
+  "crx_sha256": "7f4ce846b8e9a5d80238e52fc01085d441609d40cf06e42ce0054e478372ae09",
+  "extension_id": "jilkhjfakcninakdpdaphnljmkibpmki",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/Zippia",
+  "cohort": "expansion",
+  "findings": 14,
+  "rea_functions": 11,
+  "choice_slices": [],
+  "diagnostic_slices": []
+ },
+ {
+  "product": "FrogHire",
+  "version": "3.17.0",
+  "store": "https://chromewebstore.google.com/detail/froghireai-ai-resume-job/jabnaledogdghdbckajlnbipcdicinom",
+  "crx_sha256": "296693aca42a61959451536bdc127706ce83fc5f1c066f1151794fd9f675301f",
+  "extension_id": "jabnaledogdghdbckajlnbipcdicinom",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/FrogHire",
+  "cohort": "expansion",
+  "findings": 16,
+  "rea_functions": 15,
+  "choice_slices": [],
+  "diagnostic_slices": [
+   "FH_label"
+  ]
+ },
+ {
+  "product": "Chegg",
+  "version": "1.20.47",
+  "store": "https://chromewebstore.google.com/detail/internships-by-chegg-job/bdajpmjpnhcfpipnkmggehijfgmmlgjo",
+  "crx_sha256": "c0a19cfbc9e279df8a49fd91f5743676adeac9cdeef4676a9368cf468e9d1096",
+  "extension_id": "bdajpmjpnhcfpipnkmggehijfgmmlgjo",
+  "manifest_version": 3,
+  "snapshot_folder": "/workspace/job-autofill/Chegg",
+  "cohort": "expansion",
+  "findings": 19,
+  "rea_functions": 14,
+  "choice_slices": [
+   "CH_rank"
+  ],
+  "diagnostic_slices": [
+   "CH_progress",
+   "CH_name"
+  ]
+ }
+]

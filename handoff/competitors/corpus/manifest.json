@@ -1,0 +1,190 @@
+{
+ "study": "Job autofill after the profile is available",
+ "schema_version": "1.0",
+ "scope": "Client-side question detection, fact selection, writing, validation, recovery, review and measurement. Excludes acquisition, onboarding, backend internals and employer submission.",
+ "selection": "Five prior extensions and eight additional public Chrome packages chosen for contrasting engineering approaches. Targeted sample, no market ranking.",
+ "entry_points": [
+  "takeaways",
+  "product-map",
+  "decisions",
+  "choice-summary",
+  "measurement"
+ ],
+ "counts": {
+  "products": 13,
+  "added_products": 8,
+  "static_findings": 356,
+  "added_findings": 127,
+  "rea_runs": 19,
+  "rea_function_extracts": 268,
+  "findings_in_extracts": 297,
+  "rea_parse_failures": 0,
+  "choice_products": 8,
+  "choice_settings": 10,
+  "choice_cases": 32,
+  "ordered_choice_evaluations": 640,
+  "additional_diagnostics": 21,
+  "live_runs": 0,
+  "proposed_tests": 151,
+  "paired_trials_planned": 120
+ },
+ "interpretation": {
+  "observed": "Direct static client evidence. Configuration, plan, environment and servers can change reachability.",
+  "measured": "Only the exact helper slices in replay-results were run with synthetic inputs. No real user data or live form. Product completion rates, broad performance rankings and backend logic are unknown.",
+  "proposed": "Decisions, acceptance criteria and full-form measurement are recommendations. No new extension was built. No real application was submitted."
+ },
+ "locations": "All offsets in findings, slices and rea-functions are zero-based half-open UTF-8 byte ranges in the original file. Lines in findings are one-based. Source paths are relative to the product snapshot. Hashes were checked against CRX entries.",
+ "rea": {
+  "repository": "https://github.com/morluto/rea",
+  "version": "7.2.0",
+  "mode": "analyze-javascript-application --semantic-analysis complete --detail summary",
+  "selection": "Citations mapped to bounded enclosing functions with a parser. Shared functions deduplicated within each file and pass. Expression slices wrapped in parentheses and a trailing semicolon. Method slices placed in class Sample. This reduces analysis volume. Token billing was not observed.",
+  "limitation": "All 19 runs report unknown semantic coverage. A successful parse only establishes syntactic processing of a selected function. External bindings and service logic remain unresolved. Source review and replay provide separate evidence."
+ },
+ "replay": {
+  "environment": "Node.js 24.22.3, no external dependencies",
+  "command": "node /workspace/autofill-corpus/replay.cjs /workspace/job-autofill",
+  "expected_stdout_sha256": "76915ca3d69a013a26ae90e8e17d52809602e898741212b421cb9f6b52440ba3",
+  "details": "Replay uses exact unpacked versions retained in the workspace. The data archive omits original third-party packages. Replaying a downloaded archive requires those source files. Hash checks reject changed sources. The standalone JSON holds the data tables. The ZIP adds replay.cjs and separate files."
+ },
+ "files": {
+  "acceptance.jsonl": {
+   "description": "151 proposed regression cases. The first 24 are site scenarios and the remainder correspond to eight additional competitors. They specify desired outcomes and are unexecuted.",
+   "bytes": 36768,
+   "sha256": "6c469c73d14fcda2435f1e7fe45438b8792c57689b2822d3c5b30139d5c0af88",
+   "rows": 151
+  },
+  "adapters.jsonl": {
+   "description": "Jobright factory entries. Hook flags identify explicit members. A zero does not exclude inherited or delegated handling. Seven cross-product pairings are analyst aliases.",
+   "bytes": 34433,
+   "sha256": "9259dcc1a955eaccd6d93fa5315ed63f871b3d5123d9575c7a2baa5a2ffbd883",
+   "rows": 79
+  },
+  "choice-inputs.json": {
+   "description": "32 synthetic two-option cases with explicit oracle and rationale. D denotes a choice case.",
+   "bytes": 6697,
+   "sha256": "14b97437e689ce3cd1d554294cf9610a0b4718af386a36e35cc09c4971225583",
+   "rows": 32
+  },
+  "choice-pairs.jsonl": {
+   "description": "45 within-case comparisons of ten settings on 64 orders. A correct decision includes expected abstention. Shared proposals require matching non-null option IDs. Two Jobright variants are sensitivity settings.",
+   "bytes": 9884,
+   "sha256": "e684da62e713bf7ac74341d8bfd62d158174a7bacb4e2178d3e2ec6adb011f1d",
+   "rows": 45
+  },
+  "choice-summary.json": {
+   "description": "Per-slice and per-family decision results, including definitions, assumptions and reversal cases.",
+   "bytes": 25276,
+   "sha256": "880c11d9cf783d11ffa818db447451b636a8d3ea1bc961ff9d1cebfb5909ac75",
+   "rows": null
+  },
+  "decisions.jsonl": {
+   "description": "Proposed design rules. Priority 0 covers correctness and ownership. Priority 1 covers scheduling, cost and maintenance. Each record links to source evidence and proposed or replayed tests.",
+   "bytes": 13052,
+   "sha256": "7b13bc05e92ebbc33c0d0ecb84e93033bd644805b7741028059a6e53b7fab9ec",
+   "rows": 16
+  },
+  "diagnostic-inputs.json": {
+   "description": "21 synthetic diagnostic inputs. X denotes a diagnostic case.",
+   "bytes": 4981,
+   "sha256": "1a3c2b758297b32f0fa5f05c9cea098033799266c4bde790283c6a92fd750765",
+   "rows": 21
+  },
+  "dispatch.jsonl": {
+   "description": "Packaged route or configuration inventory for three products. A routing key does not prove active support.",
+   "bytes": 36600,
+   "sha256": "efe50c26aed200963befa314402af6b4fbefe45b5485aa5159d16626bbee2b13",
+   "rows": 273
+  },
+  "field-map.jsonl": {
+   "description": "Simplify candidate definitions for four ATS configurations. Counts describe config alternatives and can include multiple entries for one semantic field.",
+   "bytes": 190229,
+   "sha256": "26f2e431eadfefce10d1dc9b2423db4ed849da7165d49199e399c8add00e295d",
+   "rows": 606
+  },
+  "findings.jsonl": {
+   "description": "Static client observations. Anchors locate a branch. Read its containing logic for context. Null test or scope means a first-cohort entry with context in traces, decisions or the earlier site tests. Implication and expect are analyst judgments.",
+   "bytes": 209379,
+   "sha256": "55772b33a859bb8a246d2a9c0842bd9d230979a71b32e157eabccf0a6e4c8578",
+   "rows": 356
+  },
+  "measurement.json": {
+   "description": "Proposed scoring populations, event states, privacy limits, formulas and lab controls.",
+   "bytes": 8351,
+   "sha256": "395f04a81668c919fb167029b5a12c6cbfd26efc968064e5f2847934b3f15b49",
+   "rows": null
+  },
+  "product-map.jsonl": {
+   "description": "One structured engineering trace per product. Use decisions to follow the synthesis.",
+   "bytes": 8011,
+   "sha256": "41988fae95cf059850dceb99812da74dcfb101bf156b4c6583521de2480d9a17",
+   "rows": 13
+  },
+  "products.json": {
+   "description": "Chrome Web Store listings, versions, CRX SHA-256 and workspace snapshot directories. No popularity ranking.",
+   "bytes": 6843,
+   "sha256": "18fe08d7cf9476e47dd2014c43c75be27cf3189585127fe86a72c2b5c8f7dc0b",
+   "rows": 13
+  },
+  "rea-functions.jsonl": {
+   "description": "Reviewed function locations and wrapper hashes. Findings absent here rely on direct source or config analysis.",
+   "bytes": 85515,
+   "sha256": "0fcaa51731118f1ed74c95d8f6d61387a5c36dd5da9c590987171f45f3f54d3d",
+   "rows": 268
+  },
+  "rea-runs.jsonl": {
+   "description": "REA 7.2.0 focused semantic runs joined by product and batch. Each count applies to selected extracts only.",
+   "bytes": 4731,
+   "sha256": "e1d0d8b92c18937b4145d15d1e505b7f06753123d5db7857859cae4a0df43f94",
+   "rows": 19
+  },
+  "replay-results.jsonl": {
+   "description": "Raw ordered option proposals and diagnostic outputs. Join slice to slices.id, case to input id. A and B order is encoded as ab or ba with stable lowercase identities.",
+   "bytes": 54395,
+   "sha256": "76915ca3d69a013a26ae90e8e17d52809602e898741212b421cb9f6b52440ba3",
+   "rows": 661
+  },
+  "replay.cjs": {
+   "description": "Offline research harness for the selected pure computations using locally pinned files. No background script, content script, application UI or vendor service is launched.",
+   "bytes": 2494,
+   "sha256": "f5d0e7f11bba2a638a15e47f635c6254caa7a36f3f264d5ce66ce9093961c5aa",
+   "rows": null
+  },
+  "rules.jsonl": {
+   "description": "Simplify rule object inventory. Counts apply to packaged configuration only.",
+   "bytes": 32949,
+   "sha256": "63696c14d278fcc92c8003c6b1137d561754faaf1fa47c82e8938fda96dbd09d",
+   "rows": 166
+  },
+  "slices.json": {
+   "description": "Source offsets, SHA-256, exact settings and plain-object glue used for replay. String segments are harness glue. Object segments are source ranges, concatenated in order.",
+   "bytes": 11982,
+   "sha256": "3b620f8602b81d995088a53d38676a945b60dfb4016556363418e12e328be8ed",
+   "rows": 19
+  },
+  "source-files.jsonl": {
+   "description": "Original package files containing at least one finding. Join by product and file.",
+   "bytes": 4163,
+   "sha256": "754cddaf808f34330db6e1e824bb8d1c8dbe244ca75f910580b0c15ca8cb2fc1",
+   "rows": 29
+  },
+  "takeaways.json": {
+   "description": "Empirical conclusions and priority order. Source identifiers resolve to slices and replay cases.",
+   "bytes": 4471,
+   "sha256": "e17e6e2dec76317670f55c303c15fa44d3836ba024f6254c7c750e661e0fd149",
+   "rows": null
+  },
+  "traces.jsonl": {
+   "description": "Citation-indexed sections of the prior engineering notes. Time-relative claims are scoped to the original static pass.",
+   "bytes": 75900,
+   "sha256": "05640fef9d5548f56a9176d78a7f08bdfae5696648752d01671728d05cff5054",
+   "rows": 48
+  },
+  "trial-plan.jsonl": {
+   "description": "Unexecuted paired trial design for Jobright and Simplify across Workday, Greenhouse, Ashby and Lever. All rows have status unrun.",
+   "bytes": 27060,
+   "sha256": "1907f28a28f2fde7ccf2509e58549076c9b44d934ecb7d61053102f0c289c8cf",
+   "rows": 240
+  }
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "scope": "Existing profile to in-browser review. Isolated helper outcomes are measurable. The rate at which complete real applications are correct without repair is unknown for all 13 products.",
+ "conclusions": [
+  {
+   "result": "Simplify and JobWizard each satisfied the oracle in both orders for 27 of 32 cases. Of 32 ordered answerable trials, the Simplify branch returned 26 correct and JobWizard returned 30. Of 32 ordered abstention trials they made 4 and 8 proposals respectively.",
+   "source": [
+    "SI_page",
+    "JW_local"
+   ],
+   "decision": "R06",
+   "reason": "Start with narrow exact matching and escalate unresolved cases. Measure new correct matches and new erroneous guesses separately."
+  },
+  {
+   "result": "The same two branches proposed the identical option identity 30 times. Four of those agreements were incorrect, all on distinct identities with repeated labels. Both branches changed identity when the list was reversed.",
+   "source": [
+    "SI_page",
+    "JW_local",
+    "D21",
+    "D22"
+   ],
+   "decision": "R06",
+   "reason": "Agreement can reflect shared order dependence. Reject a label-only tie before ranking."
+  },
+  {
+   "result": "A post hoc exclusion of the two duplicate-label cases leaves Simplify with 26 correct choices, 6 misses, 28 appropriate abstentions and zero picks on the remaining negative orders. This is a sensitivity analysis on the same fixtures.",
+   "source": [
+    "SI_page",
+    "D21",
+    "D22"
+   ],
+   "decision": "R06",
+   "reason": "Test identity collision checks on new forms and larger lists before drawing performance conclusions."
+  },
+  {
+   "result": "For the isolated Jobright helper, lowering threshold from 1 to 0.70 yielded six extra correct picks and six extra proposals on negative trials. Lowering to 0.50 yielded two more correct picks, two wrong picks on answerable cases and four more proposals on negatives.",
+   "source": [
+    "JR_default",
+    "JR_070",
+    "JR_050"
+   ],
+   "decision": "R06",
+   "reason": "Use per-field policies. A fixed global threshold trades abstention against wrong commitments. The surrounding Workday path has additional logic."
+  },
+  {
+   "result": "FastApply made 31 correct picks in 32 answerable orders but made a proposal in all 32 negative orders. Only 15 of 32 cases were handled correctly in both orders.",
+   "source": [
+    "FA_native",
+    "D14",
+    "D27"
+   ],
+   "decision": "R06",
+   "reason": "Include explicit no-match cases in every adapter test. A high hit count on answerable questions can hide risky behavior."
+  },
+  {
+   "result": "The Jobright progress helper mapped one filled City label to two rows. FrogHire’s reducer retained a successful City and omitted the other City error. The Chegg helper yielded 100 for zero required questions.",
+   "source": [
+    "X01",
+    "X14",
+    "X08"
+   ],
+   "decision": "R15",
+   "reason": "Do not compare vendor progress percentages. Record one outcome per active occurrence with a frozen baseline."
+  },
+  {
+   "result": "A missing portfolio URL yielded No in the Simplify helper. Jobright preserved explicit false and zero as strings. JobFill collapsed C, C++ and C# to one key.",
+   "source": [
+    "X04",
+    "X15",
+    "X16",
+    "X11",
+    "X12",
+    "X13"
+   ],
+   "decision": "R01",
+   "reason": "Retain typed truth states and original text up to the final control transform."
+  },
+  {
+   "result": "The saved-answer helper in JobFill selected the old row on a shared ID despite the newer record matching all other scored attributes. A zero-point short-label tie chose the newer value.",
+   "source": [
+    "X18",
+    "X19"
+   ],
+   "decision": "R14",
+   "reason": "Partition memory by subject, record and question context before computing similarity."
+  },
+  {
+   "result": "A 20-second Simplify timing input with 11 seconds manual and 8 hidden, overlapping for 6, produced 7 seconds of engine time.",
+   "source": [
+    "X07"
+   ],
+   "decision": "R15",
+   "reason": "Count interval unions rather than subtracting overlapping waits twice. Report both engine and wall time."
+  }
+ ],
+ "priority_order": [
+  "Record field identity and independently auditable outcomes before tuning answer coverage.",
+  "Add typed local resolution, explicit ownership and control-specific verification.",
+  "Overlap expensive independent work after dependency invalidation and cancellation are covered.",
+  "Tune promotion of approximate candidates only on held-out, consented fixtures."
+ ]
+}

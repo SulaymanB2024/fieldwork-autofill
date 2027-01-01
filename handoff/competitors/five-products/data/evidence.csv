@@ -1,0 +1,133 @@
+id,product,version,file,byte_start,byte_end,line,anchor,observation,probe
+C01,Careerflow,2.20.14,contentScript.bundle.js,17238946,17238992,485796,getFormSelectors(expectedFormSelectorsVersion),A stale or missing form selector cache triggers a service fetch using an expected version.,C01.js
+C02,Careerflow,2.20.14,contentScript.bundle.js,17287229,17287261,486733,if (urlRegex.test(getHostUrl())),"RootWrapper matches URL patterns, stores a chosen form and locates submission controls.",C02.js
+C03,Careerflow,2.20.14,contentScript.bundle.js,17385741,17385758,488949,var runAutofill =,"Panel request tests for a chosen selector, delegates to populateJobForm and reports lifecycle status.",
+C04,Careerflow,2.20.14,contentScript.bundle.js,14838452,14838497,437117,AutoFillManager.prototype.checkIfCacheExpired,Configuration and profile refresh use a one-hour timestamp and account comparison.,
+C05,Careerflow,2.20.14,contentScript.bundle.js,14842344,14842393,437184,AutoFillManager.prototype.retrieveUserRelatedData,"Profile detail, role, LinkedIn data, questionnaire and location are combined where available.",
+C06,Careerflow,2.20.14,contentScript.bundle.js,14836801,14836855,437086,AutoFillManager.prototype.retrieveAndSetFormFilledData,"Reads label and structured answer histories, with empty-map fallback on error.",
+C07,Careerflow,2.20.14,contentScript.bundle.js,14863493,14863528,437541,AutoFillManager.prototype.execute =,"After preparing data, fillBasicData determines which of two extraction flows runs.",
+C08,Careerflow,2.20.14,contentScript.bundle.js,14775681,14775720,436133,BaseQuestionExtractor.prototype.execute,Question containers use the first configured CSS query.,C08.js
+C09,Careerflow,2.20.14,contentScript.bundle.js,14773756,14773801,436100,BaseLabelExtractor.prototype.extractLabelText,First label text and fallback child nodes supply label candidates.,C09.js
+C10,Careerflow,2.20.14,contentScript.bundle.js,14829623,14829680,437013,AutoFillManager.prototype.createJobFormQuestionInstance =,"Raw and cleaned labels, DOM references, profile and maps become one record per labelled question.",
+C11,Careerflow,2.20.14,contentScript.bundle.js,14828185,14828240,436988,cleanedLabelTextToInstanceMapping[transformedLabelText],One record per transformed label receives a category from a batch lookup.,C11.js
+C12,Careerflow,2.20.14,contentScript.bundle.js,5024322,5024345,137905,keys: cleanedLabelTexts,Category service receives an array of cleaned keys by POST.,C12.js
+C13,Careerflow,2.20.14,contentScript.bundle.js,14865827,14865872,437590,var executeAutoFillHandlerUsingManualSelector,"Ordered handlers optionally consult saved answers, then categories, then configured selectors.",
+C14,Careerflow,2.20.14,contentScript.bundle.js,14783225,14783289,436279,questionAnswer = exactMatchedKeyData || normalizedMatchedKeyData,Exact lowercase trimmed label has priority over a match with required markers removed.,C14.js
+C15,Careerflow,2.20.14,contentScript.bundle.js,14785553,14785593,436326,CategoryBasedHandler.prototype.getAnswer,"Categories address profile fields with optional value translation, including mappings for sensitive questions.",C15.js
+C16,Careerflow,2.20.14,contentScript.bundle.js,14793997,14794035,436421,SystemValueHandler.prototype.getAnswer,Selector fallback compares a matched node's parent to the first extracted field before profile lookup.,C16.js
+C17,Careerflow,2.20.14,contentScript.bundle.js,14818272,14818322,436833,var parsedSelector = JSON.parse((_c = formSelector,"Structured selectors carry resume paths, named fields and optional nested section actions.",C17.js
+C18,Careerflow,2.20.14,contentScript.bundle.js,14811603,14811648,436733,ThirdPartyPrevDataMapping.prototype.getAnswer,"Structured flow maps section and field keys into historical values, with a separate profile lookup handler below.",C18.js
+C19,Careerflow,2.20.14,contentScript.bundle.js,14850394,14850440,437313,AutoFillManager.prototype.uploadResumeCombined,Resolves a CSS or XPath file input and optionally polls for a completion marker.,
+C20,Careerflow,2.20.14,contentScript.bundle.js,14861941,14862013,437502,autofillFieldFillerInstance.fillFields(filledJobFormQuestionInstance[0]),Each resolved question is passed serially to the shared writer after a 100 ms pause.,C20.js
+C21,Careerflow,2.20.14,contentScript.bundle.js,14807232,14807276,436650,BaseAutofillFieldFiller.prototype.fillFields,"Writer branches on current value, selected index and checked state and returns no per-control success record.",C21.js
+C22,Careerflow,2.20.14,contentScript.bundle.js,14802076,14802126,436556,BaseAutofillFieldFiller.prototype.setDropdownValue,"Select options allow exact value, exact text or prefix matches during a full option scan.",C21.js
+C23,Careerflow,2.20.14,contentScript.bundle.js,14804301,14804351,436592,BaseAutofillFieldFiller.prototype.setInputBoxValue,"Empty input writes set the property and attribute, emit events and annotate a parent node.",C21.js
+C24,Careerflow,2.20.14,contentScript.bundle.js,17196237,17196267,485018,var submitButtonClickHandler =,Click on a configured button invokes form-data collection independently of ATS acceptance.,
+C25,Careerflow,2.20.14,contentScript.bundle.js,6034524,6034557,166218,postData.globalUserFormFilledData,Feedback path prepares answer maps and a policy flag for a post alongside URL and size-limited HTML.,C25.js
+C26,Careerflow,2.20.14,contentScript.bundle.js,15604181,15604209,454074,tabUrl.match('jobs.lever.co/,Lever apply view reconstructs the listing URL for a separate job information iframe.,C26.js
+H01,Huntr,2.0.45,background.bundle.js,122912,122945,1,/job-source/application-autofills,Background loader retrieves application strategies.,
+H02,Huntr,2.0.45,content.bundle.js,2446746,2446774,369,a.cssSelectorPresenceMatch&&,"Strategy dispatch accepts a URL substring, list or DOM presence.",H02.js
+H03,Huntr,2.0.45,content.bundle.js,2727510,2727534,369,jobApplicationElements:l,Tab state separates matching fields from parsed job details.,H03.js
+H04,Huntr,2.0.45,content.bundle.js,2447004,2447020,369,e.iframeUrlMatch,Frame discovery matches a child frame URL.,H04.js
+H05,Huntr,2.0.45,content.bundle.js,2447326,2447344,369,autofill.bundle.js,Injects the dedicated frame parser and writer.,H05.js
+H06,Huntr,2.0.45,autofill.bundle.js,869535,869565,298,PARSE_IFRAME_AUTOFILL_ELEMENTS,Frame receiver separates discovery and filling.,H06.js
+H07,Huntr,2.0.45,content.bundle.js,2504699,2504719,369,n.constantFieldValue,"A field specification pairs the source with selector, type, wait and transforms.",H07.js
+H08,Huntr,2.0.45,autofill.bundle.js,858985,859000,298,TEMPLATE_STRING,Field transforms include string interpolation and named value maps.,H08.js
+H09,Huntr,2.0.45,autofill.bundle.js,860734,860762,298,degreeType-workdayDegreeType,Degree conversion is lossy and salary periods have iCIMS aliases.,H08.js
+H10,Huntr,2.0.45,autofill.bundle.js,859147,859198,298,$(a).text().toLowerCase().includes(t.toLowerCase()),Option search keeps a substring match until an exact match.,H10.js
+H11,Huntr,2.0.45,autofill.bundle.js,862089,862108,298,"case""select"":if(!r)",The select branch can resolve even without a matching option.,H11.js
+H12,Huntr,2.0.45,autofill.bundle.js,862315,862336,298,"case""workdayDropdown""",Popup choice is translated to the underlying data value.,H11.js
+H13,Huntr,2.0.45,autofill.bundle.js,863048,863077,298,"case""icimsSearchableDropdown""",A fixed delay precedes scanning list items.,H11.js
+H14,Huntr,2.0.45,autofill.bundle.js,863961,863981,298,Resume_FileNameLabel,One upload path observes the filename after the change event.,H14.js
+H15,Huntr,2.0.45,autofill.bundle.js,865873,865906,298,spl-input.c-spl-phone-field-input,Phone field uses nested open shadow roots.,H15.js
+H16,Huntr,2.0.45,autofill.bundle.js,866173,866206,298,"case""smartRecruitersAutocomplete""",The autocomplete writer types into an inner input.,H11.js
+H17,Huntr,2.0.45,autofill.bundle.js,868977,869003,298,e.addMoreButtonCssSelector,Repeatable group creates and waits for the next indexed row.,H17.js
+H18,Huntr,2.0.45,autofill.bundle.js,868315,868341,298,"r=v(e.applicationFields,t)",Top-level and grouped work are joined by a promise barrier.,H18.js
+H19,Huntr,2.0.45,content.bundle.js,2726117,2726149,369,a.domElementToWatch&&setInterval,Page setup checks periodically for a configured watch target.,H19.js
+H20,Huntr,2.0.45,content.bundle.js,2448322,2448329,369,Xj[o]=i,Mutation observer reacts to child and attribute changes.,H20.js
+H21,Huntr,2.0.45,content.bundle.js,2511178,2511194,369,Autofill Details,Results UI distinguishes grouped and single fields.,H21.js
+H22,Huntr,2.0.45,content.bundle.js,2509699,2509711,369,"yI(l,k).then","Content UI routes frame or local fills, then records results.",H22.js
+H23,Huntr,2.0.45,autofill.bundle.js,864811,864827,298,"case""breezyDate""",Specialized date format and Angular notifications.,H11.js
+H24,Huntr,2.0.45,autofill.bundle.js,868196,868232,298,"fieldValue:f,fieldInputCssSelector:l","Results append on handler resolution, failures keep prior results.",H24.js
+H25,Huntr,2.0.45,autofill.bundle.js,858894,858911,298,"return i(e,t,r-1)",Bounded predicate polling in the frame helper.,H25.js
+J01,Jobright,1.29.1,contents.d42e7fcf.js,7222,7275,1,"async function Y(){await (0,o.injectRuntimeWithRetry)",Loader delegates helper injection and checks bootstrap readiness.,J01.js
+J02,Jobright,1.29.1,helper-app.41ea2652.js,4760064,4760097,882,let eD={taxcreditco:o.TaxCreditCo,Factory table has 79 keys in this build and creates one target-specific class.,J02.js
+J03,Jobright,1.29.1,helper-app.41ea2652.js,3324701,3324739,842,resolveGreenhouseCustomSource)(e.href),Target detection includes a distinct Greenhouse custom URL branch.,J03.js
+J04,Jobright,1.29.1,helper-app.41ea2652.js,3366786,3366851,842,"fillCancel.wrap(async()=>{let t=await (0,o.beginSiteRulesSession)",Base fill opens a per-site rule session.,J04.js
+J05,Jobright,1.29.1,helper-app.41ea2652.js,1983027,1983056,399,if(o.minExtensionVersion&&0>l,Resolver overlays eligible remote tables on built-ins with a version floor.,J05.js
+J06,Jobright,1.29.1,helper-app.41ea2652.js,3368154,3368217,842,"await this.handleResumeUpload(),await this.fillRegularFields(n)","Default pipeline orchestrates answers, upload, regular fields, history and dependent questions.",J06.js
+J07,Jobright,1.29.1,helper-app.41ea2652.js,3401682,3401729,842,"e?.optionsMode===""searchable""&&delete t.options","Serializer strips local fields, normalizes numeric type and omits options for searchable fields.",J07.js
+J08,Jobright,1.29.1,helper-app.41ea2652.js,3406497,3406532,842,"elements:e.map(C),parser:""internal""",Requested elements include site source and optional job and résumé identifiers.,J08.js
+J09,Jobright,1.29.1,helper-app.41ea2652.js,3406173,3406215,842,404===e.status||405===e.status)r=await i(),Configured streaming can fall back to the ordinary background answer request.,J09.js
+J10,Jobright,1.29.1,static/background/index.js,143146,143184,1,"/swan/autofill/fill-v2`,{method:""POST""",Background sends an option-filtered answer request to a remote service.,J10.js
+J11,Jobright,1.29.1,helper-app.41ea2652.js,3410725,3410761,842,Ambiguous matching fields for label:,Shared handler prefers exact label keys and rejects ambiguous normalized alternatives.,J11.js
+J12,Jobright,1.29.1,helper-app.41ea2652.js,3362910,3362956,842,"[""data-test-id"",""name"",""id"",""aria-labelledby""]","Dependent question identity combines normalized label, type and first available element marker.",J12.js
+J13,Jobright,1.29.1,helper-app.41ea2652.js,6334661,6334725,986,"this.comboQuestionSettleMaxWaitMs=2e3,this.initialReferralScopes",HiringThing enables three conditional rounds with a quiet window and deadline.,J13.js
+J14,Jobright,1.29.1,helper-app.41ea2652.js,3376410,3376486,842,"let i=await this.extractComboQuestionRules(),o=this.getNewComboQuestionRules",Later rounds merge newly observed and late-ready rules and filter before requesting.,J14.js
+J15,Jobright,1.29.1,helper-app.41ea2652.js,6324284,6324356,986,captureHiringThingReferral)(e);return t?{editTargets:[t.sourceContainer],"Referral detail guard captures source scope, ownership and closure.",J15.js
+J16,Jobright,1.29.1,helper-app.41ea2652.js,3465164,3465217,842,e.value===this.initialValue&&this.hasCurrentOptions(),"Dynamic guard checks trusted edits and revalidates ownership, value and option identity.",J16.js
+J17,Jobright,1.29.1,helper-app.41ea2652.js,3466938,3466977,842,!this.userEdited&&this.validValue()===u,Delayed native readback checks retained state and classifies outcomes.,J17.js
+J18,Jobright,1.29.1,helper-app.41ea2652.js,7228375,7228419,1057,"t&&r&&n?""MM/DD/YYYY"":t&&n?""MM/YYYY"":n?""YYYY""","Workday infers date granularity from month, day and year subcontrols.",J18.js
+J19,Jobright,1.29.1,helper-app.41ea2652.js,7131353,7131400,1050,[MyWorkday][Country] refreshed-dependent-fields,"After setting country, Workday re-extracts rules and conditionally requests new answers.",J19.js
+J20,Jobright,1.29.1,helper-app.41ea2652.js,7180224,7180260,1050,"threshold:n?.7:.5,normalize:e=>ew(e)","Workday search ranks exact, expanded and optionally fuzzy matches with mode-specific thresholds.",J20.js
+J21,Jobright,1.29.1,helper-app.41ea2652.js,5787559,5787584,965,u?null:s?.bestMatch??null,Fuzzy matcher normalizes edit distance and abstains on a top-score tie.,J21.js
+J22,Jobright,1.29.1,helper-app.41ea2652.js,6079547,6079615,977,"this.startEducationResolvePrefetch(),await this.fillRegularFields(r)","Greenhouse starts education lookup before regular fields, then runs runtime validation.",J22.js
+J23,Jobright,1.29.1,helper-app.41ea2652.js,6082755,6082790,977,r.nativeOptionId===e.nativeOptionId,"Greenhouse checks root, displayed location and option identity before retaining a selection.",J23.js
+J24,Jobright,1.29.1,helper-app.41ea2652.js,5197719,5197769,896,"await this.finishDomProgress(),this.saveBlocked=!0","Ashby requests save verification when active, then reconciles progress with DOM state.",J24.js
+J25,Jobright,1.29.1,helper-app.41ea2652.js,5301059,5301103,896,(await Promise.all(e.map(v))).every(Boolean),Ashby groups expected controls by normalized label and can revoke filled progress.,J25.js
+P01,SpeedyApply,2.29.0,content-scripts/content.js,924667,924675,69,FI.find(,First route accepting URL or selector supplies a script.,P01.js
+P02,SpeedyApply,2.29.0,content-scripts/content.js,904109,904126,68,"script:PI,pattern",Start of 28-entry route table including Workday.,
+P03,SpeedyApply,2.29.0,content-scripts/content.js,925311,925330,69,ap.onProvideProfile,Child receives a requested profile via frame relay.,P01.js
+P04,SpeedyApply,2.29.0,content-scripts/content.js,901329,901341,68,function PI(,Workday attaches per-page tasks and checks error markers.,P04.js
+P05,SpeedyApply,2.29.0,content-scripts/content.js,903587,903622,68,applyFlowSupplementaryQuestionsPage,Multiple Workday page names dispatch to one questionnaire reader.,P04.js
+P06,SpeedyApply,2.29.0,content-scripts/content.js,898021,898033,68,function OI(,"Questionnaire reads rich text, opens options and correlates answers by index.",P06.js
+P07,SpeedyApply,2.29.0,content-scripts/content.js,725332,725344,64,function Bj(,Built-in profile rules precede the stored response list.,P07.js
+P08,SpeedyApply,2.29.0,content-scripts/content.js,725458,725470,64,function Vj(,Structured profile generates phrase and count rules.,P08.js
+P09,SpeedyApply,2.29.0,content-scripts/content.js,726856,726868,64,function Wj(,"Question exclusions, thresholds and option tie handling.",P09.js
+P10,SpeedyApply,2.29.0,content-scripts/content.js,726586,726598,64,function Hj(,Tokenizer retains unique words and filters short stop words.,P10.js
+P11,SpeedyApply,2.29.0,content-scripts/content.js,878205,878217,67,function iI(,Workday follows the listbox relationship and waits through placeholders.,P11.js
+P12,SpeedyApply,2.29.0,content-scripts/content.js,881940,881952,67,function lI(,Native prototype setters and bubbling events after common input helper.,P12.js
+P13,SpeedyApply,2.29.0,content-scripts/content.js,701612,701644,64,function K(e){return new Promise,XPath wait reschedules on animation frames.,P13.js
+P14,SpeedyApply,2.29.0,content-scripts/content.js,701878,701890,64,function XA(,Alternate wait has timeout and retry counts.,P14.js
+P15,SpeedyApply,2.29.0,content-scripts/content.js,884946,884958,67,function pI(,Work history creates missing indexed containers.,P15.js
+P16,SpeedyApply,2.29.0,content-scripts/content.js,881354,881366,67,function cI(,Workday removes existing uploads before adding a resume.,P16.js
+P17,SpeedyApply,2.29.0,content-scripts/content.js,732253,732265,64,function eM(,Captures responses only if a step disappears before a deadline.,P17.js
+P18,SpeedyApply,2.29.0,content-scripts/content.js,899204,899216,68,function kI(,Capture skips indexes considered answered by the script.,P18.js
+P19,SpeedyApply,2.29.0,background.js,322432,322444,65,function Dh(,Responses indexed by sorted terms are stored locally and queued for sync.,P19.js
+P20,SpeedyApply,2.29.0,content-scripts/content.js,707472,707492,64,speedyapply-generate,Inline drafting control reads prompt text from a neighboring label.,P20.js
+P21,SpeedyApply,2.29.0,background.js,329881,329908,65,/api/ext/autofill/response`,"Generated answer request uses profile, prompt and job context.",P21.js
+P22,SpeedyApply,2.29.0,content-scripts/content.js,777574,777586,64,function hN(,Two Greenhouse layouts use separate fill sequences and completion signals.,P22.js
+P23,SpeedyApply,2.29.0,content-scripts/content.js,899741,899756,68,function AI(e){,Workday review has distinct settings for saving and submission.,P23.js
+P24,SpeedyApply,2.29.0,content-scripts/content.js,773679,773691,64,function uN(,One Greenhouse reader uses the shared question matcher.,P24.js
+P25,SpeedyApply,2.29.0,content-scripts/content.js,703439,703469,64,"function Y(e,t,n=!1,r=document",Common field helper emits keyboard events around setting the value.,P25.js
+P26,SpeedyApply,2.29.0,background.js,323105,323158,65,"/api/ext/sync/response`,requestOptions:{method:`POST`",Background sync batches new saved answers.,P26.js
+P27,SpeedyApply,2.29.0,content-scripts/content.js,884762,884781,67,await pI(e.jobData),Experience stage coordinates several distinct data groups.,P27.js
+P28,SpeedyApply,2.29.0,content-scripts/content.js,725166,725198,64,function zj(){return new Promise,Reads the saved response list from local storage.,
+P29,SpeedyApply,2.29.0,content-scripts/content.js,710285,710309,64,type:`GENERATE_RESPONSE`,Inline answer control streams text to a textarea and emits input changes.,
+P30,SpeedyApply,2.29.0,background.js,333659,333689,67,from:`autofill.requestProfile`,Background relay table directs requests up and profiles back to child frames.,
+P31,SpeedyApply,2.29.0,content-scripts/content.js,700788,700813,64,"function G(e,t=document){",CSS waiter resolves on a match and observes subtree changes.,
+S01,Simplify,3.1.20,background.js,2171711,2171727,1,trigger-autofill,Keyboard command dispatches triggerFill to frame 0.,S01.js
+S02,Simplify,3.1.20,contentScriptMain.js,4326583,4326598,1,"triggerFill""===",Content listener checks fill status and requests a user-initiated fill with continuous setting.,S02.js
+S03,Simplify,3.1.20,contentScriptMain.js,280701,280745,1,"fetch(H.runtime.getURL(""remoteConfig.json""))",Default configuration loader reads the packaged asset.,S03.js
+S04,Simplify,3.1.20,contentScriptMain.js,289357,289369,1,e=await Mg(),Incomplete configuration after background or stored reads leads to the packaged fallback.,S04.js
+S05,Simplify,3.1.20,remoteConfig.json,1,24,1,"""ATS"":{""NintendoLegacy""","ATS object used for the counts of rule entries, mapped tuples and tracked selectors.",
+S06,Simplify,3.1.20,contentScriptMain.js,2884413,2884461,1,"s.ATSKey=a,s.ATSConfig=r,s.matchedBy=""dom-probe""","URL and exclusion checks, optional identity and container checks, and embedded DOM alternatives.",S06.js
+S07,Simplify,3.1.20,contentScriptMain.js,2774738,2774758,1,m=yield*P5({ATSKey:d,"Mapped scan precedes tracked scan and shares its status, input and element maps.",S07.js
+S08,Simplify,3.1.20,contentScriptMain.js,761015,761027,1,function*Z$(,"Templated paths receive indexes, lengths and values plus optional fallback substitutions.",S08.js
+S09,Simplify,3.1.20,contentScriptMain.js,1512764,1512777,1,"type:""mapped""","Mapped record stores key path, projected value, frame, hash, required, fillable and manual state.",S09.js
+S10,Simplify,3.1.20,contentScriptMain.js,2775920,2775935,1,S>1?`${A}#${S}`,Tracked question key incorporates a label occurrence suffix. Options and node ownership are checked.,S10.js
+S11,Simplify,3.1.20,remoteConfig.json,56706753,56706779,1,"""Workday"":{""defaultMethod""","Workday settings include React defaults, paced writes, name paths and nested experience actions.",
+S12,Simplify,3.1.20,contentScriptMain.js,1513620,1513655,1,"claimExtraEntries:!0,refindPerEntry",Recognized Workday experience rows trigger re-finding for each entry.,S09.js
+S13,Simplify,3.1.20,remoteConfig.json,9170339,9170363,1,"""staleInvalidFlags"":true",Greenhouse fallback marks invalid flags as potentially stale and lists scoped field and action paths.,
+S14,Simplify,3.1.20,contentScriptMain.js,2999742,2999772,1,e.ATSConfig?.staleInvalidFlags,One advance-blocking check can ignore the adapter’s stale invalid flag.,
+S15,Simplify,3.1.20,contentScriptMain.js,1208724,1208740,1,"react:async(e,t)",React method routes files and explicit events separately and allows conditional DOM fallback.,
+S16,Simplify,3.1.20,contentScriptMain.js,730691,730720,1,__simplify__updateFilledInput,React bridge correlates page replies by attempt and field key.,S16.js
+S17,Simplify,3.1.20,pageScript.js,87288,87311,1,No React event handlers,"Page-side writer requires event handlers and dispatches input, change and blur on a native select branch.",S17.js
+S18,Simplify,3.1.20,contentScriptMain.js,1209624,1209656,1,scrollListboxToExactOption:async,Bounded paging and exact or allowlisted suffix matches for a virtualized list.,
+S19,Simplify,3.1.20,contentScriptMain.js,1242970,1242996,1,"r.inputSelector.time||0,aC","Writer computes a deadline, dispatches actions or a method, then checks method results and timeouts.",S19.js
+S20,Simplify,3.1.20,contentScriptMain.js,1418731,1418774,1,f.unconfirmedGroupEntry=e?.unconfirmedEntry,An unconfirmed group can block final completion despite handled fields.,S20.js
+S21,Simplify,3.1.20,contentScriptMain.js,2817285,2817294,1,TRe=async,Tracked questions route to the unified Copilot handler or legacy requestGPTValues based on a flag.,
+S22,Simplify,3.1.20,background.js,2138354,2138374,1,buildCopilotRequest:,"Unified builder includes question, context, job and policy with mode-specific option handling.",S22.js
+S23,Simplify,3.1.20,background.js,2135455,2135463,1,"B6(e,20)","Unified requester chunks and retries batches, then selectively retries internal-error slots.",S23.js
+S24,Simplify,3.1.20,contentScriptMain.js,1325913,1325928,1,userEditedAt!==,"Late-answer check compares edit state, filled state, context and the ordered option list.",S24.js
+S25,Simplify,3.1.20,contentScriptMain.js,2823666,2823675,1,"n=YJ(o,t)",Caller applies late-answer guard when preserveUserEdits is enabled and logs the drop reason.,S25.js

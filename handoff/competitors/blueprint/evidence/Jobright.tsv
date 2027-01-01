@@ -1,0 +1,23 @@
+J26	helper-app.41ea2652.js	(0,g.preclickAddButtons)()	Workday waits for page and profile, attempts early country then prepares history rows.
+J27	helper-app.41ea2652.js	e&&(await tL(),0===tN()	On My Experience the work and education helpers target section Delete controls, then seed empty groups.
+J28	helper-app.41ea2652.js	await t$(e.education.length),await tq(e.workExperience.length)	Both growth loops re-count rows and stop when they fail to grow.
+J29	helper-app.41ea2652.js	g.expandForm)(this.answer)}),await this.taskQueue.run();let d=await (0,T.getEduRules)	After expansion Workday re-queries both kinds of history rules and starts independent work.
+J30	helper-app.41ea2652.js	No record found for employment rule at index	Shared employment execution pairs rows positionally and continues past absent records.
+J31	helper-app.41ea2652.js	"school"===t?e.type===o.FIELD_TYPE.SEARCH	Resolver restricts school operations by widget and separately accepts discipline.
+J32	helper-app.41ea2652.js	let o=t[i]?.children??[],a=o.filter(e=>w(e));if(0===a.length)return r;let l=	Record-index and child lookups run in parallel and reduce results onto their own record.
+J33	helper-app.41ea2652.js	await r();let s=await a;n(),o?.	The deferred education scheduler waits after independent work and falls back on lookup errors.
+J34	helper-app.41ea2652.js	"degree"===e.fieldType&&("mismatched"===e.status	Workday retries degree validation only for empty or mismatched results with candidates.
+J35	helper-app.41ea2652.js	[MyWorkday] Education runtime validation still has unresolved fields	Unresolved required education checks can revoke section success.
+J36	helper-app.41ea2652.js	let a=s(o,"I currently work here")	Snapshot alignment distinguishes indexed education from employment positions and removes inapplicable end dates.
+J37	helper-app.41ea2652.js	f=s.timeoutMs??15e3,m=s.pollIntervalMs??100,g=s.settleMs??150	Upload path validates one nonempty file and can replace previous attachments before dispatch.
+J38	helper-app.41ea2652.js	a===t.normalize("NFC").trim()&&l&&g(l)	Progress, visible errors, filename and successful upload controls participate in the acceptance check.
+J39	helper-app.41ea2652.js	"accepted"!==v(p(),h.name)	Even an assigned file must pass another acceptance check after settling.
+J40	helper-app.41ea2652.js	a=this.getMissedComboQuestionRetryRules(e,n)	Workday merges new conditional answers with retries of eligible old fields.
+J41	helper-app.41ea2652.js	async getEducationResolvePrefetchRules()	Greenhouse derives prefetch labels from the first education rule and retains lookup tasks for this fill.
+J42	helper-app.41ea2652.js	[Greenhouse][Education] Failed to resolve prefetched field	Each cached resolution failure can resolve to null independently.
+J43	helper-app.41ea2652.js	this.applyEducationResolvePrefetchForRule(e.label,t,r)	Education is configured to consume ready transforms first on Greenhouse.
+J44	helper-app.41ea2652.js	a.splice(e,1);if("rejected"===n.status)	Shared education helper consumes ready results by record index and merges changed values.
+J45	helper-app.41ea2652.js	t.every(e=>null==e.elementIndex	Ashby checks duplicate-label fallback by unique index or unanimous unindexed binary answers.
+J46	helper-app.41ea2652.js	let n=`${t}|${u(r)}`,i=a.get(n)	Ashby caches pending school lookups per tenant and normalized school, including null outcomes.
+J47	helper-app.41ea2652.js	[Ashby][Education] safety break	Ashby waits for row growth and attempts to trim excess rows from the end.
+J48	helper-app.41ea2652.js	n.signal.aborted&&!(e instanceof p)	Field skip and run cancellation have separate abort signals and error paths.

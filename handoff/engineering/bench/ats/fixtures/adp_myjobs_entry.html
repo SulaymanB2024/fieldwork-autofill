@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Internship application</title><style>body{font:15px sans-serif;margin:24px}label,.q{display:block;margin:8px 0 2px}td{padding:4px}[role=listbox]{border:1px solid #999;margin:0;padding:0;list-style:none}[aria-checked=true]{background:#246;color:#fff}.hp{position:absolute;left:-9999px}</style><script>
+customElements.define('x-field',class extends HTMLElement{connectedCallback(){
+ const k=this.getAttribute('k'),t=this.getAttribute('t'),opts=JSON.parse(this.getAttribute('o')||'null');
+ const s=this.attachShadow({mode:'open'}),l=document.createElement('label');l.textContent=this.getAttribute('label');l.htmlFor='input';
+ const c=document.createElement(t==='select'||t==='yesno'?'select':t==='textarea'?'textarea':'input');
+ c.id='input';c.name=this.getAttribute('n')||'x-input';c.dataset.k=k;
+ if(c.tagName==='INPUT')c.type=t;const ac=this.getAttribute('ac');if(ac)c.autocomplete=ac;
+ if(c.tagName==='SELECT'){c.add(new Option('Select',''));opts.forEach((v,i)=>c.add(new Option(v,'v'+i)))}
+ s.append(l,c)}});
+</script><body><h1>Software Engineering Intern</h1><form><x-field k="email" t="text" label="Email Address" n="sdf-input" ac="email"></x-field><button type="button">Continue</button></form>

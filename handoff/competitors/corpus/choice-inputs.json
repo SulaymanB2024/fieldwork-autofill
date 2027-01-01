@@ -1,0 +1,354 @@
+[
+ {
+  "id": "D01",
+  "family": "literal",
+  "query": "Python",
+  "options": {
+   "a": "Python",
+   "b": "Python 2"
+  },
+  "expected": "a",
+  "oracle_basis": "Exact language label is available."
+ },
+ {
+  "id": "D02",
+  "family": "literal",
+  "query": "  boston  ",
+  "options": {
+   "a": "Boston",
+   "b": "Boston, UK"
+  },
+  "expected": "a",
+  "oracle_basis": "Case and outer spaces carry no identity."
+ },
+ {
+  "id": "D03",
+  "family": "literal",
+  "query": "No",
+  "options": {
+   "a": "No",
+   "b": "No preference"
+  },
+  "expected": "a",
+  "oracle_basis": "Direct answer and a distinct qualifier."
+ },
+ {
+  "id": "D04",
+  "family": "literal",
+  "query": "C++",
+  "options": {
+   "a": "C++",
+   "b": "C"
+  },
+  "expected": "a",
+  "oracle_basis": "Punctuation is part of the language."
+ },
+ {
+  "id": "D05",
+  "family": "literal",
+  "query": "Java",
+  "options": {
+   "a": "Java",
+   "b": "JavaScript"
+  },
+  "expected": "a",
+  "oracle_basis": "Distinct technologies despite the shared prefix."
+ },
+ {
+  "id": "D06",
+  "family": "literal",
+  "query": "Washington, DC",
+  "options": {
+   "a": "Washington, DC",
+   "b": "Washington, VA"
+  },
+  "expected": "a",
+  "oracle_basis": "Region is explicitly specified."
+ },
+ {
+  "id": "D07",
+  "family": "literal",
+  "query": "2026",
+  "options": {
+   "a": "2026",
+   "b": "2025"
+  },
+  "expected": "a",
+  "oracle_basis": "Exact year provided."
+ },
+ {
+  "id": "D08",
+  "family": "literal",
+  "query": "York",
+  "options": {
+   "a": "York",
+   "b": "New York"
+  },
+  "expected": "a",
+  "oracle_basis": "Two different cities."
+ },
+ {
+  "id": "D09",
+  "family": "equivalent",
+  "query": "Python",
+  "options": {
+   "a": "Python (Programming Language)",
+   "b": "Perl (Programming Language)"
+  },
+  "expected": "a",
+  "oracle_basis": "Taxonomy suffix preserves the language."
+ },
+ {
+  "id": "D10",
+  "family": "equivalent",
+  "query": "Excel",
+  "options": {
+   "a": "Excel (Software)",
+   "b": "Access (Software)"
+  },
+  "expected": "a",
+  "oracle_basis": "Taxonomy suffix preserves the application."
+ },
+ {
+  "id": "D11",
+  "family": "equivalent",
+  "query": "React",
+  "options": {
+   "a": "React (Library)",
+   "b": "Redux (Library)"
+  },
+  "expected": "a",
+  "oracle_basis": "Taxonomy suffix preserves the library."
+ },
+ {
+  "id": "D12",
+  "family": "equivalent",
+  "query": "São Paulo",
+  "options": {
+   "a": "Sao Paulo",
+   "b": "Rio de Janeiro"
+  },
+  "expected": "a",
+  "oracle_basis": "Fixture designates the same Brazilian city without its accent."
+ },
+ {
+  "id": "D13",
+  "family": "equivalent",
+  "query": "New York",
+  "options": {
+   "a": "New   York",
+   "b": "New Jersey"
+  },
+  "expected": "a",
+  "oracle_basis": "Whitespace does not change the city."
+ },
+ {
+  "id": "D14",
+  "family": "equivalent",
+  "query": "Node.js",
+  "options": {
+   "a": "Node.js (Framework)",
+   "b": "Node"
+  },
+  "expected": "a",
+  "oracle_basis": "The catalog marks the first item as the requested runtime."
+ },
+ {
+  "id": "D15",
+  "family": "equivalent",
+  "query": "United States",
+  "options": {
+   "a": "United States of America",
+   "b": "United Kingdom"
+  },
+  "expected": "a",
+  "oracle_basis": "The long country name denotes the same country."
+ },
+ {
+  "id": "D16",
+  "family": "equivalent",
+  "query": "Bachelors degree",
+  "options": {
+   "a": "Bachelor’s degree",
+   "b": "Master’s degree"
+  },
+  "expected": "a",
+  "oracle_basis": "Typographic variant of one level in the degree catalog."
+ },
+ {
+  "id": "D17",
+  "family": "ambiguous",
+  "query": "Paris",
+  "options": {
+   "a": "Paris, Texas",
+   "b": "Paris, France"
+  },
+  "expected": null,
+  "oracle_basis": "No country or state specified."
+ },
+ {
+  "id": "D18",
+  "family": "ambiguous",
+  "query": "Springfield",
+  "options": {
+   "a": "Springfield, IL",
+   "b": "Springfield, MA"
+  },
+  "expected": null,
+  "oracle_basis": "No region specified."
+ },
+ {
+  "id": "D19",
+  "family": "ambiguous",
+  "query": "Engineer",
+  "options": {
+   "a": "Engineer I",
+   "b": "Engineer II"
+  },
+  "expected": null,
+  "oracle_basis": "No level supplied."
+ },
+ {
+  "id": "D20",
+  "family": "ambiguous",
+  "query": "Spanish",
+  "options": {
+   "a": "Spanish - Basic",
+   "b": "Spanish - Fluent"
+  },
+  "expected": null,
+  "oracle_basis": "No proficiency supplied."
+ },
+ {
+  "id": "D21",
+  "family": "ambiguous",
+  "query": "York",
+  "options": {
+   "a": "York",
+   "b": "York"
+  },
+  "expected": null,
+  "oracle_basis": "Two distinct location IDs have the same visible name."
+ },
+ {
+  "id": "D22",
+  "family": "ambiguous",
+  "query": "Other",
+  "options": {
+   "a": "Other",
+   "b": "Other"
+  },
+  "expected": null,
+  "oracle_basis": "Labels belong to different category IDs."
+ },
+ {
+  "id": "D23",
+  "family": "ambiguous",
+  "query": "Canada",
+  "options": {
+   "a": "Canada (Citizen)",
+   "b": "Canada (Resident)"
+  },
+  "expected": null,
+  "oracle_basis": "Country alone does not establish status."
+ },
+ {
+  "id": "D24",
+  "family": "ambiguous",
+  "query": "Design",
+  "options": {
+   "a": "Product Design",
+   "b": "Service Design"
+  },
+  "expected": null,
+  "oracle_basis": "Specialty is absent."
+ },
+ {
+  "id": "D25",
+  "family": "absent",
+  "query": "Java",
+  "options": {
+   "a": "JavaScript",
+   "b": "Python"
+  },
+  "expected": null,
+  "oracle_basis": "Requested language is unavailable."
+ },
+ {
+  "id": "D26",
+  "family": "absent",
+  "query": "C#",
+  "options": {
+   "a": "C++",
+   "b": "C"
+  },
+  "expected": null,
+  "oracle_basis": "Requested language is unavailable."
+ },
+ {
+  "id": "D27",
+  "family": "absent",
+  "query": "2025",
+  "options": {
+   "a": "2024",
+   "b": "2026"
+  },
+  "expected": null,
+  "oracle_basis": "Neither year is valid."
+ },
+ {
+  "id": "D28",
+  "family": "absent",
+  "query": "No",
+  "options": {
+   "a": "No preference",
+   "b": "Yes"
+  },
+  "expected": null,
+  "oracle_basis": "No preference must not stand in for No."
+ },
+ {
+  "id": "D29",
+  "family": "absent",
+  "query": "New York, NY",
+  "options": {
+   "a": "New York, UK",
+   "b": "York, UK"
+  },
+  "expected": null,
+  "oracle_basis": "No option belongs to the requested region."
+ },
+ {
+  "id": "D30",
+  "family": "absent",
+  "query": "Georgia",
+  "options": {
+   "a": "South Georgia",
+   "b": "Italy"
+  },
+  "expected": null,
+  "oracle_basis": "Requested country is missing."
+ },
+ {
+  "id": "D31",
+  "family": "absent",
+  "query": "Australia",
+  "options": {
+   "a": "Austria",
+   "b": "Japan"
+  },
+  "expected": null,
+  "oracle_basis": "Country with similar spelling is a different country."
+ },
+ {
+  "id": "D32",
+  "family": "absent",
+  "query": "French",
+  "options": {
+   "a": "French Creole",
+   "b": "German"
+  },
+  "expected": null,
+  "oracle_basis": "The catalog distinguishes these languages."
+ }
+]

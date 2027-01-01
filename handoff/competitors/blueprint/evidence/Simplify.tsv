@@ -1,0 +1,22 @@
+S26	contentScriptMain.js	workdayExperienceUrl:window	Workday experience adapter handles a specific section layout and retains the scope, row and page URL.
+S27	pageScript.js	Invalid extra-row position	Page helper distinguishes checking, ensuring and locating profile-unbound rows.
+S28	pageScript.js	Earlier profile rows must be reconciled first	A pending insertion blocks a second dispatch and gaps block out-of-order additions.
+S29	pageScript.js	Logical Add outcome is ambiguous	The row ID sequence must append exactly one entry with the old prefix intact and no thrown dispatch.
+S30	pageScript.js	The bound logical row was removed	A fresh pass may rebuild bindings after removal if no addition is pending.
+S31	pageScript.js	expectedScope!==e	Collection scope mismatch produces changed before the ensure operation runs.
+S32	contentScriptMain.js	Work experience changed while autofill	Bounded Workday preparation checks cancellation, URL, scope, matching row ID and connectivity.
+S33	contentScriptMain.js	d<v+50	Extra-entry discovery is bounded and receives undefined profile data.
+S34	contentScriptMain.js	a=e.inputSelector.awaitRemountMs	Generic mapped field writer can resolve a stale node and optionally wait for remount.
+S35	remoteConfig.json	"awaitRemountMs":12000	Oracle Cloud experience employer-name rule sets a 12-second remount budget.
+S36	contentScriptMain.js	otherMatchingInputs.has(a[0])	Generic file target search rejects ambiguous replacements and previously competing inputs.
+S37	contentScriptMain.js	Ls.set(e,t)})(m,l)	File writer records the generated file and its owning control before checking receipt.
+S38	contentScriptMain.js	Kc=async(e,t,n,a,i)	Confirmation branches on control connectivity, replacement identity and observable receipt signals.
+S39	contentScriptMain.js	dc(r.scope.input,r.scope)===e	Receipt reuse checks source, names, current target, on-page evidence and local invalid state.
+S40	contentScriptMain.js	v&&"Greenhouse"===t	Specific Greenhouse recovery requires a connected control with a tracked file after the initial writer succeeds.
+S41	contentScriptMain.js	TI=async({input:e,normalizedProfile:t	Greenhouse detects a particular upload error and offers a text fallback after a short observation window.
+S42	contentScriptMain.js	MP=async(e,t,n)=>	Résumé text lookup prefers a matching preview and can fall back to the matching candidate résumé.
+S43	contentScriptMain.js	i.value.trim()&&i.value!==t	Different nonempty textarea content is preserved and treated as handled by this helper.
+S44	remoteConfig.json	"profileCorrectionPromptEnabled":false	Correction prompt defaults off in this snapshot with eight eligible keys.
+S45	contentScriptMain.js	profileCorrectionWritableKeys??	Correction builder checks eligible keys, a unique live response and a genuine difference.
+S46	contentScriptMain.js	abstain:"inconsistent_map"	Resolver abstains on ambiguity or conflicting maps and handles inversions in boolean question wording.
+S47	contentScriptMain.js	!0===r?.profileCorrectionPromptEnabled	Correction prompt is conditional on both configuration and user preference.

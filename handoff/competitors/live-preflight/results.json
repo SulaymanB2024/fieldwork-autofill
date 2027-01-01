@@ -1,0 +1,163 @@
+{
+ "status": "preflight_complete_fill_benchmark_blocked",
+ "planned_pairs": 120,
+ "planned_attempts": 240,
+ "scored_pairs": 0,
+ "real_postings": 24,
+ "first_pass_page_checks": 48,
+ "page_rechecks": 1,
+ "applications_submitted": 0,
+ "applicant_records_entered": 0,
+ "documents_uploaded": 0,
+ "by_product": {
+  "Simplify": {
+   "version": "3.1.20",
+   "store": "https://chromewebstore.google.com/detail/simplify-copilot-autofill/pbanhockgagggenencehbnadejlgchfc",
+   "crx_sha256": "ff183fcd2da5f6799c7eda2a729de29b2f27fef49c6976911463bdd399b224f5",
+   "checks": 24,
+   "initial_surface": {
+    "application controls": 18,
+    "unconfirmed surface": 1,
+    "candidate sign-in": 5
+   },
+   "after_recheck": {
+    "application controls": 18,
+    "candidate sign-in": 6
+   },
+   "planned_trials": 120,
+   "started_trials": 0,
+   "scoreable_runs": 0,
+   "required_field_accuracy": null,
+   "repair_free_completion_rate": null,
+   "p50_fill_s": null,
+   "p95_fill_s": null,
+   "field_failures": null,
+   "branded_text_first_pass": 0,
+   "observed": "Initial accessibility scans checked four branded text variants. No signed-in Simplify profile was available. Its product page says supported applications are filled from a Simplify profile. The absence of text does not prove a detection or filling failure."
+  },
+  "Jobright": {
+   "version": "1.29.1",
+   "store": "https://chromewebstore.google.com/detail/jobright-autofill-%E2%80%93-insta/odcnpipkhjegpefkfplmedhmkmmhmoko",
+   "crx_sha256": "b3cfdc40e070faff56cc4b4df329696a289f9d2000ecd4ec3f32f33c87b76bf0",
+   "checks": 24,
+   "initial_surface": {
+    "application controls": 18,
+    "candidate sign-in": 6
+   },
+   "after_recheck": {
+    "application controls": 18,
+    "candidate sign-in": 6
+   },
+   "planned_trials": 120,
+   "started_trials": 0,
+   "scoreable_runs": 0,
+   "required_field_accuracy": null,
+   "repair_free_completion_rate": null,
+   "p50_fill_s": null,
+   "p95_fill_s": null,
+   "field_failures": null,
+   "setup_plus_disabled_start_first_pass": 24,
+   "observed": "The panel requires account setup and profile completion. The Start Applying button was disabled where this message was visible."
+  }
+ },
+ "by_site": {
+  "Greenhouse": {
+   "postings": 6,
+   "employers": [
+    "Cloudflare",
+    "Figma"
+   ],
+   "planned_pairs": 30,
+   "started_pairs": 0,
+   "surfaces_after_recheck": {
+    "application controls": 6
+   },
+   "paired_form_observed": 6,
+   "matching_accessibility_inventories": 6,
+   "widgets_min": 14,
+   "widgets_max": 18,
+   "postings_with_duplicate_option_or_field_label": 0,
+   "page_only_median_ms": 2299.5,
+   "observations_timed": 12
+  },
+  "Ashby": {
+   "postings": 6,
+   "employers": [
+    "Ramp"
+   ],
+   "planned_pairs": 30,
+   "started_pairs": 0,
+   "surfaces_after_recheck": {
+    "application controls": 6
+   },
+   "paired_form_observed": 6,
+   "matching_accessibility_inventories": 6,
+   "widgets_min": 14,
+   "widgets_max": 30,
+   "postings_with_duplicate_option_or_field_label": 0,
+   "page_only_median_ms": 5325.0,
+   "observations_timed": 12
+  },
+  "Lever": {
+   "postings": 6,
+   "employers": [
+    "Palantir",
+    "Zoox"
+   ],
+   "planned_pairs": 30,
+   "started_pairs": 0,
+   "surfaces_after_recheck": {
+    "application controls": 6
+   },
+   "paired_form_observed": 6,
+   "matching_accessibility_inventories": 6,
+   "widgets_min": 21,
+   "widgets_max": 90,
+   "postings_with_duplicate_option_or_field_label": 3,
+   "page_only_median_ms": 2650.5,
+   "observations_timed": 12
+  },
+  "Workday": {
+   "postings": 6,
+   "employers": [
+    "NVIDIA"
+   ],
+   "planned_pairs": 30,
+   "started_pairs": 0,
+   "surfaces_after_recheck": {
+    "candidate sign-in": 6
+   },
+   "paired_form_observed": 0,
+   "matching_accessibility_inventories": 0,
+   "widgets_min": null,
+   "widgets_max": null,
+   "postings_with_duplicate_option_or_field_label": 0,
+   "page_only_median_ms": 11087,
+   "observations_timed": 11
+  }
+ },
+ "live_postings_with_forms_in_both": 18,
+ "method": [
+  "Public application URLs from the company boards for Ramp, Palantir, Zoox, Cloudflare, Figma and NVIDIA. Six distinct postings per platform. These postings are availability checks. A posting is not a verified instance of a planned fault scenario.",
+  "One fresh signed-out profile per product with the corresponding Chromium extension loaded unpacked from a hash-checked CRX. The reserved _metadata folder is excluded. Unpacked installs can have different extension IDs from store installs. The background workers launched. Vendor tutorials excluded.",
+  "Playwright 1.62.0 with headless Chromium 151.0.7922.34. Profiles visit the same pages in offset order, retaining their own browser cache. No claim of browser-independent performance.",
+  "First surface milliseconds measure wall time since navigation to a visible text input or the Workday sign-in step. Only recognized screens with a recorded time count in medians. The two browser contexts are pooled. This measures page and environment latency before autofill and must never be used for an extension speed comparison.",
+  "Count visible accessibility nodes for textbox, radio, checkbox, combobox and spinbutton. A group can contribute many nodes. Files and custom widgets may be missing. These are not field denominators. Duplicate option labels such as Yes may refer to unrelated questions.",
+  "A first-pass signed-out form needs an observed widget and a Submit application button. No button was pressed on those forms. The separate Workday manual-route check stopped at account sign-in. Rechecks confirm screen availability only and do not replace first-pass timing.",
+  "No timed fill, manual correction, ATS save or submission test was started. No errors, failures, or timeouts of an autofill run can be attributed to a product. All score fields stay null."
+ ],
+ "blockers": [
+  "User confirmed access to dedicated test accounts, but the interactive desktop connection failed before account handoff. The automated test runner has no interactive display for sign-in.",
+  "NVIDIA Workday requires a separate candidate sign-in before applicant fields are visible.",
+  "The original five profile variants, independent answer keys and required scenario conditions have not been matched to signed-in runs. Forced errors or late responses cannot be assumed on public pages."
+ ],
+ "references": [
+  "https://simplify.jobs/copilot",
+  "https://simplify.jobs/auth/login",
+  "observations/Simplify-login.png",
+  "observations/Workday-manual-route.png",
+  "observations/G01-Jobright.png",
+  "observations/preflight.jsonl",
+  "observations/rechecks.jsonl"
+ ]
+}

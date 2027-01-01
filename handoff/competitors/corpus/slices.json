@@ -1,0 +1,430 @@
+[
+ {
+  "id": "JR_default",
+  "group": "choice",
+  "product": "Jobright",
+  "file": "helper-app.41ea2652.js",
+  "sha256": "2f86bf8176eb2400018dde5d6e18c790c93d667e4f2780211e6954ccc3a378f3",
+  "evidence": [
+   "J20",
+   "J21"
+  ],
+  "scope": "Isolated Levenshtein helper with built-in trim and case folding. Default threshold 1.",
+  "segments": [
+   {
+    "start": 5786768,
+    "end": 5787585,
+    "sha256": "0571de936b4754acb5146951219d6521707c2d0f683a1bdf497330e91f786ac5"
+   },
+   ";return a(query,items)"
+  ]
+ },
+ {
+  "id": "JR_070",
+  "group": "choice",
+  "product": "Jobright",
+  "file": "helper-app.41ea2652.js",
+  "sha256": "2f86bf8176eb2400018dde5d6e18c790c93d667e4f2780211e6954ccc3a378f3",
+  "evidence": [
+   "J20",
+   "J21"
+  ],
+  "scope": "Isolated Levenshtein helper with built-in trim and case folding. Sensitivity setting 0.7. The Workday caller has other matching stages and a different normalizer.",
+  "segments": [
+   {
+    "start": 5786768,
+    "end": 5787585,
+    "sha256": "0571de936b4754acb5146951219d6521707c2d0f683a1bdf497330e91f786ac5"
+   },
+   ";return a(query,items,{threshold:0.7})"
+  ]
+ },
+ {
+  "id": "JR_050",
+  "group": "choice",
+  "product": "Jobright",
+  "file": "helper-app.41ea2652.js",
+  "sha256": "2f86bf8176eb2400018dde5d6e18c790c93d667e4f2780211e6954ccc3a378f3",
+  "evidence": [
+   "J20",
+   "J21"
+  ],
+  "scope": "Isolated Levenshtein helper with built-in trim and case folding. Sensitivity setting 0.5. The Workday caller has other matching stages and a different normalizer.",
+  "segments": [
+   {
+    "start": 5786768,
+    "end": 5787585,
+    "sha256": "0571de936b4754acb5146951219d6521707c2d0f683a1bdf497330e91f786ac5"
+   },
+   ";return a(query,items,{threshold:0.5})"
+  ]
+ },
+ {
+  "id": "JR_progress",
+  "group": "diagnostic",
+  "product": "Jobright",
+  "file": "helper-app.41ea2652.js",
+  "sha256": "2f86bf8176eb2400018dde5d6e18c790c93d667e4f2780211e6954ccc3a378f3",
+  "evidence": [
+   "J58"
+  ],
+  "scope": "Field progress numerator. Stand-in exact Set and identity normalization for already identical labels.",
+  "segments": [
+   "const o={buildNormalizedFieldLabelSet:a=>new Set(a),normalizeFieldLabel:s=>s};",
+   {
+    "start": 3045024,
+    "end": 3045356,
+    "sha256": "1c0a992cfac95ce1a10292cb2132646c11e71d78e6dae958734bdce02c4a1fa0"
+   },
+   ";return x(input)"
+  ]
+ },
+ {
+  "id": "SI_page",
+  "group": "choice",
+  "product": "Simplify",
+  "file": "contentScriptMain.js",
+  "sha256": "b98a3acee694a0ce3f123bb4ed978189c75dae51a486d40d5c43050652eb5da9",
+  "evidence": [
+   "S18"
+  ],
+  "scope": "One fully visible page of the exact-option action. Single target without synonyms. Use label attribute for each option. Stop before click.",
+  "segments": [
+   "const ",
+   {
+    "start": 1146783,
+    "end": 1146930,
+    "sha256": "86594da6c49fdc6ac3e7975b40fc582b338683d6b27f7f22a733ac093629eb1d"
+   },
+   ",",
+   {
+    "start": 1148039,
+    "end": 1148341,
+    "sha256": "516e50101d10f26a1b50ef6ce169a1a3c5962fea5d25577ff8e4b4e50d1ac3bd"
+   },
+   ";const i=query,o=[],",
+   {
+    "start": 1209735,
+    "end": 1209803,
+    "sha256": "0682bf645ce56cc0c0f98bf3774dcc4944ea9b7f96aa91bcacae435433624ad2"
+   },
+   ";const p=()=>items;",
+   {
+    "start": 1210800,
+    "end": 1210877,
+    "sha256": "1bca970fb6cb9aeb2ca20c8ce948a58ee70e7fce4e06bbc4c02f596e1a78c6b4"
+   },
+   ";return n"
+  ]
+ },
+ {
+  "id": "SI_url",
+  "group": "diagnostic",
+  "product": "Simplify",
+  "file": "contentScriptMain.js",
+  "sha256": "b98a3acee694a0ce3f123bb4ed978189c75dae51a486d40d5c43050652eb5da9",
+  "evidence": [
+   "S73"
+  ],
+  "scope": "Local two-option web-profile helper with synthetic profile and prompt. No upstream gating.",
+  "segments": [
+   "const ",
+   {
+    "start": 2815108,
+    "end": 2815877,
+    "sha256": "51e6f1c845c3a70cdca6dcdd12d5de298472e78057f756d0917e5694846d38d1"
+   },
+   ";return wRe(input.question,input.profile)"
+  ]
+ },
+ {
+  "id": "SI_time",
+  "group": "diagnostic",
+  "product": "Simplify",
+  "file": "contentScriptMain.js",
+  "sha256": "b98a3acee694a0ce3f123bb4ed978189c75dae51a486d40d5c43050652eb5da9",
+  "evidence": [
+   "S59"
+  ],
+  "scope": "Engine duration adjustment in milliseconds.",
+  "segments": [
+   "const ",
+   {
+    "start": 1410847,
+    "end": 1411025,
+    "sha256": "6461234e421e0637fd247da4ab62f9527b67c1fe06c422be8258534533ffc066"
+   },
+   ";return s1(input)"
+  ]
+ },
+ {
+  "id": "JW_local",
+  "group": "choice",
+  "product": "JobWizard",
+  "file": "js/typeaheadFill.js",
+  "sha256": "78c41c7f38ee0badb6029a6c220aeb079c62839175097a6443cc8593475c1074",
+  "evidence": [
+   "JW09",
+   "JW10",
+   "JW11"
+  ],
+  "scope": "One round of generic choice ranking, bundled fallback functions, p() returns null. No external scorer, aliases, location restriction or exact-only flag.",
+  "segments": [
+   "const p=()=>null;",
+   {
+    "start": 1852,
+    "end": 2754,
+    "sha256": "67b910d902565e2e3834485a582429f4598b3cc7635a917cf0530a6956d05d7f"
+   },
+   {
+    "start": 7158,
+    "end": 7863,
+    "sha256": "452a740a921138ae90db23072af09df2193d189934c59a849fd4a35dc3763cf1"
+   },
+   {
+    "start": 10312,
+    "end": 12777,
+    "sha256": "109cab7def21bf6c54e24895a6ebf0ea8450c1e1f718ed231f9859629dc2d646"
+   },
+   {
+    "start": 12971,
+    "end": 16369,
+    "sha256": "130cd05ab11aed270bc9eb7576d3e9049a662292350b0dade71831e92bf2d68f"
+   },
+   ";return Q({originalTarget:query,rounds:[{query,options:items}]}).option"
+  ]
+ },
+ {
+  "id": "CH_rank",
+  "group": "choice",
+  "product": "Chegg",
+  "file": "src/content.js",
+  "sha256": "ad01b59db1086266473a8b71bed1f11b58d2af6ebf5020969a6dde282f5b24d9",
+  "evidence": [
+   "CH15",
+   "CH16"
+  ],
+  "scope": "Positive typeahead winner loop over a nonempty list. A null result indicates no winning option. No inference about whether free text remains.",
+  "segments": [
+   {
+    "start": 277555,
+    "end": 277921,
+    "sha256": "ea44465c2498a17462596fe621610919b5b51c506db60a25e95a924a026e1348"
+   },
+   ";const t=query,o=items;",
+   {
+    "start": 278909,
+    "end": 278985,
+    "sha256": "d6cc6f4215fb0d1595c74cca5e564022492990d87c3de88af70e3b723430a009"
+   },
+   ";return c"
+  ]
+ },
+ {
+  "id": "CH_progress",
+  "group": "diagnostic",
+  "product": "Chegg",
+  "file": "src/content.js",
+  "sha256": "ad01b59db1086266473a8b71bed1f11b58d2af6ebf5020969a6dde282f5b24d9",
+  "evidence": [
+   "CH17"
+  ],
+  "scope": "Required percent helper without surrounding summary.",
+  "segments": [
+   {
+    "start": 335319,
+    "end": 335412,
+    "sha256": "5aa440397cf06527ae408000393620569f1892d7b725b2534712b29d0198e0ef"
+   },
+   ";return Tk(...input)"
+  ]
+ },
+ {
+  "id": "CH_name",
+  "group": "diagnostic",
+  "product": "Chegg",
+  "file": "src/content.js",
+  "sha256": "ad01b59db1086266473a8b71bed1f11b58d2af6ebf5020969a6dde282f5b24d9",
+  "evidence": [
+   "CH02"
+  ],
+  "scope": "Full-name split helper.",
+  "segments": [
+   {
+    "start": 286351,
+    "end": 286550,
+    "sha256": "d02fe3349155ff15e25bda40b5843221bd87bac580542676037369e178135717"
+   },
+   "};return AE(input)"
+  ]
+ },
+ {
+  "id": "JF_key",
+  "group": "diagnostic",
+  "product": "JobFill",
+  "file": "content.js",
+  "sha256": "0a63a37a7ec9a4827ea89752cd51e6c40ae2804b516a7c22a035893b1fea8440",
+  "evidence": [
+   "JF13"
+  ],
+  "scope": "Default normalized matching key.",
+  "segments": [
+   {
+    "start": 381875,
+    "end": 382064,
+    "sha256": "70539b491de8f41bea2e5f98b3d4911b936f9928dac5515d24d22b09c93e6b04"
+   },
+   ";return T(input)"
+  ]
+ },
+ {
+  "id": "EN_popup",
+  "group": "choice",
+  "product": "Enhancv",
+  "file": "content/content.js",
+  "sha256": "e7b96968e5ccb82db1b313e1e2818004214cf69327f12111708fbff781620e5a",
+  "evidence": [
+   "EN07"
+  ],
+  "scope": "Lazy popup option resolver, with all supplied rows returned by the popup query.",
+  "segments": [
+   {
+    "start": 28502,
+    "end": 28590,
+    "sha256": "7c1807d76b778c3655d48f366161c6737cd0d73177df07a46f910fc4acd9c40b"
+   },
+   {
+    "start": 26571,
+    "end": 27100,
+    "sha256": "945d91329f11ec5ae3e05b90580ccf48ea024e523f1adecfc0aa1cdd6b6a1921"
+   },
+   "\n};const OPTION_SELECTORS=\"all\";return findOptionInPopup({querySelectorAll:()=>items},query)"
+  ]
+ },
+ {
+  "id": "FA_native",
+  "group": "choice",
+  "product": "FastApply",
+  "file": "engine/commands/filling.js",
+  "sha256": "7c639939dd5dbedfcd0ab40d59935f82e85c846ef9beb15628315427d597ce93",
+  "evidence": [
+   "FA10",
+   "FA11"
+  ],
+  "scope": "Native select through the final candidate before any focus or dispatch. Supplied nonsemantic option values are identical across tools.",
+  "segments": [
+   "class Helper {",
+   {
+    "start": 57920,
+    "end": 59752,
+    "sha256": "865376a5022191c4817eee28eb65e625c2ef5b5ba42f7fda929c2b86149bae6d"
+   },
+   " test(element,value){",
+   {
+    "start": 40247,
+    "end": 41448,
+    "sha256": "15baed55845d0b9ecb39ce0a286bc7cdda09f574ee7277703170bf37b5668db7"
+   },
+   "return match}};return new Helper().test({options:items},query)"
+  ]
+ },
+ {
+  "id": "SP_options",
+  "group": "choice",
+  "product": "SpeedyApply",
+  "file": "content-scripts/content.js",
+  "sha256": "462c9d5165c22769a518f0e01ebf90e5f33e12ceab2c2f61dae17db3481add5e",
+  "evidence": [
+   "P09",
+   "P10"
+  ],
+  "scope": "One satisfied synthetic keyword rule with response set to query. Original helper returns text. A non-unique returned label is counted as a proposal with unresolved identity.",
+  "segments": [
+   {
+    "start": 726586,
+    "end": 727505,
+    "sha256": "76f23a94cbb0faa5651cfebfe742c2c1f7e415ca3de3c67346ff92cf0061860c"
+   },
+   ";const value=Wj({question:\"probe\",options:items.map(i=>i.textContent)},[{keywords:[\"probe\"],appearances:1,response:query}]);const found=items.filter(i=>i.textContent.trim()===value);return found.length>1?{keyId:\"label_only\"}:found[0]"
+  ]
+ },
+ {
+  "id": "HU_option",
+  "group": "choice",
+  "product": "Huntr",
+  "file": "autofill.bundle.js",
+  "sha256": "30baaa8b83e73492ced862a84b6f64c2edd5b02ad7263b9e10fbcc024b597d26",
+  "evidence": [
+   "H10",
+   "H11"
+  ],
+  "scope": "Option search with a text() and each() shim over plain objects. No DOM setter or callbacks.",
+  "segments": [
+   "const $=a=>a,",
+   {
+    "start": 859016,
+    "end": 859219,
+    "sha256": "4cf9d8822e4882c04c6a6050024553c3ef2d33b33cf2b66293fcc14e45a2b642"
+   },
+   ";return h({each:fn=>items.forEach((x,i)=>fn(i,{...x,text:()=>x.textContent}))},query)"
+  ]
+ },
+ {
+  "id": "FH_label",
+  "group": "diagnostic",
+  "product": "FrogHire",
+  "file": "content-scripts/autofill.js",
+  "sha256": "896d9c9705a7b09e1bfae23ebb60859ebe07751e05081010b378b9643f0f2825",
+  "evidence": [
+   "FH16"
+  ],
+  "scope": "Field status summary with duplicate labels.",
+  "segments": [
+   {
+    "start": 198474,
+    "end": 198792,
+    "sha256": "16acc9a577f3c8c62ce0b80ec55d52b2f397ef08fbde288a029d9dfbeb1d56bd"
+   },
+   ";return _n(input)"
+  ]
+ },
+ {
+  "id": "JR_fact",
+  "group": "diagnostic",
+  "product": "Jobright",
+  "file": "helper-app.41ea2652.js",
+  "sha256": "2f86bf8176eb2400018dde5d6e18c790c93d667e4f2780211e6954ccc3a378f3",
+  "evidence": [
+   "J75"
+  ],
+  "scope": "Scalar and list conversion when exact key exists. Lower-priority label matching is unreachable in these fixtures.",
+  "segments": [
+   {
+    "start": 3410317,
+    "end": 3411540,
+    "sha256": "32cda09c2b7f4e74a6c666a597804c7ff162f444899cd4d9bc21a057fe6b6cd9"
+   },
+   ";return U(\"key\",{key:input})"
+  ]
+ },
+ {
+  "id": "JF_text",
+  "group": "diagnostic",
+  "product": "JobFill",
+  "file": "content.js",
+  "sha256": "0a63a37a7ec9a4827ea89752cd51e6c40ae2804b516a7c22a035893b1fea8440",
+  "evidence": [
+   "JF10"
+  ],
+  "scope": "Original saved text ranking logic with normalized input records already prepared. Qa identity and array iterator shims bypass normalization.",
+  "segments": [
+   "function Qa(a){return a}function Hu(a){let v=a.values();return {n:()=>v.next(),s:()=>{},f:()=>{},e:e=>{throw e}}}",
+   {
+    "start": 679200,
+    "end": 679851,
+    "sha256": "0fd89cff85c54c013d5f90c5db60c6a951b10d5a5bc94e4b6d4c917a46531090"
+   },
+   ";return is(input.candidates,input.target)"
+  ]
+ }
+]

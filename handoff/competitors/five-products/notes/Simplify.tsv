@@ -1,0 +1,25 @@
+S01	background.js	trigger-autofill	Keyboard command dispatches triggerFill to frame 0.
+S02	contentScriptMain.js	triggerFill"===	Content listener checks fill status and requests a user-initiated fill with continuous setting.
+S03	contentScriptMain.js	fetch(H.runtime.getURL("remoteConfig.json"))	Default configuration loader reads the packaged asset.
+S04	contentScriptMain.js	e=await Mg()	Incomplete configuration after background or stored reads leads to the packaged fallback.
+S05	remoteConfig.json	"ATS":{"NintendoLegacy"	ATS object used for the counts of rule entries, mapped tuples and tracked selectors.
+S06	contentScriptMain.js	s.ATSKey=a,s.ATSConfig=r,s.matchedBy="dom-probe"	URL and exclusion checks, optional identity and container checks, and embedded DOM alternatives.
+S07	contentScriptMain.js	m=yield*P5({ATSKey:d	Mapped scan precedes tracked scan and shares its status, input and element maps.
+S08	contentScriptMain.js	function*Z$(	Templated paths receive indexes, lengths and values plus optional fallback substitutions.
+S09	contentScriptMain.js	type:"mapped"	Mapped record stores key path, projected value, frame, hash, required, fillable and manual state.
+S10	contentScriptMain.js	S>1?`${A}#${S}`	Tracked question key incorporates a label occurrence suffix. Options and node ownership are checked.
+S11	remoteConfig.json	"Workday":{"defaultMethod"	Workday settings include React defaults, paced writes, name paths and nested experience actions.
+S12	contentScriptMain.js	claimExtraEntries:!0,refindPerEntry	Recognized Workday experience rows trigger re-finding for each entry.
+S13	remoteConfig.json	"staleInvalidFlags":true	Greenhouse fallback marks invalid flags as potentially stale and lists scoped field and action paths.
+S14	contentScriptMain.js	e.ATSConfig?.staleInvalidFlags	One advance-blocking check can ignore the adapter’s stale invalid flag.
+S15	contentScriptMain.js	react:async(e,t)	React method routes files and explicit events separately and allows conditional DOM fallback.
+S16	contentScriptMain.js	__simplify__updateFilledInput	React bridge correlates page replies by attempt and field key.
+S17	pageScript.js	No React event handlers	Page-side writer requires event handlers and dispatches input, change and blur on a native select branch.
+S18	contentScriptMain.js	scrollListboxToExactOption:async	Bounded paging and exact or allowlisted suffix matches for a virtualized list.
+S19	contentScriptMain.js	r.inputSelector.time||0,aC	Writer computes a deadline, dispatches actions or a method, then checks method results and timeouts.
+S20	contentScriptMain.js	f.unconfirmedGroupEntry=e?.unconfirmedEntry	An unconfirmed group can block final completion despite handled fields.
+S21	contentScriptMain.js	TRe=async	Tracked questions route to the unified Copilot handler or legacy requestGPTValues based on a flag.
+S22	background.js	buildCopilotRequest:	Unified builder includes question, context, job and policy with mode-specific option handling.
+S23	background.js	B6(e,20)	Unified requester chunks and retries batches, then selectively retries internal-error slots.
+S24	contentScriptMain.js	userEditedAt!==	Late-answer check compares edit state, filled state, context and the ordered option list.
+S25	contentScriptMain.js	n=YJ(o,t)	Caller applies late-answer guard when preserveUserEdits is enabled and logs the drop reason.

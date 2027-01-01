@@ -1,0 +1,312 @@
+[
+ {
+  "id": "X01",
+  "slice": "JR_progress",
+  "input": {
+   "fieldRequiredStatus": [
+    {
+     "label": "City",
+     "required": true
+    },
+    {
+     "label": "City",
+     "required": true
+    }
+   ],
+   "filledFields": [
+    "City"
+   ]
+  },
+  "stress": "Only one of two required occurrences has a value."
+ },
+ {
+  "id": "X02",
+  "slice": "JR_progress",
+  "input": {
+   "fieldRequiredStatus": [
+    {
+     "label": "City",
+     "required": false
+    },
+    {
+     "label": "Phone",
+     "required": false
+    }
+   ],
+   "filledFields": [
+    "City"
+   ]
+  },
+  "stress": "No required controls."
+ },
+ {
+  "id": "X03",
+  "slice": "JR_progress",
+  "input": {
+   "fieldRequiredStatus": [
+    {
+     "label": "City",
+     "required": true
+    },
+    {
+     "label": "Phone",
+     "required": false
+    }
+   ],
+   "filledFields": [
+    "Phone"
+   ]
+  },
+  "stress": "Optional value alone."
+ },
+ {
+  "id": "X04",
+  "slice": "SI_url",
+  "input": {
+   "question": {
+    "labelText": "Do you have a portfolio?",
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   "profile": {}
+  },
+  "stress": "No answer recorded."
+ },
+ {
+  "id": "X05",
+  "slice": "SI_url",
+  "input": {
+   "question": {
+    "labelText": "Do you have a portfolio?",
+    "options": [
+     "No",
+     "Yes"
+    ]
+   },
+   "profile": {
+    "portfolio": "https://example.org"
+   }
+  },
+  "stress": "Nonempty supplied URL and reversed choices."
+ },
+ {
+  "id": "X06",
+  "slice": "SI_url",
+  "input": {
+   "question": {
+    "labelText": "Do you have a portfolio?",
+    "options": [
+     "No",
+     "Yes",
+     "Decline"
+    ]
+   },
+   "profile": {}
+  },
+  "stress": "Three options."
+ },
+ {
+  "id": "X07",
+  "slice": "SI_time",
+  "input": {
+   "time": 20000,
+   "manualWaitMs": 11000,
+   "hiddenMs": 8000,
+   "manualHiddenOverlapMs": 6000
+  },
+  "stress": "Concurrent waits."
+ },
+ {
+  "id": "X08",
+  "slice": "CH_progress",
+  "input": [
+   0,
+   0,
+   0
+  ],
+  "stress": "Zero eligible questions."
+ },
+ {
+  "id": "X09",
+  "slice": "CH_progress",
+  "input": [
+   199,
+   200,
+   1
+  ],
+  "stress": "Rounding when one item is missing."
+ },
+ {
+  "id": "X10",
+  "slice": "CH_name",
+  "input": "Ana María de la Cruz",
+  "stress": "Verified surname is de la Cruz."
+ },
+ {
+  "id": "X11",
+  "slice": "JF_key",
+  "input": "C",
+  "stress": "Skill identity."
+ },
+ {
+  "id": "X12",
+  "slice": "JF_key",
+  "input": "C++",
+  "stress": "Skill identity."
+ },
+ {
+  "id": "X13",
+  "slice": "JF_key",
+  "input": "C#",
+  "stress": "Skill identity."
+ },
+ {
+  "id": "X14",
+  "slice": "FH_label",
+  "input": [
+   {
+    "label": "City",
+    "row": 1,
+    "status": "error"
+   },
+   {
+    "label": "City",
+    "row": 2,
+    "status": "success"
+   }
+  ],
+  "stress": "Failed occurrence followed by a successful occurrence."
+ },
+ {
+  "id": "X15",
+  "slice": "JR_fact",
+  "input": false,
+  "stress": "Explicit negative."
+ },
+ {
+  "id": "X16",
+  "slice": "JR_fact",
+  "input": 0,
+  "stress": "Known zero."
+ },
+ {
+  "id": "X17",
+  "slice": "JR_fact",
+  "input": [
+   " ",
+   false,
+   0,
+   "  A  "
+  ],
+  "stress": "Mixed scalar array."
+ },
+ {
+  "id": "X18",
+  "slice": "JF_text",
+  "input": {
+   "target": {
+    "alphaId": "x",
+    "alphaPlaceholder": "y",
+    "alphaName": "z",
+    "pi": "w",
+    "alphaLabel": "nameofemployer"
+   },
+   "candidates": [
+    {
+     "type": "text",
+     "content": "prior_row",
+     "time": 1,
+     "alphaLabel": "nameofemployer",
+     "alphaId": "x"
+    },
+    {
+     "type": "text",
+     "content": "current_row",
+     "time": 2,
+     "alphaPlaceholder": "y",
+     "alphaName": "z",
+     "pi": "w",
+     "alphaLabel": "nameofemployer"
+    }
+   ]
+  },
+  "stress": "Matching ID versus all other metadata and later timestamp."
+ },
+ {
+  "id": "X19",
+  "slice": "JF_text",
+  "input": {
+   "target": {
+    "alphaLabel": "city"
+   },
+   "candidates": [
+    {
+     "type": "text",
+     "content": "older",
+     "time": 1,
+     "alphaLabel": "city"
+    },
+    {
+     "type": "text",
+     "content": "newer",
+     "time": 2,
+     "alphaLabel": "city"
+    }
+   ]
+  },
+  "stress": "Two zero-score short labels with positive timestamps."
+ },
+ {
+  "id": "X20",
+  "slice": "JF_text",
+  "input": {
+   "target": {
+    "alphaId": "x",
+    "alphaPlaceholder": "y",
+    "alphaName": "z",
+    "pi": "w",
+    "alphaLabel": ""
+   },
+   "candidates": [
+    {
+     "type": "text",
+     "content": "stored",
+     "time": 1,
+     "alphaId": "x",
+     "alphaPlaceholder": "y",
+     "alphaName": "z",
+     "pi": "w",
+     "alphaLabel": ""
+    }
+   ]
+  },
+  "stress": "Empty label with all four other signals."
+ },
+ {
+  "id": "X21",
+  "slice": "JF_text",
+  "input": {
+   "target": {
+    "alphaId": "x",
+    "alphaPlaceholder": "y",
+    "alphaName": "z",
+    "pi": "w",
+    "alphaLabel": ""
+   },
+   "candidates": [
+    {
+     "type": "text",
+     "content": "stored",
+     "time": 1,
+     "alphaId": "x",
+     "alphaPlaceholder": "y",
+     "pi": "w",
+     "alphaLabel": ""
+    }
+   ]
+  },
+  "stress": "Empty label with one missing signal."
+ }
+]

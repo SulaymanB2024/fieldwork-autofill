@@ -1,0 +1,25 @@
+H01	background.bundle.js	/job-source/application-autofills	Background loader retrieves application strategies.
+H02	content.bundle.js	a.cssSelectorPresenceMatch&&	Strategy dispatch accepts a URL substring, list or DOM presence.
+H03	content.bundle.js	jobApplicationElements:l	Tab state separates matching fields from parsed job details.
+H04	content.bundle.js	e.iframeUrlMatch	Frame discovery matches a child frame URL.
+H05	content.bundle.js	autofill.bundle.js	Injects the dedicated frame parser and writer.
+H06	autofill.bundle.js	PARSE_IFRAME_AUTOFILL_ELEMENTS	Frame receiver separates discovery and filling.
+H07	content.bundle.js	n.constantFieldValue	A field specification pairs the source with selector, type, wait and transforms.
+H08	autofill.bundle.js	TEMPLATE_STRING	Field transforms include string interpolation and named value maps.
+H09	autofill.bundle.js	degreeType-workdayDegreeType	Degree conversion is lossy and salary periods have iCIMS aliases.
+H10	autofill.bundle.js	$(a).text().toLowerCase().includes(t.toLowerCase())	Option search keeps a substring match until an exact match.
+H11	autofill.bundle.js	case"select":if(!r)	The select branch can resolve even without a matching option.
+H12	autofill.bundle.js	case"workdayDropdown"	Popup choice is translated to the underlying data value.
+H13	autofill.bundle.js	case"icimsSearchableDropdown"	A fixed delay precedes scanning list items.
+H14	autofill.bundle.js	Resume_FileNameLabel	One upload path observes the filename after the change event.
+H15	autofill.bundle.js	spl-input.c-spl-phone-field-input	Phone field uses nested open shadow roots.
+H16	autofill.bundle.js	case"smartRecruitersAutocomplete"	The autocomplete writer types into an inner input.
+H17	autofill.bundle.js	e.addMoreButtonCssSelector	Repeatable group creates and waits for the next indexed row.
+H18	autofill.bundle.js	r=v(e.applicationFields,t)	Top-level and grouped work are joined by a promise barrier.
+H19	content.bundle.js	a.domElementToWatch&&setInterval	Page setup checks periodically for a configured watch target.
+H20	content.bundle.js	Xj[o]=i	Mutation observer reacts to child and attribute changes.
+H21	content.bundle.js	Autofill Details	Results UI distinguishes grouped and single fields.
+H22	content.bundle.js	yI(l,k).then	Content UI routes frame or local fills, then records results.
+H23	autofill.bundle.js	case"breezyDate"	Specialized date format and Angular notifications.
+H24	autofill.bundle.js	fieldValue:f,fieldInputCssSelector:l	Results append on handler resolution, failures keep prior results.
+H25	autofill.bundle.js	return i(e,t,r-1)	Bounded predicate polling in the frame helper.

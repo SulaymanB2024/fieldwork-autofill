@@ -1,0 +1,25 @@
+J01	contents.d42e7fcf.js	async function Y(){await (0,o.injectRuntimeWithRetry)	Loader delegates helper injection and checks bootstrap readiness.
+J02	helper-app.41ea2652.js	let eD={taxcreditco:o.TaxCreditCo	Factory table has 79 keys in this build and creates one target-specific class.
+J03	helper-app.41ea2652.js	resolveGreenhouseCustomSource)(e.href)	Target detection includes a distinct Greenhouse custom URL branch.
+J04	helper-app.41ea2652.js	fillCancel.wrap(async()=>{let t=await (0,o.beginSiteRulesSession)	Base fill opens a per-site rule session.
+J05	helper-app.41ea2652.js	if(o.minExtensionVersion&&0>l	Resolver overlays eligible remote tables on built-ins with a version floor.
+J06	helper-app.41ea2652.js	await this.handleResumeUpload(),await this.fillRegularFields(n)	Default pipeline orchestrates answers, upload, regular fields, history and dependent questions.
+J07	helper-app.41ea2652.js	e?.optionsMode==="searchable"&&delete t.options	Serializer strips local fields, normalizes numeric type and omits options for searchable fields.
+J08	helper-app.41ea2652.js	elements:e.map(C),parser:"internal"	Requested elements include site source and optional job and résumé identifiers.
+J09	helper-app.41ea2652.js	404===e.status||405===e.status)r=await i()	Configured streaming can fall back to the ordinary background answer request.
+J10	static/background/index.js	/swan/autofill/fill-v2`,{method:"POST"	Background sends an option-filtered answer request to a remote service.
+J11	helper-app.41ea2652.js	Ambiguous matching fields for label:	Shared handler prefers exact label keys and rejects ambiguous normalized alternatives.
+J12	helper-app.41ea2652.js	["data-test-id","name","id","aria-labelledby"]	Dependent question identity combines normalized label, type and first available element marker.
+J13	helper-app.41ea2652.js	this.comboQuestionSettleMaxWaitMs=2e3,this.initialReferralScopes	HiringThing enables three conditional rounds with a quiet window and deadline.
+J14	helper-app.41ea2652.js	let i=await this.extractComboQuestionRules(),o=this.getNewComboQuestionRules	Later rounds merge newly observed and late-ready rules and filter before requesting.
+J15	helper-app.41ea2652.js	captureHiringThingReferral)(e);return t?{editTargets:[t.sourceContainer]	Referral detail guard captures source scope, ownership and closure.
+J16	helper-app.41ea2652.js	e.value===this.initialValue&&this.hasCurrentOptions()	Dynamic guard checks trusted edits and revalidates ownership, value and option identity.
+J17	helper-app.41ea2652.js	!this.userEdited&&this.validValue()===u	Delayed native readback checks retained state and classifies outcomes.
+J18	helper-app.41ea2652.js	t&&r&&n?"MM/DD/YYYY":t&&n?"MM/YYYY":n?"YYYY"	Workday infers date granularity from month, day and year subcontrols.
+J19	helper-app.41ea2652.js	[MyWorkday][Country] refreshed-dependent-fields	After setting country, Workday re-extracts rules and conditionally requests new answers.
+J20	helper-app.41ea2652.js	threshold:n?.7:.5,normalize:e=>ew(e)	Workday search ranks exact, expanded and optionally fuzzy matches with mode-specific thresholds.
+J21	helper-app.41ea2652.js	u?null:s?.bestMatch??null	Fuzzy matcher normalizes edit distance and abstains on a top-score tie.
+J22	helper-app.41ea2652.js	this.startEducationResolvePrefetch(),await this.fillRegularFields(r)	Greenhouse starts education lookup before regular fields, then runs runtime validation.
+J23	helper-app.41ea2652.js	r.nativeOptionId===e.nativeOptionId	Greenhouse checks root, displayed location and option identity before retaining a selection.
+J24	helper-app.41ea2652.js	await this.finishDomProgress(),this.saveBlocked=!0	Ashby requests save verification when active, then reconciles progress with DOM state.
+J25	helper-app.41ea2652.js	(await Promise.all(e.map(v))).every(Boolean)	Ashby groups expected controls by normalized label and can revoke filled progress.
